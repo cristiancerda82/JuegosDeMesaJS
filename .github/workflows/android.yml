@@ -26,7 +26,9 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: gradle
-      - uses: android-actions/setup-android@v3
+      # El SDK de Android ya viene instalado en ubuntu-latest (ANDROID_HOME, con las licencias
+      # aceptadas) y Gradle descarga lo que falte; android-actions/setup-android fallaba al
+      # instalarlo de nuevo.
       - run: pnpm install --frozen-lockfile
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'

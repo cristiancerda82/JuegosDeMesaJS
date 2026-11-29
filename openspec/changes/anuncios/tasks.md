@@ -9,7 +9,7 @@
   - categoría Cartas y enlace a la política de privacidad;
   - seguridad de los datos y cuestionario IARC provisionales, según `docs/publicar-android.md`; se actualizan en el grupo 8.
 - [ ] 1.4 Prueba manual de la versión de la pista en un dispositivo físico: sin conexión contra la IA, botón atrás en cada pantalla, segundo plano y vuelta en local y en red, y sala en red entre la app y la web
-- [ ] 1.5 Cuenta de AdMob:
+- [x] 1.5 Cuenta de AdMob:
   - crear la app como «no publicada todavía» (se vincula con la ficha cuando esté publicada);
   - crear los bloques intersticial y recompensado;
   - guardar el App ID y los dos IDs de bloque como secrets en GitHub (`ADMOB_APP_ID`, `ADMOB_INTERSTICIAL`, `ADMOB_RECOMPENSADO`).
