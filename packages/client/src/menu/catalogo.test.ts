@@ -36,7 +36,7 @@ describe('catálogo del menú', () => {
       'polignac',
       'tuteGanaPierde',
     ]);
-    expect(juegosDeFamilia('combinaciones')).toHaveLength(9);
+    expect(juegosDeFamilia('combinaciones')).toHaveLength(10);
     expect(juegosDeFamilia('captura')).toHaveLength(8);
     expect(juegosDeFamilia('descarte')).toHaveLength(12);
     expect(juegosDeFamilia('envite')).toHaveLength(9);

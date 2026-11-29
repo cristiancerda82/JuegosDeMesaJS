@@ -128,9 +128,12 @@
     text-align: center;
   }
 
+  /* Con manos largas (las 13 de la Escalera a cuarenta), las cartas pasan a otra fila. */
   .cartas {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
+    row-gap: 2px;
     padding-right: 12px;
   }
 

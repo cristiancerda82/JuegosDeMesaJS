@@ -185,6 +185,9 @@ import { cirulla } from '../../src/juegos/cirulla';
 import { reconstruirRams } from '../../src/ia/reconstruir/rams';
 import { iaRamsBasica } from '../../src/ia/rams-basica';
 import { rams } from '../../src/juegos/rams';
+import { iaEscaleraCuarentaBasica } from '../../src/ia/escalera-cuarenta-basica';
+import { reconstruirEscaleraCuarenta } from '../../src/ia/reconstruir/escalera-cuarenta';
+import { escaleraACuarenta } from '../../src/juegos/escalera-cuarenta';
 import { topesPorObligaciones } from '../../src/ia/reconstruir/topes';
 import { VALORES_BRISCA } from '../../src/motor/bazas';
 import { iaBurroBazasBasica } from '../../src/ia/burro-bazas-basica';
@@ -2270,6 +2273,53 @@ describe('Reconstrucción del Rams', () => {
       const rec = reconstruirRams(vista, crearAzar(`r${i}`));
       expect(rec.manos[e.repartidor]).toContain(e.pinte);
       expect(rams.vistaDe(rec, yo)).toEqual(vista);
+    }
+  });
+});
+
+describirReconstruccion(escaleraACuarenta, reconstruirEscaleraCuarenta, {
+  configs: [{ jugadores: 2 }, { jugadores: 4 }],
+  base: iaEscaleraCuarentaBasica,
+  partidas: 3,
+  pasosMaximos: 400,
+});
+
+describe('Reconstrucción de la Escalera a cuarenta', () => {
+  it('el montón y la mesa son los que ve; las manos ajenas y el mazo, con su tamaño', () => {
+    const r = escaleraACuarenta.crear({ jugadores: 3 }, 'rec-escalera');
+    if (!r.ok) throw new Error(r.error);
+    let e = r.valor;
+    for (let i = 0; i < 40; i++) {
+      const v = escaleraACuarenta.vistaDe(e, e.turno);
+      const a = iaEscaleraCuarentaBasica.decidir(
+        v,
+        escaleraACuarenta.accionesLegales(e, e.turno),
+        crearAzar(`a${i}`),
+      ).accion;
+      e = escaleraACuarenta.transicion(e, e.turno, a);
+    }
+    const vista = escaleraACuarenta.vistaDe(e, 0);
+    for (let i = 0; i < 10; i++) {
+      const rec = reconstruirEscaleraCuarenta(vista, crearAzar(`r${i}`));
+      expect(rec.monton).toEqual(e.monton);
+      expect(rec.combinaciones).toEqual(e.combinaciones);
+      expect(rec.manos.map((m) => m.length)).toEqual(e.manos.map((m) => m.length));
+      expect(rec.mazo).toHaveLength(e.mazo.length);
+      expect(escaleraACuarenta.vistaDe(rec, 0)).toEqual(vista);
+    }
+  });
+  it('la carta cogida del montón y aún sin poner sigue en la mano del que la cogió, la primera', () => {
+    const r = escaleraACuarenta.crear({ jugadores: 2 }, 'rec-escalera-monton');
+    if (!r.ok) throw new Error(r.error);
+    const carta = r.valor.monton.at(-1)!;
+    const e = { ...r.valor, fase: 'bajar' as const, tirado: [true, true], obligada: carta };
+    const conCarta = { ...e, manos: [[carta, ...e.manos[0]!], e.manos[1]!], monton: [] };
+    const vista = escaleraACuarenta.vistaDe(conCarta, 1);
+    for (let i = 0; i < 10; i++) {
+      const rec = reconstruirEscaleraCuarenta(vista, crearAzar(`m${i}`));
+      expect(rec.manos[0]![0]).toBe(carta);
+      expect(rec.manos[0]).toHaveLength(14);
+      expect(escaleraACuarenta.vistaDe(rec, 1)).toEqual(vista);
     }
   });
 });

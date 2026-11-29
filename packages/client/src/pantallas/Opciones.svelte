@@ -72,6 +72,7 @@
     ConfigCuatroSeises,
     ConfigCirulla,
     ConfigRams,
+    ConfigEscaleraCuarenta,
     ConfigOhHell,
     ConfigSpiteMalice,
     ConfigPiramide,
@@ -207,6 +208,9 @@
   });
   let cirullaConfig: Editable<ConfigCirulla> = $state({ ...JUEGOS.cirulla.configPorDefecto });
   let ramsConfig: Editable<ConfigRams> = $state({ ...JUEGOS.rams.configPorDefecto });
+  let escaleraCuarentaConfig: Editable<ConfigEscaleraCuarenta> = $state({
+    ...JUEGOS.escaleraCuarenta.configPorDefecto,
+  });
   let ecarteConfig: Editable<ConfigEcarte> = $state({ ...JUEGOS.ecarte.configPorDefecto });
   let tysiachaConfig: Editable<ConfigTysiacha> = $state({ ...JUEGOS.tysiacha.configPorDefecto });
   let sheepsheadConfig: Editable<ConfigSheepshead> = $state({ ...JUEGOS.sheepshead.configPorDefecto });
@@ -341,6 +345,7 @@
       cuatroSeises: cuatroSeisesConfig,
       cirulla: cirullaConfig,
       rams: ramsConfig,
+      escaleraCuarenta: escaleraCuarentaConfig,
       ecarte: ecarteConfig,
       tysiacha: tysiachaConfig,
       sheepshead: sheepsheadConfig,
@@ -605,6 +610,21 @@
         {#each [4, 3, 5, 6] as const as j (j)}
           <label
             ><input type="radio" bind:group={ramsConfig.jugadores} value={j} data-testid="rams-jugadores-{j}" />
+            {T.opciones.jugadoresN(j)}</label
+          >
+        {/each}
+      </fieldset>
+    {:else if juego === 'escaleraCuarenta'}
+      <fieldset>
+        <legend>{T.opciones.jugadores}</legend>
+        {#each [2, 3, 4] as const as j (j)}
+          <label
+            ><input
+              type="radio"
+              bind:group={escaleraCuarentaConfig.jugadores}
+              value={j}
+              data-testid="escalera-jugadores-{j}"
+            />
             {T.opciones.jugadoresN(j)}</label
           >
         {/each}

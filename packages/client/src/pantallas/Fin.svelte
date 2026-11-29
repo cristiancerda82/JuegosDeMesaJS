@@ -171,6 +171,7 @@
       partida.id !== 'rams' &&
       partida.id !== 'julepe' &&
       partida.id !== 'remigio' &&
+      partida.id !== 'escaleraCuarenta' &&
       partida.id !== 'tuteSubastado' &&
       partida.id !== 'cuatrola' &&
       partida.id !== 'mentiroso' &&
@@ -467,6 +468,26 @@
         <ResumenRemigio resultado={ultima} nombre={(a) => nombreChinchon(a, n)} />
       {/if}
       <table>
+        <caption>{T.remigio.clasificacion}</caption>
+        <tbody>
+          {#each Array.from({ length: n }, (_, a) => a).sort((a, b) => vista.puntos[a]! - vista.puntos[b]!) as a (a)}
+            <tr>
+              <th scope="row">{nombreChinchon(a, n)}</th>
+              <td data-testid="clasificacion-{a}">
+                {vista.eliminados[a] ? T.remigio.eliminado : T.remigio.puntos(vista.puntos[a]!)}
+              </td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    {:else if partida.id === 'escaleraCuarenta'}
+      {@const vista = partida.sesion.vista}
+      {@const n = vista.config.jugadores}
+      {@const ultima = vista.resultadosManos.at(-1)}
+      {#if ultima}
+        <ResumenRemigio resultado={{ ...ultima, remigio: false }} nombre={(a) => nombreChinchon(a, n)} />
+      {/if}
+      <table data-testid="clasificacion-escalera">
         <caption>{T.remigio.clasificacion}</caption>
         <tbody>
           {#each Array.from({ length: n }, (_, a) => a).sort((a, b) => vista.puntos[a]! - vista.puntos[b]!) as a (a)}

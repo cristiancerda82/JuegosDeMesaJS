@@ -2,6 +2,11 @@ import {
   bajadasConquian,
   bajadasPosibles,
   bajadasRemigio,
+  bajadasCuarenta,
+  cartasCombinacionCuarenta,
+  mejorBajadaCuarenta,
+  puntosCombinacionCuarenta,
+  puntosEnManoCuarenta,
   colocarEnMesa,
   combinacionChinchon,
   basePinacle,
@@ -20,6 +25,7 @@ import {
   valorCanasta,
   valorCribbage,
   type CartaPinacle,
+  type CartaRemigio,
   type IdCarta,
 } from '@juegos/engine';
 import { expect, test } from 'vitest';
@@ -86,6 +92,26 @@ test('Remigio: las combinaciones válidas se pueden bajar y la que no vale, no',
       return [...cartas].map(baseRemigio).sort().join() === [...f.cartas].sort().join();
     });
     expect(vale, f.nombre).toBe(!noVale(f.nombre));
+  }
+});
+
+test('Escalera a cuarenta: las escaleras, la tirada del libro y los puntos', () => {
+  const comoRemigio = (cartas: readonly IdCarta[]) => copias(cartas) as unknown as CartaRemigio[];
+  for (const f of v.ejemplo('escaleraCuarenta', 'escaleras', 'jugadas').filas) {
+    const b = bajadasCuarenta(comoRemigio(f.cartas)).find(
+      (x) => cartasCombinacionCuarenta(x).length === f.cartas.length,
+    );
+    expect(b !== undefined, f.nombre).toBe(!noVale(f.nombre));
+    if (b) expect(f.nombre).toContain(`: ${puntosCombinacionCuarenta(b)}`);
+  }
+  const tirar = v.ejemplo('escaleraCuarenta', 'tirar', 'jugadas').filas;
+  for (const f of tirar) {
+    const [b] = bajadasCuarenta(comoRemigio(f.cartas));
+    expect(f.nombre).toContain(`: ${puntosCombinacionCuarenta(b!)}`);
+  }
+  expect(mejorBajadaCuarenta(comoRemigio(tirar.flatMap((f) => f.cartas))).puntos).toBe(45);
+  for (const { id, etiqueta } of v.ejemplo('escaleraCuarenta', 'puntos', 'cartas').cartas) {
+    expect(etiqueta, id).toBe(T.ayuda.puntos(puntosEnManoCuarenta(`${id}#0` as CartaRemigio)));
   }
 });
 

@@ -162,6 +162,9 @@ export const T = {
     rams: 'Rams',
     ramsDesc:
       'De 3 a 6: decide en cada mano si juegas, quítate una ficha por baza y no te quedes sin ninguna, o te cargas cinco.',
+    escaleraCuarenta: 'Escalera a cuarenta',
+    escaleraCuarentaDesc:
+      'El rummy italiano de dos barajas: tira con 40 puntos, añade a cualquier combinación y no pases de 101.',
     mus: 'Mus',
     musDesc: 'En parejas: grande, chica, pares y juego, con envites y órdagos.',
     pocha: 'Pocha',
@@ -2408,6 +2411,23 @@ export const T = {
     manoFin: (n: number | null) => (n === null ? 'Pierde' : `En la mano ${n}`),
   },
 
+  escaleraCuarenta: {
+    limite: 'Eliminado al pasar de 101',
+    paraTirar: (llevas: number, minimo: number) => `Para tirar: ${llevas} de ${minimo}`,
+    haTirado: 'ha tirado',
+    faseRobarSinTirar: 'Roba del mazo: el montón, solo si con él tiras',
+    faseRobarParaTirar: 'Roba del mazo, o coge el montón para tirar',
+    faseTirar: 'Baja 40 puntos para tirar, o elige una carta para descartar',
+    debeTirar: 'Has cogido el montón: tira usando esa carta',
+    ponObligada: 'Pon en la mesa la carta que has cogido del montón',
+    retirar: 'Retirar',
+    retira: (quien: string) => `${quien} retira sus combinaciones`,
+    antesTira: 'Para añadir a la mesa o cambiar un comodín, primero tienes que tirar.',
+    eligePunta: '¿En qué punta la pones?',
+    abajo: 'Abajo',
+    arriba: 'Arriba',
+  },
+
   fiveHundred: {
     reparte: 'Reparte',
     juega: 'Juega',
@@ -3787,6 +3807,7 @@ export const T = {
       cuatroSeises: 'Cómo se juega al Cuatro seises',
       cirulla: 'Cómo se juega a la Cirulla',
       rams: 'Cómo se juega al Rams',
+      escaleraCuarenta: 'Cómo se juega a la Escalera a cuarenta',
       spider: 'Cómo se juega al Spider',
       piramide: 'Cómo se juega a la Pirámide',
       golf: 'Cómo se juega al Golf',
@@ -8114,6 +8135,65 @@ export const T = {
         plegada: true,
         texto: [
           'Núñez Elvira lo presenta como un juego de Francia y Bélgica, sin reglas fijas, que cambia de una región a otra; su nombre vendría de «recoger». Se jugaba con dinero: cada uno ponía sus fichas en una canasta y, al final, el gran ganador cobraba del gran perdedor, o se repartía el bote entre los que se habían quedado sin fichas.',
+        ],
+      },
+    ],
+
+    escaleraCuarenta: [
+      {
+        titulo: 'El objetivo',
+        texto: [
+          'Se juega de 2 a 4, cada uno por su cuenta, con dos barajas francesas y 4 comodines. Cada uno recibe 13 cartas, y se descubre una para empezar el montón de descartes.',
+          'En cada mano intentas quedarte sin cartas bajando combinaciones. Quien cierra resta 10 puntos, y los demás suman lo que valen las cartas que les quedan. Quien pasa de 101 queda eliminado, y gana el último que queda.',
+        ],
+      },
+      {
+        titulo: 'Las combinaciones',
+        texto: [
+          'Hay dos clases: grupos de 3 o 4 cartas del mismo número y palos distintos, y escaleras de 3 o más cartas seguidas del mismo palo. El As va antes del 2 o después del Rey, pero la escalera no da la vuelta.',
+          'El comodín ocupa el sitio de la carta que falta, uno como mucho en cada combinación. Cada carta vale su número, las figuras 10 y el As 11, salvo al principio de una escalera (As, 2, 3), donde vale 1. El comodín vale lo que la carta cuyo sitio ocupa.',
+        ],
+        ejemplo: 'escaleras',
+      },
+      {
+        titulo: 'Tirar',
+        texto: [
+          'En tu turno robas una carta, bajas lo que quieras y descartas una. La primera vez que bajas en una mano («tirar»), lo que bajas en ese turno tiene que sumar al menos 40 puntos; mientras no llegas, puedes retirarlo.',
+          'Mientras no has tirado, solo robas del mazo, salvo que con la carta del montón puedas tirar: entonces la coges y tiras en ese mismo turno, usándola en una de tus combinaciones.',
+        ],
+        ejemplo: 'tirar',
+      },
+      {
+        titulo: 'Después de tirar',
+        texto: [
+          'Ya puedes coger la carta del montón siempre que la pongas en la mesa en ese turno, y añadir cartas a cualquier combinación de la mesa, también a las de los demás. Si tienes la carta que sustituye un comodín de la mesa, puedes ponerla en su sitio y quedarte el comodín.',
+        ],
+      },
+      {
+        titulo: 'El cierre y los puntos',
+        texto: [
+          'Siempre terminas el turno descartando, así que para cerrar tienes que bajarlo todo menos una carta y descartarla. Quien cierra se apunta 10 puntos negativos; los demás, lo que valen las cartas que les quedan.',
+        ],
+        ejemplo: 'puntos',
+      },
+      {
+        titulo: 'En la mesa',
+        texto: [
+          'Toca el mazo o el montón para robar. Para bajar, elige las cartas de tu mano y pulsa «Bajar»; mientras no has tirado, la mesa dice cuántos puntos llevas de los 40, y «Retirar» te las devuelve. Para añadir, elige las cartas y toca la combinación; para cambiar un comodín, elige su carta y toca la combinación. Para descartar, elige una carta y pulsa «Descartar».',
+        ],
+      },
+      {
+        titulo: 'Consejos',
+        texto: [
+          'Tira cuanto antes: mientras no lo haces, no puedes coger el montón ni añadir a la mesa, y las cartas altas pesan mucho si otro cierra.',
+          'Guarda los comodines para tus combinaciones: en la mano te suman 25.',
+        ],
+      },
+      {
+        titulo: 'Un poco de historia',
+        plegada: true,
+        texto: [
+          'La Escalera a cuarenta es la Scala 40 italiana, una de las muchas versiones del Ramino (el rummy), y quizá la más difundida en Italia. El libro la presenta como el típico juego para el verano en la playa, que se juega también en bares y casinos, donde quien queda eliminado puede volver a entrar pagando, con reglas que cambian de un sitio a otro.',
         ],
       },
     ],

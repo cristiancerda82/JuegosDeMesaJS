@@ -1693,6 +1693,36 @@ test('Remigio en red: dos humanos roban y descartan', async ({ browser }) => {
   await expect(ana.getByTestId('asiento-1')).toContainText('Luis');
 });
 
+test('Escalera a cuarenta en red: dos humanos roban y descartan', async ({ browser }) => {
+  test.setTimeout(120_000);
+  const ana = await jugador(browser);
+  const luis = await jugador(browser);
+  const codigo = await crearSala(ana, 'escaleraCuarenta');
+  await unirse(luis, codigo, 'Luis');
+  await ana.getByTestId('empezar-red').click();
+  for (const p of [ana, luis]) {
+    await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(13);
+    await expect(p.getByTestId('para-tirar')).toHaveText('Para tirar: 0 de 40');
+  }
+  for (const [p, otro] of [
+    [ana, luis],
+    [luis, ana],
+  ] as const) {
+    await expect(p.getByTestId('mazo')).toHaveClass(/robable/);
+    await p.getByTestId('mazo').click();
+    await expect(p.getByTestId('descartar')).toBeVisible();
+    await p
+      .locator('[data-testid="mano"] .carta-mano')
+      .first()
+      .click({ position: { x: 6, y: 6 } });
+    await p.getByTestId('descartar').click();
+    await expect(otro.getByTestId('monton')).toHaveAttribute('aria-label', /Robar del montón/);
+  }
+  for (const p of [ana, luis])
+    await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(13);
+  await expect(ana.getByTestId('asiento-1')).toContainText('Luis');
+});
+
 test('Remigio de diez cartas en red: la sala empieza con la opción', async ({ browser }) => {
   const ana = await jugador(browser);
   const luis = await jugador(browser);

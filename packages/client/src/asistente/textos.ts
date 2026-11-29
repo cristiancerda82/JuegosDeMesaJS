@@ -584,6 +584,8 @@ export const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Euchre: con tu pareja tenéis que ganar tres de cinco bazas. Las jotas del triunfo son las más altas: cuéntalas antes de pedir el triunfo.',
   bigTwo:
     'Big Two: deshazte de tus cartas jugando por encima de la mesa. Abre con tus jugadas bajas y guarda los doses y las jugadas fuertes.',
+  escaleraCuarenta:
+    'Escalera a cuarenta: tira en cuanto sumes 40 puntos en combinaciones, aunque sea cogiendo el descarte. Después baja y añade a la mesa todo lo que puedas: quien cierra resta 10 y los demás pagan sus cartas.',
   cribbage:
     'Cribbage: suma 15, parejas y escaleras al ir jugando. Guarda para tu mano las cartas que combinan y no regales quinces al rival.',
   belote:

@@ -171,6 +171,12 @@ import {
   type ConfigRams,
   type EstadoRams,
   type VistaRams,
+  escaleraACuarenta,
+  CONFIG_ESCALERA_CUARENTA_POR_DEFECTO,
+  type AccionEscaleraCuarenta,
+  type ConfigEscaleraCuarenta,
+  type EstadoEscaleraCuarenta,
+  type VistaEscaleraCuarenta,
   type AccionManilla,
   type ConfigManilla,
   type EstadoManilla,
@@ -683,7 +689,8 @@ export type IdJuego =
   | 'cuarentaYTres'
   | 'cuatroSeises'
   | 'cirulla'
-  | 'rams';
+  | 'rams'
+  | 'escaleraCuarenta';
 
 export const ID_JUEGOS: readonly IdJuego[] = [
   'klondike',
@@ -777,6 +784,7 @@ export const ID_JUEGOS: readonly IdJuego[] = [
   'cuatroSeises',
   'cirulla',
   'rams',
+  'escaleraCuarenta',
 ];
 
 export type DefKlondike = DefJuego<ConfigKlondike, EstadoKlondike, AccionKlondike, VistaKlondike>;
@@ -2551,6 +2559,28 @@ export const DEF_RAMS: DefRams = {
   },
 };
 
+export type DefEscaleraCuarenta = DefJuego<
+  ConfigEscaleraCuarenta,
+  EstadoEscaleraCuarenta,
+  AccionEscaleraCuarenta,
+  VistaEscaleraCuarenta
+>;
+
+export const DEF_ESCALERA_CUARENTA: DefEscaleraCuarenta = {
+  id: 'escaleraCuarenta',
+  nombre: T.menu.escaleraCuarenta,
+  juego: escaleraACuarenta,
+  configPorDefecto: CONFIG_ESCALERA_CUARENTA_POR_DEFECTO,
+  ia: IAS.escaleraCuarenta,
+  // Como en el Remigio: el cierre de la mano lo detiene la propia mesa con el resumen.
+  pausaTras(antes, despues) {
+    const accion = despues.ultimaAccion;
+    if (accion === null || accion === antes.ultimaAccion) return 0;
+    if (despues.resultadosManos.length > antes.resultadosManos.length) return 0;
+    return accion.asiento !== despues.asiento ? PAUSA_REMIGIO_MS : 0;
+  },
+};
+
 export const JUEGOS = {
   klondike: DEF_KLONDIKE,
   brisca: DEF_BRISCA,
@@ -2643,6 +2673,7 @@ export const JUEGOS = {
   cuatroSeises: DEF_CUATRO_SEISES,
   cirulla: DEF_CIRULLA,
   rams: DEF_RAMS,
+  escaleraCuarenta: DEF_ESCALERA_CUARENTA,
 } as const;
 
 /** Semilla nueva para una partida; el cliente sí puede usar azar del sistema. */

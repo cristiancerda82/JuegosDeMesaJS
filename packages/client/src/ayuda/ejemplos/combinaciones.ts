@@ -337,6 +337,40 @@ export const COMBINACIONES: Partial<Record<IdJuego, EjemplosJuego>> = {
     },
   },
 
+  escaleraCuarenta: {
+    escaleras: {
+      tipo: 'jugadas',
+      descripcion:
+        'El As va arriba (Dama, Rey y As de corazones) o abajo (As, 2 y 3 de picas), y el comodín ocupa el sitio de una carta; pero el Rey, el As y el 2 de diamantes no son escalera.',
+      filas: [
+        { nombre: 'Escalera alta: 31', cartas: ['corazones-12', 'corazones-13', 'corazones-1'] },
+        { nombre: 'Escalera baja: 6', cartas: ['picas-1', 'picas-2', 'picas-3'] },
+        { nombre: 'Con comodín: 24', cartas: ['treboles-7', 'comodin-1', 'treboles-9'] },
+        { nombre: 'No vale: K-A-2', cartas: ['diamantes-13', 'diamantes-1', 'diamantes-2'] },
+      ],
+      nota: 'Un comodín como mucho en cada combinación.',
+    },
+    tirar: {
+      tipo: 'jugadas',
+      descripcion:
+        'El ejemplo del libro: tienes tres 5 y dos Jotas, y el de tu derecha descarta la Jota de diamantes. La coges y tiras los dos tríos.',
+      filas: [
+        { nombre: 'Trío de 5: 15', cartas: ['picas-5', 'corazones-5', 'diamantes-5'] },
+        { nombre: 'Trío de Jotas: 30', cartas: ['picas-11', 'corazones-11', 'diamantes-11'] },
+      ],
+      nota: 'Suman 45, más de 40: has tirado.',
+    },
+    puntos: valores(
+      'Lo que te suma cada carta que te queda en la mano cuando otro cierra: el As 11, las figuras 10, las demás su número y el comodín 25.',
+      [
+        ['picas-1', 11],
+        ['picas-13', 10],
+        ['picas-7', 7],
+        ['comodin-1', 25],
+      ],
+    ),
+  },
+
   cribbage: {
     jugar: {
       tipo: 'cartas',
