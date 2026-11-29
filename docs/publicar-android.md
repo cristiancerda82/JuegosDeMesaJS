@@ -6,16 +6,16 @@ sigue el orden de una primera publicación. El servidor de salas tiene su propia
 
 ## Datos fijos
 
-| Dato                   | Valor                                                              | Nota                                                                                    |
-| ---------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
-| Identificador (appId)  | `com.crissdeveloper.juegosdemesa`                                  | No se puede cambiar después de la primera subida.                                       |
-| Nombre                 | Juegos de mesa                                                     |                                                                                         |
-| Esquema del WebView    | `https://localhost`                                                | No cambiarlo: se perderían las partidas guardadas, las estadísticas y las preferencias. |
-| Servidor de salas      | `wss://juegosdemesajs-production.up.railway.app`                   | Variable del repositorio `SERVIDOR_RED`. El servidor debe aceptar `https://localhost`.  |
-| Nivel de API           | `targetSdkVersion 36` (Android 16)                                 | El que exige Google Play desde el 31-08-2026. Revisarlo cada año.                       |
-| Política de privacidad | `https://cristiancerda82.github.io/JuegosDeMesaJS/privacidad.html` | Se publica con la web (`packages/client/public/privacidad.html`).                       |
-| Anuncios               | Google AdMob: un intersticial y un recompensado                    | IDs en los secrets `ADMOB_*` (sección 3, «Anuncios y compra»).                          |
-| Compra                 | `quitar_anuncios`, producto único (no consumible)                  | Se crea en Play Console después de subir el primer AAB con anuncios.                    |
+| Dato                   | Valor                                                              | Nota                                                                                     |
+| ---------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| Identificador (appId)  | `com.crissdeveloper.juegosdemesa`                                  | No se puede cambiar después de la primera subida.                                        |
+| Nombre                 | Juegos de mesa                                                     | En la tienda: «Juegos de Cartas: Brisca y más» (se cambia en la ficha cuando se quiera). |
+| Esquema del WebView    | `https://localhost`                                                | No cambiarlo: se perderían las partidas guardadas, las estadísticas y las preferencias.  |
+| Servidor de salas      | `wss://juegosdemesajs-production.up.railway.app`                   | Variable del repositorio `SERVIDOR_RED`. El servidor debe aceptar `https://localhost`.   |
+| Nivel de API           | `targetSdkVersion 36` (Android 16)                                 | El que exige Google Play desde el 31-08-2026. Revisarlo cada año.                        |
+| Política de privacidad | `https://cristiancerda82.github.io/JuegosDeMesaJS/privacidad.html` | Se publica con la web (`packages/client/public/privacidad.html`).                        |
+| Anuncios               | Google AdMob: un intersticial y un recompensado                    | IDs en los secrets `ADMOB_*` (sección 3, «Anuncios y compra»).                           |
+| Compra                 | `quitar_anuncios`, producto único (no consumible)                  | Se crea en Play Console después de subir el primer AAB con anuncios.                     |
 
 ## En local
 

@@ -1,7 +1,7 @@
 ## 1. Alta en la Play Console (empieza ya: la prueba cerrada tiene que correr 14 días)
 
-- [ ] 1.1 Crear la app en la Play Console con la cuenta existente:
-  - `com.crissdeveloper.juegosdemesa`, nombre «Juegos de mesa», idioma por defecto español (España), juego, gratis;
+- [x] 1.1 Crear la app en la Play Console con la cuenta existente:
+  - `com.crissdeveloper.juegosdemesa`, nombre en la tienda «Juegos de Cartas: Brisca y más» (en el móvil sigue llamándose «Juegos de mesa»), idioma por defecto español (España), juego, gratis;
   - declarar ya «contiene anuncios» y público objetivo de 18 años o más, para no entrar en Familias.
 - [ ] 1.2 Comprobar si aplica la prueba cerrada de 12 testers y 14 días, reunir a los testers y subir a la pista cerrada el AAB actual, todavía sin anuncios, generado por `android.yml`, para que empiece a contar el plazo. Si no aplica, subirlo a la pista interna
 - [ ] 1.3 Ficha de la tienda:
