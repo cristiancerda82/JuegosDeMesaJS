@@ -3719,6 +3719,24 @@ export const T = {
       n === 1 ? 'Partida resuelta en una mano.' : `Partida resuelta en ${n} manos (de vueltas).`,
   },
 
+  anuncios: {
+    pista: 'Pista ▶',
+    pistaEtiqueta: 'Pista (con un anuncio)',
+    pistaPregunta:
+      'Ya has usado las pistas gratis de esta partida. ¿Ves un anuncio corto para otra?',
+    verAnuncio: 'Ver anuncio',
+    cancelar: 'Ahora no',
+    quitar: (precio: string | null) => (precio ? `Quitar anuncios (${precio})` : 'Quitar anuncios'),
+    sinAnuncios: 'Sin anuncios ✓',
+    restaurar: 'Restaurar compra',
+    privacidad: 'Privacidad de los anuncios',
+    avisos: {
+      pendiente: 'El pago está pendiente: los anuncios se quitarán en cuanto se complete.',
+      error: 'No se ha podido hablar con Google Play. Inténtalo más tarde.',
+      'sin-compra': 'No hay ninguna compra de «Quitar anuncios» en esta cuenta de Google.',
+    },
+  },
+
   cartas: {
     diseno: 'Diseño de las cartas',
     temas: {

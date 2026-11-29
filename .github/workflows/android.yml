@@ -31,10 +31,13 @@ jobs:
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
 
-      # Cliente compilado contra el servidor público y copiado al proyecto Android.
-      - run: node packages/movil/scripts/construir.mjs
+      # Cliente compilado contra el servidor público, con los bloques reales de AdMob, y copiado
+      # al proyecto Android.
+      - run: node packages/movil/scripts/construir.mjs --publicacion
         env:
           VITE_SERVIDOR_RED: ${{ vars.SERVIDOR_RED }}
+          VITE_ADMOB_INTERSTICIAL: ${{ secrets.ADMOB_INTERSTICIAL }}
+          VITE_ADMOB_RECOMPENSADO: ${{ secrets.ADMOB_RECOMPENSADO }}
 
       # La clave de subida llega en base64 desde los secrets y solo existe durante el job.
       - name: Clave de subida
@@ -54,6 +57,7 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
           VERSION_CODE: ${{ github.run_number }}
           VERSION_NAME: ${{ github.ref_type == 'tag' && github.ref_name || format('1.0.{0}', github.run_number) }}
         run: |

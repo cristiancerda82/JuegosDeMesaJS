@@ -10,6 +10,19 @@ if (!SERVIDOR.startsWith('wss://')) {
   throw new Error(`La app solo puede usar un servidor wss:// (VITE_SERVIDOR_RED=${SERVIDOR})`);
 }
 
+// Con --publicacion (el workflow de Play), los bloques reales de AdMob son obligatorios: sin
+// ellos el cliente usaría los de prueba de Google, que no cobran (change anuncios).
+if (process.argv.includes('--publicacion')) {
+  const faltan = ['VITE_ADMOB_INTERSTICIAL', 'VITE_ADMOB_RECOMPENSADO'].filter(
+    (v) => !process.env[v],
+  );
+  if (faltan.length > 0) {
+    throw new Error(
+      `Faltan ${faltan.join(' y ')} para la versión de publicación (ver docs/publicar-android.md)`,
+    );
+  }
+}
+
 const ejecutar = (orden, env = {}) =>
   execSync(orden, { cwd: raiz, stdio: 'inherit', env: { ...process.env, ...env } });
 

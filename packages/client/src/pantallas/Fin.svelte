@@ -71,6 +71,8 @@
   import ResumenCuatrola from '../mesas/ResumenCuatrola.svelte';
   import ResumenRemigio from '../mesas/ResumenRemigio.svelte';
   import { formatoTiempo } from '../mesas/tiempo';
+  import { anuncios } from '../anuncios/anuncios.svelte';
+  import type { Continuacion } from '../anuncios/reglas';
   import { T } from '../textos';
 
   interface Props {
@@ -82,6 +84,12 @@
   }
 
   let { partida, revancha, menu, esperaRevancha = false }: Props = $props();
+
+  /** El intersticial, si toca, va entre el botón y lo que hace (spec anuncios). */
+  async function continuar(continuacion: Continuacion, seguir: () => void) {
+    await anuncios.antesDeContinuar(continuacion, partida.sesion.red !== null);
+    seguir();
+  }
 
   const fin = $derived(partida.sesion.fin!);
   /** Asiento y bando del jugador: el fin se ve desde él. */
@@ -1463,9 +1471,16 @@
       {#if esperaRevancha}
         <p class="nota" role="status" data-testid="espera-revancha">{T.red.esperandoRevancha}</p>
       {:else}
-        <button class="principal" onclick={revancha} data-testid="revancha">{T.fin.revancha}</button>
+        <button
+          class="principal"
+          disabled={anuncios.ocupado}
+          onclick={() => continuar('revancha', revancha)}
+          data-testid="revancha">{T.fin.revancha}</button
+        >
       {/if}
-      <button onclick={menu}>{partida.sesion.red ? T.red.salir : T.fin.menu}</button>
+      <button disabled={anuncios.ocupado} onclick={() => continuar('menu', menu)} data-testid="fin-menu"
+        >{partida.sesion.red ? T.red.salir : T.fin.menu}</button
+      >
     </div>
   </div>
 </div>

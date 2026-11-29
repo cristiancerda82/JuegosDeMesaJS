@@ -2,6 +2,7 @@
   import { esJuegoEnRed, type IdJuegoRed, type NivelIA } from '@juegos/engine';
   import type { MensajeCliente } from '@juegos/server/protocolo';
   import { onMount } from 'svelte';
+  import { anuncios } from './anuncios/anuncios.svelte';
   import { cerrarUltimaCapa } from './interfaz/capas';
   import { navegacion } from './menu/navegacion.svelte';
   import { esNativa } from './plataforma';
@@ -231,6 +232,28 @@
     const { cliente } = pantalla;
     const primera = cliente.sala?.empezada ? cliente.ultimaPartida : null;
     if (primera && cliente.entrada) pantalla = { tipo: 'partida', partida: partidaEnRed(cliente, primera) };
+  });
+
+  // ── Anuncios (change anuncios) ───────────────────────────────────────────────
+
+  onMount(() => {
+    void anuncios.iniciar();
+  });
+
+  // Cada partida terminada cuenta una vez, local o en red: al pasar de en juego a terminada.
+  // Una sesión que llega ya terminada (volver a una sala acabada) no cuenta.
+  let sesionVigilada: unknown = null;
+  let estabaTerminada = false;
+  $effect(() => {
+    if (pantalla.tipo !== 'partida') {
+      sesionVigilada = null;
+      return;
+    }
+    const { sesion } = pantalla.partida;
+    const terminada = sesion.fin !== null;
+    if (sesion === sesionVigilada && terminada && !estabaTerminada) anuncios.partidaTerminada();
+    sesionVigilada = sesion;
+    estabaTerminada = terminada;
   });
 
   // ── Dorso elegido (preferencia local, no imprescindible) ─────────────────────

@@ -123,6 +123,10 @@ export class SesionRed<C, E, A, V> implements SesionMesa<C, E, A, V> {
     return null;
   }
 
+  hayPista(): boolean {
+    return false;
+  }
+
   alternarAsistido(): void {
     this.#asistente.alternar();
   }

@@ -7,10 +7,11 @@
 </script>
 
 <script lang="ts" generics="A, V">
+  import { anuncios } from '../anuncios/anuncios.svelte';
   import { T } from '../textos';
 
   interface Props {
-    sesion: { pedirPista(): A | null; readonly vista: V };
+    sesion: { pedirPista(): A | null; hayPista(): boolean; readonly pistas: number; readonly vista: V };
     /** Elemento que contiene la mesa, donde se buscan las cartas y las pilas. */
     raiz: HTMLElement | undefined;
     resalte: (pista: A) => Resalte;
@@ -23,12 +24,17 @@
   const CLASE = 'pista-resaltada';
 
   let sinPista = $state(false);
+  /** Se está preguntando si ver un anuncio para la pista (desde la cuarta de la partida). */
+  let preguntando = $state(false);
   let temporizador: ReturnType<typeof setTimeout> | null = null;
+
+  const conAnuncio = $derived(anuncios.pistaNecesitaAnuncio(sesion.pistas));
 
   function limpiar() {
     if (temporizador !== null) clearTimeout(temporizador);
     temporizador = null;
     sinPista = false;
+    preguntando = false;
     for (const el of raiz?.querySelectorAll(`.${CLASE}`) ?? []) el.classList.remove(CLASE);
   }
 
@@ -50,6 +56,21 @@
     temporizador = setTimeout(limpiar, DURACION_MS);
   }
 
+  /** Sin pista que dar no se pide anuncio: se avisa directamente, como siempre. */
+  function pulsar() {
+    if (conAnuncio && sesion.hayPista()) {
+      limpiar();
+      preguntando = true;
+    } else {
+      pedir();
+    }
+  }
+
+  async function verAnuncio() {
+    preguntando = false;
+    if (await anuncios.verAnuncioParaPista()) pedir();
+  }
+
   // Cualquier cambio en la mesa (un movimiento) quita el resaltado.
   $effect(() => {
     void sesion.vista;
@@ -58,9 +79,23 @@
 </script>
 
 <span class="pista">
-  <button onclick={pedir} data-testid="pista">{T.partida.pista}</button>
+  <button
+    onclick={pulsar}
+    disabled={anuncios.ocupado}
+    aria-label={conAnuncio ? T.anuncios.pistaEtiqueta : undefined}
+    data-testid="pista">{conAnuncio ? T.anuncios.pista : T.partida.pista}</button
+  >
   {#if sinPista}
     <span class="sin-pista" role="status" data-testid="sin-pista">{T.partida.sinPista}</span>
+  {/if}
+  {#if preguntando}
+    <span class="sin-pista pregunta" role="group" aria-label={T.anuncios.pistaEtiqueta} data-testid="pista-anuncio">
+      <span>{T.anuncios.pistaPregunta}</span>
+      <span class="botones">
+        <button class="principal" onclick={verAnuncio} data-testid="pista-ver">{T.anuncios.verAnuncio}</button>
+        <button onclick={() => (preguntando = false)} data-testid="pista-cancelar">{T.anuncios.cancelar}</button>
+      </span>
+    </span>
   {/if}
 </span>
 
@@ -89,5 +124,18 @@
     color: var(--acento);
     background: var(--tapete-oscuro);
     box-shadow: var(--sombra-alta);
+  }
+
+  .pregunta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: inherit;
+  }
+
+  .pregunta .botones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
   }
 </style>

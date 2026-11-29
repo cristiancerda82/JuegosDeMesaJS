@@ -44,6 +44,8 @@ export interface SesionMesa<C, E, A, V> {
   readonly red: InfoRed | null;
   jugar(accion: A): boolean;
   pedirPista(): A | null;
+  /** ¿Hay ahora una pista que dar? No la cuenta (sirve para no pedir un anuncio en balde). */
+  hayPista(): boolean;
   /** Recoge la baza retenida y sigue la partida. */
   seguir(): void;
   /** Modo asistido (spec modo-asistido): solo en las partidas locales contra la IA. */

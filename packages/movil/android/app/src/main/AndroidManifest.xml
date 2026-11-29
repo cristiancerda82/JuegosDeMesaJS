@@ -38,9 +38,16 @@
             android:grantUriPermissions="true">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
         </provider>
+
+        <!-- AdMob (change anuncios): el ID de la app lo pone build.gradle según la versión. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}" />
     </application>
 
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Identificador de publicidad para AdMob (se declara en la seguridad de los datos de Play). -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
 </manifest>

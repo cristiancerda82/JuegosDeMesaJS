@@ -30,12 +30,26 @@ android {
             }
         }
     }
+    // AdMob (change anuncios): la versión de depuración usa siempre la app de prueba de Google;
+    // la de publicación, la real desde ADMOB_APP_ID (en CI, un secret). Sin ella no se compila.
     buildTypes {
+        debug {
+            manifestPlaceholders = [admobAppId: "ca-app-pub-3940256099942544~3347511713"]
+        }
         release {
+            manifestPlaceholders = [admobAppId: System.getenv("ADMOB_APP_ID") ?: ""]
             if (almacen) signingConfig signingConfigs.subida
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
+    }
+}
+
+// Publicar con los anuncios de prueba (o sin ID de AdMob) no cobra nada: se para el build.
+gradle.taskGraph.whenReady { grafo ->
+    def publicacion = grafo.allTasks.any { it.project == project && it.name.toLowerCase().contains("release") }
+    if (publicacion && !System.getenv("ADMOB_APP_ID")) {
+        throw new GradleException("Falta ADMOB_APP_ID para la versión de publicación (ver docs/publicar-android.md)")
     }
 }
 

@@ -4,6 +4,8 @@
  * - `?rapido` acorta las pausas de la IA y de las bazas.
  * - `?atras` simula el botón atrás de Android en el navegador: el evento `atras` de `window`
  *   hace lo mismo que el botón, y salir de la app marca `data-app-cerrada` en `<html>`.
+ * - `?anuncios=falso` usa el proveedor de anuncios de prueba, que apunta lo que se pide sin
+ *   enseñar nada; `?recompensa=cancelado|sin-anuncio` cambia lo que responde el recompensado.
  */
 const parametros = new URLSearchParams(globalThis.location?.search ?? '');
 
@@ -12,3 +14,7 @@ export const SEMILLA_FIJA: string | null = parametros.get('semilla');
 export const FACTOR_PAUSAS: number = parametros.has('rapido') ? 0.05 : 1;
 
 export const SIMULAR_ATRAS: boolean = parametros.has('atras');
+
+export const ANUNCIOS_FALSOS: boolean = parametros.get('anuncios') === 'falso';
+
+export const RECOMPENSA_FALSA: string | null = parametros.get('recompensa');

@@ -265,13 +265,21 @@ export class Sesion<C, E, A, V> implements SesionMesa<C, E, A, V> {
    * pista dada cuenta como usada. No mueve nada.
    */
   pedirPista(): A | null {
-    if (!this.def.pista || this.#cerrada || this.fin !== null) return null;
-    const pista = this.def.pista(this.vista, this.legales);
+    const pista = this.#pista();
     if (pista !== null) {
       this.pistas++;
       this.#guardar();
     }
     return pista;
+  }
+
+  hayPista(): boolean {
+    return this.#pista() !== null;
+  }
+
+  #pista(): A | null {
+    if (!this.def.pista || this.#cerrada || this.fin !== null) return null;
+    return this.def.pista(this.vista, this.legales);
   }
 
   seguir(): void {

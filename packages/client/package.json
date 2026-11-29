@@ -13,9 +13,11 @@
     "arte:optimizar": "svgo --config svgo.config.mjs -r -f src/cartas/temas"
   },
   "dependencies": {
+    "@capacitor-community/admob": "8.3.0",
     "@capacitor/app": "8.1.2",
     "@capacitor/core": "8.6.0",
     "@capacitor/share": "8.0.3",
+    "@capgo/native-purchases": "8.9.8",
     "@juegos/engine": "workspace:*",
     "@juegos/server": "workspace:*"
   },

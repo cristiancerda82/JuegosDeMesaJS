@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { anuncios } from '../anuncios/anuncios.svelte';
   import SelectorTemas from '../cartas/SelectorTemas.svelte';
   import AccesosRapidos from '../menu/AccesosRapidos.svelte';
   import {
@@ -202,6 +203,32 @@ ull. */
     <button class="enlace" onclick={verEstadisticas} data-testid="ver-estadisticas">{T.menu.estadisticas}</button>
     <button class="enlace" onclick={verCartas}>{T.menu.verCartas}</button>
     <a class="enlace" href="./privacidad.html" data-testid="privacidad">{T.menu.privacidad}</a>
+    {#if anuncios.opcionesPrivacidad}
+      <button class="enlace" onclick={() => anuncios.abrirOpcionesPrivacidad()} data-testid="privacidad-anuncios"
+        >{T.anuncios.privacidad}</button
+      >
+    {/if}
+    {#if anuncios.hayTienda}
+      {#if anuncios.sinAnuncios}
+        <span class="comprado" data-testid="sin-anuncios">{T.anuncios.sinAnuncios}</span>
+      {:else}
+        <button
+          class="enlace"
+          disabled={anuncios.ocupado}
+          onclick={() => anuncios.comprar()}
+          data-testid="quitar-anuncios">{T.anuncios.quitar(anuncios.precio)}</button
+        >
+        <button
+          class="enlace"
+          disabled={anuncios.ocupado}
+          onclick={() => anuncios.restaurar()}
+          data-testid="restaurar-compra">{T.anuncios.restaurar}</button
+        >
+      {/if}
+    {/if}
+    {#if anuncios.avisoCompra}
+      <p class="aviso-compra" role="status" data-testid="aviso-compra">{T.anuncios.avisos[anuncios.avisoCompra]}</p>
+    {/if}
   </footer>
 
   <!-- Las vistas previas solo se montan al abrir: así no se descargan todos los temas. -->
@@ -413,5 +440,15 @@ ull. */
     background: none;
     color: inherit;
     text-decoration: underline;
+  }
+
+  .comprado {
+    color: var(--acento);
+  }
+
+  .aviso-compra {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 0.9rem;
   }
 </style>

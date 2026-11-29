@@ -14,6 +14,8 @@ sigue el orden de una primera publicación. El servidor de salas tiene su propia
 | Servidor de salas      | `wss://juegosdemesajs-production.up.railway.app`                   | Variable del repositorio `SERVIDOR_RED`. El servidor debe aceptar `https://localhost`.  |
 | Nivel de API           | `targetSdkVersion 36` (Android 16)                                 | El que exige Google Play desde el 31-08-2026. Revisarlo cada año.                       |
 | Política de privacidad | `https://cristiancerda82.github.io/JuegosDeMesaJS/privacidad.html` | Se publica con la web (`packages/client/public/privacidad.html`).                       |
+| Anuncios               | Google AdMob: un intersticial y un recompensado                    | IDs en los secrets `ADMOB_*` (sección 3, «Anuncios y compra»).                          |
+| Compra                 | `quitar_anuncios`, producto único (no consumible)                  | Se crea en Play Console después de subir el primer AAB con anuncios.                    |
 
 ## En local
 
@@ -29,6 +31,12 @@ pnpm movil:abrir   # abre el proyecto en Android Studio
 - Hay que lanzar `pnpm movil:build` después de cada cambio en el cliente.
 - Para instalar el APK en un móvil con la depuración USB activada:
   `adb install -r packages/movil/android/app/build/outputs/apk/debug/app-debug.apk`.
+- El APK de depuración usa siempre la app y los bloques **de prueba** de Google: los anuncios
+  dicen «Test Ad» y no cobran. Para ver el formulario de consentimiento como en Europa, compila
+  con `VITE_ADMOB_GEOGRAFIA=eea`.
+- `movil:aab` (publicación) se para si falta `ADMOB_APP_ID`. El workflow además exige
+  `VITE_ADMOB_INTERSTICIAL` y `VITE_ADMOB_RECOMPENSADO` (`construir.mjs --publicacion`).
+- `VITE_ANUNCIOS=nulo` compila la app sin anuncios ni compra (interruptor de emergencia).
 - Sin las variables de la clave de subida, `movil:aab` genera un AAB sin firmar, que Play no
   acepta. Para firmarlo en local, define las mismas variables que usa el workflow
   (`ANDROID_KEYSTORE`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` y
@@ -84,20 +92,74 @@ es el nombre de la etiqueta, o `1.0.<n>` si se lanza a mano.
    - capturas del móvil en vertical (al menos dos) y, si quieres, de tableta;
    - categoría **Cartas**.
 4. _Política de privacidad_: la dirección de la tabla de arriba.
+5. _Contenido de la app_: **contiene anuncios: sí**. En la ficha aparecerá «Contiene anuncios» y,
+   cuando exista el producto, «Compras en la aplicación».
+
+### Anuncios y compra
+
+**AdMob** (se puede hacer antes de publicar):
+
+1. En [admob.google.com](https://admob.google.com), con la misma cuenta de Google, _Apps →
+   Añadir app_: Android, «¿Está publicada?» **No**. Cuando esté en producción, en la app de
+   AdMob, _Configuración de la app → Añadir tienda_ para vincularla con la ficha de Play.
+2. Crea dos bloques de anuncios: **Intersticial** («fin de partida») y **Bonificado** («pista»).
+3. _Privacidad y mensajes_: crea el mensaje de **RGPD** (Europa) para la app, en español, con el
+   enlace a la política de privacidad. Sin él, la app no puede pedir el consentimiento y en
+   Europa no se mostrarán anuncios. Publica también el de **regulaciones estatales de EE. UU.**
+4. En GitHub, _Secrets_:
+
+   | Secret               | Valor                                                      |
+   | -------------------- | ---------------------------------------------------------- |
+   | `ADMOB_APP_ID`       | El ID de la app, `ca-app-pub-XXXXXXXXXXXXXXXX~NNNNNNNNNN`. |
+   | `ADMOB_INTERSTICIAL` | El ID del bloque intersticial, `ca-app-pub-…/…`.           |
+   | `ADMOB_RECOMPENSADO` | El ID del bloque bonificado, `ca-app-pub-…/…`.             |
+
+5. **`app-ads.txt`**: AdMob lo busca en la raíz del sitio web de desarrollador que pongas en la
+   ficha de Play. Su contenido es la línea que da AdMob en _Apps → app-ads.txt_
+   (`google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`).
+   - Con el dominio propio (change `dominio-propio`): guárdalo en
+     `packages/client/public/app-ads.txt` y pon `https://juegosdemesa.app` como sitio web.
+   - Sin él: en la raíz del repositorio `cristiancerda82.github.io` (el mismo de los App Links,
+     sección 5) y pon `https://cristiancerda82.github.io` como sitio web.
+
+**La compra «Quitar anuncios»** (después de subir a una pista de pruebas un AAB con anuncios,
+porque Play Console no deja crear productos hasta que hay una versión con la librería de
+facturación):
+
+1. _Monetizar con Play → Productos → Productos únicos → Crear_: ID **`quitar_anuncios`** (tiene
+   que ser exactamente este), nombre «Quitar anuncios», descripción «Juega sin anuncios y con
+   pistas sin límite en los solitarios.», precio (por ejemplo 2,99 €; Play calcula el resto de
+   monedas) y **Activar**.
+2. _Configuración → Pruebas de licencias_: añade las cuentas de prueba. Compran sin pagar, y la
+   compra se puede reembolsar desde _Gestión de pedidos_ para repetir la prueba.
 
 ### Seguridad de los datos
 
 Respuestas que coinciden con la política de privacidad:
 
-- **¿Recoge o comparte datos?** Recoge: sí, solo para jugar en red. Comparte con terceros: no.
-- **Datos recogidos**: _Actividad en apps → Otras acciones_ (las jugadas de la partida en red) y
-  _Información personal → Nombre_ (el nombre que el jugador escribe para la sala, que no tiene
-  por qué ser el real). En los dos: se tratan de forma **efímera** (solo en memoria mientras dura
-  la sala), son **opcionales** (solo si se juega en red) y su fin es la **funcionalidad de la app**.
-- **Cifrado en tránsito**: sí (`wss://`).
+- **¿Recoge o comparte datos?** Sí: para jugar en red y por el SDK de anuncios de Google AdMob.
+- **Datos recogidos por la app** (red): _Actividad en apps → Otras acciones_ (las jugadas de la
+  partida en red) y _Información personal → Nombre_ (el nombre que el jugador escribe para la
+  sala, que no tiene por qué ser el real). En los dos: se tratan de forma **efímera** (solo en
+  memoria mientras dura la sala), son **opcionales** (solo si se juega en red) y su fin es la
+  **funcionalidad de la app**.
+- **Datos que recoge y comparte el SDK de AdMob** (según la guía de Google para AdMob; revísala
+  por si cambia):
+  - _Ubicación → Ubicación aproximada_ (derivada de la IP);
+  - _Identificadores de dispositivo u otros → ID de publicidad_;
+  - _Actividad en apps → Interacciones con la app_ (con los anuncios);
+  - _Información y rendimiento de la app → Registros de fallos y Diagnóstico_.
+
+  Fines: **publicidad o marketing**, **analíticas** y **prevención de fraude, seguridad y
+  cumplimiento**. Recogidos y **compartidos** (con Google), **no efímeros**, **obligatorios**
+  (el jugador no puede desactivarlos salvo con la compra).
+
+- **Compras**: el pago lo gestiona Google Play, la app no recoge datos de pago (no se declara).
+- **Cifrado en tránsito**: sí (`wss://` y HTTPS del SDK).
 - **Borrado de datos**: no hay cuentas ni datos guardados en el servidor. Las salas desaparecen al
-  cerrarse.
-- **Anuncios**: no. **ID de publicidad**: no se usa.
+  cerrarse. Los datos de publicidad los gestiona Google.
+- **ID de publicidad** (_Contenido de la app → ID de publicidad_): **sí**, para **publicidad o
+  marketing**. La app declara el permiso `AD_ID`.
 
 ### Clasificación por edades (cuestionario IARC)
 
@@ -113,8 +175,10 @@ algunos países). Es lo esperado.
 
 ### Público objetivo
 
-Mayores de 18 años (o al menos de 13). **No** marcar el programa Familias: hay juego de azar
-simulado.
+**Solo mayores de 18 años.** **No** marcar el programa Familias: hay juego de azar simulado, y
+con niños en el público AdMob solo podría usar redes certificadas para Familias. Ningún texto ni
+captura de la ficha debe dirigirse a niños (Casita robada aparece como juego de cartas
+tradicional, no infantil).
 
 ## 4. Pruebas
 
@@ -124,7 +188,13 @@ simulado.
    _Prueba cerrada_ con al menos **12 testers durante 14 días seguidos**. Se pueden reutilizar los
    testers de Twistlab (su lista de correos o su Grupo de Google). Las versiones nuevas se suben a
    la misma prueba sin reiniciar el plazo.
-3. Después, _Producción → Solicitar acceso_ y crear la versión de producción.
+   Conviene empezar la prueba cerrada **cuanto antes**, aunque sea con un AAB sin anuncios: el
+   plazo de 14 días corre mientras se terminan los anuncios, y la versión con anuncios se sube
+   después a la misma prueba.
+3. Con el AAB con anuncios en la prueba: crea el producto `quitar_anuncios` (sección 3) y prueba
+   la compra con una cuenta de pruebas de licencias.
+4. Después, _Producción → Solicitar acceso_ y crear la versión de producción. Ya publicada,
+   vincula la app de AdMob con la ficha.
 
 ### Prueba manual en un dispositivo físico
 
@@ -143,6 +213,17 @@ simulado.
       segundo plano unos segundos durante la partida y comprueba que vuelve a su asiento.
 - [ ] En horizontal y en vertical, nada queda tapado por la muesca ni por las barras del sistema.
 - [ ] El icono, el nombre y la pantalla de inicio se ven bien.
+- [ ] Anuncios (con la versión de la pista, o el APK de depuración con anuncios de prueba):
+  - [ ] las dos primeras partidas no tienen anuncio; a partir de la tercera, al pulsar «Jugar
+        otra vez» o «Volver al menú» sale un intersticial, y no otro antes de 3 minutos;
+  - [ ] en Europa (o con `VITE_ADMOB_GEOGRAFIA=eea`), antes del primer anuncio sale el formulario
+        de consentimiento, y el menú muestra «Privacidad de los anuncios», que lo vuelve a abrir;
+  - [ ] en un solitario, la cuarta pista ofrece un anuncio: viéndolo entero se da la pista y
+        cerrándolo antes, no;
+  - [ ] en modo avión, «Jugar otra vez» no espera y la cuarta pista se da gratis en 5 s como mucho.
+- [ ] Compra (con una cuenta de pruebas de licencias): «Quitar anuncios» muestra el precio, la
+      compra quita los intersticiales y el anuncio de las pistas y el menú dice «Sin anuncios ✓».
+      Al desinstalar y reinstalar, la compra vuelve sola (o con «Restaurar compra»).
 
 ## 5. Enlaces que abren la app (App Links)
 
@@ -177,7 +258,11 @@ Publicar el repositorio `cristiancerda82.github.io` no cambia la dirección de `
 - [ ] `targetSdkVersion` es el que exige Google Play en la fecha de publicación.
 - [ ] AAB firmado con la clave de subida y generado por el workflow.
 - [ ] Política de privacidad publicada y enlazada en la ficha. Si cambia lo que se envía al
-      servidor (o se añaden anuncios o compras), actualizar la política y la seguridad de los datos.
+      servidor o lo que recoge el SDK de anuncios, actualizar la política y la seguridad de los datos.
+- [ ] Secrets `ADMOB_APP_ID`, `ADMOB_INTERSTICIAL` y `ADMOB_RECOMPENSADO` con los IDs reales;
+      `app-ads.txt` publicado en el sitio web de la ficha.
+- [ ] «Contiene anuncios», ID de publicidad declarado y público objetivo solo mayores de 18 años.
+- [ ] Producto `quitar_anuncios` activo, con la compra probada con una cuenta de pruebas.
 - [ ] Formulario de seguridad de los datos y cuestionario de clasificación completos y al día.
 - [ ] Todos los tests y los E2E en verde (`pnpm -r test` y `pnpm --filter @juegos/client test:e2e`).
 - [ ] Prueba manual en al menos un dispositivo físico, en una pista de pruebas.
