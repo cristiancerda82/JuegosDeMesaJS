@@ -5,7 +5,8 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const raiz = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const SERVIDOR = process.env.VITE_SERVIDOR_RED ?? 'wss://juegosdemesajs-production.up.railway.app';
+// Con `||`: en CI una variable del repositorio que no existe llega como cadena vacía.
+const SERVIDOR = process.env.VITE_SERVIDOR_RED || 'wss://juegosdemesajs-production.up.railway.app';
 if (!SERVIDOR.startsWith('wss://')) {
   throw new Error(`La app solo puede usar un servidor wss:// (VITE_SERVIDOR_RED=${SERVIDOR})`);
 }
@@ -26,5 +27,7 @@ if (process.argv.includes('--publicacion')) {
 const ejecutar = (orden, env = {}) =>
   execSync(orden, { cwd: raiz, stdio: 'inherit', env: { ...process.env, ...env } });
 
-ejecutar('corepack pnpm --filter @juegos/client build', { VITE_SERVIDOR_RED: SERVIDOR });
+// En CI pnpm está en el PATH (pnpm/action-setup); en local se llega a él con corepack.
+const PNPM = process.env.CI ? 'pnpm' : 'corepack pnpm';
+ejecutar(`${PNPM} --filter @juegos/client build`, { VITE_SERVIDOR_RED: SERVIDOR });
 ejecutar('npx cap sync android');
