@@ -4,7 +4,8 @@
   - `com.crissdeveloper.juegosdemesa`, nombre en la tienda «Juegos de Cartas: Brisca y más» (en el móvil sigue llamándose «Juegos de mesa»), idioma por defecto español (España), juego, gratis;
   - declarar ya «contiene anuncios» y público objetivo de 18 años o más, para no entrar en Familias.
 - [ ] 1.2 Comprobar si aplica la prueba cerrada de 12 testers y 14 días, reunir a los testers y subir a la pista cerrada el AAB actual, todavía sin anuncios, generado por `android.yml`, para que empiece a contar el plazo. Si no aplica, subirlo a la pista interna
-- [ ] 1.3 Ficha de la tienda:
+  - Aplica (cuenta personal). El AAB 8 (1.0.8), ya con anuncios, se envió a revisión en Alpha el 30-11-2026: 176 países sin Corea del Sur y testers por el grupo de Google `testgamegroup`. Falta reunir a los 12 testers.
+- [x] 1.3 Ficha de la tienda:
   - descripción corta y larga, capturas de móvil, icono de 512 px y gráfico de funciones de 1024×500;
   - categoría Cartas y enlace a la política de privacidad;
   - seguridad de los datos y cuestionario IARC provisionales, según `docs/publicar-android.md`; se actualizan en el grupo 8.
@@ -13,7 +14,7 @@
   - crear la app como «no publicada todavía» (se vincula con la ficha cuando esté publicada);
   - crear los bloques intersticial y recompensado;
   - guardar el App ID y los dos IDs de bloque como secrets en GitHub (`ADMOB_APP_ID`, `ADMOB_INTERSTICIAL`, `ADMOB_RECOMPENSADO`).
-- [ ] 1.6 `app-ads.txt`:
+- [x] 1.6 `app-ads.txt`:
   - publicarlo en la raíz de un dominio, que mientras no haya dominio propio es el repositorio `cristiancerda82.github.io`;
   - poner ese sitio como web del desarrollador en la ficha.
 
