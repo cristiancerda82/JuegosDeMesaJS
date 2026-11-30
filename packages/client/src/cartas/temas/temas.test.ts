@@ -1,7 +1,7 @@
 import { cartaDeId, crearBaraja, type IdCarta } from '@juegos/engine';
 import { gzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
-import { CARGAR, leerTema, TEMAS } from '.';
+import { CARGAR, leerTema, POR_DEFECTO, TEMAS } from '.';
 import { agrandarIndices, aSimbolo } from './propios/cargar';
 import { PROPIOS } from './propios/catalogo';
 import type { Baraja, IdTema, Pieza, TemaNaipes } from './tipos';
@@ -82,14 +82,20 @@ describe.each(ilustrados)(
 );
 
 describe('elección guardada', () => {
-  it('por defecto, y con un valor que no existe, Minimal', () => {
-    expect(leerTema('espanola', null)).toBe('minimal');
-    expect(leerTema('espanola', 'inventado')).toBe('minimal');
+  it('por defecto, y con un valor que no existe, las barajas clásicas', () => {
+    expect(leerTema('espanola', null)).toBe('esp-clasica');
+    expect(leerTema('espanola', 'inventado')).toBe('esp-clasica');
+    expect(leerTema('francesa', null)).toBe('fr-clasicos');
+  });
+
+  it('las barajas por defecto existen en su baraja', () => {
+    for (const b of Object.keys(TEMAS) as Baraja[]) expect(TEMAS[b]).toContain(POR_DEFECTO[b]);
   });
 
   it('un tema solo vale para su baraja', () => {
     expect(leerTema('espanola', 'castizo')).toBe('castizo');
-    expect(leerTema('francesa', 'castizo')).toBe('minimal');
+    expect(leerTema('francesa', 'castizo')).toBe('fr-clasicos');
+    expect(leerTema('espanola', 'minimal')).toBe('minimal');
   });
 
   it('cada baraja tiene Minimal como primer tema', () => {

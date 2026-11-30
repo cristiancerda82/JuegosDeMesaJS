@@ -13,10 +13,14 @@ Además, el cliente MUST ofrecer los diseños propios del usuario:
 - Baraja española: «Tradicional», «Clásica», «Egipcia», «Espacial», «Fantasía», «Terror», «Mitología», «Día de Muertos», «Navidad», «Piratas» y «Samurái».
 - Baraja francesa: «Tradicional», «Antigua», «Clásica», «Egipcia», «Espacial», «Fantasía», «De gala», «Terror», «Mitología», «Día de Muertos», «Navidad», «Piratas» y «Samurái».
 
-«Minimal» MUST ser el diseño que la suite usa antes de este cambio, sin alteraciones visibles, y es el tema por defecto de las dos barajas. El tema español se aplica a las cartas de oros, copas, espadas y bastos; el francés, a las de picas, corazones, diamantes y tréboles. Los comodines, los triunfos y la Excusa del Tarot y los dorsos MUST verse igual con cualquier tema.
+«Minimal» MUST ser el diseño que la suite usa antes de este cambio, sin alteraciones visibles, y es el que se ve mientras se carga un tema o si no se puede cargar. El tema por defecto MUST ser «Clásica» en las dos barajas. El tema español se aplica a las cartas de oros, copas, espadas y bastos; el francés, a las de picas, corazones, diamantes y tréboles. Los comodines, los triunfos y la Excusa del Tarot y los dorsos MUST verse igual con cualquier tema.
 
-#### Scenario: Por defecto, sin cambios
-- **WHEN** un jugador que nunca ha elegido tema abre el muestrario
+#### Scenario: Por defecto, las barajas clásicas
+- **WHEN** un jugador que nunca ha elegido tema empieza una Brisca y después un Klondike
+- **THEN** las cartas de la Brisca se ven con la «Clásica» española y las del Klondike con la «Clásica» francesa
+
+#### Scenario: Minimal, sin cambios
+- **WHEN** un jugador elige «Minimal» en las dos barajas y abre el muestrario
 - **THEN** todas las cartas se ven exactamente como antes de este cambio
 
 #### Scenario: Diseños propios en el selector
@@ -30,7 +34,7 @@ Además, el cliente MUST ofrecer los diseños propios del usuario:
 ### Requirement: Elegir el tema
 El menú MUST tener, junto al selector de dorso, un selector de diseño de naipes con dos elecciones: la de la baraja española y la de la francesa. Cada opción MUST mostrar una vista previa con al menos un as, un numeral y una figura del tema. El muestrario de cartas MUST permitir también cambiar el tema y mostrar el mazo completo con el elegido.
 
-La elección MUST aplicarse en cuanto se hace, en todas las cartas que se ven (menú, muestrario y mesas), y MUST guardarse en el dispositivo. Si no se puede leer o guardar, se usa «Minimal» y la elección vale mientras dure la sesión. Un valor guardado que no corresponde a ningún tema MUST ignorarse, y entonces se usa «Minimal».
+La elección MUST aplicarse en cuanto se hace, en todas las cartas que se ven (menú, muestrario y mesas), y MUST guardarse en el dispositivo. Si no se puede leer o guardar, se usa el tema por defecto y la elección vale mientras dure la sesión. Un valor guardado que no corresponde a ningún tema MUST ignorarse, y entonces se usa el tema por defecto.
 
 #### Scenario: Cambiar y recordar
 - **WHEN** el jugador elige «Victoriano» para la francesa, recarga la página y empieza un Klondike
@@ -42,7 +46,7 @@ La elección MUST aplicarse en cuanto se hace, en todas las cartas que se ven (m
 
 #### Scenario: Valor guardado inválido
 - **WHEN** el almacenamiento contiene un tema que no existe
-- **THEN** las cartas se ven con «Minimal» y no aparece ningún error
+- **THEN** las cartas se ven con el tema por defecto («Clásica») y no aparece ningún error
 
 ### Requirement: Cada tema cubre toda su baraja
 Un tema español MUST dibujar todas las cartas de la baraja española de 48, del 1 al 12 de cada palo, incluidos el 8 y el 9 aunque la baraja histórica en la que se inspira no los tenga. Un tema francés MUST dibujar todas las cartas francesas del 1 al 13 de cada palo y también el caballo (valor 14) que usa el Tarot; en los diseños propios del usuario, que no traen caballo, ese caballo se dibuja con Minimal. Las figuras MUST ser ilustraciones del tema: sota, caballo y rey en la española; jota, reina, rey y caballo en la francesa. Cada figura MUST llevar el palo al que pertenece, de modo que las cuatro figuras del mismo rango se distingan por el dibujo y no solo por el índice.

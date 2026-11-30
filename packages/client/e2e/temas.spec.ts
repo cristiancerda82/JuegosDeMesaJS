@@ -3,7 +3,16 @@ import { T } from '../src/textos';
 import { abrirJuego } from './menu';
 
 // Spec temas-naipes. Las capturas de «Minimal» se tomaron antes de introducir los temas: si
-// coinciden, el diseño por defecto no ha cambiado («Por defecto, sin cambios»).
+// coinciden, Minimal no ha cambiado. Por defecto se usan las barajas clásicas, así que las
+// pruebas que comparan con Minimal lo eligen antes de cargar la página.
+
+/** Elige Minimal en las dos barajas antes de cada carga de la página. */
+async function conMinimal(page: Page) {
+  await page.addInitScript(() => {
+    localStorage.setItem('juegos-de-mesa/tema-espanola', 'minimal');
+    localStorage.setItem('juegos-de-mesa/tema-francesa', 'minimal');
+  });
+}
 
 async function abrirMuestrario(page: Page) {
   await page.goto('./?rapido');
@@ -24,6 +33,7 @@ test.describe('Minimal, sin cambios', () => {
   test.skip(({ isMobile }) => isMobile, 'solo escritorio');
 
   test('muestrario: cada baraja y los dorsos', async ({ page }) => {
+    await conMinimal(page);
     await abrirMuestrario(page);
     const secciones = page.locator('main section');
     await expect(secciones).toHaveCount(4);
@@ -33,6 +43,7 @@ test.describe('Minimal, sin cambios', () => {
   });
 
   test('mesa de Spider de 4 palos', async ({ page }) => {
+    await conMinimal(page);
     await empezarSpider(page);
     await expect(page).toHaveScreenshot('minimal-spider.png');
   });
@@ -73,7 +84,19 @@ test('elegir Castizo para la española: se recuerda y no cambia la francesa', as
   await expect(conTema(page, 'castizo')).toHaveCount(0);
 });
 
+test('sin elegir nada, las cartas son las barajas clásicas', async ({ page }) => {
+  await page.goto('./?rapido&semilla=temas');
+  await empezarBrisca(page);
+  await expect(conTema(page, 'esp-clasica').first()).toBeVisible();
+  await page.getByTestId('volver-menu').click();
+  await abrirJuego(page, 'klondike');
+  await page.getByTestId('empezar').click();
+  await expect(conTema(page, 'fr-clasicos').first()).toBeVisible();
+});
+
 test('el nombre accesible de las cartas es el mismo con cualquier tema', async ({ page }) => {
+  await page.goto('./?rapido');
+  await page.evaluate(() => localStorage.setItem('juegos-de-mesa/tema-espanola', 'minimal'));
   const nombres = async () => {
     await page.goto('./?rapido&semilla=nombres');
     await empezarBrisca(page);
@@ -130,6 +153,8 @@ test('Spider de 4 palos con Victoriano: la mesa aparece en menos del doble que c
     await page.waitForFunction(() => document.querySelectorAll('svg.carta').length >= 54);
     return Date.now() - inicio;
   };
+  await page.goto('./?rapido');
+  await page.evaluate(() => localStorage.setItem('juegos-de-mesa/tema-francesa', 'minimal'));
   await medir(); // Calentamiento: la primera carga compila y cachea.
   const minimal = await medir();
   await page.evaluate(() => localStorage.setItem('juegos-de-mesa/tema-francesa', 'victoriano'));

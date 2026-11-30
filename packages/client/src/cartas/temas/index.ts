@@ -8,7 +8,7 @@ import type { Baraja, IdTema, TemaNaipes } from './tipos';
  * con `import()`, así que Vite genera un trozo por tema y solo se descarga el que se usa.
  */
 
-/** Temas de cada baraja, en el orden del selector; el primero es el de por defecto. */
+/** Temas de cada baraja, en el orden del selector. */
 export const TEMAS: Readonly<Record<Baraja, readonly IdTema[]>> = {
   espanola: [
     'minimal',
@@ -39,7 +39,16 @@ export const CLAVES_TEMA: Readonly<Record<Baraja, string>> = {
   francesa: 'juegos-de-mesa/tema-francesa',
 };
 
-/** El tema guardado para una baraja, o Minimal si no hay o no existe para esa baraja. */
+/**
+ * Tema de cada baraja para quien aún no ha elegido: las barajas clásicas. Minimal sigue siendo
+ * la caída mientras se carga el tema o si no se puede cargar.
+ */
+export const POR_DEFECTO: Readonly<Record<Baraja, IdTema>> = {
+  espanola: 'esp-clasica',
+  francesa: 'fr-clasicos',
+};
+
+/** El tema guardado para una baraja, o el de por defecto si no hay o no existe para esa baraja. */
 export function leerTema(baraja: Baraja, texto: string | null): IdTema {
-  return TEMAS[baraja].find((id) => id === texto) ?? 'minimal';
+  return TEMAS[baraja].find((id) => id === texto) ?? POR_DEFECTO[baraja];
 }
