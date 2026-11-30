@@ -70,6 +70,7 @@
   import ResumenTuteSubastado from '../mesas/ResumenTuteSubastado.svelte';
   import ResumenCuatrola from '../mesas/ResumenCuatrola.svelte';
   import ResumenRemigio from '../mesas/ResumenRemigio.svelte';
+  import ResumenBoston from '../mesas/ResumenBoston.svelte';
   import { formatoTiempo } from '../mesas/tiempo';
   import { anuncios } from '../anuncios/anuncios.svelte';
   import type { Continuacion } from '../anuncios/reglas';
@@ -180,6 +181,7 @@
       partida.id !== 'julepe' &&
       partida.id !== 'remigio' &&
       partida.id !== 'escaleraCuarenta' &&
+      partida.id !== 'boston' &&
       partida.id !== 'tuteSubastado' &&
       partida.id !== 'cuatrola' &&
       partida.id !== 'mentiroso' &&
@@ -485,6 +487,21 @@
                 {vista.eliminados[a] ? T.remigio.eliminado : T.remigio.puntos(vista.puntos[a]!)}
               </td>
             </tr>
+          {/each}
+        </tbody>
+      </table>
+    {:else if partida.id === 'boston'}
+      {@const vista = partida.sesion.vista}
+      {@const ultima = vista.resultadosManos.at(-1)}
+      {@const nombre = (a: number) => nombreNumerado(a, 4, yo, partida.sesion.red, T.brisca.rivalN)}
+      {#if ultima}
+        <ResumenBoston resultado={ultima} {yo} {nombre} />
+      {/if}
+      <table data-testid="clasificacion-boston">
+        <caption>{T.boston.clasificacion}</caption>
+        <tbody>
+          {#each [0, 1, 2, 3].sort((a, b) => vista.saldos[b]! - vista.saldos[a]!) as a, i (a)}
+            <tr><th scope="row">{nombre(a)}</th><td data-testid="fichas-fin-{i}">{T.boston.saldo(vista.saldos[a]!)}</td></tr>
           {/each}
         </tbody>
       </table>

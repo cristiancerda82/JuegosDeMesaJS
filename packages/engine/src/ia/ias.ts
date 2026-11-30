@@ -87,6 +87,7 @@ import { SIMULABLE_CUATRO_SEISES } from './reconstruir/cuatro-seises';
 import { SIMULABLE_CIRULLA } from './reconstruir/cirulla';
 import { SIMULABLE_RAMS } from './reconstruir/rams';
 import { SIMULABLE_ESCALERA_CUARENTA } from './reconstruir/escalera-cuarenta';
+import { SIMULABLE_BOSTON } from './reconstruir/boston';
 import { SIMULABLE_TRUC } from './reconstruir/truc';
 import { SIMULABLE_TUTE } from './reconstruir/tute';
 import { iaSieteYMediaBasica } from './siete-y-media-basica';
@@ -154,6 +155,7 @@ import { iaCuatroSeisesBasica } from './cuatro-seises-basica';
 import { iaCirullaBasica } from './cirulla-basica';
 import { iaRamsBasica } from './rams-basica';
 import { iaEscaleraCuarentaBasica } from './escalera-cuarenta-basica';
+import { iaBostonBasica } from './boston-basica';
 import { iaPokerCincoBasica, iaPokerCincoExperta } from './poker-cinco-basica';
 import { iaHoldemBasica, iaHoldemExperta } from './holdem-basica';
 import { iaTrucBasica } from './truc-basica';
@@ -318,4 +320,5 @@ export const IAS = {
   rams: niveles(iaRamsBasica, SIMULABLE_RAMS),
   // Como en el Remigio: el difícil simula el robo y el descarte; tira, baja y añade como la normal.
   escaleraCuarenta: niveles(iaEscaleraCuarentaBasica, SIMULABLE_ESCALERA_CUARENTA),
+  boston: niveles(iaBostonBasica, SIMULABLE_BOSTON),
 } as const;

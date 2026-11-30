@@ -163,6 +163,9 @@ export const T = {
     ramsDesc:
       'De 3 a 6: decide en cada mano si juegas, quítate una ficha por baza y no te quedes sin ninguna, o te cargas cinco.',
     escaleraCuarenta: 'Escalera a cuarenta',
+    boston: 'Boston',
+    bostonDesc:
+      'El whist de la Guerra de la Independencia: pide 5 bazas, sostén un pido o vete solo a por 8, con el boston por encima de todo.',
     escaleraCuarentaDesc:
       'El rummy italiano de dos barajas: tira con 40 puntos, añade a cualquier combinación y no pases de 101.',
     mus: 'Mus',
@@ -2411,6 +2414,43 @@ export const T = {
     manoFin: (n: number | null) => (n === null ? 'Pierde' : `En la mano ${n}`),
   },
 
+  boston: {
+    triunfo: 'Triunfo',
+    cartaTriunfo: 'Triunfo',
+    elBoston: (carta: string) => `Boston: ${carta}`,
+    reparte: 'Reparte',
+    enBando: 'Contrato',
+    bazas: (n: number) => (n === 1 ? '1 baza' : `${n} bazas`),
+    dichos: {
+      paso: 'Paso',
+      pido: 'Pido',
+      sostengo: 'Sostengo',
+      independencia: 'Independencia',
+    } as Record<string, string>,
+    sinContrato: 'Hablando…',
+    contratoPido: (quien: string) => (quien === 'Tú' ? 'Pides 5 bazas' : `${quien} pide 5 bazas`),
+    contratoSosten: (quien: string, sosten: string, bazas: number) =>
+      `${quien} y ${sosten}: ${bazas} bazas`,
+    contratoIndependencia: (quien: string) =>
+      quien === 'Tú' ? 'Independencia: 8 bazas' : `${quien}: independencia, 8 bazas`,
+    plato: (n: number) => `Plato: ${n}`,
+    tusFichas: (n: number) => `Tus fichas: ${n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0'}`,
+    manoDe: (n: number, total: number) => `Mano ${n} de ${total}`,
+    todosPasan: 'Todos pasaron: se vuelve a repartir',
+    saldo: (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0'),
+    cumple: (quien: string, hechas: number, pedidas: number) =>
+      `${quien === 'Tú' ? 'Cumples' : `${quien} ${quien.includes(' y ') ? 'cumplen' : 'cumple'}`}: ${hechas} bazas de ${pedidas}`,
+    noCumple: (quien: string, hechas: number, pedidas: number) =>
+      `${quien === 'Tú' ? 'No cumples' : `${quien} no ${quien.includes(' y ') ? 'cumplen' : 'cumple'}`}: ${hechas} bazas de ${pedidas}`,
+    capote: (quien: string) => `¡Capote de ${quien}! Las 13 bazas`,
+    bazasCol: 'Bazas',
+    manoCol: 'Mano',
+    fichasCol: 'Fichas',
+    platoTras: (n: number) =>
+      n === 0 ? 'El plato queda vacío.' : `En el plato quedan ${n} fichas.`,
+    clasificacion: 'Fichas',
+  },
+
   escaleraCuarenta: {
     limite: 'Eliminado al pasar de 101',
     paraTirar: (llevas: number, minimo: number) => `Para tirar: ${llevas} de ${minimo}`,
@@ -3826,6 +3866,7 @@ export const T = {
       cirulla: 'Cómo se juega a la Cirulla',
       rams: 'Cómo se juega al Rams',
       escaleraCuarenta: 'Cómo se juega a la Escalera a cuarenta',
+      boston: 'Cómo se juega al Boston',
       spider: 'Cómo se juega al Spider',
       piramide: 'Cómo se juega a la Pirámide',
       golf: 'Cómo se juega al Golf',
@@ -8153,6 +8194,64 @@ export const T = {
         plegada: true,
         texto: [
           'Núñez Elvira lo presenta como un juego de Francia y Bélgica, sin reglas fijas, que cambia de una región a otra; su nombre vendría de «recoger». Se jugaba con dinero: cada uno ponía sus fichas en una canasta y, al final, el gran ganador cobraba del gran perdedor, o se repartía el bote entre los que se habían quedado sin fichas.',
+        ],
+      },
+    ],
+
+    boston: [
+      {
+        titulo: 'El objetivo',
+        texto: [
+          'Se juega entre 4, cada uno por su cuenta, con la baraja francesa de 52 cartas. Cada uno recibe 13; la última, la del que reparte, se descubre y marca el triunfo, y se la queda él.',
+          'En cada mano alguien se compromete a hacer unas bazas: si las hace, se lleva el plato de fichas; si no, lo dobla y paga. Gana quien acaba la partida con más fichas.',
+        ],
+      },
+      {
+        titulo: 'El boston',
+        texto: [
+          'La Jota de diamantes, «el boston», es la carta más fuerte: cuenta como un triunfo más, por encima incluso del As de triunfo. Si el triunfo es diamantes, el boston es la Jota de corazones. Las demás van del As al 2.',
+        ],
+        ejemplo: 'baza',
+      },
+      {
+        titulo: 'Hablar',
+        texto: [
+          'Desde la izquierda del que reparte, cada uno habla una vez. «Paso»: no juega el contrato. «Pido»: se compromete a hacer 5 bazas él solo. «Sostengo»: se asocia con quien pidió, y entre los dos tienen que hacer 8. «Independencia»: anula lo anterior y se compromete a hacer 8 él solo.',
+          'Si todos pasan, el mismo jugador vuelve a repartir.',
+        ],
+      },
+      {
+        titulo: 'Las bazas',
+        texto: [
+          'Sale el de la izquierda del que reparte. Hay que seguir el palo si se puede; si no, se echa cualquier carta, sin obligación de fallar. Gana el triunfo más alto o, sin triunfos, la carta más alta del palo de salida.',
+        ],
+      },
+      {
+        titulo: 'Las fichas',
+        texto: [
+          'El plato empieza con 20 fichas: 8 del que reparte y 4 de cada uno de los demás. Quien cumple se lo lleva (dos socios, a medias) y cobra de cada uno una ficha por baza de más, o 10 con independencia. Quien no cumple dobla el plato y paga a cada uno una ficha por baza que le falte, o 10 con independencia.',
+          'Quien hace las 13 bazas, el capote, cobra 16 fichas de cada uno.',
+        ],
+        ejemplo: 'fichas',
+      },
+      {
+        titulo: 'En la mesa',
+        texto: [
+          'Para hablar, usa los botones «Paso», «Pido», «Sostengo» o «Independencia». Para jugar, arrastra la carta a la mesa, o tócala y toca la mesa. Arriba ves el triunfo, el contrato, el plato y tus fichas.',
+        ],
+      },
+      {
+        titulo: 'Consejos',
+        texto: [
+          'Pide con unas 5 bazas casi seguras: el boston, el As y el Rey de triunfo, triunfos de sobra y Ases. Sostener es más fácil: basta con 3 o 4 bazas.',
+          'Contra un contrato, los otros tres sois compañeros: no os quitéis las bazas.',
+        ],
+      },
+      {
+        titulo: 'Un poco de historia',
+        plegada: true,
+        texto: [
+          'Los dos libros lo atribuyen a los bostonianos durante el asedio de su ciudad en la Guerra de la Independencia de los Estados Unidos; los franceses, aliados de los americanos, lo llevaron después a Europa. La versión de esta guía es el «Boston de Nantes» que recoge «Juegos de cartas».',
         ],
       },
     ],

@@ -659,6 +659,8 @@ export const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Póker de cinco cartas: cambia las cartas que no forman tu jugada y fíjate en cuántas cambia cada rival; quien va servido suele llevar algo bueno.',
   polignac:
     'Polignac: no te lleves las J, sobre todo la de picas. Sin el palo, suéltalas; anuncia el general solo con las cartas más altas de cada palo.',
+  boston:
+    'Boston: pide con unas 5 bazas seguras (el boston, triunfos altos, Ases) y sostén un pido si llevas 3 o 4. La independencia, solo con 8 casi hechas: fallarla cuesta el plato y 10 fichas a cada uno.',
   bourre:
     'Bourré: gana bazas para quedarte con el bote. Si no tienes cartas buenas, es mejor no entrar en la mano.',
   tresillo:

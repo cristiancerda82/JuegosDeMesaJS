@@ -185,6 +185,9 @@ import { cirulla } from '../../src/juegos/cirulla';
 import { reconstruirRams } from '../../src/ia/reconstruir/rams';
 import { iaRamsBasica } from '../../src/ia/rams-basica';
 import { rams } from '../../src/juegos/rams';
+import { iaBostonBasica } from '../../src/ia/boston-basica';
+import { reconstruirBoston } from '../../src/ia/reconstruir/boston';
+import { boston } from '../../src/juegos/boston';
 import { iaEscaleraCuarentaBasica } from '../../src/ia/escalera-cuarenta-basica';
 import { reconstruirEscaleraCuarenta } from '../../src/ia/reconstruir/escalera-cuarenta';
 import { escaleraACuarenta } from '../../src/juegos/escalera-cuarenta';
@@ -2320,6 +2323,34 @@ describe('Reconstrucción de la Escalera a cuarenta', () => {
       expect(rec.manos[0]![0]).toBe(carta);
       expect(rec.manos[0]).toHaveLength(14);
       expect(escaleraACuarenta.vistaDe(rec, 1)).toEqual(vista);
+    }
+  });
+});
+
+describirReconstruccion(boston, reconstruirBoston, {
+  configs: [{ manos: 4 }],
+  base: iaBostonBasica,
+});
+
+describe('Reconstrucción del Boston', () => {
+  it('la carta del triunfo sigue en la mano del que reparte, y los fallos se respetan', () => {
+    const r = boston.crear({ manos: 4 }, 'rec-boston');
+    if (!r.ok) throw new Error(r.error);
+    let e = r.valor;
+    e = ['pido', 'paso', 'paso', 'paso'].reduce(
+      (s, t) => boston.transicion(s, s.turno, { tipo: t } as never),
+      e,
+    );
+    // El 1 no tiene corazones.
+    e = { ...e, fallos: [[], ['corazones'], [], []] };
+    const vista = boston.vistaDe(e, 0);
+    for (let i = 0; i < 10; i++) {
+      const rec = reconstruirBoston(vista, crearAzar(`b${i}`));
+      expect(rec.manos[e.repartidor]).toContain(e.cartaTriunfo);
+      expect(rec.manos[1]!.some((c) => c.startsWith('corazones') && c !== 'corazones-11')).toBe(
+        false,
+      );
+      expect(boston.vistaDe(rec, 0)).toEqual(vista);
     }
   });
 });

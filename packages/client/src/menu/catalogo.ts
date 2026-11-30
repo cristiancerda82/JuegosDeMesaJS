@@ -211,6 +211,7 @@ export const CATALOGO: Readonly<Record<IdJuego, EntradaCatalogo>> = {
     'diamantes-11',
     'corazones-1',
   ]),
+  boston: entrada('bazasContrato', F, T.menu.bostonDesc, ['diamantes-11', 'picas-1', 'picas-13']),
   bourre: entrada('bazasContrato', F, T.menu.bourreDesc, [
     'diamantes-1',
     'diamantes-13',

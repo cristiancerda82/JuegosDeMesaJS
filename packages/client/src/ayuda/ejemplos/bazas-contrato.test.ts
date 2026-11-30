@@ -3,6 +3,7 @@ import {
   fuerza,
   ganadoraBourre,
   ganadoraBridge,
+  ganadoraBoston,
   ganadoraBriscolaChiamata,
   ganadoraCuatrola,
   ganadoraEuchre,
@@ -17,6 +18,7 @@ import {
   puntosDe,
   puntosPocha,
   puntosTwentyNine,
+  liquidarBoston,
   puntuarManoBridge,
   puntuarManoPicas,
   rangoCuatrola,
@@ -60,6 +62,7 @@ const palo = (e: EjemploBaza) => triunfoDe(e) as PaloFrances;
 test('las bazas las gana la carta que dice el ejemplo', () => {
   gana('bridge', (e) => ganadoraBridge(mesaDe(e), null).asiento);
   gana('whist', (e) => ganadoraWhist(mesaDe(e), palo(e)).asiento);
+  gana('boston', (e) => ganadoraBoston(mesaDe(e), palo(e)).asiento);
   gana('picas', (e) => ganadoraPicas(mesaDe(e)).asiento);
   gana('ohHell', (e) => ganadoraOhHell(mesaDe(e), palo(e)).asiento);
   gana('pocha', (e) => cartaGanadora(mesaDe(e), triunfoDe(e) as PaloEspanol).asiento);
@@ -90,6 +93,19 @@ test('Bridge: los puntos de la tabla', () => {
     const puntos = puntuarManoBridge(contrato, bazas, vulnerable)[quien];
     expect(filas[i]![1], filas[i]![0]).toMatch(new RegExp(`(^|= )${puntos}\\b`));
   });
+});
+
+test('Boston: lo que gana o pierde un pido según las bazas', () => {
+  for (const [situacion, fichas] of v.ejemplo('boston', 'fichas', 'tabla').filas) {
+    const hechas = Number(situacion.replace('Hace ', ''));
+    const { fichasMano } = liquidarBoston(
+      { tipo: 'pido', declarante: 0, sosten: null },
+      [hechas, 13 - hechas, 0, 0],
+      20,
+    );
+    const f = fichasMano[0]!;
+    expect(fichas.replace('−', '-'), situacion).toBe(`${f > 0 ? '+' : ''}${f}`);
+  }
 });
 
 test('Picas: los puntos de un contrato de 5', () => {

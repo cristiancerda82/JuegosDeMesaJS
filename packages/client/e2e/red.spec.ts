@@ -1723,6 +1723,20 @@ test('Escalera a cuarenta en red: dos humanos roban y descartan', async ({ brows
   await expect(ana.getByTestId('asiento-1')).toContainText('Luis');
 });
 
+test('Boston en red: uno pide y el otro lo sostiene', async ({ browser }) => {
+  const ana = await jugador(browser);
+  const luis = await jugador(browser);
+  const codigo = await crearSala(ana, 'boston');
+  await unirse(luis, codigo, 'Luis');
+  await ana.getByTestId('empezar-red').click();
+  for (const p of [ana, luis])
+    await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(13);
+  await ana.getByTestId('hablar-pido').click();
+  await luis.getByTestId('hablar-sostengo').click();
+  await expect(ana.getByTestId('contrato')).toContainText('Luis');
+  await expect(ana.getByTestId('contrato')).toContainText('8 bazas');
+});
+
 test('Remigio de diez cartas en red: la sala empieza con la opción', async ({ browser }) => {
   const ana = await jugador(browser);
   const luis = await jugador(browser);

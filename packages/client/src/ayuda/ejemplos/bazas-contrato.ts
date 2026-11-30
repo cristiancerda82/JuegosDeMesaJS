@@ -40,6 +40,28 @@ export const BAZAS_CONTRATO: Partial<Record<IdJuego, EjemplosJuego>> = {
     ),
   },
 
+  boston: {
+    baza: baza(
+      'El ejemplo del libro, con triunfo de picas: salen el 5 y el 7 de picas, el tercero echa la Reina de triunfo y el cuarto la Jota de diamantes.',
+      CUATRO,
+      ['picas-5', 'picas-7', 'picas-12', 'diamantes-11'],
+      'picas',
+      3,
+      'La Jota de diamantes es el boston: un triunfo más, por encima incluso del As de triunfo.',
+    ),
+    fichas: {
+      tipo: 'tabla',
+      descripcion:
+        'Lo que gana o pierde quien pidió solo (5 bazas), con 20 fichas en el plato: con 7 se lleva el plato y cobra 2 de cada uno; con 3 dobla el plato (pone 20) y paga 2 a cada uno.',
+      titulo: 'Bazas hechas → fichas',
+      filas: [
+        ['Hace 5', '+20'],
+        ['Hace 7', '+26'],
+        ['Hace 3', '−26'],
+      ],
+    },
+  },
+
   picas: {
     baza: baza(
       'Salen el As y el K de corazones; tu compañero, sin corazones, echa el 2 de picas, y el último el 10 de corazones: gana el 2 de picas.',

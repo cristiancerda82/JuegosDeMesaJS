@@ -167,6 +167,10 @@ import {
   type ConfigEscaleraCuarenta,
   type EstadoEscaleraCuarenta,
   type VistaEscaleraCuarenta,
+  type AccionBoston,
+  type ConfigBoston,
+  type EstadoBoston,
+  type VistaBoston,
   type ConfigBurroBazas,
   type EstadoBurroBazas,
   type VistaBurroBazas,
@@ -447,6 +451,7 @@ import {
   DEF_CIRULLA,
   DEF_RAMS,
   DEF_ESCALERA_CUARENTA,
+  DEF_BOSTON,
   DEF_KINGS_CORNER,
   DEF_OH_HELL,
   DEF_SPITE_MALICE,
@@ -628,6 +633,7 @@ export type SesionCuatroSeises = SesionMesa<
 >;
 export type SesionCirulla = SesionMesa<ConfigCirulla, EstadoCirulla, AccionCirulla, VistaCirulla>;
 export type SesionRams = SesionMesa<ConfigRams, EstadoRams, AccionRams, VistaRams>;
+export type SesionBoston = SesionMesa<ConfigBoston, EstadoBoston, AccionBoston, VistaBoston>;
 export type SesionEscaleraCuarenta = SesionMesa<
   ConfigEscaleraCuarenta,
   EstadoEscaleraCuarenta,
@@ -891,7 +897,8 @@ export type Partida =
   | { readonly id: 'cuatroSeises'; readonly sesion: SesionCuatroSeises }
   | { readonly id: 'cirulla'; readonly sesion: SesionCirulla }
   | { readonly id: 'rams'; readonly sesion: SesionRams }
-  | { readonly id: 'escaleraCuarenta'; readonly sesion: SesionEscaleraCuarenta };
+  | { readonly id: 'escaleraCuarenta'; readonly sesion: SesionEscaleraCuarenta }
+  | { readonly id: 'boston'; readonly sesion: SesionBoston };
 
 export type ConfigJuego =
   | ConfigKlondike
@@ -984,7 +991,8 @@ export type ConfigJuego =
   | ConfigCuatroSeises
   | ConfigCirulla
   | ConfigRams
-  | ConfigEscaleraCuarenta;
+  | ConfigEscaleraCuarenta
+  | ConfigBoston;
 
 function etiquetar<T>(id: IdJuego, r: Resultado<T>): Resultado<Partida> {
   return r.ok ? { ok: true, valor: { id, sesion: r.valor } as Partida } : r;
@@ -1173,6 +1181,8 @@ function conDef<R>(id: IdJuego, hacer: <C, E, A, V>(def: DefJuego<C, E, A, V>) =
       return hacer(DEF_RAMS);
     case 'escaleraCuarenta':
       return hacer(DEF_ESCALERA_CUARENTA);
+    case 'boston':
+      return hacer(DEF_BOSTON);
     case 'ohHell':
       return hacer(DEF_OH_HELL);
     case 'spiteMalice':

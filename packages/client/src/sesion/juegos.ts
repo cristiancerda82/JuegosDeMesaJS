@@ -177,6 +177,12 @@ import {
   type ConfigEscaleraCuarenta,
   type EstadoEscaleraCuarenta,
   type VistaEscaleraCuarenta,
+  boston,
+  CONFIG_BOSTON_POR_DEFECTO,
+  type AccionBoston,
+  type ConfigBoston,
+  type EstadoBoston,
+  type VistaBoston,
   type AccionManilla,
   type ConfigManilla,
   type EstadoManilla,
@@ -690,7 +696,8 @@ export type IdJuego =
   | 'cuatroSeises'
   | 'cirulla'
   | 'rams'
-  | 'escaleraCuarenta';
+  | 'escaleraCuarenta'
+  | 'boston';
 
 export const ID_JUEGOS: readonly IdJuego[] = [
   'klondike',
@@ -785,6 +792,7 @@ export const ID_JUEGOS: readonly IdJuego[] = [
   'cirulla',
   'rams',
   'escaleraCuarenta',
+  'boston',
 ];
 
 export type DefKlondike = DefJuego<ConfigKlondike, EstadoKlondike, AccionKlondike, VistaKlondike>;
@@ -2581,6 +2589,21 @@ export const DEF_ESCALERA_CUARENTA: DefEscaleraCuarenta = {
   },
 };
 
+export type DefBoston = DefJuego<ConfigBoston, EstadoBoston, AccionBoston, VistaBoston>;
+
+export const DEF_BOSTON: DefBoston = {
+  id: 'boston',
+  nombre: T.menu.boston,
+  juego: boston,
+  configPorDefecto: CONFIG_BOSTON_POR_DEFECTO,
+  ia: IAS.boston,
+  // Como en el Whist: el cierre de la mano lo detiene la propia mesa con el resumen; aquí, cada baza.
+  pausaTras(antes, despues) {
+    if (despues.resultadosManos.length > antes.resultadosManos.length) return PAUSA_BAZA_MS;
+    return pausaBazas(antes, despues);
+  },
+};
+
 export const JUEGOS = {
   klondike: DEF_KLONDIKE,
   brisca: DEF_BRISCA,
@@ -2674,6 +2697,7 @@ export const JUEGOS = {
   cirulla: DEF_CIRULLA,
   rams: DEF_RAMS,
   escaleraCuarenta: DEF_ESCALERA_CUARENTA,
+  boston: DEF_BOSTON,
 } as const;
 
 /** Semilla nueva para una partida; el cliente sí puede usar azar del sistema. */

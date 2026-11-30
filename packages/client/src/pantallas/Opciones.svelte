@@ -73,6 +73,7 @@
     ConfigCirulla,
     ConfigRams,
     ConfigEscaleraCuarenta,
+    ConfigBoston,
     ConfigOhHell,
     ConfigSpiteMalice,
     ConfigPiramide,
@@ -208,6 +209,7 @@
   });
   let cirullaConfig: Editable<ConfigCirulla> = $state({ ...JUEGOS.cirulla.configPorDefecto });
   let ramsConfig: Editable<ConfigRams> = $state({ ...JUEGOS.rams.configPorDefecto });
+  let bostonConfig: Editable<ConfigBoston> = $state({ ...JUEGOS.boston.configPorDefecto });
   let escaleraCuarentaConfig: Editable<ConfigEscaleraCuarenta> = $state({
     ...JUEGOS.escaleraCuarenta.configPorDefecto,
   });
@@ -346,6 +348,7 @@
       cirulla: cirullaConfig,
       rams: ramsConfig,
       escaleraCuarenta: escaleraCuarentaConfig,
+      boston: bostonConfig,
       ecarte: ecarteConfig,
       tysiacha: tysiachaConfig,
       sheepshead: sheepsheadConfig,
@@ -611,6 +614,16 @@
           <label
             ><input type="radio" bind:group={ramsConfig.jugadores} value={j} data-testid="rams-jugadores-{j}" />
             {T.opciones.jugadoresN(j)}</label
+          >
+        {/each}
+      </fieldset>
+    {:else if juego === 'boston'}
+      <fieldset>
+        <legend>{T.opciones.manosPartida}</legend>
+        {#each [8, 4, 12] as const as m (m)}
+          <label
+            ><input type="radio" bind:group={bostonConfig.manos} value={m} data-testid="boston-manos-{m}" />
+            {T.opciones.manosPartidaN(m)}</label
           >
         {/each}
       </fieldset>
