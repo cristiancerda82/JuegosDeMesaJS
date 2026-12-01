@@ -35,7 +35,7 @@ function nueva(
       nivel,
       nombre: 'Ana',
       conexion: 1,
-      asistido,
+      ...(asistido !== undefined && { asistido }),
     },
     deps,
   );
