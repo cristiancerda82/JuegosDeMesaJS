@@ -490,6 +490,20 @@
           {/each}
         </tbody>
       </table>
+    {:else if partida.id === 'crapette'}
+      {@const vista = partida.sesion.vista}
+      {#if vista.bloqueada}<p class="nota" data-testid="crapette-bloqueada">{T.crapette.bloqueada}</p>{/if}
+      <table data-testid="clasificacion-crapette">
+        <caption>{T.crapette.clasificacion}</caption>
+        <tbody>
+          {#each [yo, yo === 0 ? 1 : 0] as a, i (a)}
+            <tr>
+              <th scope="row">{nombreAsiento(a, 2, yo, partida.sesion.red)}</th>
+              <td data-testid="quedan-{i}">{T.crapette.quedan(vista.crapettes[a]!.cartas + vista.mazos[a]! + vista.pozos[a]!.length)}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
     {:else if partida.id === 'boston'}
       {@const vista = partida.sesion.vista}
       {@const ultima = vista.resultadosManos.at(-1)}

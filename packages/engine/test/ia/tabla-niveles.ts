@@ -88,6 +88,7 @@ import { CONFIG_CUATRO_SEISES_POR_DEFECTO, cuatroSeises } from '../../src/juegos
 import { cirulla, CONFIG_CIRULLA_POR_DEFECTO } from '../../src/juegos/cirulla';
 import { CONFIG_RAMS_POR_DEFECTO, rams } from '../../src/juegos/rams';
 import { boston } from '../../src/juegos/boston';
+import { CONFIG_CRAPETTE_POR_DEFECTO, crapette } from '../../src/juegos/crapette';
 import {
   CONFIG_ESCALERA_CUARENTA_POR_DEFECTO,
   escaleraACuarenta,
@@ -306,4 +307,5 @@ export const JUEGOS_CON_NIVELES: readonly JuegoConNiveles[] = [
     2,
   ),
   entrada('Boston', boston, { manos: 4 }, IAS.boston, 4),
+  entrada('Crapette', crapette, CONFIG_CRAPETTE_POR_DEFECTO, IAS.crapette, 2),
 ];

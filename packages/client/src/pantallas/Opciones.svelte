@@ -74,6 +74,7 @@
     ConfigRams,
     ConfigEscaleraCuarenta,
     ConfigBoston,
+    ConfigCrapette,
     ConfigOhHell,
     ConfigSpiteMalice,
     ConfigPiramide,
@@ -209,6 +210,7 @@
   });
   let cirullaConfig: Editable<ConfigCirulla> = $state({ ...JUEGOS.cirulla.configPorDefecto });
   let ramsConfig: Editable<ConfigRams> = $state({ ...JUEGOS.rams.configPorDefecto });
+  let crapetteConfig: Editable<ConfigCrapette> = $state({ ...JUEGOS.crapette.configPorDefecto });
   let bostonConfig: Editable<ConfigBoston> = $state({ ...JUEGOS.boston.configPorDefecto });
   let escaleraCuarentaConfig: Editable<ConfigEscaleraCuarenta> = $state({
     ...JUEGOS.escaleraCuarenta.configPorDefecto,
@@ -349,6 +351,7 @@
       rams: ramsConfig,
       escaleraCuarenta: escaleraCuarentaConfig,
       boston: bostonConfig,
+      crapette: crapetteConfig,
       ecarte: ecarteConfig,
       tysiacha: tysiachaConfig,
       sheepshead: sheepsheadConfig,

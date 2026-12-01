@@ -183,6 +183,12 @@ import {
   type ConfigBoston,
   type EstadoBoston,
   type VistaBoston,
+  crapette,
+  CONFIG_CRAPETTE_POR_DEFECTO,
+  type AccionCrapette,
+  type ConfigCrapette,
+  type EstadoCrapette,
+  type VistaCrapette,
   type AccionManilla,
   type ConfigManilla,
   type EstadoManilla,
@@ -697,7 +703,8 @@ export type IdJuego =
   | 'cirulla'
   | 'rams'
   | 'escaleraCuarenta'
-  | 'boston';
+  | 'boston'
+  | 'crapette';
 
 export const ID_JUEGOS: readonly IdJuego[] = [
   'klondike',
@@ -793,6 +800,7 @@ export const ID_JUEGOS: readonly IdJuego[] = [
   'rams',
   'escaleraCuarenta',
   'boston',
+  'crapette',
 ];
 
 export type DefKlondike = DefJuego<ConfigKlondike, EstadoKlondike, AccionKlondike, VistaKlondike>;
@@ -2604,6 +2612,25 @@ export const DEF_BOSTON: DefBoston = {
   },
 };
 
+export type DefCrapette = DefJuego<ConfigCrapette, EstadoCrapette, AccionCrapette, VistaCrapette>;
+
+/** Tiempo para ver cada carta que mueve el rival: sus turnos son largos. */
+const PAUSA_CRAPETTE_MS = 450;
+
+export const DEF_CRAPETTE: DefCrapette = {
+  id: 'crapette',
+  nombre: T.menu.crapette,
+  juego: crapette,
+  configPorDefecto: CONFIG_CRAPETTE_POR_DEFECTO,
+  ia: IAS.crapette,
+  // Cada jugada del rival, para verla.
+  pausaTras(antes, despues) {
+    const accion = despues.ultimaAccion;
+    if (accion === null || accion === antes.ultimaAccion) return 0;
+    return accion.asiento !== despues.asiento ? PAUSA_CRAPETTE_MS : 0;
+  },
+};
+
 export const JUEGOS = {
   klondike: DEF_KLONDIKE,
   brisca: DEF_BRISCA,
@@ -2698,6 +2725,7 @@ export const JUEGOS = {
   rams: DEF_RAMS,
   escaleraCuarenta: DEF_ESCALERA_CUARENTA,
   boston: DEF_BOSTON,
+  crapette: DEF_CRAPETTE,
 } as const;
 
 /** Semilla nueva para una partida; el cliente sí puede usar azar del sistema. */

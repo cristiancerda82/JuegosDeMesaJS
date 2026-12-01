@@ -164,6 +164,9 @@ export const T = {
       'De 3 a 6: decide en cada mano si juegas, quítate una ficha por baza y no te quedes sin ninguna, o te cargas cinco.',
     escaleraCuarenta: 'Escalera a cuarenta',
     boston: 'Boston',
+    crapette: 'Crapette',
+    crapetteDesc:
+      'El solitario para dos: sube tus cartas a las bases antes que el rival y cárgale las tuyas en su crapette.',
     bostonDesc:
       'El whist de la Guerra de la Independencia: pide 5 bazas, sostén un pido o vete solo a por 8, con el boston por encima de todo.',
     escaleraCuarentaDesc:
@@ -2414,6 +2417,36 @@ export const T = {
     manoFin: (n: number | null) => (n === null ? 'Pierde' : `En la mano ${n}`),
   },
 
+  crapette: {
+    crapette: 'Crapette',
+    mazo: 'Mazo',
+    pozo: 'Pozo',
+    vuelta: 'Vuelta',
+    volver: 'Volver una carta del mazo',
+    alPozo: 'Al pozo',
+    pasar: 'Pasar',
+    turnoDe: (quien: string) => `Turno de ${quien}`,
+    elige: 'Elige una carta para mover, o vuelve una del mazo',
+    destino: 'Elige dónde ponerla',
+    colocaVuelta: 'Coloca la carta vuelta o déjala en el pozo',
+    casilla: (n: number, cartas: number) =>
+      `Casilla ${n}: ${cartas === 1 ? '1 carta' : `${cartas} cartas`}`,
+    base: (cartas: number) => (cartas === 0 ? 'Base vacía' : `Base con ${cartas} cartas`),
+    destinos: {
+      base: 'a una base',
+      casilla: 'a una casilla',
+      crapetteRival: 'sobre tu crapette',
+      pozoRival: 'sobre tu pozo',
+    } as Record<string, string>,
+    mueve: (quien: string, carta: string, destino: string) => `${quien} pone ${carta} ${destino}`,
+    vuelve: (quien: string, carta: string) => `${quien} vuelve ${carta}`,
+    alPozoDe: (quien: string, carta: string) => `${quien} deja ${carta} en su pozo`,
+    pasa: (quien: string) => `${quien} pasa`,
+    quedan: (n: number) => (n === 1 ? '1 carta' : `${n} cartas`),
+    bloqueada: 'La partida se ha bloqueado: gana quien tiene menos cartas.',
+    clasificacion: 'Cartas que quedan',
+  },
+
   boston: {
     triunfo: 'Triunfo',
     cartaTriunfo: 'Triunfo',
@@ -3867,6 +3900,7 @@ export const T = {
       rams: 'Cómo se juega al Rams',
       escaleraCuarenta: 'Cómo se juega a la Escalera a cuarenta',
       boston: 'Cómo se juega al Boston',
+      crapette: 'Cómo se juega al Crapette',
       spider: 'Cómo se juega al Spider',
       piramide: 'Cómo se juega a la Pirámide',
       golf: 'Cómo se juega al Golf',
@@ -8194,6 +8228,61 @@ export const T = {
         plegada: true,
         texto: [
           'Núñez Elvira lo presenta como un juego de Francia y Bélgica, sin reglas fijas, que cambia de una región a otra; su nombre vendría de «recoger». Se jugaba con dinero: cada uno ponía sus fichas en una canasta y, al final, el gran ganador cobraba del gran perdedor, o se repartía el bote entre los que se habían quedado sin fichas.',
+        ],
+      },
+    ],
+
+    crapette: [
+      {
+        titulo: 'El objetivo',
+        texto: [
+          'Es un solitario para dos: cada uno juega con su propia baraja sobre una mesa compartida. Gana el primero que se queda sin cartas en su crapette, su mazo y su pozo, y se apunta las que le quedan al rival.',
+        ],
+      },
+      {
+        titulo: 'La mesa',
+        texto: [
+          'Cada uno tiene su crapette (11 cartas, con la de arriba a la vista), su mazo y su pozo, y pone 4 cartas en su lado de la mesa: son las ocho casillas. En el centro hay ocho bases, de los dos.',
+        ],
+      },
+      {
+        titulo: 'Las bases y las casillas',
+        texto: [
+          'En las bases se empieza con un As y se sube por palo hasta el Rey. En las casillas se baja alternando colores: sobre el 9 de picas, un 8 rojo. Una casilla vacía admite cualquier carta.',
+        ],
+        ejemplo: 'casillas',
+      },
+      {
+        titulo: 'Cargar al rival',
+        texto: [
+          'En la carta de arriba de la crapette o del pozo del rival puedes poner una carta del mismo palo, un número arriba o abajo. Es una carta más que tendrá que colocar él.',
+        ],
+        ejemplo: 'cargar',
+      },
+      {
+        titulo: 'El turno',
+        texto: [
+          'Mueves la carta de arriba de tu crapette, la de arriba de una casilla o la que acabas de volver de tu mazo. Cuando no puedes o no quieres mover más, vuelves una carta del mazo: si no la colocas, va a tu pozo y el turno pasa al rival. Tu pozo no se juega; cuando se acaba el mazo, el pozo se da la vuelta.',
+          'Hay un orden: lo que puede subir a una base sube antes que nada, y no se vuelve del mazo mientras la carta de tu crapette tenga sitio. Si la partida se atasca (seis vueltas al pozo sin subir nada), gana quien tiene menos cartas.',
+        ],
+      },
+      {
+        titulo: 'En la mesa',
+        texto: [
+          'Toca la carta que quieres mover (se marca) y después su destino (los posibles se marcan con línea discontinua). Toca tu mazo para volver una carta y «Al pozo» para dejarla.',
+        ],
+      },
+      {
+        titulo: 'Consejos',
+        texto: [
+          'Tu crapette es lo que más pesa: juégala siempre que puedas, también cargando al rival. Deja casillas vacías para tener dónde poner sus cartas.',
+        ],
+      },
+      {
+        titulo: 'Un poco de historia',
+        plegada: true,
+        texto: [
+          'El Crapette es la versión francesa de la «banca rusa», un solitario a dos que se juega desde el siglo XIX. «Juegos de cartas» lo cuenta con un castigo, el «stop»: quien se salta el orden pierde el turno si el rival lo ve. Aquí el orden se cumple solo, porque la mesa no deja hacer las jugadas que se lo saltan.',
         ],
       },
     ],

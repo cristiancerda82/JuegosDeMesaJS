@@ -38,7 +38,7 @@ describe('catálogo del menú', () => {
     ]);
     expect(juegosDeFamilia('combinaciones')).toHaveLength(10);
     expect(juegosDeFamilia('captura')).toHaveLength(8);
-    expect(juegosDeFamilia('descarte')).toHaveLength(12);
+    expect(juegosDeFamilia('descarte')).toHaveLength(13);
     expect(juegosDeFamilia('envite')).toHaveLength(9);
   });
 

@@ -661,6 +661,8 @@ export const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Polignac: no te lleves las J, sobre todo la de picas. Sin el palo, suéltalas; anuncia el general solo con las cartas más altas de cada palo.',
   boston:
     'Boston: pide con unas 5 bazas seguras (el boston, triunfos altos, Ases) y sostén un pido si llevas 3 o 4. La independencia, solo con 8 casi hechas: fallarla cuesta el plato y 10 fichas a cada uno.',
+  crapette:
+    'Crapette: sube a las bases todo lo que puedas, juega primero tu crapette y carga al rival en su crapette y su pozo. Vacía casillas para tener sitio y vuelve el mazo solo cuando no quede nada mejor.',
   bourre:
     'Bourré: gana bazas para quedarte con el bote. Si no tienes cartas buenas, es mejor no entrar en la mano.',
   tresillo:

@@ -57,6 +57,7 @@
   import MesaRams from '../mesas/MesaRams.svelte';
   import MesaEscaleraCuarenta from '../mesas/MesaEscaleraCuarenta.svelte';
   import MesaBoston from '../mesas/MesaBoston.svelte';
+  import MesaCrapette from '../mesas/MesaCrapette.svelte';
   import MesaBourre from '../mesas/MesaBourre.svelte';
   import MesaTresillo from '../mesas/MesaTresillo.svelte';
   import MesaConquian from '../mesas/MesaConquian.svelte';
@@ -270,6 +271,8 @@
     <MesaEscaleraCuarenta sesion={partida.sesion} />
   {:else if partida.id === 'boston'}
     <MesaBoston sesion={partida.sesion} />
+  {:else if partida.id === 'crapette'}
+    <MesaCrapette sesion={partida.sesion} />
   {:else if partida.id === 'bourre'}
     <MesaBourre sesion={partida.sesion} />
   {:else if partida.id === 'tresillo'}

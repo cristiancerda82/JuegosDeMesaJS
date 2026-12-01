@@ -279,6 +279,40 @@ export const DESCARTE: Partial<Record<IdJuego, EjemplosJuego>> = {
     },
   },
 
+  crapette: {
+    casillas: {
+      tipo: 'antesDespues',
+      descripcion:
+        'Sobre el 9 de picas de una casilla bajas el 8 de corazones de tu crapette: color distinto y un número menos.',
+      antes: [
+        { nombre: 'Casilla', cartas: ['picas-9'] },
+        { nombre: 'Tu crapette', cartas: ['corazones-8'] },
+      ],
+      despues: [
+        { nombre: 'Casilla', cartas: ['picas-9', 'corazones-8'] },
+        { nombre: 'Tu crapette', cartas: [null] },
+      ],
+      resaltadas: ['corazones-8'],
+      explicacion: 'Al moverla, se descubre la carta siguiente de tu crapette.',
+    },
+    cargar: {
+      tipo: 'antesDespues',
+      descripcion:
+        'La crapette del rival tiene arriba el 8 de diamantes: le cargas el 9 de diamantes que acabas de volver.',
+      antes: [
+        { nombre: 'Crapette del rival', cartas: ['diamantes-8'] },
+        { nombre: 'Tu vuelta', cartas: ['diamantes-9'] },
+      ],
+      despues: [
+        { nombre: 'Crapette del rival', cartas: ['diamantes-8', 'diamantes-9'] },
+        { nombre: 'Tu vuelta', cartas: [] },
+      ],
+      resaltadas: ['diamantes-9'],
+      explicacion:
+        'Mismo palo y un número arriba o abajo: una carta más que tendrá que colocar él.',
+    },
+  },
+
   spiteMalice: {
     escaleras: {
       tipo: 'antesDespues',

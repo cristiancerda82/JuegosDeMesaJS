@@ -185,6 +185,9 @@ import { cirulla } from '../../src/juegos/cirulla';
 import { reconstruirRams } from '../../src/ia/reconstruir/rams';
 import { iaRamsBasica } from '../../src/ia/rams-basica';
 import { rams } from '../../src/juegos/rams';
+import { iaCrapetteBasica } from '../../src/ia/crapette-basica';
+import { reconstruirCrapette } from '../../src/ia/reconstruir/crapette';
+import { crapette } from '../../src/juegos/crapette';
 import { iaBostonBasica } from '../../src/ia/boston-basica';
 import { reconstruirBoston } from '../../src/ia/reconstruir/boston';
 import { boston } from '../../src/juegos/boston';
@@ -2351,6 +2354,31 @@ describe('Reconstrucción del Boston', () => {
         false,
       );
       expect(boston.vistaDe(rec, 0)).toEqual(vista);
+    }
+  });
+});
+
+describirReconstruccion(crapette, reconstruirCrapette, {
+  configs: [{ jugadores: 2 }],
+  base: iaCrapetteBasica,
+  partidas: 3,
+  pasosMaximos: 400,
+});
+
+describe('Reconstrucción del Crapette', () => {
+  it('lo que se ve queda igual, y las tapadas son las que no se ven, con su tamaño', () => {
+    const r = crapette.crear({ jugadores: 2 }, 'rec-crapette');
+    if (!r.ok) throw new Error(r.error);
+    const e = r.valor;
+    const vista = crapette.vistaDe(e, 0);
+    const vistas = new Set([...e.casillas.flat(), ...e.crapettes.map((c) => c.at(-1)!)]);
+    for (let i = 0; i < 10; i++) {
+      const rec = reconstruirCrapette(vista, crearAzar(`c${i}`));
+      const tapadas = [0, 1].flatMap((a) => [...rec.crapettes[a]!.slice(0, -1), ...rec.mazos[a]!]);
+      expect(tapadas).toHaveLength(2 * (10 + 37));
+      expect(tapadas.some((c) => vistas.has(c))).toBe(false);
+      expect(new Set(tapadas).size).toBe(tapadas.length);
+      expect(crapette.vistaDe(rec, 0)).toEqual(vista);
     }
   });
 });

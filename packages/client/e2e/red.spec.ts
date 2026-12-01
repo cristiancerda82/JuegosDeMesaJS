@@ -1737,6 +1737,29 @@ test('Boston en red: uno pide y el otro lo sostiene', async ({ browser }) => {
   await expect(ana.getByTestId('contrato')).toContainText('8 bazas');
 });
 
+test('Crapette en red: los dos ven la mesa y quien empieza juega', async ({ browser }) => {
+  const ana = await jugador(browser);
+  const luis = await jugador(browser);
+  const codigo = await crearSala(ana, 'crapette');
+  await unirse(luis, codigo, 'Luis');
+  await ana.getByTestId('empezar-red').click();
+  for (const p of [ana, luis]) {
+    await expect(p.locator('[data-testid^="casilla-"]')).toHaveCount(8);
+    await expect(p.getByTestId('crapette-propia-cuenta')).toHaveText('11');
+  }
+  // Quien empieza mueve su crapette o vuelve una carta, y el otro lo ve.
+  const empieza = (await ana.getByTestId('turno').innerText()).startsWith('Elige') ? ana : luis;
+  const otro = empieza === ana ? luis : ana;
+  if (await empieza.getByTestId('mazo').isEnabled()) {
+    await empieza.getByTestId('mazo').click();
+    await expect(otro.getByTestId('aviso')).toContainText('vuelve');
+  } else {
+    await empieza.locator('.propio .jugable, .casilla.jugable').first().click();
+    await empieza.locator('.destino').first().click();
+    await expect(otro.getByTestId('aviso')).toContainText('pone');
+  }
+});
+
 test('Remigio de diez cartas en red: la sala empieza con la opción', async ({ browser }) => {
   const ana = await jugador(browser);
   const luis = await jugador(browser);

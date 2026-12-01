@@ -1,3 +1,4 @@
+import { cargaA, vaACasilla, type CartaCrapette } from '@juegos/engine';
 import {
   burroBazas,
   cartasLegalesRams,
@@ -262,6 +263,25 @@ test('Spite & Malice: la K y la carta del montón siguen la escalera', () => {
     escalera.push(c);
   }
   expect(escalera).toEqual(zona(e.despues, 'Escalera'));
+});
+
+test('Crapette: bajar en una casilla y cargar al rival', () => {
+  const de = (
+    zonas: readonly { nombre: string; cartas: readonly (string | null)[] }[],
+    nombre: string,
+  ) =>
+    zonas
+      .find((z) => z.nombre === nombre)!
+      .cartas.flatMap((c) => (c ? [`${c}#0` as CartaCrapette] : []));
+  const casillas = descarte.ejemplo('crapette', 'casillas', 'antesDespues');
+  expect(vaACasilla(de(casillas.antes, 'Tu crapette')[0]!, de(casillas.antes, 'Casilla'))).toBe(
+    true,
+  );
+  expect(vaACasilla('treboles-8#0' as CartaCrapette, de(casillas.antes, 'Casilla'))).toBe(false);
+  const cargar = descarte.ejemplo('crapette', 'cargar', 'antesDespues');
+  expect(cargaA(de(cargar.antes, 'Tu vuelta')[0]!, de(cargar.antes, 'Crapette del rival'))).toBe(
+    true,
+  );
 });
 
 test('todos los ejemplos de descarte están comprobados', () => {
