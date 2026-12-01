@@ -285,7 +285,7 @@
         <ResumenGuinote resultado={ultima} lados={[lados[0]!, lados[1]!]} bando={mio} />
       {/if}
       <p class="nota" data-testid="fin-guinote">
-        {T.fin.manosJugadas(partida.sesion.vista.resultadosManos.length)}
+        {T.fin.manosJugadasDeVueltas(partida.sesion.vista.resultadosManos.length)}
       </p>
     {:else if partida.id === 'mus'}
       {@const vista = partida.sesion.vista}

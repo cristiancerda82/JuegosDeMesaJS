@@ -3789,6 +3789,9 @@ export const T = {
       quien === 'Tú' ? 'La mano terminó con tu tute.' : `La mano terminó con el tute de ${quien}.`,
     detallePuntos: 'Incluye los cantes y los 10 de últimas.',
     manosJugadas: (n: number) =>
+      n === 1 ? 'Partida resuelta en una mano.' : `Partida resuelta en ${n} manos.`,
+    /** En el Guiñote, si nadie llega a la meta se juega «de vueltas». */
+    manosJugadasDeVueltas: (n: number) =>
       n === 1 ? 'Partida resuelta en una mano.' : `Partida resuelta en ${n} manos (de vueltas).`,
   },
 
