@@ -1462,24 +1462,25 @@ test('Canasta en red: dos humanos roban y descartan', async ({ browser }) => {
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(11);
 
   // Empieza Ana (asiento 0) y después Luis (asiento 1): cada uno roba y descarta su primera carta.
-  for (const [p, otro] of [
-    [ana, luis],
-    [luis, ana],
+  for (const [p, otro, asiento] of [
+    [ana, luis, 0],
+    [luis, ana, 1],
   ] as const) {
     await p.getByTestId('robar').click({ timeout: 30_000 });
-    const primera = p.locator('[data-testid="mano"] .carta-mano').first();
+    // «Descartar» solo sale cuando el servidor ya ha dado la carta robada.
+    await expect(p.getByTestId('descartar')).toBeVisible();
+    const mano = p.locator('[data-testid="mano"] .carta-mano');
+    // Lo que queda tras robar (un tres rojo se baja solo y no se queda en la mano).
+    const tras = await mano.count();
+    const primera = mano.first();
     const carta = await primera.getAttribute('data-carta');
     await primera.click({ position: { x: 6, y: 6 } });
     await p.getByTestId('descartar').click();
-    // La IA del asiento siguiente puede jugar enseguida: la carta queda arriba o justo debajo, o
-    // la IA se lleva el pozo.
-    await expect(
-      otro
-        .getByTestId('pozo')
-        .locator(`[data-carta="${carta}"]`)
-        .or(otro.getByTestId('aviso').filter({ hasText: 'se lleva el pozo' }))
-        .first(),
-    ).toBeVisible();
+    await expect(p.locator(`[data-testid="mano"] [data-carta="${carta}"]`)).toHaveCount(0);
+    // El otro lo ve en las cartas que le quedan: no cambian hasta su turno siguiente. El pozo no
+    // sirve para comprobarlo, porque tras Luis juegan las dos IAs y pueden taparle la carta o
+    // llevarse el pozo antes de que el otro navegador lo mire.
+    await expect(otro.getByTestId(`asiento-${asiento}`)).toContainText(`${tras - 1} cartas`);
   }
   await expect(ana.getByTestId('asiento-1')).toContainText('Luis');
 });
