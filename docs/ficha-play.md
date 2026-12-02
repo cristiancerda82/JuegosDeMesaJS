@@ -1,0 +1,107 @@
+# Ficha de Google Play
+
+Textos de la ficha de la tienda en los tres idiomas de la app. Se copian en Play Console, en
+_Presencia en Google Play → Ficha de la tienda principal_ (es-ES) y en sus traducciones (en-US y
+pt-BR). Los pasos están en [publicar-android.md](publicar-android.md#fichas-en-otros-idiomas).
+
+Límites de Google Play: el nombre, 30 caracteres; la descripción breve, 80; la completa, 4000.
+
+Las capturas y el gráfico de funciones se generan con
+`CAPTURAS_TIENDA=<carpeta> npx playwright test e2e/capturas-tienda.spec.ts`, desde
+`packages/client`. Quedan en `<carpeta>/es`, `<carpeta>/en` y `<carpeta>/pt`.
+
+Si cambia el número de juegos, hay que actualizarlo en las tres descripciones.
+
+## Español (es-ES)
+
+**Nombre:** Juegos de Cartas: Brisca y más
+
+**Descripción breve:** Brisca, Tute, Escoba, Mus, Chinchón, solitarios y más: 94 juegos de naipes.
+
+**Descripción completa:**
+
+> 94 juegos de naipes en una sola app, con la baraja española y la francesa: juega
+> contra la IA sin conexión o con tus amigos en red.
+>
+> **Juegos de bazas:** Brisca, Tute, Guiñote, Mus, Butifarra, Bridge, Picas, Corazones, Euchre,
+> Whist y muchos más.
+> **De combinaciones:** Chinchón, Canasta, Escalera a Cuarenta, Gin Rummy, Pinacle, Remigio…
+> **De captura:** Escoba, Scopa, Casino, Cuarenta, Pishti…
+> **Solitarios:** Klondike, FreeCell, Spider, Pirámide, Golf y otros, con pistas.
+> **Y además:** Ocho loco, Culo, Durak, Blackjack, póker y Texas Hold'em, siempre sin dinero.
+>
+> **Qué incluye:**
+>
+> - Tres niveles de IA, que juega con lo mismo que ves tú, sin trampas.
+> - Modo asistido, que te explica la jugada recomendada mientras aprendes.
+> - Una guía con las reglas y ejemplos de cada juego.
+> - Partidas en red con un código de sala: los asientos libres los ocupa la IA.
+> - Variantes regionales en las opciones de cada juego.
+> - Estadísticas y rachas por juego, y la partida se guarda sola.
+> - En español, inglés y portugués.
+>
+> Sin cuentas ni registros. La app muestra anuncios entre partidas, que puedes quitar con una
+> compra única.
+
+## Inglés (en-US)
+
+**Nombre:** Card Games: Solitaire & More
+
+**Descripción breve:** Solitaire, Hearts, Spades, Rummy and more: 94 card games, offline or online.
+
+**Descripción completa:**
+
+> 94 card games in one app, with French and Spanish decks: play against the AI offline
+> or with your friends online.
+>
+> **Trick-taking games:** Hearts, Spades, Euchre, Bridge, Whist, Oh Hell, Brisca, Tute
+> and many more.
+> **Rummy and melds:** Gin Rummy, Canasta, Rummy 500, Hand and Foot, Pinacle, Conquian…
+> **Capture games:** Casino, Scopa, Escoba, Pishti…
+> **Solitaire:** Klondike, FreeCell, Spider, Pyramid, Golf, TriPeaks and more, with hints.
+> **And also:** Crazy Eights, Go Fish, President, Durak, Blackjack, five-card draw and Texas
+> Hold'em, always without real money.
+>
+> **What's included:**
+>
+> - Three AI levels. The AI plays with the same information you have, no cheating.
+> - Assisted mode, which explains the recommended move while you learn.
+> - A guide with the rules and examples for every game.
+> - Online games with a room code: the AI fills any empty seats.
+> - Regional variants in each game's options.
+> - Statistics and streaks for each game, and your game saves automatically.
+> - In English, Spanish and Portuguese.
+>
+> No accounts, no sign-up. The app shows ads between games, which you can remove with a one-time
+> purchase.
+
+## Portugués de Brasil (pt-BR)
+
+**Nombre:** Jogos de Cartas: Truco e mais
+
+**Descripción breve:** Truco, Canastra, Paciência, Copas e mais: 94 jogos de cartas offline e online.
+
+**Descripción completa:**
+
+> 94 jogos de cartas em um só app, com baralho francês e espanhol: jogue contra a IA
+> sem internet ou com seus amigos online.
+>
+> **Jogos de vazas:** Truco, Copas, Spades, Sueca, Brisca, Tute, Bridge, Whist e muitos mais.
+> **Jogos de combinações:** Canastra, Gin Rummy, Pinacle, Conquian…
+> **Jogos de captura:** Escova, Scopa, Cassino, Pishti, Vai Pescar…
+> **Paciências:** Klondike, FreeCell, Spider, Pirâmide, Golf e outras, com dicas.
+> **E também:** Oito Maluco, Presidente, Durak, Blackjack, pôquer e Texas Hold'em, sempre sem
+> dinheiro.
+>
+> **O que inclui:**
+>
+> - Três níveis de IA, que joga com as mesmas informações que você, sem trapaça.
+> - Modo assistido, que explica a jogada recomendada enquanto você aprende.
+> - Um guia com as regras e exemplos de cada jogo.
+> - Partidas online com um código de sala: a IA ocupa os lugares vazios.
+> - Variantes regionais nas opções de cada jogo.
+> - Estatísticas e sequências de vitórias por jogo, e a partida é salva sozinha.
+> - Em português, inglês e espanhol.
+>
+> Sem contas nem cadastro. O app mostra anúncios entre as partidas, que você pode remover com uma
+> compra única.

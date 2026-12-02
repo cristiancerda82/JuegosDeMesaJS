@@ -6,16 +6,16 @@ sigue el orden de una primera publicación. El servidor de salas tiene su propia
 
 ## Datos fijos
 
-| Dato                   | Valor                                                              | Nota                                                                                     |
-| ---------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
-| Identificador (appId)  | `com.crissdeveloper.juegosdemesa`                                  | No se puede cambiar después de la primera subida.                                        |
-| Nombre                 | Juegos de mesa                                                     | En la tienda: «Juegos de Cartas: Brisca y más» (se cambia en la ficha cuando se quiera). |
-| Esquema del WebView    | `https://localhost`                                                | No cambiarlo: se perderían las partidas guardadas, las estadísticas y las preferencias.  |
-| Servidor de salas      | `wss://juegosdemesajs-production.up.railway.app`                   | Variable del repositorio `SERVIDOR_RED`. El servidor debe aceptar `https://localhost`.   |
-| Nivel de API           | `targetSdkVersion 36` (Android 16)                                 | El que exige Google Play desde el 31-08-2026. Revisarlo cada año.                        |
-| Política de privacidad | `https://cristiancerda82.github.io/JuegosDeMesaJS/privacidad.html` | Se publica con la web (`packages/client/public/privacidad.html`).                        |
-| Anuncios               | Google AdMob: un intersticial y un recompensado                    | IDs en los secrets `ADMOB_*` (sección 3, «Anuncios y compra»).                           |
-| Compra                 | `quitar_anuncios`, producto único (no consumible)                  | Se crea en Play Console después de subir el primer AAB con anuncios.                     |
+| Dato                   | Valor                                                              | Nota                                                                                    |
+| ---------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| Identificador (appId)  | `com.crissdeveloper.juegosdemesa`                                  | No se puede cambiar después de la primera subida.                                       |
+| Nombre                 | Juegos de mesa / Card Games / Jogos de Cartas                      | Bajo el icono, según el idioma del móvil. En la tienda, los de `docs/ficha-play.md`.    |
+| Esquema del WebView    | `https://localhost`                                                | No cambiarlo: se perderían las partidas guardadas, las estadísticas y las preferencias. |
+| Servidor de salas      | `wss://juegosdemesajs-production.up.railway.app`                   | Variable del repositorio `SERVIDOR_RED`. El servidor debe aceptar `https://localhost`.  |
+| Nivel de API           | `targetSdkVersion 36` (Android 16)                                 | El que exige Google Play desde el 31-08-2026. Revisarlo cada año.                       |
+| Política de privacidad | `https://cristiancerda82.github.io/JuegosDeMesaJS/privacidad.html` | Se publica con la web (`packages/client/public/privacidad.html`).                       |
+| Anuncios               | Google AdMob: un intersticial y un recompensado                    | IDs en los secrets `ADMOB_*` (sección 3, «Anuncios y compra»).                          |
+| Compra                 | `quitar_anuncios`, producto único (no consumible)                  | Se crea en Play Console después de subir el primer AAB con anuncios.                    |
 
 ## En local
 
@@ -87,11 +87,34 @@ es el nombre de la etiqueta, o `1.0.<n>` si se lanza a mano.
 1. _Crear app_: nombre «Juegos de mesa», idioma español, **juego**, **gratis**.
 2. _Firma de apps_: acepta Play App Signing (la clave de subida es la del paso 1).
 3. Ficha de la tienda:
-   - descripción corta y larga, icono de 512 px (`packages/client/public/icono-512.png`) y gráfico
-     de funciones de 1024 × 500;
-   - capturas del móvil en vertical (al menos dos) y, si quieres, de tableta;
+   - nombre, descripción breve y completa: las de español en [ficha-play.md](ficha-play.md);
+   - icono de 512 px (`packages/client/public/icono-512.png`);
+   - gráfico de funciones de 1024 × 500 y capturas del móvil en vertical: se generan con el spec
+     de las capturas (sección «Fichas en otros idiomas»);
    - categoría **Cartas**.
-4. _Política de privacidad_: la dirección de la tabla de arriba.
+4. _Política de privacidad_: la dirección de la tabla de arriba. La página tiene las tres versiones
+   (`#es`, `#en` y `#pt`); sin ancla se ve la española.
+
+### Fichas en otros idiomas
+
+La app está en español, inglés y portugués de Brasil, y la ficha también:
+
+1. Genera las capturas y el gráfico de funciones de los tres idiomas desde `packages/client`:
+
+   ```sh
+   CAPTURAS_TIENDA=../../capturas-tienda npx playwright test e2e/capturas-tienda.spec.ts
+   ```
+
+   En `capturas-tienda/es`, `/en` y `/pt` quedan `grafico-1024x500.png` y cuatro capturas de
+   1080 × 2160 (menú, Brisca, Escoba y Klondike). La carpeta no se sube al repositorio.
+
+2. En Play Console, _Presencia en Google Play → Ficha de la tienda principal → Gestionar
+   traducciones → Añadir tus propias traducciones_: marca **Inglés (Estados Unidos) – en-US** y
+   **Portugués (Brasil) – pt-BR**.
+3. En cada idioma, pega el nombre y las descripciones de [ficha-play.md](ficha-play.md) y sube el
+   gráfico y las capturas de su carpeta. Lo que no se traduzca se muestra en español.
+4. Repite las capturas cuando cambie el aspecto de la app, y el número de juegos de las
+   descripciones cuando se añada uno.
 5. _Contenido de la app_: **contiene anuncios: sí**. En la ficha aparecerá «Contiene anuncios» y,
    cuando exista el producto, «Compras en la aplicación».
 

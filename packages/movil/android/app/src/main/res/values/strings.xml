@@ -1,7 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Juegos de mesa</string>
-    <string name="title_activity_main">Juegos de mesa</string>
+    <!-- Inglés: es el nombre de reserva para cualquier idioma que no sea español ni portugués. -->
+    <string name="app_name">Card Games</string>
+    <string name="title_activity_main">Card Games</string>
     <string name="package_name">com.crissdeveloper.juegosdemesa</string>
     <string name="custom_url_scheme">com.crissdeveloper.juegosdemesa</string>
 </resources>

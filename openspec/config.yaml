@@ -2,7 +2,11 @@ schema: spec-driven
 
 context: |
   Proyecto: JuegosDeMesaJS, suite de juegos de naipes 2D.
-  Idioma del producto y de la documentación: español.
+  Idioma de la documentación: español. La app está en español neutro, inglés y
+  portugués de Brasil (packages/client/src/textos/es.ts, en/ y pt/): cada juego
+  o texto nuevo MUST llegar con sus textos en los tres idiomas (interfaz, guía
+  con sus ejemplos y modo asistido), y el test de completitud debe pasar.
+  Ningún texto visible se escribe fuera de los diccionarios.
 
   Alcance inicial: Klondike (solitario, baraja francesa 52) y Brisca
   (bazas, baraja española 40). Tute vendrá después como extensión del

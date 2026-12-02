@@ -219,7 +219,7 @@ ull. */
     {/if}
     <button class="enlace" onclick={verEstadisticas} data-testid="ver-estadisticas">{T.menu.estadisticas}</button>
     <button class="enlace" onclick={verCartas}>{T.menu.verCartas}</button>
-    <a class="enlace" href="./privacidad.html" data-testid="privacidad">{T.menu.privacidad}</a>
+    <a class="enlace" href="./privacidad.html#{idiomaActivo}" data-testid="privacidad">{T.menu.privacidad}</a>
     {#if anuncios.opcionesPrivacidad}
       <button class="enlace" onclick={() => anuncios.abrirOpcionesPrivacidad()} data-testid="privacidad-anuncios"
         >{T.anuncios.privacidad}</button

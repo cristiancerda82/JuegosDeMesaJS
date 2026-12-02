@@ -9,3 +9,6 @@ playwright-report/
 .env.*
 .DS_Store
 Thumbs.db
+
+# Capturas de la ficha de Play (docs/publicar-android.md, «Fichas en otros idiomas»).
+capturas-tienda/
