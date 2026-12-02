@@ -174,7 +174,7 @@
 <div class="escoba" class:cuatro={n === 4} bind:this={raiz}>
   <div class="info">
     <span data-testid="puntos-partida">
-      {T.cuarenta.puntos(...porBando(vista.puntos, yo), vista.config.meta)}
+      {T.cuarenta.puntos(porBando(vista.puntos, yo), vista.config.meta)}
     </span>
     {#each [0, 1] as const as k (k)}
       {@const b = k === 0 ? miBando : ((1 - miBando) as 0 | 1)}

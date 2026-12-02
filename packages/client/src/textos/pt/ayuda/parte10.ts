@@ -103,7 +103,7 @@ export const PARTE10 = {
     {
       titulo: 'O objetivo',
       texto: [
-        'É a variante da Escova típica da Ligúria, na Itália. Joga-se a 2 ou a 4 em duplas com o baralho espanhol de 40 cartas: cada carta vale o seu número, o Valete 8, o Cavalo 9 e o Rei 10.',
+        'É a variante da Escova típica da Ligúria, na Itália. Joga-se a 2, a 3 cada um por si ou a 4 em duplas com o baralho espanhol de 40 cartas: cada carta vale o seu número, o Valete 8, o Cavalo 9 e o Rei 10.',
         'É preciso levar cartas da mesa. Ao fim de cada mão contam-se pontos, e a partida é a 51; quem leva os dez ouros numa mão ganha na hora.',
       ],
     },
@@ -148,6 +148,13 @@ export const PARTE10 = {
       titulo: 'Na mesa',
       texto: [
         'Arraste uma carta até a mesa, ou toque nela e toque na mesa. Se ela pode capturar de várias formas, você escolhe qual; também pode tocar nas cartas da mesa que quer levar e apertar «Pegar». A soma mostra o valor da sua carta e o que falta para fazer 15.',
+      ],
+    },
+    {
+      titulo: 'Com 3 jogadores',
+      texto: [
+        'Cada um joga por si, com as mesmas regras: 4 cartas na mesa e 3 para cada jogador, com suas declarações.',
+        'Os pontos das cartas, dos ouros e da primiera são de quem tiver mais que cada um dos outros; com empate no topo, não são de ninguém. A 4 se joga sempre em duplas.',
       ],
     },
     {

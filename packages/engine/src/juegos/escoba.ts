@@ -2,15 +2,20 @@ import { crearAzar, type EstadoAzar } from '../baraja/azar';
 import { barajar } from '../baraja/barajar';
 import { cartaDeId, crearBaraja, type IdCarta } from '../baraja/cartas';
 import { repartir } from '../baraja/repartir';
-import { bandoDe, siguiente } from '../motor/bazas';
+import { bandoSegun, numBandos, siguiente, unicoMaximo } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
 
 export interface ConfigEscoba {
-  /** 2 jugadores, o 4 en parejas (asientos 0 y 2 contra 1 y 3). */
-  readonly jugadores: 2 | 4;
+  /** 2, 3 o 4 jugadores. */
+  readonly jugadores: 2 | 3 | 4;
+  /**
+   * Con 4 jugadores, en parejas (asientos 0 y 2 contra 1 y 3) o cada uno por su cuenta. Ausente
+   * en las partidas de antes de poder jugar sin pareja, que con 4 eran en parejas.
+   */
+  readonly parejas?: boolean;
   /** Puntos que hay que alcanzar para ganar la partida. */
   readonly puntosPartida: 15 | 21 | 31;
   /** Si la carta jugada puede recoger, hay que recoger. */
@@ -58,8 +63,9 @@ export interface RecuentoBando {
 }
 
 export interface ResultadoManoEscoba {
-  readonly puntos: readonly [PuntosBando, PuntosBando];
-  readonly recuento: readonly [RecuentoBando, RecuentoBando];
+  /** Por bando: la pareja, o el jugador si no hay parejas. */
+  readonly puntos: readonly PuntosBando[];
+  readonly recuento: readonly RecuentoBando[];
 }
 
 export interface EstadoEscoba {
@@ -73,8 +79,8 @@ export interface EstadoEscoba {
   readonly manos: readonly (readonly IdCarta[])[];
   readonly turno: Asiento;
   /** Cartas recogidas por cada bando en la mano en curso. */
-  readonly recogidas: readonly [readonly IdCarta[], readonly IdCarta[]];
-  readonly escobas: readonly [number, number];
+  readonly recogidas: readonly (readonly IdCarta[])[];
+  readonly escobas: readonly number[];
   readonly ultimoEnRecoger: Asiento | null;
   readonly ultimaJugada: JugadaEscoba | null;
   readonly resultadosManos: readonly ResultadoManoEscoba[];
@@ -98,12 +104,12 @@ export interface VistaEscoba {
   readonly turno: Asiento | null;
   readonly repartidor: Asiento;
   /** Cuántas cartas lleva recogidas cada bando en la mano en curso. */
-  readonly cartasRecogidas: readonly [number, number];
-  readonly escobas: readonly [number, number];
+  readonly cartasRecogidas: readonly number[];
+  readonly escobas: readonly number[];
   readonly ultimoEnRecoger: Asiento | null;
   readonly ultimaJugada: JugadaEscoba | null;
   /** Puntos acumulados de la partida por bando. */
-  readonly puntosPartida: readonly [number, number];
+  readonly puntosPartida: readonly number[];
   readonly resultadosManos: readonly ResultadoManoEscoba[];
 }
 
@@ -155,47 +161,45 @@ const TODOS_LOS_SIETES = 4;
  * oros valen 2 y los 4 sietes 3.
  */
 export function puntuarMano(
-  recogidas: readonly [readonly IdCarta[], readonly IdCarta[]],
-  escobas: readonly [number, number],
+  recogidas: readonly (readonly IdCarta[])[],
+  escobas: readonly number[],
   premios = false,
 ): ResultadoManoEscoba {
-  const recuento = ([0, 1] as const).map((b) => ({
-    cartas: recogidas[b].length,
-    oros: recogidas[b].filter(esOro).length,
-    sietes: recogidas[b].filter(esSiete).length,
-    sieteOros: recogidas[b].includes(SIETE_DE_OROS),
-    escobas: escobas[b],
-  })) as [RecuentoBando, RecuentoBando];
-  /** 1 punto para quien tenga más; con empate, para nadie. */
-  const mas = (b: 0 | 1, campo: 'cartas' | 'oros' | 'sietes'): 0 | 1 =>
-    recuento[b][campo] > recuento[1 - b]![campo] ? 1 : 0;
-  const puntos = ([0, 1] as const).map((b) => {
+  const recuento: RecuentoBando[] = recogidas.map((r, b) => ({
+    cartas: r.length,
+    oros: r.filter(esOro).length,
+    sietes: r.filter(esSiete).length,
+    sieteOros: r.includes(SIETE_DE_OROS),
+    escobas: escobas[b]!,
+  }));
+  /** 1 punto para quien tenga más que cada uno de los demás; con empate arriba, para nadie. */
+  const mas = (b: number, campo: 'cartas' | 'oros' | 'sietes'): 0 | 1 =>
+    unicoMaximo(recuento.map((r) => r[campo])) === b ? 1 : 0;
+  const puntos = recuento.map((r, b) => {
     const p = {
-      escobas: escobas[b],
+      escobas: r.escobas,
       cartas: mas(b, 'cartas'),
-      oros: premios && recuento[b].oros === TODOS_LOS_OROS ? 2 : mas(b, 'oros'),
-      sieteOros: recuento[b].sieteOros ? 1 : 0,
-      sietes: premios && recuento[b].sietes === TODOS_LOS_SIETES ? 3 : mas(b, 'sietes'),
+      oros: premios && r.oros === TODOS_LOS_OROS ? 2 : mas(b, 'oros'),
+      sieteOros: r.sieteOros ? 1 : 0,
+      sietes: premios && r.sietes === TODOS_LOS_SIETES ? 3 : mas(b, 'sietes'),
     } as const;
     return { ...p, total: p.escobas + p.cartas + p.oros + p.sieteOros + p.sietes };
-  }) as [PuntosBando, PuntosBando];
+  });
   return { puntos, recuento };
 }
 
 // ── Reglas ───────────────────────────────────────────────────────────────────
 
-function puntosPartida(resultados: readonly ResultadoManoEscoba[]): [number, number] {
-  const total: [number, number] = [0, 0];
-  for (const r of resultados) {
-    total[0] += r.puntos[0].total;
-    total[1] += r.puntos[1].total;
-  }
+function puntosPartida(config: ConfigEscoba, resultados: readonly ResultadoManoEscoba[]): number[] {
+  const total = new Array<number>(numBandos(config)).fill(0);
+  for (const r of resultados) r.puntos.forEach((p, b) => (total[b]! += p.total));
   return total;
 }
 
+/** Alguien llegó a la meta y nadie le iguala arriba (con empate arriba, otra mano). */
 function partidaTerminada(e: EstadoEscoba): boolean {
-  const [a, b] = puntosPartida(e.resultadosManos);
-  return Math.max(a, b) >= e.config.puntosPartida && a !== b;
+  const total = puntosPartida(e.config, e.resultadosManos);
+  return Math.max(...total) >= e.config.puntosPartida && unicoMaximo(total) !== null;
 }
 
 /** Reparte 3 cartas a cada uno empezando por `desde`; devuelve las manos y el mazo restante. */
@@ -226,14 +230,14 @@ function nuevaMano(
   let mesa: IdCarta[] = reparto.mazo.slice(0, CARTAS_EN_MESA);
   const mazo = reparto.mazo.slice(CARTAS_EN_MESA);
 
-  const recogidas: [IdCarta[], IdCarta[]] = [[], []];
-  const escobas: [number, number] = [0, 0];
+  const recogidas: IdCarta[][] = Array.from({ length: numBandos(config) }, () => []);
+  const escobas = new Array<number>(numBandos(config)).fill(0);
   let ultimoEnRecoger: Asiento | null = null;
   const suma = mesa.reduce((s, c) => s + valorEscoba(c), 0);
   if (config.escobaInicial && (suma === OBJETIVO || suma === 2 * OBJETIVO)) {
     // La mesa inicial que suma 15 (o 30) es escoba (o dos) del repartidor.
-    recogidas[bandoDe(repartidor)] = mesa;
-    escobas[bandoDe(repartidor)] = suma / OBJETIVO;
+    recogidas[bandoSegun(config, repartidor)] = mesa;
+    escobas[bandoSegun(config, repartidor)] = suma / OBJETIVO;
     ultimoEnRecoger = repartidor;
     mesa = [];
   }
@@ -256,8 +260,10 @@ function nuevaMano(
 
 /** Las cartas de la mesa van al último que recogió; se puntúa y se reparte otra mano o termina. */
 function cerrarMano(e: EstadoEscoba): EstadoEscoba {
-  const recogidas: [IdCarta[], IdCarta[]] = [[...e.recogidas[0]], [...e.recogidas[1]]];
-  if (e.ultimoEnRecoger !== null) recogidas[bandoDe(e.ultimoEnRecoger)].push(...e.mesa);
+  const recogidas = e.recogidas.map((r) => [...r]);
+  if (e.ultimoEnRecoger !== null) {
+    recogidas[bandoSegun(e.config, e.ultimoEnRecoger)]!.push(...e.mesa);
+  }
   const resultadosManos = [
     ...e.resultadosManos,
     puntuarMano(recogidas, e.escobas, e.config.premios === true),
@@ -278,9 +284,14 @@ export const escoba: Juego<ConfigEscoba, EstadoEscoba, AccionEscoba, VistaEscoba
   id: 'escoba',
 
   crear(config, semilla) {
-    if (config.jugadores !== 2 && config.jugadores !== 4) {
-      return error('La Escoba se juega con 2 jugadores o con 4 en parejas');
+    if (![2, 3, 4].includes(config.jugadores)) {
+      return error('La Escoba se juega de 2 a 4 jugadores');
     }
+    if (config.parejas !== undefined && typeof config.parejas !== 'boolean') {
+      return error('Opción de parejas inválida');
+    }
+    const parejas = config.parejas ?? config.jugadores === 4;
+    if (parejas && config.jugadores !== 4) return error('Solo se juega en parejas con 4 jugadores');
     if (![15, 21, 31].includes(config.puntosPartida)) {
       return error('La partida es a 15, 21 o 31 puntos');
     }
@@ -295,6 +306,7 @@ export const escoba: Juego<ConfigEscoba, EstadoEscoba, AccionEscoba, VistaEscoba
     }
     const limpia: ConfigEscoba = {
       jugadores: config.jugadores,
+      parejas,
       puntosPartida: config.puntosPartida,
       capturaObligatoria: config.capturaObligatoria,
       escobaInicial: config.escobaInicial,
@@ -323,16 +335,16 @@ export const escoba: Juego<ConfigEscoba, EstadoEscoba, AccionEscoba, VistaEscoba
     const n = e.config.jugadores;
     let manos = e.manos.map((m, a) => (a === asiento ? m.filter((c) => c !== accion.carta) : m));
     let mazo = e.mazo;
-    const bando = bandoDe(asiento);
+    const bando = bandoSegun(e.config, asiento);
     const recoge = accion.captura.length > 0;
     const mesa = recoge
       ? e.mesa.filter((c) => !accion.captura.includes(c))
       : [...e.mesa, accion.carta];
     const hizoEscoba = recoge && mesa.length === 0;
-    const recogidas: [IdCarta[], IdCarta[]] = [[...e.recogidas[0]], [...e.recogidas[1]]];
-    const escobas: [number, number] = [e.escobas[0], e.escobas[1]];
-    if (recoge) recogidas[bando].push(accion.carta, ...accion.captura);
-    if (hizoEscoba) escobas[bando]++;
+    const recogidas = e.recogidas.map((r) => [...r]);
+    const escobas = [...e.escobas];
+    if (recoge) recogidas[bando]!.push(accion.carta, ...accion.captura);
+    if (hizoEscoba) escobas[bando]!++;
     const turno = siguiente(asiento, n);
 
     if (manos.every((m) => m.length === 0) && mazo.length > 0) {
@@ -364,11 +376,11 @@ export const escoba: Juego<ConfigEscoba, EstadoEscoba, AccionEscoba, VistaEscoba
       mesa: [...e.mesa],
       turno: partidaTerminada(e) ? null : e.turno,
       repartidor: e.repartidor,
-      cartasRecogidas: [e.recogidas[0].length, e.recogidas[1].length],
-      escobas: [e.escobas[0], e.escobas[1]],
+      cartasRecogidas: e.recogidas.map((r) => r.length),
+      escobas: [...e.escobas],
       ultimoEnRecoger: e.ultimoEnRecoger,
       ultimaJugada: e.ultimaJugada,
-      puntosPartida: puntosPartida(e.resultadosManos),
+      puntosPartida: puntosPartida(e.config, e.resultadosManos),
       resultadosManos: [...e.resultadosManos],
     };
   },
@@ -376,9 +388,13 @@ export const escoba: Juego<ConfigEscoba, EstadoEscoba, AccionEscoba, VistaEscoba
   resultado(e): Fin | null {
     if (!partidaTerminada(e)) return null;
     const asientos = Array.from({ length: e.config.jugadores }, (_, a) => a);
-    const total = puntosPartida(e.resultadosManos);
-    const puntos = asientos.map((a) => total[bandoDe(a)]);
-    const bando = total[0] > total[1] ? 0 : 1;
-    return { ganadores: asientos.filter((a) => bandoDe(a) === bando), empate: false, puntos };
+    const total = puntosPartida(e.config, e.resultadosManos);
+    const puntos = asientos.map((a) => total[bandoSegun(e.config, a)]!);
+    const bando = unicoMaximo(total);
+    return {
+      ganadores: asientos.filter((a) => bandoSegun(e.config, a) === bando),
+      empate: false,
+      puntos,
+    };
   },
 };

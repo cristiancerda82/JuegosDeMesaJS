@@ -18,8 +18,8 @@ export const JUEGOS1 = {
     ganaBaza: (quien: string) => `${quien} ganha a vaza`,
     cambiarMuestra: (carta: string) => `Trocar a vira pelo seu ${carta}`,
     mesa: 'Mesa',
-    manosGanadas: (tuyas: number, suyas: number) => `Mãos: ${tuyas} – ${suyas}`,
-    finMano: (a: number, b: number) => `Fim da mão: ${a} a ${b}`,
+    manosGanadas: (manos: readonly number[]) => `Mãos: ${manos.join(' – ')}`,
+    finMano: (puntos: readonly number[]) => `Fim da mão: ${puntos.join(' a ')}`,
     nosotros: 'Sua dupla',
     ellos: 'Adversários',
     senas: 'Sinais',
@@ -41,6 +41,7 @@ export const JUEGOS1 = {
     cantes: 'Cantos',
     cante: (quien: string, puntos: number, palo: string) => `${quien}: ${puntos} em ${palo}`,
     cartaTriunfo: 'Carta de trunfo',
+    pinte: 'Carta de trunfo da mesa',
   },
 
   escoba: {
@@ -55,8 +56,8 @@ export const JUEGOS1 = {
     recoge: (quien: string, n: number) => `${quien} captura ${n} cartas`,
     montonCartas: (n: number) => plural(n, 'carta', 'cartas'),
     montonEscobas: (n: number) => plural(n, 'escova', 'escovas'),
-    puntos: (tuyos: number, suyos: number, meta: number) =>
-      `Pontos: ${tuyos} – ${suyos} (a ${meta})`,
+    puntos: (puntos: readonly number[], meta: number) =>
+      `Pontos: ${puntos.join(' – ')} (a ${meta})`,
     finMano: 'Fim da mão',
     siguienteMano: 'Próxima mão',
     concepto: 'Item',

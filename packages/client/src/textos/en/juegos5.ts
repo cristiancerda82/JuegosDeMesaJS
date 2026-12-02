@@ -197,8 +197,8 @@ export const JUEGOS5 = {
     recoge: (quien: string, n: number) => `${verbo(quien, 'capture', 'captures')} ${n} cards`,
     montonCartas: (n: number) => plural(n, 'card', 'cards'),
     montonScopas: (n: number) => plural(n, 'scopa', 'scopas'),
-    puntos: (tuyos: number, suyos: number, meta: number) =>
-      `Points: ${tuyos} – ${suyos} (to ${meta})`,
+    puntos: (puntos: readonly number[], meta: number) =>
+      `Points: ${puntos.join(' – ')} (to ${meta})`,
     finMano: 'End of the hand',
     siguienteMano: 'Next hand',
     concepto: 'Item',

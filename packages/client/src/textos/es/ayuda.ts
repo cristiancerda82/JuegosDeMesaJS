@@ -248,6 +248,13 @@ export const AYUDA = {
       ],
     },
     {
+      titulo: 'Con 3 jugadores',
+      texto: [
+        'Cada uno juega por su cuenta. Antes de repartir se quita el 2 de oros: quedan 39 cartas y todos juegan las mismas, 13 bazas.',
+        'Gana la mano quien sume más puntos; si dos empatan arriba, es empate. Con 3 no hay señas.',
+      ],
+    },
+    {
       titulo: 'Consejos',
       texto: [
         'No gastes un triunfo en una baza que no tiene puntos.',
@@ -269,7 +276,7 @@ export const AYUDA = {
     {
       titulo: 'El objetivo',
       texto: [
-        'Se juega con la baraja española de 40 cartas (oros, copas, espadas y bastos), contra la máquina: con 2 jugadores, o con 4 en parejas.',
+        'Se juega con la baraja española de 40 cartas (oros, copas, espadas y bastos), contra la máquina: con 2 jugadores, con 3 cada uno por su cuenta o con 4 en parejas.',
         'Gana la mano quien suma más puntos al final, contando las bazas que gana, los cantes y los 10 de últimas.',
       ],
     },
@@ -332,6 +339,13 @@ export const AYUDA = {
       ],
     },
     {
+      titulo: 'Con 3 jugadores',
+      texto: [
+        'Cada uno juega por su cuenta. Se reparten 13 cartas a cada uno y no queda mazo. La que sobra se pone boca arriba en la mesa: es el pinte. Su palo es el triunfo y nadie la juega.',
+        'Las obligaciones rigen desde la primera baza y siempre hay que montar, porque no hay compañero. Gana la mano quien sume más puntos con sus bazas, sus cantes y el 10 de últimas.',
+      ],
+    },
+    {
       titulo: 'Consejos',
       texto: [
         'No juegues el Rey ni el Caballo de una pareja que todavía puedes cantar.',
@@ -355,7 +369,7 @@ export const AYUDA = {
     {
       titulo: 'El objetivo',
       texto: [
-        'Se juega con la baraja española de 40 cartas, contra la máquina: con 2 jugadores, o con 4 en parejas.',
+        'Se juega con la baraja española de 40 cartas, contra la máquina: con 2 o 3 jugadores, o con 4 en parejas o cada uno por su cuenta.',
         'Al jugar una carta, intentas recoger cartas de la mesa que, junto con la tuya, sumen exactamente 15. Al final de cada mano se reparten puntos, y gana quien llega primero a los puntos de la partida (21 por defecto).',
       ],
     },
@@ -397,6 +411,13 @@ export const AYUDA = {
       texto: [
         'Toca una carta de tu mano: se iluminan las cartas de la mesa que puedes recoger con ella. Toca las que quieras llevarte (verás la suma) y pulsa Recoger, o pulsa Dejar en la mesa.',
         'También puedes arrastrar la carta a la mesa o tocarla dos veces: si hay varias formas de recoger, te preguntará cuál prefieres.',
+      ],
+    },
+    {
+      titulo: 'Con 3 o 4, cada uno por su cuenta',
+      texto: [
+        'Con 3 jugadores, o con 4 si eliges jugar sin parejas, cada uno recoge y suma para sí. El reparto es el de siempre: 3 cartas a cada uno.',
+        'El punto de las cartas, el de los oros y el de los sietes es para quien tenga más que cada uno de los demás. Si dos empatan arriba, ese punto no es para nadie.',
       ],
     },
     {
@@ -1493,7 +1514,7 @@ export const AYUDA = {
     {
       titulo: 'El objetivo',
       texto: [
-        'El juego de pesca más popular de Turquía, con la baraja francesa de 52 cartas. Se juega entre dos o entre cuatro en parejas.',
+        'El juego de pesca más popular de Turquía, con la baraja francesa de 52 cartas. Se juega entre dos, entre tres o entre cuatro, en parejas o cada uno por su cuenta.',
         'Te llevas el montón de la mesa y, al acabar cada mano, se reparten puntos. Gana el primero que llega a 151.',
       ],
     },
@@ -1522,6 +1543,13 @@ export const AYUDA = {
       titulo: 'Los puntos',
       texto: [
         'Al acabar la mano, el montón es para el último que se llevó uno. 3 puntos por tener más cartas, 1 por cada As y cada J, 2 por el 2 de tréboles y 3 por el 10 de diamantes, más los pishtis.',
+      ],
+    },
+    {
+      titulo: 'Con 3 o 4, cada uno por su cuenta',
+      texto: [
+        'Con 3 jugadores, o con 4 si eliges jugar sin parejas, cada uno se lleva y suma lo suyo. Se reparten 4 cartas a cada uno, como siempre.',
+        'Los 3 puntos de las cartas son para quien tenga más que cada uno de los demás; si dos empatan arriba, no son para nadie.',
       ],
     },
     {
@@ -1803,7 +1831,7 @@ export const AYUDA = {
     {
       titulo: 'El objetivo',
       texto: [
-        'El juego de capturas más popular de Italia, con la baraja española de 40 cartas. Se juega entre dos o entre cuatro en parejas (Scopone).',
+        'El juego de capturas más popular de Italia, con la baraja española de 40 cartas. Se juega entre dos, entre tres cada uno por su cuenta o entre cuatro en parejas (Scopone).',
         'Se capturan cartas de la mesa y, al acabar cada mano, se reparten puntos. Gana el primero que llega a 11.',
       ],
     },
@@ -1834,6 +1862,13 @@ export const AYUDA = {
       texto: [
         '1 punto por tener más de 20 cartas, 1 por más de 5 oros, 1 por el siete de oros (settebello) y 1 por cada scopa.',
         'Y 1 por la primiera: se suma la mejor carta de cada palo, con el 7 a 21, el 6 a 18, el As a 16, el 5 a 15, el 4 a 14, el 3 a 13, el 2 a 12 y las figuras a 10. Gana la primiera más alta.',
+      ],
+    },
+    {
+      titulo: 'Con 3 jugadores',
+      texto: [
+        'Cada uno juega por su cuenta, con las mismas reglas que con 2: 4 cartas a la mesa y 3 a cada jugador.',
+        'Los puntos de las cartas, los oros y la primiera son para quien tenga más que cada uno de los demás; con empate arriba, no son para nadie. Con 4 se juega siempre en parejas (Scopone).',
       ],
     },
     {
@@ -4261,7 +4296,7 @@ export const AYUDA = {
     {
       titulo: 'El objetivo',
       texto: [
-        'Es la variante de la Escoba típica de Liguria, en Italia. Se juega entre 2 o entre 4 en parejas con la baraja española de 40 cartas: cada carta vale su número, la Sota 8, el Caballo 9 y el Rey 10.',
+        'Es la variante de la Escoba típica de Liguria, en Italia. Se juega entre 2, entre 3 cada uno por su cuenta o entre 4 en parejas con la baraja española de 40 cartas: cada carta vale su número, la Sota 8, el Caballo 9 y el Rey 10.',
         'Hay que llevarse cartas de la mesa. Al acabar cada mano se cuentan los puntos, y la partida es a 51; quien se lleva los diez oros en una mano gana en el acto.',
       ],
     },
@@ -4306,6 +4341,13 @@ export const AYUDA = {
       titulo: 'En la mesa',
       texto: [
         'Arrastra una carta a la mesa, o tócala y toca la mesa. Si puede capturar de varias formas, eliges cuál; también puedes tocar las cartas de la mesa que quieres llevarte y pulsar «Capturar». La suma te dice el valor de tu carta y lo que le falta para 15.',
+      ],
+    },
+    {
+      titulo: 'Con 3 jugadores',
+      texto: [
+        'Cada uno juega por su cuenta, con las mismas reglas: 4 cartas a la mesa y 3 a cada jugador, con sus acuses.',
+        'Los puntos de las cartas, los oros y la primiera son para quien tenga más que cada uno de los demás; con empate arriba, no son para nadie. Con 4 se juega siempre en parejas.',
       ],
     },
     {

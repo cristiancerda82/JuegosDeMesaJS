@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { crearBaraja, type IdCarta } from '../../src/baraja/cartas';
 import {
   bandoDe,
+  bandoSegun,
+  enParejas,
+  numBandos,
+  unicoMaximo,
   cartaDeCambio,
   cartaGanadora,
   cartasObligadas,
@@ -271,5 +275,28 @@ describe('cartasObligadas con sobrefallo libre', () => {
   it('con el palo de salida, nada cambia', () => {
     const mesa = jugadas([0, 'bastos-3'], [1, 'oros-11']);
     expect(cartasObligadas(mano, mesa, 'oros', libre(2))).toEqual(['bastos-1']);
+  });
+});
+
+describe('bandos según la configuración', () => {
+  it('con 4 jugadores y sin la marca de parejas, juegan en parejas', () => {
+    expect(enParejas({ jugadores: 4 })).toBe(true);
+    expect(numBandos({ jugadores: 4 })).toBe(2);
+    expect([0, 1, 2, 3].map((a) => bandoSegun({ jugadores: 4 }, a))).toEqual([0, 1, 0, 1]);
+  });
+
+  it('sin parejas, cada asiento es su bando', () => {
+    const config = { jugadores: 4, parejas: false };
+    expect(numBandos(config)).toBe(4);
+    expect([0, 1, 2, 3].map((a) => bandoSegun(config, a))).toEqual([0, 1, 2, 3]);
+    expect(numBandos({ jugadores: 3 })).toBe(3);
+    expect(numBandos({ jugadores: 2 })).toBe(2);
+  });
+
+  it('unicoMaximo da el único valor más alto o null si hay empate arriba', () => {
+    expect(unicoMaximo([3, 7, 5])).toBe(1);
+    expect(unicoMaximo([7, 7, 5])).toBeNull();
+    expect(unicoMaximo([2, 2])).toBeNull();
+    expect(unicoMaximo([0, 1])).toBe(1);
   });
 });

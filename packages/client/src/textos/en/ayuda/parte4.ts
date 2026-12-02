@@ -4,7 +4,7 @@ export const PARTE4 = {
     {
       titulo: 'The goal',
       texto: [
-        'The most popular fishing game in Turkey, with the 52-card French deck. It is played by two or by four in partnerships.',
+        'The most popular fishing game in Turkey, with the 52-card French deck. It is played by two, by three or by four, in partnerships or each for themselves.',
         'You take the pile on the table and, at the end of each hand, points are given out. The first to reach 151 wins.',
       ],
     },
@@ -33,6 +33,13 @@ export const PARTE4 = {
       titulo: 'The points',
       texto: [
         'At the end of the hand, the pile goes to the last player who took one. 3 points for having most cards, 1 for each Ace and each J, 2 for the 2 of clubs and 3 for the 10 of diamonds, plus the pishtis.',
+      ],
+    },
+    {
+      titulo: 'With 3 or 4, each for themselves',
+      texto: [
+        'With 3 players, or with 4 if you choose to play without partnerships, everyone takes and scores their own cards. Each player gets 4 cards, as usual.',
+        'The 3 points for cards go to whoever has more than each of the others; if two tie at the top, nobody gets them.',
       ],
     },
     {
@@ -314,7 +321,7 @@ export const PARTE4 = {
     {
       titulo: 'The goal',
       texto: [
-        'The most popular capture game in Italy, with the 40-card Spanish deck. It is played by two or by four in partnerships (Scopone).',
+        'The most popular capture game in Italy, with the 40-card Spanish deck. It is played by two, by three each for themselves or by four in partnerships (Scopone).',
         'Cards are captured from the table and, at the end of each hand, points are given out. The first to reach 11 wins.',
       ],
     },
@@ -345,6 +352,13 @@ export const PARTE4 = {
       texto: [
         '1 point for having more than 20 cards, 1 for more than 5 coins, 1 for the seven of coins (settebello) and 1 for each scopa.',
         'And 1 for the primiera: add up the best card of each suit, with the 7 at 21, the 6 at 18, the Ace at 16, the 5 at 15, the 4 at 14, the 3 at 13, the 2 at 12 and the court cards at 10. The highest primiera wins.',
+      ],
+    },
+    {
+      titulo: 'With 3 players',
+      texto: [
+        'Everyone plays for themselves, with the same rules as with 2: 4 cards on the table and 3 to each player.',
+        'The points for cards, coins and primiera go to whoever has more than each of the others; with a tie at the top, nobody gets them. With 4 it is always played in partnerships (Scopone).',
       ],
     },
     {

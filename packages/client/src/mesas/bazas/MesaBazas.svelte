@@ -4,8 +4,8 @@
   import Carta from '../../cartas/Carta.svelte';
   import { animar, medir, type Posiciones } from '../../interaccion/flip';
   import { Interaccion } from '../../interaccion/interaccion.svelte';
-  import { porBando } from '../../sesion/sesion-mesa';
   import { T } from '../../textos';
+  import { enOrden } from '../bandos';
   import AsientoRival from './AsientoRival.svelte';
   import {
     lado,
@@ -117,7 +117,7 @@
     const ultima = vista.resultadosManos.at(-1);
     const manoNueva = vista.bazas.every((b) => b === 0) && vista.mesa.length === 0;
     if (sesion.bloqueada && sesion.pensando === null && ultima && manoNueva) {
-      return T.brisca.finMano(...porBando(ultima.puntos, yo));
+      return T.brisca.finMano(enOrden(vista.config, ultima.puntos, yo));
     }
     return null;
   });

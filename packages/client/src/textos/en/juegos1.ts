@@ -18,8 +18,8 @@ export const JUEGOS1 = {
     ganaBaza: (quien: string) => (quien === TU ? 'You win the trick' : `${quien} wins the trick`),
     cambiarMuestra: (carta: string) => `Exchange the turn-up for your ${carta}`,
     mesa: 'Table',
-    manosGanadas: (tuyas: number, suyas: number) => `Hands: ${tuyas} – ${suyas}`,
-    finMano: (a: number, b: number) => `End of the hand: ${a} to ${b}`,
+    manosGanadas: (manos: readonly number[]) => `Hands: ${manos.join(' – ')}`,
+    finMano: (puntos: readonly number[]) => `End of the hand: ${puntos.join(' to ')}`,
     nosotros: 'Your side',
     ellos: 'Opponents',
     senas: 'Signals',
@@ -42,6 +42,7 @@ export const JUEGOS1 = {
     cantes: 'Declarations',
     cante: (quien: string, puntos: number, palo: string) => `${quien}: ${puntos} in ${palo}`,
     cartaTriunfo: 'Trump card',
+    pinte: 'Spare trump card',
   },
 
   escoba: {
@@ -56,8 +57,8 @@ export const JUEGOS1 = {
     recoge: (quien: string, n: number) => `${verbo(quien, 'capture', 'captures')} ${n} cards`,
     montonCartas: (n: number) => plural(n, 'card', 'cards'),
     montonEscobas: (n: number) => plural(n, 'sweep', 'sweeps'),
-    puntos: (tuyos: number, suyos: number, meta: number) =>
-      `Points: ${tuyos} – ${suyos} (to ${meta})`,
+    puntos: (puntos: readonly number[], meta: number) =>
+      `Points: ${puntos.join(' – ')} (to ${meta})`,
     finMano: 'End of the hand',
     siguienteMano: 'Next hand',
     concepto: 'Item',

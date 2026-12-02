@@ -1,7 +1,7 @@
 import { crearAzar, type EstadoAzar } from '../baraja/azar';
 import { barajar } from '../baraja/barajar';
 import { cartaDeId, crearBaraja, type IdCarta } from '../baraja/cartas';
-import { bandoDe, siguiente } from '../motor/bazas';
+import { bandoSegun, enParejas, numBandos, siguiente, unicoMaximo } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
 import { error, ok } from '../resultado';
 import { combinaciones, valorEscoba } from './escoba';
@@ -9,8 +9,8 @@ import { combinaciones, valorEscoba } from './escoba';
 // ── Tipos ────────────────────────────────────────────────────────────────────
 
 export interface ConfigScopa {
-  /** 2 jugadores, o 4 en parejas (Scopone: asientos 0 y 2 contra 1 y 3). */
-  readonly jugadores: 2 | 4;
+  /** 2 o 3, cada uno por su cuenta, o 4 en parejas (Scopone: asientos 0 y 2 contra 1 y 3). */
+  readonly jugadores: 2 | 3 | 4;
   /** Puntos para ganar: 11 (más bajo solo en las pruebas). */
   readonly meta: number;
 }
@@ -46,9 +46,10 @@ export interface PuntosScopa {
 }
 
 export interface ResultadoManoScopa {
-  readonly recuento: readonly [RecuentoScopa, RecuentoScopa];
-  readonly puntos: readonly [PuntosScopa, PuntosScopa];
-  readonly puntosTras: readonly [number, number];
+  /** Por bando: la pareja, o el jugador si no hay parejas. */
+  readonly recuento: readonly RecuentoScopa[];
+  readonly puntos: readonly PuntosScopa[];
+  readonly puntosTras: readonly number[];
 }
 
 export interface EstadoScopa {
@@ -61,11 +62,11 @@ export interface EstadoScopa {
   readonly manos: readonly (readonly IdCarta[])[];
   readonly turno: Asiento;
   /** Cartas recogidas por cada bando en la mano, boca abajo. */
-  readonly recogidas: readonly [readonly IdCarta[], readonly IdCarta[]];
-  readonly scopas: readonly [number, number];
+  readonly recogidas: readonly (readonly IdCarta[])[];
+  readonly scopas: readonly number[];
   readonly ultimoEnRecoger: Asiento | null;
   readonly ultimaJugada: JugadaScopa | null;
-  readonly puntos: readonly [number, number];
+  readonly puntos: readonly number[];
   readonly resultadosManos: readonly ResultadoManoScopa[];
 }
 
@@ -85,11 +86,11 @@ export interface VistaScopa {
   readonly mesa: readonly IdCarta[];
   readonly turno: Asiento | null;
   readonly repartidor: Asiento;
-  readonly cartasRecogidas: readonly [number, number];
-  readonly scopas: readonly [number, number];
+  readonly cartasRecogidas: readonly number[];
+  readonly scopas: readonly number[];
   readonly ultimoEnRecoger: Asiento | null;
   readonly ultimaJugada: JugadaScopa | null;
-  readonly puntos: readonly [number, number];
+  readonly puntos: readonly number[];
   readonly resultadosManos: readonly ResultadoManoScopa[];
 }
 
@@ -136,28 +137,29 @@ export const SETTEBELLO: IdCarta = 'oros-7';
 
 /** Puntos de la mano a partir de lo que recogió cada bando y sus scopas. */
 export function puntuarManoScopa(
-  recogidas: readonly [readonly IdCarta[], readonly IdCarta[]],
-  scopas: readonly [number, number],
+  recogidas: readonly (readonly IdCarta[])[],
+  scopas: readonly number[],
 ): Pick<ResultadoManoScopa, 'recuento' | 'puntos'> {
-  const recuento = ([0, 1] as const).map((b) => ({
-    cartas: recogidas[b].length,
-    oros: recogidas[b].filter((c) => c.startsWith('oros-')).length,
-    settebello: recogidas[b].includes(SETTEBELLO),
-    primiera: primieraScopa(recogidas[b]),
-    scopas: scopas[b],
-  })) as [RecuentoScopa, RecuentoScopa];
-  const mas = (b: 0 | 1, campo: 'cartas' | 'oros' | 'primiera'): 0 | 1 =>
-    recuento[b][campo] > recuento[1 - b]![campo] ? 1 : 0;
-  const puntos = ([0, 1] as const).map((b) => {
+  const recuento: RecuentoScopa[] = recogidas.map((r, b) => ({
+    cartas: r.length,
+    oros: r.filter((c) => c.startsWith('oros-')).length,
+    settebello: r.includes(SETTEBELLO),
+    primiera: primieraScopa(r),
+    scopas: scopas[b]!,
+  }));
+  /** 1 punto para quien tenga más que cada uno de los demás; con empate arriba, para nadie. */
+  const mas = (b: number, campo: 'cartas' | 'oros' | 'primiera'): 0 | 1 =>
+    unicoMaximo(recuento.map((r) => r[campo])) === b ? 1 : 0;
+  const puntos = recuento.map((r, b) => {
     const p = {
       cartas: mas(b, 'cartas'),
       oros: mas(b, 'oros'),
-      settebello: recuento[b].settebello ? 1 : 0,
+      settebello: r.settebello ? 1 : 0,
       primiera: mas(b, 'primiera'),
-      scopas: scopas[b],
+      scopas: r.scopas,
     } as const;
     return { ...p, total: p.cartas + p.oros + p.settebello + p.primiera + p.scopas };
-  }) as [PuntosScopa, PuntosScopa];
+  });
   return { recuento, puntos };
 }
 
@@ -167,8 +169,9 @@ const CARTAS_POR_RONDA = 3;
 const CARTAS_EN_MESA = 4;
 const CARTAS_SCOPONE = 10;
 
+/** Alguien llegó a la meta y nadie le iguala arriba (con empate arriba, otra mano). */
 const terminada = (e: Pick<EstadoScopa, 'puntos' | 'config'>) =>
-  Math.max(...e.puntos) >= e.config.meta && e.puntos[0] !== e.puntos[1];
+  Math.max(...e.puntos) >= e.config.meta && unicoMaximo(e.puntos) !== null;
 
 /** Reparte `n` cartas a cada uno desde el siguiente al repartidor. */
 function repartirDesde(
@@ -192,13 +195,15 @@ function nuevaMano(
   const { cartas, azar: sig } = barajar(crearBaraja('espanola40'), azar);
   const n = base.config.jugadores;
   const sale = siguiente(repartidor, n);
+  // El Scopone (4 en parejas) reparte toda la baraja sin mesa; con 2 o 3, 4 a la mesa y de 3 en 3.
+  const scopone = enParejas(base.config);
   let mesa: IdCarta[] = [];
   let resto: readonly IdCarta[] = cartas;
-  if (n === 2) {
+  if (!scopone) {
     mesa = cartas.slice(0, CARTAS_EN_MESA);
     resto = cartas.slice(CARTAS_EN_MESA);
   }
-  const reparto = repartirDesde(resto, n, sale, n === 2 ? CARTAS_POR_RONDA : CARTAS_SCOPONE);
+  const reparto = repartirDesde(resto, n, sale, scopone ? CARTAS_SCOPONE : CARTAS_POR_RONDA);
   return {
     ...base,
     azar: sig,
@@ -207,8 +212,8 @@ function nuevaMano(
     mesa,
     manos: reparto.manos,
     turno: sale,
-    recogidas: [[], []],
-    scopas: [0, 0],
+    recogidas: Array.from({ length: numBandos(base.config) }, () => []),
+    scopas: new Array<number>(numBandos(base.config)).fill(0),
     ultimoEnRecoger: null,
     ultimaJugada: null,
   };
@@ -216,13 +221,12 @@ function nuevaMano(
 
 /** Las cartas de la mesa van al último que capturó; se puntúa y se reparte otra o termina. */
 function cerrarMano(e: EstadoScopa): EstadoScopa {
-  const recogidas: [IdCarta[], IdCarta[]] = [[...e.recogidas[0]], [...e.recogidas[1]]];
-  if (e.ultimoEnRecoger !== null) recogidas[bandoDe(e.ultimoEnRecoger)].push(...e.mesa);
+  const recogidas = e.recogidas.map((r) => [...r]);
+  if (e.ultimoEnRecoger !== null) {
+    recogidas[bandoSegun(e.config, e.ultimoEnRecoger)]!.push(...e.mesa);
+  }
   const { recuento, puntos: puntosMano } = puntuarManoScopa(recogidas, e.scopas);
-  const puntos: [number, number] = [
-    e.puntos[0] + puntosMano[0].total,
-    e.puntos[1] + puntosMano[1].total,
-  ];
+  const puntos = e.puntos.map((p, b) => p + puntosMano[b]!.total);
   const cerrado: EstadoScopa = {
     ...e,
     mesa: e.ultimoEnRecoger === null ? e.mesa : [],
@@ -240,8 +244,8 @@ export const scopa: Juego<ConfigScopa, EstadoScopa, AccionScopa, VistaScopa> = {
   id: 'scopa',
 
   crear(config, semilla) {
-    if (config.jugadores !== 2 && config.jugadores !== 4) {
-      return error('La Scopa se juega con 2 jugadores o con 4 en parejas');
+    if (![2, 3, 4].includes(config.jugadores)) {
+      return error('La Scopa se juega con 2 o 3 jugadores, o con 4 en parejas');
     }
     if (!Number.isInteger(config.meta) || config.meta < 1)
       return error('La meta debe ser positiva');
@@ -249,7 +253,11 @@ export const scopa: Juego<ConfigScopa, EstadoScopa, AccionScopa, VistaScopa> = {
     // Reparte el último asiento, así sale el asiento 0.
     return ok(
       nuevaMano(
-        { config: limpia, puntos: [0, 0], resultadosManos: [] },
+        {
+          config: limpia,
+          puntos: new Array<number>(numBandos(limpia)).fill(0),
+          resultadosManos: [],
+        },
         limpia.jugadores - 1,
         crearAzar(semilla),
       ),
@@ -272,21 +280,21 @@ export const scopa: Juego<ConfigScopa, EstadoScopa, AccionScopa, VistaScopa> = {
     const n = e.config.jugadores;
     let manos = e.manos.map((m, a) => (a === asiento ? m.filter((c) => c !== accion.carta) : m));
     let mazo = e.mazo;
-    const bando = bandoDe(asiento);
+    const bando = bandoSegun(e.config, asiento);
     const recoge = accion.captura.length > 0;
     const mesa = recoge
       ? e.mesa.filter((c) => !accion.captura.includes(c))
       : [...e.mesa, accion.carta];
     const ultimaDeLaMano = mazo.length === 0 && manos.every((m) => m.length === 0);
     const hizoScopa = recoge && mesa.length === 0 && !ultimaDeLaMano;
-    const recogidas: [IdCarta[], IdCarta[]] = [[...e.recogidas[0]], [...e.recogidas[1]]];
-    const scopas: [number, number] = [e.scopas[0], e.scopas[1]];
-    if (recoge) recogidas[bando].push(accion.carta, ...accion.captura);
-    if (hizoScopa) scopas[bando]++;
+    const recogidas = e.recogidas.map((r) => [...r]);
+    const scopas = [...e.scopas];
+    if (recoge) recogidas[bando]!.push(accion.carta, ...accion.captura);
+    if (hizoScopa) scopas[bando]!++;
     const turno = siguiente(asiento, n);
 
     if (manos.every((m) => m.length === 0) && mazo.length > 0) {
-      // Con 2: otras 3 a cada uno, empezando por el que juega ahora.
+      // Con 2 o 3: otras 3 a cada uno, empezando por el que juega ahora.
       ({ manos, mazo } = repartirDesde(mazo, n, turno, CARTAS_POR_RONDA));
     }
 
@@ -314,8 +322,8 @@ export const scopa: Juego<ConfigScopa, EstadoScopa, AccionScopa, VistaScopa> = {
       mesa: [...e.mesa],
       turno: terminada(e) ? null : e.turno,
       repartidor: e.repartidor,
-      cartasRecogidas: [e.recogidas[0].length, e.recogidas[1].length],
-      scopas: [e.scopas[0], e.scopas[1]],
+      cartasRecogidas: e.recogidas.map((r) => r.length),
+      scopas: [...e.scopas],
       ultimoEnRecoger: e.ultimoEnRecoger,
       ultimaJugada: e.ultimaJugada,
       puntos: e.puntos,
@@ -326,11 +334,11 @@ export const scopa: Juego<ConfigScopa, EstadoScopa, AccionScopa, VistaScopa> = {
   resultado(e): Fin | null {
     if (!terminada(e)) return null;
     const asientos = Array.from({ length: e.config.jugadores }, (_, a) => a);
-    const bando = e.puntos[0] > e.puntos[1] ? 0 : 1;
+    const bando = unicoMaximo(e.puntos);
     return {
-      ganadores: asientos.filter((a) => bandoDe(a) === bando),
+      ganadores: asientos.filter((a) => bandoSegun(e.config, a) === bando),
       empate: false,
-      puntos: asientos.map((a) => e.puntos[bandoDe(a)]),
+      puntos: asientos.map((a) => e.puntos[bandoSegun(e.config, a)]!),
     };
   },
 };

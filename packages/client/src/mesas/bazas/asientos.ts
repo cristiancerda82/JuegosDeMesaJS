@@ -112,5 +112,5 @@ export interface VistaBazas {
     readonly cartas: readonly CartaJugada[];
     readonly ganador: Asiento;
   } | null;
-  readonly resultadosManos: readonly { readonly puntos: readonly [number, number] }[];
+  readonly resultadosManos: readonly { readonly puntos: readonly number[] }[];
 }

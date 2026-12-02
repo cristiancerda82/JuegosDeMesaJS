@@ -3,7 +3,7 @@ import { barajar } from '../baraja/barajar';
 import { cartasFuera, crearBaraja, type IdCarta, type PaloEspanol } from '../baraja/cartas';
 import { repartir } from '../baraja/repartir';
 import {
-  bandoDe,
+  bandoSegun,
   cartaDeCambio,
   cartaGanadora,
   cartasObligadas,
@@ -11,7 +11,9 @@ import {
   paloDe,
   puntosDe,
   robar,
+  numBandos,
   siguiente as siguienteAsiento,
+  unicoMaximo,
   type CartaJugada,
 } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
@@ -33,8 +35,8 @@ export {
 // ── Tipos ────────────────────────────────────────────────────────────────────
 
 export interface ConfigBrisca {
-  /** 2 jugadores, o 4 en parejas (asientos 0 y 2 contra 1 y 3). */
-  readonly jugadores: 2 | 4;
+  /** 2 o 3, cada uno por su cuenta (con 3, sin el 2 de oros), o 4 en parejas (0 y 2 contra 1 y 3). */
+  readonly jugadores: 2 | 3 | 4;
   /** Cambio de la muestra con el 7 (o el 2) de triunfo. */
   readonly cambioMuestra: 'no' | 'libre' | 'trasGanarBaza';
   /** Con el mazo agotado, obliga a seguir el palo, superar y fallar con triunfo. */
@@ -53,10 +55,10 @@ export const CONFIG_BRISCA_POR_DEFECTO: ConfigBrisca = {
 };
 
 export interface ResultadoMano {
-  /** Puntos de cada bando (en 2 jugadores, bando = asiento; en parejas, asiento % 2). */
-  readonly puntos: readonly [number, number];
-  /** Bando ganador, o `null` si empataron a 60. */
-  readonly ganador: 0 | 1 | null;
+  /** Puntos de cada bando: el asiento, o su pareja (asiento % 2) con 4. */
+  readonly puntos: readonly number[];
+  /** Bando con más puntos, o `null` si dos o más empataron arriba. */
+  readonly ganador: number | null;
 }
 
 /** Lo que un compañero le dice al otro con señas. */
@@ -113,7 +115,7 @@ export interface VistaBrisca {
   readonly jugadas: readonly IdCarta[];
   readonly ultimaBaza: EstadoBrisca['ultimaBaza'];
   readonly resultadosManos: readonly ResultadoMano[];
-  readonly manosGanadas: readonly [number, number];
+  readonly manosGanadas: readonly number[];
   /** Señas del compañero, con la opción; `null` sin ella, para un espectador o al terminar. */
   readonly senas: SenasBrisca | null;
 }
@@ -129,6 +131,13 @@ export function senasDe(mano: readonly IdCarta[], triunfo: PaloEspanol): SenasBr
   };
 }
 
+/** Con 3 jugadores se retira el 2 de oros: quedan 39 cartas, 13 bazas justas. */
+export const CARTA_FUERA_BRISCA_TRES: IdCarta = 'oros-2';
+
+/** La baraja de la partida: la de 40, o la de 39 sin el 2 de oros con 3 jugadores. */
+export const barajaBrisca = (config: Pick<ConfigBrisca, 'jugadores'>): IdCarta[] =>
+  crearBaraja('espanola40').filter((c) => config.jugadores !== 3 || c !== CARTA_FUERA_BRISCA_TRES);
+
 const siguiente = (e: EstadoBrisca, a: Asiento) => siguienteAsiento(a, e.config.jugadores);
 const mazoAgotado = (e: EstadoBrisca) => e.mazo.length === 0 && e.muestra === null;
 
@@ -136,9 +145,9 @@ function manosNecesarias(config: ConfigBrisca): number {
   return Math.floor(config.manos / 2) + 1;
 }
 
-function manosGanadas(e: EstadoBrisca): [number, number] {
-  const cuenta: [number, number] = [0, 0];
-  for (const r of e.resultadosManos) if (r.ganador !== null) cuenta[r.ganador]++;
+function manosGanadas(e: EstadoBrisca): number[] {
+  const cuenta = new Array<number>(numBandos(e.config)).fill(0);
+  for (const r of e.resultadosManos) if (r.ganador !== null) cuenta[r.ganador]!++;
   return cuenta;
 }
 
@@ -168,7 +177,7 @@ function nuevaMano(
   repartidor: Asiento,
   resultadosManos: readonly ResultadoMano[],
 ): EstadoBrisca {
-  const { cartas, azar: azarSiguiente } = barajar(crearBaraja('espanola40'), azar);
+  const { cartas, azar: azarSiguiente } = barajar(barajaBrisca(config), azar);
   const n = config.jugadores;
   const sale = (repartidor + 1) % n;
   const reparto = repartir(cartas, new Array<number>(n).fill(3));
@@ -196,9 +205,10 @@ function nuevaMano(
 }
 
 function cerrarMano(e: EstadoBrisca): EstadoBrisca {
-  const puntos: [number, number] = [0, 0];
-  e.puntos.forEach((p, asiento) => (puntos[bandoDe(asiento)] += p));
-  const ganador: ResultadoMano['ganador'] = puntos[0] > 60 ? 0 : puntos[1] > 60 ? 1 : null;
+  const puntos = new Array<number>(numBandos(e.config)).fill(0);
+  e.puntos.forEach((p, asiento) => (puntos[bandoSegun(e.config, asiento)]! += p));
+  // Con 2 bandos es «más de 60»: los 120 puntos se reparten entre los dos.
+  const ganador = unicoMaximo(puntos);
   const cerrado: EstadoBrisca = {
     ...e,
     resultadosManos: [...e.resultadosManos, { puntos, ganador }],
@@ -231,8 +241,8 @@ export const brisca: Juego<ConfigBrisca, EstadoBrisca, AccionBrisca, VistaBrisca
   id: 'brisca',
 
   crear(config, semilla) {
-    if (config.jugadores !== 2 && config.jugadores !== 4) {
-      return error('La Brisca se juega con 2 jugadores o con 4 en parejas');
+    if (![2, 3, 4].includes(config.jugadores)) {
+      return error('La Brisca se juega con 2 o 3 jugadores, o con 4 en parejas');
     }
     if (!['no', 'libre', 'trasGanarBaza'].includes(config.cambioMuestra)) {
       return error('Opción de cambio de muestra inválida');
@@ -295,7 +305,7 @@ export const brisca: Juego<ConfigBrisca, EstadoBrisca, AccionBrisca, VistaBrisca
       bazas: [...e.bazas],
       puntos: [...e.puntos],
       jugadas: cartasFuera(
-        crearBaraja('espanola40'),
+        barajaBrisca(e.config),
         ...e.manos,
         e.mazo,
         e.muestra === null ? [] : [e.muestra],
@@ -318,9 +328,13 @@ export const brisca: Juego<ConfigBrisca, EstadoBrisca, AccionBrisca, VistaBrisca
     // A una mano, la puntuación son los puntos; a varias, las manos ganadas.
     const porBando: readonly number[] =
       e.config.manos === 1 ? e.resultadosManos[0]!.puntos : ganadas;
-    const puntos = asientos.map((a) => porBando[bandoDe(a)]!);
-    if (ganadas[0] === ganadas[1]) return { ganadores: [], empate: true, puntos };
-    const bando = ganadas[0] > ganadas[1] ? 0 : 1;
-    return { ganadores: asientos.filter((a) => bandoDe(a) === bando), empate: false, puntos };
+    const puntos = asientos.map((a) => porBando[bandoSegun(e.config, a)]!);
+    const bando = unicoMaximo(ganadas);
+    if (bando === null) return { ganadores: [], empate: true, puntos };
+    return {
+      ganadores: asientos.filter((a) => bandoSegun(e.config, a) === bando),
+      empate: false,
+      puntos,
+    };
   },
 };

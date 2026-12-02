@@ -436,6 +436,9 @@ export const ES = {
     unaCame: 'Una came de 12',
     scopone: '4 en parejas (Scopone)',
     cuatroJugadores: '4 jugadores en parejas',
+    tresJugadores: '3 jugadores, cada uno por su cuenta',
+    tresBrisca: '3 jugadores, cada uno por su cuenta (sin el 2 de oros)',
+    cuatroSinParejas: '4 jugadores, cada uno por su cuenta',
     cambioMuestra: 'Cambio de la muestra',
     cambioNo: 'No se permite',
     cambioLibre: 'Con el 7 (o el 2) de triunfo',
@@ -620,8 +623,8 @@ export const ES = {
     ganaBaza: (quien: string) => (quien === 'Tú' ? 'Ganas la baza' : `Gana la baza: ${quien}`),
     cambiarMuestra: (carta: string) => `Cambiar la muestra por tu ${carta}`,
     mesa: 'Mesa',
-    manosGanadas: (tuyas: number, suyas: number) => `Manos: ${tuyas} – ${suyas}`,
-    finMano: (a: number, b: number) => `Fin de la mano: ${a} a ${b}`,
+    manosGanadas: (manos: readonly number[]) => `Manos: ${manos.join(' – ')}`,
+    finMano: (puntos: readonly number[]) => `Fin de la mano: ${puntos.join(' a ')}`,
     nosotros: 'Tu pareja',
     ellos: 'Rivales',
     senas: 'Señas',
@@ -646,6 +649,7 @@ export const ES = {
     cantes: 'Cantes',
     cante: (quien: string, puntos: number, palo: string) => `${quien}: ${puntos} en ${palo}`,
     cartaTriunfo: 'Carta de triunfo',
+    pinte: 'Pinte',
   },
 
   escoba: {
@@ -661,8 +665,8 @@ export const ES = {
       quien === 'Tú' ? `Recoges ${n} cartas` : `${quien} recoge ${n} cartas`,
     montonCartas: (n: number) => (n === 1 ? '1 carta' : `${n} cartas`),
     montonEscobas: (n: number) => (n === 1 ? '1 escoba' : `${n} escobas`),
-    puntos: (tuyos: number, suyos: number, meta: number) =>
-      `Puntos: ${tuyos} – ${suyos} (a ${meta})`,
+    puntos: (puntos: readonly number[], meta: number) =>
+      `Puntos: ${puntos.join(' – ')} (a ${meta})`,
     finMano: 'Fin de la mano',
     siguienteMano: 'Siguiente mano',
     concepto: 'Concepto',
@@ -2097,8 +2101,8 @@ export const ES = {
       quien === 'Tú' ? `Te llevas ${n} cartas` : `${quien} se lleva ${n} cartas`,
     montonCartas: (n: number) => (n === 1 ? '1 carta' : `${n} cartas`),
     montonPishtis: (n: number) => (n === 1 ? '1 pishti' : `${n} pishtis`),
-    puntos: (tuyos: number, suyos: number, meta: number) =>
-      `Puntos: ${tuyos} – ${suyos} (a ${meta})`,
+    puntos: (puntos: readonly number[], meta: number) =>
+      `Puntos: ${puntos.join(' – ')} (a ${meta})`,
     finMano: 'Fin de la mano',
     siguienteMano: 'Siguiente mano',
     concepto: 'Concepto',
@@ -2127,8 +2131,8 @@ export const ES = {
     recoge: (quien: string, n: number) =>
       quien === 'Tú' ? `Capturas ${n} cartas` : `${quien} captura ${n} cartas`,
     montonCartas: (n: number) => (n === 1 ? '1 carta' : `${n} cartas`),
-    puntos: (tuyos: number, suyos: number, meta: number) =>
-      `Puntos: ${tuyos} – ${suyos} (a ${meta})`,
+    puntos: (puntos: readonly number[], meta: number) =>
+      `Puntos: ${puntos.join(' – ')} (a ${meta})`,
     ronda: (quien: string, numero: string) =>
       quien === 'Tú' ? `Tienes ronda de ${numero}` : `${quien}: ronda de ${numero}`,
     numeros: [
@@ -2345,8 +2349,8 @@ export const ES = {
       quien === 'Tú' ? `Capturas ${n} cartas` : `${quien} captura ${n} cartas`,
     montonCartas: (n: number) => (n === 1 ? '1 carta' : `${n} cartas`),
     montonScopas: (n: number) => (n === 1 ? '1 scopa' : `${n} scopas`),
-    puntos: (tuyos: number, suyos: number, meta: number) =>
-      `Puntos: ${tuyos} – ${suyos} (a ${meta})`,
+    puntos: (puntos: readonly number[], meta: number) =>
+      `Puntos: ${puntos.join(' – ')} (a ${meta})`,
     finMano: 'Fin de la mano',
     siguienteMano: 'Siguiente mano',
     concepto: 'Concepto',

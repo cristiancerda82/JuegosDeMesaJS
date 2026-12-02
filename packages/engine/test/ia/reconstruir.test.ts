@@ -1455,7 +1455,7 @@ describe('Reconstrucción de la Scopa', () => {
     expect(rec.manos[0]).toEqual(vista.miMano);
     expect(rec.mesa).toEqual(vista.mesa);
     expect(rec.mazo).toHaveLength(vista.mazo);
-    expect([rec.recogidas[0].length, rec.recogidas[1].length]).toEqual(vista.cartasRecogidas);
+    expect(rec.recogidas.map((r) => r.length)).toEqual(vista.cartasRecogidas);
     expect(rec.manos.map((m) => m.length)).toEqual(vista.cartasEnMano);
   });
 });

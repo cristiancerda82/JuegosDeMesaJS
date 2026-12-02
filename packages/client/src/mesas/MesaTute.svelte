@@ -11,8 +11,9 @@
   } from '@juegos/engine';
   import Carta from '../cartas/Carta.svelte';
   import { nombreCarta } from '../cartas/dibujo';
-  import { bandoDe, porBando, type SesionMesa } from '../sesion/sesion-mesa';
+  import type { SesionMesa } from '../sesion/sesion-mesa';
   import { T } from '../textos';
+  import { enOrden, nombresBandos } from './bandos';
   import { nombreAsiento } from './bazas/asientos';
   import MesaBazas from './bazas/MesaBazas.svelte';
 
@@ -37,14 +38,14 @@
 
   const puntosCante = (palo: string) => (palo === vista.triunfo ? 40 : 20);
   const nombre = (asiento: Asiento) => nombreAsiento(asiento, n, sesion.asiento, sesion.red);
-  const nombreBando = (bando: 0 | 1) =>
-    n === 2
-      ? bando === bandoDe(sesion.asiento)
-        ? T.brisca.tu
-        : T.brisca.rival
-      : bando === bandoDe(sesion.asiento)
-        ? T.brisca.nosotros
-        : T.brisca.ellos;
+  const nombreBando = (bando: number) =>
+    nombresBandos(vista.config, sesion.asiento, sesion.red)[bando] ?? '';
+  /** Con 3 jugadores, el pinte se ve donde va la muestra, con su nombre. */
+  const vistaMesa = $derived(
+    vista.pinte === undefined
+      ? vista
+      : { ...vista, muestra: vista.pinte, rotuloMuestra: T.tute.pinte },
+  );
 
   /** Con 4 jugadores, la carta de triunfo del repartidor se ve en su mano. */
   const cartaVisible = (asiento: Asiento) =>
@@ -82,7 +83,7 @@
 </script>
 
 <MesaBazas
-  {vista}
+  vista={vistaMesa}
   {sesion}
   {jugable}
   jugar={(carta) => sesion.jugar({ tipo: 'jugar', carta })}
@@ -92,7 +93,7 @@
   {#snippet info()}
     <span>{T.brisca.triunfo}: <b class="triunfo">{T.cartas.palos[vista.triunfo] ?? vista.triunfo}</b></span>
     {#if vista.config.manos > 1}
-      <span>{T.brisca.manosGanadas(...porBando(vista.manosGanadas, sesion.asiento))}</span>
+      <span>{T.brisca.manosGanadas(enOrden(vista.config, vista.manosGanadas, sesion.asiento))}</span>
     {/if}
     {#if vista.cantes.length > 0}
       <span class="cantes" data-testid="cantes">

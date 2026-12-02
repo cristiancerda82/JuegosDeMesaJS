@@ -9,14 +9,16 @@ import {
 } from '../baraja/cartas';
 import { repartir } from '../baraja/repartir';
 import {
-  bandoDe,
+  bandoSegun,
   cartaDeCambio,
   cartaGanadora,
   cartasObligadas,
   paloDe,
   puntosDe,
+  numBandos,
   robar,
   siguiente,
+  unicoMaximo,
   type CartaJugada,
 } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
@@ -25,8 +27,11 @@ import { error, ok } from '../resultado';
 // ── Tipos ────────────────────────────────────────────────────────────────────
 
 export interface ConfigTute {
-  /** 2 jugadores con robo, o 4 en parejas (asientos 0 y 2 contra 1 y 3) sin mazo. */
-  readonly jugadores: 2 | 4;
+  /**
+   * 2 jugadores con robo; 3, cada uno por su cuenta, sin mazo y con el pinte; o 4 en parejas
+   * (asientos 0 y 2 contra 1 y 3) sin mazo.
+   */
+  readonly jugadores: 2 | 3 | 4;
   /** Cambio del 7 (o el 2) de triunfo por la muestra; solo con 2 jugadores. */
   readonly cambioSiete: 'no' | 'libre' | 'trasGanarBaza';
   /** Con 4 jugadores, si hay que superar la baza cuando ya la gana el compañero. */
@@ -51,10 +56,10 @@ export interface Cante {
 }
 
 export interface ResultadoManoTute {
-  /** Puntos de cada bando: bazas, cantes y 10 de últimas. */
-  readonly puntos: readonly [number, number];
-  /** Bando ganador, o `null` si empataron. */
-  readonly ganador: 0 | 1 | null;
+  /** Puntos de cada bando (el asiento, o su pareja con 4): bazas, cantes y 10 de últimas. */
+  readonly puntos: readonly number[];
+  /** Bando ganador, o `null` si dos o más empataron arriba. */
+  readonly ganador: number | null;
   /** La mano se cerró porque ese bando cantó el tute. */
   readonly tute: boolean;
 }
@@ -69,6 +74,8 @@ export interface EstadoTute {
   readonly muestra: IdCarta | null;
   /** Con 4 jugadores, la carta del repartidor que marcó el triunfo, mientras siga en su mano. */
   readonly cartaTriunfo: IdCarta | null;
+  /** Con 3 jugadores, la carta que sobra boca arriba: marca el triunfo y no se juega. */
+  readonly pinte?: IdCarta;
   readonly triunfo: PaloEspanol;
   readonly manos: readonly (readonly IdCarta[])[];
   readonly mesa: readonly CartaJugada[];
@@ -102,6 +109,8 @@ export interface VistaTute {
   readonly mazo: number;
   readonly muestra: IdCarta | null;
   readonly cartaTriunfo: IdCarta | null;
+  /** Con 3 jugadores, el pinte: a la vista de todos. */
+  readonly pinte?: IdCarta;
   readonly triunfo: PaloEspanol;
   readonly mesa: readonly CartaJugada[];
   readonly turno: Asiento | null;
@@ -116,7 +125,7 @@ export interface VistaTute {
   /** Quien ganó la última baza y aún puede cantar. */
   readonly puedeCantar: Asiento | null;
   readonly resultadosManos: readonly ResultadoManoTute[];
-  readonly manosGanadas: readonly [number, number];
+  readonly manosGanadas: readonly number[];
 }
 
 // ── Reglas ───────────────────────────────────────────────────────────────────
@@ -124,13 +133,13 @@ export interface VistaTute {
 const REY = 12;
 const CABALLO = 11;
 const DIEZ_DE_ULTIMAS = 10;
-const CARTAS_EN_MANO: Readonly<Record<2 | 4, number>> = { 2: 8, 4: 10 };
+const CARTAS_EN_MANO: Readonly<Record<2 | 3 | 4, number>> = { 2: 8, 3: 13, 4: 10 };
 
 const mazoAgotado = (e: EstadoTute) => e.mazo.length === 0 && e.muestra === null;
 
-function manosGanadas(e: EstadoTute): [number, number] {
-  const cuenta: [number, number] = [0, 0];
-  for (const r of e.resultadosManos) if (r.ganador !== null) cuenta[r.ganador]++;
+function manosGanadas(e: EstadoTute): number[] {
+  const cuenta = new Array<number>(numBandos(e.config)).fill(0);
+  for (const r of e.resultadosManos) if (r.ganador !== null) cuenta[r.ganador]!++;
   return cuenta;
 }
 
@@ -139,13 +148,14 @@ function partidaTerminada(e: EstadoTute): boolean {
   return manosGanadas(e).some((g) => g >= necesarias) || e.resultadosManos.length >= e.config.manos;
 }
 
-/** Con 4 jugadores las obligaciones rigen siempre; con 2, al agotarse el mazo. */
+/** Con 3 y 4 jugadores las obligaciones rigen siempre; con 2, al agotarse el mazo. */
 function cartasJugables(e: EstadoTute, asiento: Asiento): readonly IdCarta[] {
   const mano = e.manos[asiento]!;
   if (e.config.jugadores === 2 && !mazoAgotado(e)) return mano;
   return cartasObligadas(mano, e.mesa, e.triunfo, {
     asiento,
-    montarSobreCompanero: e.config.montarSobreCompanero,
+    // Sin parejas no hay compañero: siempre hay que montar.
+    montarSobreCompanero: e.config.jugadores !== 4 || e.config.montarSobreCompanero,
     sobrefalloLibre: e.config.sobrefalloLibre === true,
   });
 }
@@ -180,12 +190,13 @@ export function tieneTute(mano: readonly IdCarta[]): boolean {
 
 /** Puntos de cada bando: bazas ganadas por sus asientos más sus cantes. */
 export function puntosPorBando(
+  config: Pick<ConfigTute, 'jugadores'>,
   puntosAsientos: readonly number[],
   cantes: readonly Cante[],
-): [number, number] {
-  const puntos: [number, number] = [0, 0];
-  puntosAsientos.forEach((p, asiento) => (puntos[bandoDe(asiento)] += p));
-  for (const c of cantes) puntos[bandoDe(c.asiento)] += c.puntos;
+): number[] {
+  const puntos = new Array<number>(numBandos(config)).fill(0);
+  puntosAsientos.forEach((p, asiento) => (puntos[bandoSegun(config, asiento)]! += p));
+  for (const c of cantes) puntos[bandoSegun(config, c.asiento)]! += c.puntos;
   return puntos;
 }
 
@@ -207,9 +218,13 @@ function nuevaMano(
   );
   let muestra: IdCarta | null = null;
   let cartaTriunfo: IdCarta | null = null;
+  let pinte: IdCarta | null = null;
   let mazo: IdCarta[] = [];
   if (n === 2) {
     [muestra, ...mazo] = reparto.valor.mazo as [IdCarta, ...IdCarta[]];
+  } else if (n === 3) {
+    // Con 3, 13 a cada uno: la que sobra queda boca arriba, marca el triunfo y no se juega.
+    pinte = reparto.valor.mazo[0]!;
   } else {
     // Con 4 se reparte todo: la última carta, del repartidor, marca el triunfo.
     cartaTriunfo = cartas.at(-1)!;
@@ -221,7 +236,8 @@ function nuevaMano(
     mazo,
     muestra,
     cartaTriunfo,
-    triunfo: paloDe((muestra ?? cartaTriunfo)!),
+    ...(pinte !== null && { pinte }),
+    triunfo: paloDe((muestra ?? cartaTriunfo ?? pinte)!),
     manos,
     mesa: [],
     turno: sale,
@@ -235,15 +251,8 @@ function nuevaMano(
 }
 
 function cerrarMano(e: EstadoTute, tuteDe: Asiento | null): EstadoTute {
-  const puntos = puntosPorBando(e.puntos, e.cantes);
-  const ganador: ResultadoManoTute['ganador'] =
-    tuteDe !== null
-      ? bandoDe(tuteDe)
-      : puntos[0] > puntos[1]
-        ? 0
-        : puntos[1] > puntos[0]
-          ? 1
-          : null;
+  const puntos = puntosPorBando(e.config, e.puntos, e.cantes);
+  const ganador = tuteDe !== null ? bandoSegun(e.config, tuteDe) : unicoMaximo(puntos);
   const resultadosManos = [...e.resultadosManos, { puntos, ganador, tute: tuteDe !== null }];
   const cerrado: EstadoTute = { ...e, resultadosManos, puedeCantar: null };
   if (partidaTerminada(cerrado)) return cerrado;
@@ -277,8 +286,8 @@ export const tute: Juego<ConfigTute, EstadoTute, AccionTute, VistaTute> = {
   id: 'tute',
 
   crear(config, semilla) {
-    if (config.jugadores !== 2 && config.jugadores !== 4) {
-      return error('El Tute se juega con 2 jugadores o con 4 en parejas');
+    if (![2, 3, 4].includes(config.jugadores)) {
+      return error('El Tute se juega con 2 o 3 jugadores, o con 4 en parejas');
     }
     if (!['no', 'libre', 'trasGanarBaza'].includes(config.cambioSiete)) {
       return error('Opción de cambio del 7 inválida');
@@ -364,6 +373,7 @@ export const tute: Juego<ConfigTute, EstadoTute, AccionTute, VistaTute> = {
       mazo: e.mazo.length,
       muestra: e.muestra,
       cartaTriunfo: e.cartaTriunfo,
+      ...(e.pinte !== undefined && { pinte: e.pinte }),
       triunfo: e.triunfo,
       mesa: [...e.mesa],
       turno: partidaTerminada(e) ? null : e.turno,
@@ -375,6 +385,7 @@ export const tute: Juego<ConfigTute, EstadoTute, AccionTute, VistaTute> = {
         ...e.manos,
         e.mazo,
         e.muestra === null ? [] : [e.muestra],
+        e.pinte === undefined ? [] : [e.pinte],
         e.mesa.map((j) => j.carta),
       ),
       ultimaBaza: e.ultimaBaza,
@@ -392,9 +403,13 @@ export const tute: Juego<ConfigTute, EstadoTute, AccionTute, VistaTute> = {
     // A una mano, la puntuación son los puntos; a varias, las manos ganadas.
     const porBando: readonly number[] =
       e.config.manos === 1 ? e.resultadosManos[0]!.puntos : ganadas;
-    const puntos = asientos.map((a) => porBando[bandoDe(a)]!);
-    if (ganadas[0] === ganadas[1]) return { ganadores: [], empate: true, puntos };
-    const bando = ganadas[0] > ganadas[1] ? 0 : 1;
-    return { ganadores: asientos.filter((a) => bandoDe(a) === bando), empate: false, puntos };
+    const puntos = asientos.map((a) => porBando[bandoSegun(e.config, a)]!);
+    const bando = unicoMaximo(ganadas);
+    if (bando === null) return { ganadores: [], empate: true, puntos };
+    return {
+      ganadores: asientos.filter((a) => bandoSegun(e.config, a) === bando),
+      empate: false,
+      puntos,
+    };
   },
 };

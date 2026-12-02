@@ -103,7 +103,7 @@ describe('crear una sala y unirse', () => {
       {
         codigo: 'ABCDE',
         juego: 'brisca',
-        config: { jugadores: 3 },
+        config: { jugadores: 5 },
         nivel: 'normal',
         nombre: 'A',
         conexion: 1,
@@ -117,6 +117,37 @@ describe('crear una sala y unirse', () => {
     const otra = nueva('mus').sala;
     otra.empezar(0, 0);
     expect(otra.unirse('Eva', 3, 0)).toEqual({ ok: false, codigo: 'empezada' });
+  });
+
+  it('una Escoba de 3, cada uno por su cuenta, tiene 3 asientos y se juega hasta el final', () => {
+    const { sala, ultimo } = nueva('escoba', {
+      ...(JUEGOS_EN_RED.escoba.configPorDefecto as object),
+      jugadores: 3,
+      puntosPartida: 15,
+    });
+    expect(sala.asientos).toBe(3);
+    expect(sala.unirse('Luis', 2, 0).ok).toBe(true);
+    expect(sala.unirse('Eva', 3, 0).ok).toBe(true);
+    expect(sala.unirse('Mar', 4, 0)).toEqual({ ok: false, codigo: 'sala-llena' });
+    expect(sala.empezar(0, 0).ok).toBe(true);
+    // Cada humano juega su primera acción legal cuando le toca, hasta el final.
+    let ahora = 0;
+    for (let i = 0; i < 2_000 && ultimo(1, 'partida')?.fin == null; i++) {
+      for (const [conexion, asiento] of [
+        [1, 0],
+        [2, 1],
+        [3, 2],
+      ] as const) {
+        const p = ultimo(conexion, 'partida');
+        if (p && p.fin === null && p.legales.length > 0) {
+          sala.jugar(asiento, p.legales[0], p.n, ahora);
+        }
+      }
+      ahora = correr(sala, ahora, ahora + 1_000);
+    }
+    const fin = ultimo(1, 'partida')?.fin;
+    expect(fin?.ganadores).toHaveLength(1);
+    expect(fin?.puntos).toHaveLength(3);
   });
 
   it('cambiar de asiento antes de empezar', () => {

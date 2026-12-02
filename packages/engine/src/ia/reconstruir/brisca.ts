@@ -1,8 +1,8 @@
 import type { EstadoAzar } from '../../baraja/azar';
-import { cartasFuera, crearBaraja, type IdCarta } from '../../baraja/cartas';
+import { cartasFuera, type IdCarta } from '../../baraja/cartas';
 import {
+  barajaBrisca,
   brisca,
-  bandoDe,
   type AccionBrisca,
   type ConfigBrisca,
   type EstadoBrisca,
@@ -10,6 +10,7 @@ import {
   paloDe,
   puntosDe,
 } from '../../juegos/brisca';
+import { bandoSegun, numBandos } from '../../motor/bazas';
 import type { Simulable } from '../niveles';
 import { bonoPartida, Ocultas } from './comun';
 
@@ -17,7 +18,7 @@ import { bonoPartida, Ocultas } from './comun';
 export function reconstruirBrisca(vista: VistaBrisca, azar: EstadoAzar): EstadoBrisca {
   const ocultas = new Ocultas(
     cartasFuera(
-      crearBaraja('espanola40'),
+      barajaBrisca(vista.config),
       vista.miMano ?? [],
       vista.mesa.map((j) => j.carta),
       vista.muestra === null ? [] : [vista.muestra],
@@ -68,11 +69,11 @@ function manoSegunSenas(vista: VistaBrisca, ocultas: Ocultas<IdCarta>): IdCarta[
 }
 
 /** Puntos de la mano por bando: los del resultado si ya se cerró, o los que lleva. */
-function puntosMano(inicio: EstadoBrisca, final: EstadoBrisca): [number, number] {
+function puntosMano(inicio: EstadoBrisca, final: EstadoBrisca): number[] {
   const cerrada = final.resultadosManos[inicio.resultadosManos.length];
   if (cerrada) return [...cerrada.puntos];
-  const puntos: [number, number] = [0, 0];
-  final.puntos.forEach((p, a) => (puntos[bandoDe(a)] += p));
+  const puntos = new Array<number>(numBandos(final.config)).fill(0);
+  final.puntos.forEach((p, a) => (puntos[bandoSegun(final.config, a)]! += p));
   return puntos;
 }
 
@@ -82,8 +83,11 @@ export const SIMULABLE_BRISCA: Simulable<ConfigBrisca, EstadoBrisca, AccionBrisc
   manoTerminada: (inicio, e) => e.resultadosManos.length > inicio.resultadosManos.length,
   valorar(inicio, final, asiento) {
     const puntos = puntosMano(inicio, final);
-    const mio = bandoDe(asiento);
-    return puntos[mio] - puntos[1 - mio]! + bonoPartida(brisca.resultado(final), asiento);
+    const mio = bandoSegun(final.config, asiento);
+    // Lo propio frente a la media de los demás bandos.
+    const otros = puntos.filter((_, b) => b !== mio);
+    const media = otros.reduce((s, p) => s + p, 0) / otros.length;
+    return puntos[mio]! - media + bonoPartida(brisca.resultado(final), asiento);
   },
   reconstrucciones: 40,
   presupuesto: 160,

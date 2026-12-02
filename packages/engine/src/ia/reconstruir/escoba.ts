@@ -1,5 +1,5 @@
 import type { EstadoAzar } from '../../baraja/azar';
-import { cartasFuera, crearBaraja, type IdCarta } from '../../baraja/cartas';
+import { cartasFuera, crearBaraja } from '../../baraja/cartas';
 import {
   escoba,
   puntuarMano,
@@ -9,7 +9,7 @@ import {
   type ResultadoManoEscoba,
   type VistaEscoba,
 } from '../../juegos/escoba';
-import { bandoDe } from '../../motor/bazas';
+import { bandoSegun } from '../../motor/bazas';
 import type { Simulable } from '../niveles';
 import { bonoPartida, manosOcultas, Ocultas } from './comun';
 
@@ -24,10 +24,7 @@ export function reconstruirEscoba(vista: VistaEscoba, azar: EstadoAzar): EstadoE
     azar,
   );
   const manos = manosOcultas(vista.cartasEnMano, vista.asiento, vista.miMano, ocultas);
-  const recogidas: [IdCarta[], IdCarta[]] = [
-    ocultas.tomar(vista.cartasRecogidas[0]),
-    ocultas.tomar(vista.cartasRecogidas[1]),
-  ];
+  const recogidas = vista.cartasRecogidas.map((n) => ocultas.tomar(n));
   return {
     config: vista.config,
     azar,
@@ -37,7 +34,7 @@ export function reconstruirEscoba(vista: VistaEscoba, azar: EstadoAzar): EstadoE
     manos,
     turno: vista.turno ?? 0,
     recogidas,
-    escobas: [vista.escobas[0], vista.escobas[1]],
+    escobas: [...vista.escobas],
     ultimoEnRecoger: vista.ultimoEnRecoger,
     ultimaJugada: vista.ultimaJugada,
     resultadosManos: [...vista.resultadosManos],
@@ -45,19 +42,16 @@ export function reconstruirEscoba(vista: VistaEscoba, azar: EstadoAzar): EstadoE
 }
 
 /**
- * Puntos de la mano para el bando `mio` menos los del rival. Los puntos van de uno en uno y
- * empatan a menudo: el recuento (cartas, oros y sietes) desempata.
+ * Puntos de la mano para el bando `mio` menos la media de los demás. Los puntos van de uno en
+ * uno y empatan a menudo: el recuento (cartas, oros y sietes) desempata.
  */
-function diferencia(r: ResultadoManoEscoba, mio: 0 | 1): number {
-  const otro = (1 - mio) as 0 | 1;
-  const [a, b] = [r.recuento[mio], r.recuento[otro]];
-  return (
-    r.puntos[mio].total -
-    r.puntos[otro].total +
-    0.02 * (a.cartas - b.cartas) +
-    0.05 * (a.oros - b.oros) +
-    0.1 * (a.sietes - b.sietes)
-  );
+function diferencia(r: ResultadoManoEscoba, mio: number): number {
+  const valor = (b: number) => {
+    const c = r.recuento[b]!;
+    return r.puntos[b]!.total + 0.02 * c.cartas + 0.05 * c.oros + 0.1 * c.sietes;
+  };
+  const otros = r.puntos.map((_, b) => b).filter((b) => b !== mio);
+  return valor(mio) - otros.reduce((s, b) => s + valor(b), 0) / otros.length;
 }
 
 export const SIMULABLE_ESCOBA: Simulable<ConfigEscoba, EstadoEscoba, AccionEscoba, VistaEscoba> = {
@@ -68,7 +62,10 @@ export const SIMULABLE_ESCOBA: Simulable<ConfigEscoba, EstadoEscoba, AccionEscob
     const r =
       final.resultadosManos[inicio.resultadosManos.length] ??
       puntuarMano(final.recogidas, final.escobas, final.config.premios === true);
-    return diferencia(r, bandoDe(asiento)) + bonoPartida(escoba.resultado(final), asiento);
+    return (
+      diferencia(r, bandoSegun(final.config, asiento)) +
+      bonoPartida(escoba.resultado(final), asiento)
+    );
   },
   reconstrucciones: 20,
   presupuesto: 120,

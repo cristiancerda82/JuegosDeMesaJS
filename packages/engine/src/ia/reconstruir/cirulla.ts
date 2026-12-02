@@ -1,5 +1,5 @@
 import type { EstadoAzar } from '../../baraja/azar';
-import { cartasFuera, crearBaraja, type IdCarta } from '../../baraja/cartas';
+import { cartasFuera, crearBaraja } from '../../baraja/cartas';
 import {
   cirulla,
   puntuarManoCirulla,
@@ -9,7 +9,7 @@ import {
   type ResultadoManoCirulla,
   type VistaCirulla,
 } from '../../juegos/cirulla';
-import { bandoDe } from '../../motor/bazas';
+import { bandoSegun } from '../../motor/bazas';
 import type { Simulable } from '../niveles';
 import { bonoPartida, Ocultas } from './comun';
 
@@ -30,10 +30,7 @@ export function reconstruirCirulla(vista: VistaCirulla, azar: EstadoAzar): Estad
     const vistas = vista.acusadas[a] ?? [];
     return [...vistas, ...ocultas.tomar(n - vistas.length)];
   });
-  const recogidas: [IdCarta[], IdCarta[]] = [
-    ocultas.tomar(vista.cartasRecogidas[0]),
-    ocultas.tomar(vista.cartasRecogidas[1]),
-  ];
+  const recogidas = vista.cartasRecogidas.map((n) => ocultas.tomar(n));
   return {
     config: vista.config,
     azar,
@@ -43,7 +40,7 @@ export function reconstruirCirulla(vista: VistaCirulla, azar: EstadoAzar): Estad
     manos,
     turno: vista.turno ?? 0,
     recogidas,
-    scopas: [vista.scopas[0], vista.scopas[1]],
+    scopas: [...vista.scopas],
     acusadas: vista.acusadas.map((m) => [...m]),
     acuses: [...vista.acuses],
     mesaInicial: vista.mesaInicial,
@@ -54,17 +51,14 @@ export function reconstruirCirulla(vista: VistaCirulla, azar: EstadoAzar): Estad
   };
 }
 
-/** Puntos de la mano del bando `mio` menos los del otro, con el recuento para desempatar. */
-function diferencia(r: Pick<ResultadoManoCirulla, 'recuento' | 'puntos'>, mio: 0 | 1): number {
-  const otro = (1 - mio) as 0 | 1;
-  const [a, b] = [r.recuento[mio], r.recuento[otro]];
-  return (
-    r.puntos[mio].total -
-    r.puntos[otro].total +
-    0.02 * (a.cartas - b.cartas) +
-    0.05 * (a.oros - b.oros) +
-    0.01 * (a.primiera - b.primiera)
-  );
+/** Puntos de la mano del bando `mio` menos la media de los demás, con el recuento para desempatar. */
+function diferencia(r: Pick<ResultadoManoCirulla, 'recuento' | 'puntos'>, mio: number): number {
+  const valor = (b: number) => {
+    const c = r.recuento[b]!;
+    return r.puntos[b]!.total + 0.02 * c.cartas + 0.05 * c.oros + 0.01 * c.primiera;
+  };
+  const otros = r.puntos.map((_, b) => b).filter((b) => b !== mio);
+  return valor(mio) - otros.reduce((s, b) => s + valor(b), 0) / otros.length;
 }
 
 export const SIMULABLE_CIRULLA: Simulable<
@@ -80,7 +74,10 @@ export const SIMULABLE_CIRULLA: Simulable<
     const r =
       final.resultadosManos[inicio.resultadosManos.length] ??
       puntuarManoCirulla(final.recogidas, final.scopas);
-    return diferencia(r, bandoDe(asiento)) + bonoPartida(cirulla.resultado(final), asiento);
+    return (
+      diferencia(r, bandoSegun(final.config, asiento)) +
+      bonoPartida(cirulla.resultado(final), asiento)
+    );
   },
   reconstrucciones: 30,
   presupuesto: 300,

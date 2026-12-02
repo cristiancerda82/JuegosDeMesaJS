@@ -11,10 +11,11 @@
   import Carta from '../cartas/Carta.svelte';
   import { animar, medir, type Posiciones } from '../interaccion/flip';
   import { Interaccion } from '../interaccion/interaccion.svelte';
-  import { bandoDe, porBando, type SesionMesa } from '../sesion/sesion-mesa';
+  import type { SesionMesa } from '../sesion/sesion-mesa';
   import { T } from '../textos';
   import AsientoRival from './bazas/AsientoRival.svelte';
-  import { lado, nombreAsiento } from './bazas/asientos';
+  import { columnasBandos, enOrden, nombreJugador } from './bandos';
+  import { lado } from './bazas/asientos';
   import ManoPropia from './bazas/ManoPropia.svelte';
   import DesgloseEscoba from './DesgloseEscoba.svelte';
 
@@ -28,12 +29,10 @@
   const legales = $derived(sesion.legales);
   const n = $derived(vista.config.jugadores);
   const yo = $derived(sesion.asiento);
-  const miBando = $derived(bandoDe(yo) as 0 | 1);
   const rivales = $derived(Array.from({ length: n }, (_, a) => a).filter((a) => a !== yo));
-  const nombre = (asiento: Asiento) => nombreAsiento(asiento, n, yo, sesion.red);
-  const lados = $derived<[string, string]>(
-    n === 2 ? [T.brisca.tu, T.brisca.rival] : [T.brisca.nosotros, T.brisca.ellos],
-  );
+  const nombre = (asiento: Asiento) => nombreJugador(vista.config, asiento, yo, sesion.red);
+  /** Los bandos, el del jugador primero, con su nombre: «Tú», «Nosotros», «Rival 1»… */
+  const columnas = $derived(columnasBandos(vista.config, yo, sesion.red));
   const activo = (asiento: Asiento) => vista.turno === asiento && sesion.fin === null;
 
   // ── Jugadas de una carta ───────────────────────────────────────────────────
@@ -145,11 +144,10 @@
   });
 
   /** Totales de la partida justo después de la mano `i`. */
-  function totalesHasta(i: number): [number, number] {
-    const t: [number, number] = [0, 0];
+  function totalesHasta(i: number): number[] {
+    const t = vista.puntosPartida.map(() => 0);
     for (const r of vista.resultadosManos.slice(0, i + 1)) {
-      t[0] += r.puntos[0].total;
-      t[1] += r.puntos[1].total;
+      r.puntos.forEach((p, b) => (t[b]! += p.total));
     }
     return t;
   }
@@ -178,14 +176,13 @@
 <div class="escoba" class:cuatro={n === 4} bind:this={raiz}>
   <div class="info">
     <span data-testid="puntos-partida">
-      {T.escoba.puntos(...porBando(vista.puntosPartida, yo), vista.config.puntosPartida)}
+      {T.escoba.puntos(enOrden(vista.config, vista.puntosPartida, yo), vista.config.puntosPartida)}
     </span>
-    {#each [0, 1] as const as k (k)}
-      {@const b = k === 0 ? miBando : ((1 - miBando) as 0 | 1)}
+    {#each columnas as { b, nombre: quien }, k (b)}
       <span class="monton" data-testid="monton-{k}">
-        {lados[k]}: {T.escoba.montonCartas(vista.cartasRecogidas[b])}
-        {#if vista.escobas[b] > 0}
-          · <b class="escobas">{T.escoba.montonEscobas(vista.escobas[b])}</b>
+        {quien}: {T.escoba.montonCartas(vista.cartasRecogidas[b] ?? 0)}
+        {#if (vista.escobas[b] ?? 0) > 0}
+          · <b class="escobas">{T.escoba.montonEscobas(vista.escobas[b]!)}</b>
         {/if}
       </span>
     {/each}
@@ -318,9 +315,8 @@
       <h2 id="fin-mano">{T.escoba.finMano}</h2>
       <DesgloseEscoba
         resultado={vista.resultadosManos[desglose]!}
-        {lados}
+        {columnas}
         totales={totalesHasta(desglose)}
-        bando={miBando}
       />
       <button class="principal" onclick={siguienteMano} data-testid="siguiente-mano">
         {T.escoba.siguienteMano}

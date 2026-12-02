@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { crearAzar } from '../../src/baraja/azar';
 import type { IdCarta } from '../../src/baraja/cartas';
+import { puntosDe } from '../../src/motor/bazas';
 import {
   CONFIG_TUTE_POR_DEFECTO,
   puntosPorBando,
@@ -96,6 +97,46 @@ describe('preparación', () => {
     for (const a of [0, 1, 2, 3]) expect(tute.vistaDe(e, a).cartaTriunfo).toBe(e.cartaTriunfo);
   });
 
+  it('3 jugadores: 13 cartas, sin mazo y el pinte boca arriba, que marca el triunfo', () => {
+    const e = nueva({ jugadores: 3 });
+    expect(e.manos.map((m) => m.length)).toEqual([13, 13, 13]);
+    expect(e.mazo).toEqual([]);
+    expect(e.muestra).toBeNull();
+    expect(e.cartaTriunfo).toBeNull();
+    expect(e.pinte).toBeDefined();
+    expect(e.manos.flat()).not.toContain(e.pinte);
+    expect(new Set([...e.manos.flat(), e.pinte]).size).toBe(40);
+    expect(e.triunfo).toBe(e.pinte!.split('-')[0]);
+    for (const a of [0, 1, 2]) {
+      const v = tute.vistaDe(e, a);
+      expect(v.pinte).toBe(e.pinte);
+      expect(v.jugadas).toEqual([]);
+    }
+  });
+
+  it('3 jugadores: el pinte no se juega y la mano reparte los puntos menos los suyos', () => {
+    const fin = jugarMano(nueva({ jugadores: 3 }, 'tres'));
+    const [r] = fin.resultadosManos;
+    expect(r!.puntos).toHaveLength(3);
+    expect(r!.puntos.reduce((s, p) => s + p, 0)).toBe(130 - puntosDe(fin.pinte!));
+    expect(fin.bazas.reduce((s, b) => s + b, 0)).toBe(13);
+  });
+
+  it('3 jugadores: sin compañero, siempre hay que montar', () => {
+    const e = mesa({
+      config: { jugadores: 3 },
+      triunfo: 'oros',
+      turno: 0,
+      mesa: [
+        { asiento: 1, carta: 'copas-4' },
+        { asiento: 2, carta: 'copas-5' },
+      ],
+      manos: [['copas-6', 'copas-2'], ['copas-7'], ['espadas-7']],
+    });
+    const cartas = tute.accionesLegales(e, 0).flatMap((a) => (a.tipo === 'jugar' ? [a.carta] : []));
+    expect(cartas).toEqual(['copas-6']);
+  });
+
   it('la carta de triunfo deja de verse al jugarla, pero el triunfo sigue', () => {
     const e = mesa({
       config: { jugadores: 4 },
@@ -112,7 +153,7 @@ describe('preparación', () => {
   });
 
   it('rechaza configuraciones inválidas', () => {
-    expect(tute.crear({ ...CONFIG_TUTE_POR_DEFECTO, jugadores: 3 as 2 }, 'x').ok).toBe(false);
+    expect(tute.crear({ ...CONFIG_TUTE_POR_DEFECTO, jugadores: 5 as 2 }, 'x').ok).toBe(false);
     expect(tute.crear({ ...CONFIG_TUTE_POR_DEFECTO, manos: 4 }, 'x').ok).toBe(false);
     expect(tute.crear({ ...CONFIG_TUTE_POR_DEFECTO, cambioSiete: 'x' as 'no' }, 'x').ok).toBe(
       false,
@@ -398,7 +439,7 @@ describe('fin de la mano', () => {
     for (const jugadores of [2, 4] as const) {
       const fin = jugarMano(nueva({ jugadores }, `total-${jugadores}`));
       const [r] = fin.resultadosManos;
-      expect(r!.puntos[0] + r!.puntos[1]).toBe(130);
+      expect(r!.puntos[0]! + r!.puntos[1]!).toBe(130);
     }
   });
 
@@ -439,9 +480,34 @@ describe('fin de la mano', () => {
   });
 
   it('puntos por bando con 4 jugadores', () => {
-    expect(puntosPorBando([10, 20, 30, 40], [{ asiento: 3, palo: 'oros', puntos: 40 }])).toEqual([
-      40, 100,
-    ]);
+    expect(
+      puntosPorBando(
+        { jugadores: 4 },
+        [10, 20, 30, 40],
+        [{ asiento: 3, palo: 'oros', puntos: 40 }],
+      ),
+    ).toEqual([40, 100]);
+  });
+
+  it('puntos por jugador con 3, y gana el único primero', () => {
+    expect(
+      puntosPorBando({ jugadores: 3 }, [10, 20, 30], [{ asiento: 0, palo: 'oros', puntos: 40 }]),
+    ).toEqual([50, 20, 30]);
+    const e = mesa({
+      config: { jugadores: 3 },
+      mazo: [],
+      muestra: null,
+      manos: [['copas-2'], ['copas-4'], ['copas-5']],
+      puntos: [40, 30, 50],
+    });
+    // La última baza la gana el asiento 2 (con el 5): 50 + 10.
+    const fin = jugar(
+      jugar(jugar(e, 0, carta('copas-2')), 1, carta('copas-4')),
+      2,
+      carta('copas-5'),
+    );
+    expect(fin.resultadosManos[0]).toMatchObject({ puntos: [40, 30, 60], ganador: 2 });
+    expect(tute.resultado(fin)).toMatchObject({ ganadores: [2], empate: false });
   });
 });
 
@@ -489,6 +555,8 @@ describirContrato(tute, {
   configs: [
     CONFIG_TUTE_POR_DEFECTO,
     { jugadores: 2, cambioSiete: 'libre', montarSobreCompanero: false, manos: 3 },
+    { jugadores: 3, cambioSiete: 'no', montarSobreCompanero: false, manos: 1 },
+    { jugadores: 3, cambioSiete: 'libre', montarSobreCompanero: false, manos: 3 },
     { jugadores: 4, cambioSiete: 'no', montarSobreCompanero: false, manos: 1 },
     { jugadores: 4, cambioSiete: 'libre', montarSobreCompanero: true, manos: 3 },
     {

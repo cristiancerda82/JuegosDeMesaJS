@@ -26,8 +26,11 @@ function c(texto: string): IdCarta[] {
   });
 }
 
-function nueva(jugadores: 2 | 4 = 2, semilla = 'pishti'): EstadoPishti {
-  const r = pishti.crear({ jugadores, meta: 151 }, semilla);
+function nueva(jugadores: 2 | 3 | 4 = 2, semilla = 'pishti', parejas?: boolean): EstadoPishti {
+  const r = pishti.crear(
+    { jugadores, meta: 151, ...(parejas !== undefined && { parejas }) },
+    semilla,
+  );
   if (!r.ok) throw new Error(r.error);
   return r.valor;
 }
@@ -65,6 +68,21 @@ describe('Baraja y repartos del Pishti', () => {
     const e = nueva(4);
     expect(e.manos.map((m) => m.length)).toEqual([4, 4, 4, 4]);
     expect(e.mazo).toHaveLength(32);
+  });
+
+  it('con 3, cada uno por su cuenta: 4 cartas a cada uno y 36 en el mazo', () => {
+    const e = nueva(3);
+    expect(e.manos.map((m) => m.length)).toEqual([4, 4, 4]);
+    expect(e.mazo).toHaveLength(36);
+    expect(e.recogidas).toHaveLength(3);
+    expect(e.config.parejas).toBe(false);
+  });
+
+  it('con 4 sin parejas, un bando por jugador; sin la marca, en parejas', () => {
+    expect(nueva(4, 'p', false).recogidas).toHaveLength(4);
+    expect(nueva(4).recogidas).toHaveLength(2);
+    expect(nueva(4).config.parejas).toBe(true);
+    expect(pishti.crear({ jugadores: 3, parejas: true, meta: 151 }, 'x').ok).toBe(false);
   });
 
   it('cuando los dos juegan su cuarta carta, otras 4 a cada uno', () => {
@@ -122,7 +140,7 @@ describe('Pishti', () => {
 
   it('con tapadas debajo no es pishti', () => {
     const e = hacer(mesa(['5p 2c', '3d'], '5c', { tapadas: c('6p 7p 8p') }), '5p');
-    expect(e.pishtis[0].cuantos).toBe(0);
+    expect(e.pishtis[0]!.cuantos).toBe(0);
   });
 });
 
@@ -143,6 +161,20 @@ describe('Fin de la mano y puntos del Pishti', () => {
     expect(puntos[0]).toMatchObject({ cartas: 3, asesYJotas: 3, diezDiamantes: 3, total: 9 });
   });
 
+  it('con 4 sin parejas, si dos empatan arriba en cartas, los 3 puntos no son para nadie', () => {
+    const sin = { cuantos: 0, puntos: 0 };
+    const { puntos } = puntuarManoPishti(
+      [
+        BARAJA_PISHTI.slice(0, 16),
+        BARAJA_PISHTI.slice(16, 32),
+        BARAJA_PISHTI.slice(32, 42),
+        BARAJA_PISHTI.slice(42),
+      ],
+      [sin, sin, sin, sin],
+    );
+    expect(puntos.map((p) => p.cartas)).toEqual([0, 0, 0, 0]);
+  });
+
   it('las cartas del montón van al último que se llevó uno', () => {
     const e = mesa(['9p', ''], '4t 6c', {
       manos: [c('9p'), []],
@@ -150,7 +182,7 @@ describe('Fin de la mano y puntos del Pishti', () => {
       recogidas: [[], []],
     });
     const tras = hacer(e, '9p');
-    expect(tras.resultadosManos.at(-1)!.recuento[1].cartas).toBe(3);
+    expect(tras.resultadosManos.at(-1)!.recuento[1]!.cartas).toBe(3);
   });
 });
 
@@ -178,6 +210,16 @@ describe('Partida del Pishti', () => {
     expect(tras.resultadosManos).toHaveLength(1);
     expect(tras.manos.map((m) => m.length)).toEqual([4, 4]);
   });
+
+  it('con 3, gana el único primero; con empate arriba, se sigue', () => {
+    const e = nueva(3);
+    expect(pishti.resultado({ ...e, puntos: [160, 90, 160] })).toBeNull();
+    expect(pishti.resultado({ ...e, puntos: [160, 90, 152] })).toEqual({
+      ganadores: [0],
+      empate: false,
+      puntos: [160, 90, 152],
+    });
+  });
 });
 
 describe('Vista del Pishti', () => {
@@ -191,7 +233,12 @@ describe('Vista del Pishti', () => {
 });
 
 describirContrato(pishti, {
-  configs: [CONFIG_PISHTI_POR_DEFECTO, { jugadores: 4, meta: 151 }],
+  configs: [
+    CONFIG_PISHTI_POR_DEFECTO,
+    { jugadores: 3, meta: 151 },
+    { jugadores: 4, meta: 151 },
+    { jugadores: 4, parejas: false, meta: 151 },
+  ],
   cartasOcultas: (e, asiento) => [
     ...e.mazo,
     ...e.tapadas,

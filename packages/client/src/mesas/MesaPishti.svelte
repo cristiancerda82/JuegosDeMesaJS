@@ -10,10 +10,11 @@
   import Carta from '../cartas/Carta.svelte';
   import { animar, medir, type Posiciones } from '../interaccion/flip';
   import { Interaccion } from '../interaccion/interaccion.svelte';
-  import { bandoDe, porBando, type SesionMesa } from '../sesion/sesion-mesa';
+  import type { SesionMesa } from '../sesion/sesion-mesa';
   import { T } from '../textos';
+  import { columnasBandos, enOrden, nombreJugador } from './bandos';
   import AsientoRival from './bazas/AsientoRival.svelte';
-  import { lado, nombreAsiento } from './bazas/asientos';
+  import { lado } from './bazas/asientos';
   import ManoPropia from './bazas/ManoPropia.svelte';
   import ResumenPishti from './ResumenPishti.svelte';
 
@@ -27,12 +28,10 @@
   const legales = $derived(sesion.legales);
   const n = $derived(vista.config.jugadores);
   const yo = $derived(sesion.asiento);
-  const miBando = $derived(bandoDe(yo) as 0 | 1);
   const rivales = $derived(Array.from({ length: n }, (_, a) => a).filter((a) => a !== yo));
-  const nombre = (asiento: Asiento) => nombreAsiento(asiento, n, yo, sesion.red);
-  const lados = $derived<[string, string]>(
-    n === 2 ? [T.brisca.tu, T.brisca.rival] : [T.brisca.nosotros, T.brisca.ellos],
-  );
+  const nombre = (asiento: Asiento) => nombreJugador(vista.config, asiento, yo, sesion.red);
+  /** Los bandos, el del jugador primero, con su nombre: «Tú», «Nosotros», «Rival 1»… */
+  const columnas = $derived(columnasBandos(vista.config, yo, sesion.red));
   const activo = (asiento: Asiento) => vista.turno === asiento && sesion.fin === null;
 
   // ── Jugar una carta ────────────────────────────────────────────────────────
@@ -123,14 +122,14 @@
 <div class="pishti" class:cuatro={n === 4} bind:this={raiz}>
   <div class="info">
     <span data-testid="puntos-partida">
-      {T.pishti.puntos(...porBando(vista.puntos, yo), vista.config.meta)}
+      {T.pishti.puntos(enOrden(vista.config, vista.puntos, yo), vista.config.meta)}
     </span>
-    {#each [0, 1] as const as k (k)}
-      {@const b = k === 0 ? miBando : ((1 - miBando) as 0 | 1)}
+    {#each columnas as { b, nombre: quien }, k (b)}
+      {@const pishtis = vista.pishtis[b]?.cuantos ?? 0}
       <span class="recogidas" data-testid="recogidas-{k}">
-        {lados[k]}: {T.pishti.montonCartas(vista.cartasRecogidas[b])}
-        {#if vista.pishtis[b].cuantos > 0}
-          · <b class="destacado">{T.pishti.montonPishtis(vista.pishtis[b].cuantos)}</b>
+        {quien}: {T.pishti.montonCartas(vista.cartasRecogidas[b] ?? 0)}
+        {#if pishtis > 0}
+          · <b class="destacado">{T.pishti.montonPishtis(pishtis)}</b>
         {/if}
       </span>
     {/each}
@@ -227,7 +226,7 @@
   <div class="velo">
     <div class="dialogo" role="dialog" aria-modal="true" aria-labelledby="fin-mano" data-testid="panel-mano">
       <h2 id="fin-mano">{T.pishti.finMano}</h2>
-      <ResumenPishti resultado={vista.resultadosManos[desglose]!} {lados} bando={miBando} />
+      <ResumenPishti resultado={vista.resultadosManos[desglose]!} {columnas} />
       <button class="principal" onclick={siguienteMano} data-testid="siguiente-mano">
         {T.pishti.siguienteMano}
       </button>

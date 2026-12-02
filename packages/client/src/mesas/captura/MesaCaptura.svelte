@@ -1,17 +1,18 @@
 <script module lang="ts">
-  import type { Asiento, Fin, IdCarta, JugadaScopa } from '@juegos/engine';
+  import type { Asiento, ConfigBandos, Fin, IdCarta, JugadaScopa } from '@juegos/engine';
   import type { InfoRed } from '../../sesion/sesion-mesa';
 
   /** Lo que la mesa necesita de la vista de un juego de captura a la italiana (Scopa, Cirulla). */
   export interface VistaCaptura {
-    readonly config: { readonly jugadores: number };
+    readonly config: ConfigBandos;
     readonly miMano: readonly IdCarta[] | null;
     readonly cartasEnMano: readonly number[];
     readonly mazo: number;
     readonly mesa: readonly IdCarta[];
     readonly turno: Asiento | null;
-    readonly cartasRecogidas: readonly [number, number];
-    readonly scopas: readonly [number, number];
+    /** Por bando: la pareja, o el jugador si no hay parejas. */
+    readonly cartasRecogidas: readonly number[];
+    readonly scopas: readonly number[];
     readonly ultimaJugada: JugadaScopa | null;
     readonly resultadosManos: readonly unknown[];
   }
@@ -43,10 +44,10 @@
   import Carta from '../../cartas/Carta.svelte';
   import { animar, medir, type Posiciones } from '../../interaccion/flip';
   import { Interaccion } from '../../interaccion/interaccion.svelte';
-  import { bandoDe } from '../../sesion/sesion-mesa';
   import { T } from '../../textos';
+  import { columnasBandos, nombreJugador } from '../bandos';
   import AsientoRival from '../bazas/AsientoRival.svelte';
-  import { lado, nombreAsiento } from '../bazas/asientos';
+  import { lado } from '../bazas/asientos';
   import ManoPropia from '../bazas/ManoPropia.svelte';
 
   interface Props {
@@ -82,12 +83,10 @@
   const legales = $derived(sesion.legales);
   const n = $derived(vista.config.jugadores);
   const yo = $derived(sesion.asiento);
-  const miBando = $derived(bandoDe(yo) as 0 | 1);
   const rivales = $derived(Array.from({ length: n }, (_, a) => a).filter((a) => a !== yo));
-  const nombre = (asiento: Asiento) => nombreAsiento(asiento, n, yo, sesion.red);
-  const lados = $derived<[string, string]>(
-    n === 2 ? [T.brisca.tu, T.brisca.rival] : [T.brisca.nosotros, T.brisca.ellos],
-  );
+  const nombre = (asiento: Asiento) => nombreJugador(vista.config, asiento, yo, sesion.red);
+  /** Los bandos, el del jugador primero, con su nombre: «Tú», «Nosotros», «Rival 1»… */
+  const bandos = $derived(columnasBandos(vista.config, yo, sesion.red));
   const activo = (asiento: Asiento) => vista.turno === asiento && sesion.fin === null;
 
   // ── Jugadas de una carta ───────────────────────────────────────────────────
@@ -219,12 +218,11 @@
 <div class="escoba" class:cuatro={n === 4} bind:this={raiz}>
   <div class="info">
     <span data-testid="puntos-partida">{puntos}</span>
-    {#each [0, 1] as const as k (k)}
-      {@const b = k === 0 ? miBando : ((1 - miBando) as 0 | 1)}
+    {#each bandos as { b, nombre: quien }, k (b)}
       <span class="monton" data-testid="monton-{k}">
-        {lados[k]}: {T.scopa.montonCartas(vista.cartasRecogidas[b])}
-        {#if vista.scopas[b] > 0}
-          · <b class="escobas">{escobas.monton(vista.scopas[b])}</b>
+        {quien}: {T.scopa.montonCartas(vista.cartasRecogidas[b] ?? 0)}
+        {#if (vista.scopas[b] ?? 0) > 0}
+          · <b class="escobas">{escobas.monton(vista.scopas[b]!)}</b>
         {/if}
       </span>
     {/each}

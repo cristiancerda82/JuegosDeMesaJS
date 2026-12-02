@@ -80,6 +80,32 @@ export function cartaDeCambio(muestra: IdCarta, valores: ValoresBazas = VALORES_
 /** Bando de un asiento: en 2 jugadores, el propio asiento; en parejas, 0-2 contra 1-3. */
 export const bandoDe = (asiento: Asiento): 0 | 1 => (asiento % 2) as 0 | 1;
 
+/** Configuración de un juego que se puede jugar en parejas o cada uno por su cuenta. */
+export interface ConfigBandos {
+  readonly jugadores: number;
+  /** Ausente en las partidas de antes de poder jugar sin pareja: con 4 eran en parejas. */
+  readonly parejas?: boolean;
+}
+
+/** Si se juega en parejas (0 y 2 contra 1 y 3). */
+export const enParejas = (config: ConfigBandos): boolean =>
+  config.parejas ?? config.jugadores === 4;
+
+/** Número de bandos: 2 en parejas; si no, uno por jugador. */
+export const numBandos = (config: ConfigBandos): number =>
+  enParejas(config) ? 2 : config.jugadores;
+
+/** Bando de un asiento según la configuración: su pareja, o el propio asiento. */
+export const bandoSegun = (config: ConfigBandos, asiento: Asiento): number =>
+  enParejas(config) ? asiento % 2 : asiento;
+
+/** Índice del único valor más alto, o `null` si dos o más empatan en lo más alto. */
+export function unicoMaximo(valores: readonly number[]): number | null {
+  const maximo = Math.max(...valores);
+  const con = valores.flatMap((v, i) => (v === maximo ? [i] : []));
+  return con.length === 1 ? con[0]! : null;
+}
+
 /** Asiento que juega después, en el orden de turno. */
 export const siguiente = (asiento: Asiento, jugadores: number): Asiento =>
   (asiento + 1) % jugadores;

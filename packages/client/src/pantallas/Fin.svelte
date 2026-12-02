@@ -1,5 +1,6 @@
 <script lang="ts">
   import { valorPartidaPiquet, clasificacionCulo, marcadorFinal, OBJETIVO_GIN_RUMMY } from '@juegos/engine';
+  import { columnasBandos, nombresBandos } from '../mesas/bandos';
   import { nombreAsiento, nombreNumerado } from '../mesas/bazas/asientos';
   import { bandoDe, porBando } from '../sesion/sesion-mesa';
   import type { Partida } from '../sesion/partida';
@@ -207,7 +208,8 @@
   const tuteFinal = $derived.by(() => {
     if (partida.id !== 'tute') return null;
     const ultima = partida.sesion.vista.resultadosManos.at(-1);
-    return ultima?.tute && ultima.ganador !== null ? lados[ultima.ganador === mio ? 0 : 1]! : null;
+    if (!ultima?.tute || ultima.ganador === null) return null;
+    return nombresBandos(partida.sesion.vista.config, yo, partida.sesion.red)[ultima.ganador]!;
   });
 </script>
 
@@ -249,20 +251,25 @@
       {#if ultima}
         <DesgloseEscoba
           resultado={ultima}
-          lados={[lados[0]!, lados[1]!]}
-          bando={mio}
+          columnas={columnasBandos(vista.config, yo, partida.sesion.red)}
           totales={vista.puntosPartida}
         />
       {/if}
     {:else if partida.id === 'scopa'}
       {@const ultima = partida.sesion.vista.resultadosManos.at(-1)}
       {#if ultima}
-        <ResumenScopa resultado={ultima} lados={[lados[0]!, lados[1]!]} bando={mio} />
+        <ResumenScopa
+          resultado={ultima}
+          columnas={columnasBandos(partida.sesion.vista.config, yo, partida.sesion.red)}
+        />
       {/if}
     {:else if partida.id === 'cirulla'}
       {@const ultima = partida.sesion.vista.resultadosManos.at(-1)}
       {#if ultima}
-        <ResumenCirulla resultado={ultima} lados={[lados[0]!, lados[1]!]} bando={mio} />
+        <ResumenCirulla
+          resultado={ultima}
+          columnas={columnasBandos(partida.sesion.vista.config, yo, partida.sesion.red)}
+        />
       {/if}
     {:else if partida.id === 'cuarenta'}
       {@const ultima = partida.sesion.vista.resultadosManos.at(-1)}
@@ -272,7 +279,10 @@
     {:else if partida.id === 'pishti'}
       {@const ultima = partida.sesion.vista.resultadosManos.at(-1)}
       {#if ultima}
-        <ResumenPishti resultado={ultima} lados={[lados[0]!, lados[1]!]} bando={mio} />
+        <ResumenPishti
+          resultado={ultima}
+          columnas={columnasBandos(partida.sesion.vista.config, yo, partida.sesion.red)}
+        />
       {/if}
     {:else if partida.id === 'tressette'}
       {@const ultima = partida.sesion.vista.resultadosManos.at(-1)}
@@ -1447,13 +1457,14 @@
       </table>
     {:else}
       {@const vista = partida.sesion.vista}
+      {@const columnas = columnasBandos(vista.config, yo, partida.sesion.red)}
       {#if vista.config.manos === 1}
-        {@const puntos = vista.resultadosManos[0]?.puntos ?? [0, 0]}
+        {@const puntos = vista.resultadosManos[0]?.puntos ?? []}
         <table>
           <caption>{T.fin.puntos}</caption>
           <tbody>
-            {#each lados as lado, i (lado)}
-              <tr><th scope="row">{lado}</th><td data-testid="puntos-{i}">{porBando(puntos, yo)[i]}</td></tr>
+            {#each columnas as { b, nombre }, i (b)}
+              <tr><th scope="row">{nombre}</th><td data-testid="puntos-{i}">{puntos[b] ?? 0}</td></tr>
             {/each}
           </tbody>
         </table>
@@ -1461,14 +1472,14 @@
         <table>
           <caption>{T.fin.manos}</caption>
           <tbody>
-            {#each lados as lado, i (lado)}
-              <tr><th scope="row">{lado}</th><td>{porBando(vista.manosGanadas, yo)[i]}</td></tr>
+            {#each columnas as { b, nombre } (b)}
+              <tr><th scope="row">{nombre}</th><td>{vista.manosGanadas[b]}</td></tr>
             {/each}
           </tbody>
         </table>
         <ol class="manos">
           {#each vista.resultadosManos as r, i (i)}
-            <li>{porBando(r.puntos, yo).join(' – ')}</li>
+            <li>{columnas.map(({ b }) => r.puntos[b]).join(' – ')}</li>
           {/each}
         </ol>
       {/if}

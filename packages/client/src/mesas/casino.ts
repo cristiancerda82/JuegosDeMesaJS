@@ -1,7 +1,6 @@
-import { bandoCasino, numBandosCasino, type Asiento, type ConfigCasino } from '@juegos/engine';
+import type { Asiento, ConfigCasino } from '@juegos/engine';
 import type { InfoRed } from '../sesion/sesion-mesa';
-import { T } from '../textos';
-import { nombreAsiento, nombreNumerado } from './bazas/asientos';
+import { nombreJugador, nombresBandos } from './bandos';
 
 /** Nombre de un asiento en el Casino: en parejas, «Compañero»; si no, «Rival 1», «Rival 2»… */
 export function nombreCasino(
@@ -10,9 +9,7 @@ export function nombreCasino(
   yo: Asiento,
   red: InfoRed | null,
 ): string {
-  return config.parejas
-    ? nombreAsiento(asiento, config.jugadores, yo, red)
-    : nombreNumerado(asiento, config.jugadores, yo, red, T.brisca.rivalN, T.brisca.rival);
+  return nombreJugador(config, asiento, yo, red);
 }
 
 /** Nombre de cada jugador o pareja, por bando: «Tú» o «Nosotros» para el del jugador. */
@@ -21,12 +18,5 @@ export function nombresBandoCasino(
   yo: Asiento,
   red: InfoRed | null,
 ): string[] {
-  const mio = bandoCasino(config, yo);
-  return Array.from({ length: numBandosCasino(config) }, (_, b) =>
-    config.parejas
-      ? b === mio
-        ? T.brisca.nosotros
-        : T.brisca.ellos
-      : nombreCasino(config, b, yo, red),
-  );
+  return nombresBandos(config, yo, red);
 }

@@ -1,45 +1,41 @@
 <script lang="ts">
   import type { ResultadoManoPishti } from '@juegos/engine';
   import { T } from '../textos';
+  import type { ColumnaResumen } from './ResumenScopa.svelte';
 
   interface Props {
     resultado: ResultadoManoPishti;
-    /** Nombres de los dos bandos. */
-    lados: readonly [string, string];
-    /** Bando del jugador: sus valores van en la primera columna. */
-    bando?: 0 | 1;
+    /** Los bandos en el orden de las columnas, el del jugador primero. */
+    columnas: readonly ColumnaResumen[];
   }
 
-  let { resultado, lados, bando = 0 }: Props = $props();
-
-  /** Bandos en el orden de las columnas. */
-  const orden = $derived(bando === 0 ? ([0, 1] as const) : ([1, 0] as const));
+  let { resultado, columnas }: Props = $props();
 
   const filas = $derived([
     {
       concepto: T.pishti.cartas,
-      detalle: (b: 0 | 1) => String(resultado.recuento[b].cartas),
-      puntos: (b: 0 | 1) => resultado.puntos[b].cartas,
+      detalle: (b: number) => String(resultado.recuento[b]!.cartas),
+      puntos: (b: number) => resultado.puntos[b]!.cartas,
     },
     {
       concepto: T.pishti.asesYJotas,
-      detalle: (b: 0 | 1) => String(resultado.recuento[b].ases + resultado.recuento[b].jotas),
-      puntos: (b: 0 | 1) => resultado.puntos[b].asesYJotas,
+      detalle: (b: number) => String(resultado.recuento[b]!.ases + resultado.recuento[b]!.jotas),
+      puntos: (b: number) => resultado.puntos[b]!.asesYJotas,
     },
     {
       concepto: T.pishti.dosTreboles,
-      detalle: (b: 0 | 1) => (resultado.recuento[b].dosTreboles ? '✓' : '–'),
-      puntos: (b: 0 | 1) => resultado.puntos[b].dosTreboles,
+      detalle: (b: number) => (resultado.recuento[b]!.dosTreboles ? '✓' : '–'),
+      puntos: (b: number) => resultado.puntos[b]!.dosTreboles,
     },
     {
       concepto: T.pishti.diezDiamantes,
-      detalle: (b: 0 | 1) => (resultado.recuento[b].diezDiamantes ? '✓' : '–'),
-      puntos: (b: 0 | 1) => resultado.puntos[b].diezDiamantes,
+      detalle: (b: number) => (resultado.recuento[b]!.diezDiamantes ? '✓' : '–'),
+      puntos: (b: number) => resultado.puntos[b]!.diezDiamantes,
     },
     {
       concepto: T.pishti.pishtis,
-      detalle: (b: 0 | 1) => String(resultado.recuento[b].pishtis),
-      puntos: (b: 0 | 1) => resultado.puntos[b].pishtis,
+      detalle: (b: number) => String(resultado.recuento[b]!.pishtis),
+      puntos: (b: number) => resultado.puntos[b]!.pishtis,
     },
   ]);
 </script>
@@ -48,15 +44,16 @@
   <thead>
     <tr>
       <th scope="col">{T.pishti.concepto}</th>
-      <th scope="col">{lados[0]}</th>
-      <th scope="col">{lados[1]}</th>
+      {#each columnas as c (c.b)}
+        <th scope="col">{c.nombre}</th>
+      {/each}
     </tr>
   </thead>
   <tbody>
     {#each filas as fila (fila.concepto)}
       <tr>
         <th scope="row">{fila.concepto}</th>
-        {#each orden as b (b)}
+        {#each columnas as { b } (b)}
           <td>
             <span class="detalle">{fila.detalle(b)}</span>
             <b class:gana={fila.puntos(b) > 0}>+{fila.puntos(b)}</b>
@@ -68,13 +65,15 @@
   <tfoot>
     <tr>
       <th scope="row">{T.pishti.totalMano}</th>
-      <td><b>{resultado.puntos[orden[0]].total}</b></td>
-      <td><b>{resultado.puntos[orden[1]].total}</b></td>
+      {#each columnas as { b } (b)}
+        <td><b>{resultado.puntos[b]!.total}</b></td>
+      {/each}
     </tr>
     <tr class="partida">
       <th scope="row">{T.pishti.totalPartida}</th>
-      <td data-testid="total-0"><b>{resultado.puntosTras[orden[0]]}</b></td>
-      <td data-testid="total-1"><b>{resultado.puntosTras[orden[1]]}</b></td>
+      {#each columnas as { b }, k (b)}
+        <td data-testid="total-{k}"><b>{resultado.puntosTras[b]}</b></td>
+      {/each}
     </tr>
   </tfoot>
 </table>

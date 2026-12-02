@@ -2,8 +2,14 @@
   /** Un concepto del resumen: lo que tiene cada bando y los puntos que le da. */
   export interface FilaResumen {
     readonly concepto: string;
-    readonly detalle: (b: 0 | 1) => string;
-    readonly puntos: (b: 0 | 1) => number;
+    readonly detalle: (b: number) => string;
+    readonly puntos: (b: number) => number;
+  }
+
+  /** Una columna del resumen: un bando (pareja o jugador) y su nombre. */
+  export interface ColumnaResumen {
+    readonly b: number;
+    readonly nombre: string;
   }
 </script>
 
@@ -13,10 +19,8 @@
 
   interface Props {
     resultado: ResultadoManoScopa;
-    /** Nombres de los dos bandos. */
-    lados: readonly [string, string];
-    /** Bando del jugador: sus valores van en la primera columna. */
-    bando?: 0 | 1;
+    /** Los bandos en el orden de las columnas, el del jugador primero. */
+    columnas: readonly ColumnaResumen[];
     /** Nombre de las escobas (la Cirulla las llama así). */
     nombreScopas?: string;
     /** Conceptos propios del juego, tras los de la Scopa (la cirulla grande y la pequeña). */
@@ -26,41 +30,37 @@
 
   let {
     resultado,
-    lados,
-    bando = 0,
+    columnas,
     nombreScopas = T.scopa.scopas,
     extras = [],
     testid = 'resumen-scopa',
   }: Props = $props();
 
-  /** Bandos en el orden de las columnas. */
-  const orden = $derived(bando === 0 ? ([0, 1] as const) : ([1, 0] as const));
-
   const filas = $derived([
     {
       concepto: nombreScopas,
-      detalle: (b: 0 | 1) => String(resultado.recuento[b].scopas),
-      puntos: (b: 0 | 1) => resultado.puntos[b].scopas,
+      detalle: (b: number) => String(resultado.recuento[b]!.scopas),
+      puntos: (b: number) => resultado.puntos[b]!.scopas,
     },
     {
       concepto: T.scopa.cartas,
-      detalle: (b: 0 | 1) => String(resultado.recuento[b].cartas),
-      puntos: (b: 0 | 1) => resultado.puntos[b].cartas,
+      detalle: (b: number) => String(resultado.recuento[b]!.cartas),
+      puntos: (b: number) => resultado.puntos[b]!.cartas,
     },
     {
       concepto: T.scopa.oros,
-      detalle: (b: 0 | 1) => String(resultado.recuento[b].oros),
-      puntos: (b: 0 | 1) => resultado.puntos[b].oros,
+      detalle: (b: number) => String(resultado.recuento[b]!.oros),
+      puntos: (b: number) => resultado.puntos[b]!.oros,
     },
     {
       concepto: T.scopa.settebello,
-      detalle: (b: 0 | 1) => (resultado.recuento[b].settebello ? '✓' : '–'),
-      puntos: (b: 0 | 1) => resultado.puntos[b].settebello,
+      detalle: (b: number) => (resultado.recuento[b]!.settebello ? '✓' : '–'),
+      puntos: (b: number) => resultado.puntos[b]!.settebello,
     },
     {
       concepto: T.scopa.primiera,
-      detalle: (b: 0 | 1) => String(resultado.recuento[b].primiera),
-      puntos: (b: 0 | 1) => resultado.puntos[b].primiera,
+      detalle: (b: number) => String(resultado.recuento[b]!.primiera),
+      puntos: (b: number) => resultado.puntos[b]!.primiera,
     },
     ...extras,
   ]);
@@ -70,15 +70,16 @@
   <thead>
     <tr>
       <th scope="col">{T.scopa.concepto}</th>
-      <th scope="col">{lados[0]}</th>
-      <th scope="col">{lados[1]}</th>
+      {#each columnas as c (c.b)}
+        <th scope="col">{c.nombre}</th>
+      {/each}
     </tr>
   </thead>
   <tbody>
     {#each filas as fila (fila.concepto)}
       <tr>
         <th scope="row">{fila.concepto}</th>
-        {#each orden as b (b)}
+        {#each columnas as { b } (b)}
           <td>
             <span class="detalle">{fila.detalle(b)}</span>
             <b class:gana={fila.puntos(b) > 0}>+{fila.puntos(b)}</b>
@@ -90,13 +91,15 @@
   <tfoot>
     <tr>
       <th scope="row">{T.scopa.totalMano}</th>
-      <td><b>{resultado.puntos[orden[0]].total}</b></td>
-      <td><b>{resultado.puntos[orden[1]].total}</b></td>
+      {#each columnas as { b } (b)}
+        <td><b>{resultado.puntos[b]!.total}</b></td>
+      {/each}
     </tr>
     <tr class="partida">
       <th scope="row">{T.scopa.totalPartida}</th>
-      <td data-testid="total-0"><b>{resultado.puntosTras[orden[0]]}</b></td>
-      <td data-testid="total-1"><b>{resultado.puntosTras[orden[1]]}</b></td>
+      {#each columnas as { b }, k (b)}
+        <td data-testid="total-{k}"><b>{resultado.puntosTras[b]}</b></td>
+      {/each}
     </tr>
   </tfoot>
 </table>

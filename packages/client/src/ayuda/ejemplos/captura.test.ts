@@ -146,8 +146,8 @@ test('Escoba: el premio de los 10 oros y los 4 sietes', () => {
     [1, 2, 3].map((n) => `${p}-${n}` as IdCarta),
   );
   const recogidas = [[...oros, ...sietes], resto] as const;
-  const sin = puntuarMano(recogidas, [0, 0]).puntos[0];
-  const con = puntuarMano(recogidas, [0, 0], true).puntos[0];
+  const sin = puntuarMano(recogidas, [0, 0]).puntos[0]!;
+  const con = puntuarMano(recogidas, [0, 0], true).puntos[0]!;
   expect(filas.get('Oros, sin premios')).toBe(String(sin.oros));
   expect(filas.get('Oros, con premios')).toBe(String(con.oros));
   expect(filas.get('Sietes, sin premios')).toBe(String(sin.sietes));

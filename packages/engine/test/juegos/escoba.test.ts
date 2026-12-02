@@ -27,6 +27,7 @@ type Parcial = Omit<Partial<EstadoEscoba>, 'config'> & { config?: Partial<Config
 function mesa(parcial: Parcial = {}): EstadoEscoba {
   const config = { ...CONFIG_ESCOBA_POR_DEFECTO, ...parcial.config };
   const n = config.jugadores;
+  const bandos = (config.parejas ?? n === 4) ? 2 : n;
   return {
     azar: crearAzar('mesa'),
     repartidor: n - 1,
@@ -34,8 +35,8 @@ function mesa(parcial: Parcial = {}): EstadoEscoba {
     mesa: [],
     manos: Array.from({ length: n }, () => []),
     turno: 0,
-    recogidas: [[], []],
-    escobas: [0, 0],
+    recogidas: Array.from({ length: bandos }, () => []),
+    escobas: new Array<number>(bandos).fill(0),
     ultimoEnRecoger: null,
     ultimaJugada: null,
     resultadosManos: [],
@@ -100,6 +101,28 @@ describe('preparación', () => {
     expect(new Set([...e.manos.flat(), ...e.mesa, ...e.mazo]).size).toBe(40);
   });
 
+  it('3 jugadores: 3 cartas cada uno, 4 en la mesa y 27 en el mazo, cada uno por su cuenta', () => {
+    const e = nueva({ jugadores: 3, escobaInicial: false });
+    expect(e.manos.map((m) => m.length)).toEqual([3, 3, 3]);
+    expect(e.mesa).toHaveLength(4);
+    expect(e.mazo).toHaveLength(27);
+    expect(e.config.parejas).toBe(false);
+    expect(e.recogidas).toHaveLength(3);
+  });
+
+  it('4 jugadores sin parejas: un bando por jugador', () => {
+    const e = nueva({ jugadores: 4, parejas: false, escobaInicial: false });
+    expect(e.mazo).toHaveLength(24);
+    expect(e.recogidas).toHaveLength(4);
+    expect(escoba.vistaDe(e, 0).puntosPartida).toEqual([0, 0, 0, 0]);
+  });
+
+  it('una configuración de 4 sin la marca de parejas se juega en parejas', () => {
+    const e = nueva({ jugadores: 4, escobaInicial: false });
+    expect(e.config.parejas).toBe(true);
+    expect(e.recogidas).toHaveLength(2);
+  });
+
   it('la mesa inicial que suma 15 es escoba del repartidor', () => {
     for (let i = 0; i < 400; i++) {
       const e = nueva({}, `inicial-${i}`);
@@ -119,7 +142,10 @@ describe('preparación', () => {
   });
 
   it('rechaza configuraciones inválidas', () => {
-    expect(escoba.crear({ ...CONFIG_ESCOBA_POR_DEFECTO, jugadores: 3 as 2 }, 'x').ok).toBe(false);
+    expect(escoba.crear({ ...CONFIG_ESCOBA_POR_DEFECTO, jugadores: 5 as 2 }, 'x').ok).toBe(false);
+    expect(
+      escoba.crear({ ...CONFIG_ESCOBA_POR_DEFECTO, jugadores: 3, parejas: true }, 'x').ok,
+    ).toBe(false);
     expect(escoba.crear({ ...CONFIG_ESCOBA_POR_DEFECTO, puntosPartida: 20 as 21 }, 'x').ok).toBe(
       false,
     );
@@ -217,8 +243,8 @@ describe('repartos y fin de mano', () => {
     });
     const d = jugar(e, 1, jugada('bastos-1'));
     const [r] = d.resultadosManos;
-    expect(r!.recuento[0].cartas).toBe(4);
-    expect(r!.recuento[0].escobas).toBe(0);
+    expect(r!.recuento[0]!.cartas).toBe(4);
+    expect(r!.recuento[0]!.escobas).toBe(0);
   });
 });
 
@@ -242,7 +268,7 @@ describe('puntuación', () => {
       sietes: 1,
       total: 6,
     });
-    expect(r.puntos[1].total).toBe(0);
+    expect(r.puntos[1]!.total).toBe(0);
   });
 
   it('empate en oros: ese punto no es para nadie', () => {
@@ -253,9 +279,26 @@ describe('puntuación', () => {
       ],
       [0, 0],
     );
-    expect(r.puntos[0].oros).toBe(0);
-    expect(r.puntos[1].oros).toBe(0);
-    expect(r.puntos[1].cartas).toBe(1);
+    expect(r.puntos[0]!.oros).toBe(0);
+    expect(r.puntos[1]!.oros).toBe(0);
+    expect(r.puntos[1]!.cartas).toBe(1);
+  });
+
+  it('con 3 bandos, el punto es de quien tiene más que cada uno de los demás', () => {
+    const r = puntuarMano(
+      [
+        ['oros-1', 'oros-2', 'oros-3', 'oros-4', 'copas-1'],
+        ['oros-5', 'oros-6', 'oros-7', 'oros-10', 'copas-2'],
+        ['oros-11', 'oros-12', 'copas-3', 'copas-4', 'copas-5', 'copas-6'],
+      ],
+      [0, 1, 0],
+    );
+    // Dos empatan arriba en oros: para nadie. Las cartas, para el tercero.
+    expect(r.puntos.map((p) => p.oros)).toEqual([0, 0, 0]);
+    expect(r.puntos.map((p) => p.cartas)).toEqual([0, 0, 1]);
+    expect(r.puntos.map((p) => p.sieteOros)).toEqual([0, 1, 0]);
+    // El segundo: su escoba, el 7 de oros y el único siete.
+    expect(r.puntos[1]!.total).toBe(3);
   });
 
   describe('premios', () => {
@@ -266,13 +309,13 @@ describe('puntuación', () => {
     it('los 10 oros valen 2 y los 4 sietes 3', () => {
       const r = puntuarMano([a, ['copas-1']], [0, 0], true);
       expect(r.puntos[0]).toMatchObject({ oros: 2, sietes: 3, sieteOros: 1, cartas: 1 });
-      expect(r.puntos[0].total).toBe(7);
+      expect(r.puntos[0]!.total).toBe(7);
     });
 
     it('sin la opción, 1 y 1', () => {
       const r = puntuarMano([a, ['copas-1']], [0, 0]);
       expect(r.puntos[0]).toMatchObject({ oros: 1, sietes: 1 });
-      expect(r.puntos[0].total).toBe(4);
+      expect(r.puntos[0]!.total).toBe(4);
     });
 
     it('con 9 oros y 3 sietes no hay premio', () => {
@@ -321,6 +364,25 @@ describe('partida', () => {
     expect(d.repartidor).toBe(0);
   });
 
+  it('con 3 jugadores gana el único que va por delante en la meta', () => {
+    const e = mesa({
+      config: { jugadores: 3 },
+      manos: [[], [], ['bastos-1']],
+      turno: 2,
+      resultadosManos: [puntuarMano([[], [], []], [22, 5, 22])],
+    });
+    // Empate arriba a 22: otra mano.
+    const d = jugar(e, 2, jugada('bastos-1'));
+    expect(escoba.resultado(d)).toBeNull();
+    expect(d.manos.map((m) => m.length)).toEqual([3, 3, 3]);
+
+    const f = mesa({
+      config: { jugadores: 3 },
+      resultadosManos: [puntuarMano([[], [], []], [22, 5, 30])],
+    });
+    expect(escoba.resultado(f)).toEqual({ ganadores: [2], empate: false, puntos: [22, 5, 30] });
+  });
+
   it('una partida completa termina', () => {
     let e = nueva({ puntosPartida: 15 }, 'completa');
     for (let pasos = 0; escoba.resultado(e) === null; pasos++) {
@@ -356,6 +418,14 @@ describirContrato(escoba, {
     CONFIG_ESCOBA_POR_DEFECTO,
     { jugadores: 4, puntosPartida: 15, capturaObligatoria: true, escobaInicial: false },
     { jugadores: 2, puntosPartida: 15, capturaObligatoria: true, escobaInicial: true },
+    { jugadores: 3, puntosPartida: 15, capturaObligatoria: false, escobaInicial: true },
+    {
+      jugadores: 4,
+      parejas: false,
+      puntosPartida: 15,
+      capturaObligatoria: true,
+      escobaInicial: true,
+    },
     {
       jugadores: 4,
       puntosPartida: 15,

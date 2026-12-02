@@ -1,6 +1,6 @@
 import type { EstadoAzar } from '../../baraja/azar';
 import { cartasFuera, crearBaraja } from '../../baraja/cartas';
-import { bandoDe } from '../../motor/bazas';
+import { bandoSegun } from '../../motor/bazas';
 import {
   puntosPorBando,
   tute,
@@ -28,6 +28,7 @@ export function reconstruirTute(vista: VistaTute, azar: EstadoAzar): EstadoTute 
       vista.miMano ?? [],
       vista.mesa.map((j) => j.carta),
       vista.muestra === null ? [] : [vista.muestra],
+      vista.pinte === undefined ? [] : [vista.pinte],
       triunfoAjeno === null ? [] : [triunfoAjeno],
       vista.jugadas,
     ),
@@ -47,6 +48,7 @@ export function reconstruirTute(vista: VistaTute, azar: EstadoAzar): EstadoTute 
     mazo: ocultas.tomar(vista.mazo),
     muestra: vista.muestra,
     cartaTriunfo: vista.cartaTriunfo,
+    ...(vista.pinte !== undefined && { pinte: vista.pinte }),
     triunfo: vista.triunfo,
     manos,
     mesa: [...vista.mesa],
@@ -65,16 +67,21 @@ export const SIMULABLE_TUTE: Simulable<ConfigTute, EstadoTute, AccionTute, Vista
   reconstruir: reconstruirTute,
   manoTerminada: (inicio, e) => e.resultadosManos.length > inicio.resultadosManos.length,
   valorar(inicio, final, asiento) {
-    const mio = bandoDe(asiento);
+    const mio = bandoSegun(final.config, asiento);
     const cerrada = final.resultadosManos[inicio.resultadosManos.length];
-    const puntos = cerrada ? cerrada.puntos : puntosPorBando(final.puntos, final.cantes);
+    const puntos = cerrada
+      ? cerrada.puntos
+      : puntosPorBando(final.config, final.puntos, final.cantes);
     const premio =
       !cerrada || cerrada.ganador === null
         ? 0
         : cerrada.ganador === mio
           ? PREMIO_MANO
           : -PREMIO_MANO;
-    return puntos[mio] - puntos[1 - mio]! + premio + bonoPartida(tute.resultado(final), asiento);
+    // Lo propio frente a la media de los demás bandos.
+    const otros = puntos.filter((_, b) => b !== mio);
+    const media = otros.reduce((s, p) => s + p, 0) / otros.length;
+    return puntos[mio]! - media + premio + bonoPartida(tute.resultado(final), asiento);
   },
   reconstrucciones: 24,
   presupuesto: 200,

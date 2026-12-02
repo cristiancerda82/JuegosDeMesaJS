@@ -1,15 +1,20 @@
 import { crearAzar, type EstadoAzar } from '../baraja/azar';
 import { barajar } from '../baraja/barajar';
 import { cartaDeId, crearBaraja, type IdCarta } from '../baraja/cartas';
-import { bandoDe, siguiente } from '../motor/bazas';
+import { bandoSegun, numBandos, siguiente, unicoMaximo } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
 
 export interface ConfigPishti {
-  /** 2 jugadores, o 4 en parejas (asientos 0 y 2 contra 1 y 3). */
-  readonly jugadores: 2 | 4;
+  /** 2, 3 o 4 jugadores. */
+  readonly jugadores: 2 | 3 | 4;
+  /**
+   * Con 4 jugadores, en parejas (asientos 0 y 2 contra 1 y 3) o cada uno por su cuenta. Ausente
+   * en las partidas de antes de poder jugar sin pareja, que con 4 eran en parejas.
+   */
+  readonly parejas?: boolean;
   /** Puntos para ganar: 151 (más bajo solo en las pruebas). */
   readonly meta: number;
 }
@@ -56,9 +61,10 @@ export interface PuntosPishti {
 }
 
 export interface ResultadoManoPishti {
-  readonly recuento: readonly [RecuentoPishti, RecuentoPishti];
-  readonly puntos: readonly [PuntosPishti, PuntosPishti];
-  readonly puntosTras: readonly [number, number];
+  /** Por bando: la pareja, o el jugador si no hay parejas. */
+  readonly recuento: readonly RecuentoPishti[];
+  readonly puntos: readonly PuntosPishti[];
+  readonly puntosTras: readonly number[];
 }
 
 export interface EstadoPishti {
@@ -74,13 +80,13 @@ export interface EstadoPishti {
   readonly manos: readonly (readonly IdCarta[])[];
   readonly turno: Asiento;
   /** Cartas recogidas por cada bando en la mano, boca abajo. */
-  readonly recogidas: readonly [readonly IdCarta[], readonly IdCarta[]];
-  readonly pishtis: readonly [PishtisBando, PishtisBando];
+  readonly recogidas: readonly (readonly IdCarta[])[];
+  readonly pishtis: readonly PishtisBando[];
   /** Las cartas que se han visto en la mano, en orden: la de arriba del montón inicial y las echadas. */
   readonly vistasMano: readonly IdCarta[];
   readonly ultimoEnRecoger: Asiento | null;
   readonly ultimaJugada: JugadaPishti | null;
-  readonly puntos: readonly [number, number];
+  readonly puntos: readonly number[];
   readonly resultadosManos: readonly ResultadoManoPishti[];
 }
 
@@ -99,12 +105,12 @@ export interface VistaPishti {
   readonly monton: readonly IdCarta[];
   readonly turno: Asiento | null;
   readonly repartidor: Asiento;
-  readonly cartasRecogidas: readonly [number, number];
-  readonly pishtis: readonly [PishtisBando, PishtisBando];
+  readonly cartasRecogidas: readonly number[];
+  readonly pishtis: readonly PishtisBando[];
   readonly vistasMano: readonly IdCarta[];
   readonly ultimoEnRecoger: Asiento | null;
   readonly ultimaJugada: JugadaPishti | null;
-  readonly puntos: readonly [number, number];
+  readonly puntos: readonly number[];
   readonly resultadosManos: readonly ResultadoManoPishti[];
 }
 
@@ -144,31 +150,32 @@ const PUNTOS_CARTAS = 3;
 
 /** Puntos de la mano a partir de lo que recogió cada bando y sus pishtis. */
 export function puntuarManoPishti(
-  recogidas: readonly [readonly IdCarta[], readonly IdCarta[]],
-  pishtis: readonly [PishtisBando, PishtisBando],
+  recogidas: readonly (readonly IdCarta[])[],
+  pishtis: readonly PishtisBando[],
 ): Pick<ResultadoManoPishti, 'recuento' | 'puntos'> {
-  const recuento = ([0, 1] as const).map((b) => ({
-    cartas: recogidas[b].length,
-    ases: recogidas[b].filter((c) => rangoPishti(c) === 1).length,
-    jotas: recogidas[b].filter(esJotaPishti).length,
-    dosTreboles: recogidas[b].includes(DOS_DE_TREBOLES),
-    diezDiamantes: recogidas[b].includes(DIEZ_DE_DIAMANTES),
-    pishtis: pishtis[b].cuantos,
-  })) as [RecuentoPishti, RecuentoPishti];
-  const puntos = ([0, 1] as const).map((b) => {
-    const r = recuento[b];
+  const recuento: RecuentoPishti[] = recogidas.map((r, b) => ({
+    cartas: r.length,
+    ases: r.filter((c) => rangoPishti(c) === 1).length,
+    jotas: r.filter(esJotaPishti).length,
+    dosTreboles: r.includes(DOS_DE_TREBOLES),
+    diezDiamantes: r.includes(DIEZ_DE_DIAMANTES),
+    pishtis: pishtis[b]!.cuantos,
+  }));
+  // Los 3 puntos de las cartas, para quien tenga más que cada uno de los demás.
+  const masCartas = unicoMaximo(recuento.map((r) => r.cartas));
+  const puntos = recuento.map((r, b) => {
     const p = {
-      cartas: r.cartas > recuento[1 - b]!.cartas ? PUNTOS_CARTAS : 0,
+      cartas: b === masCartas ? PUNTOS_CARTAS : 0,
       asesYJotas: r.ases + r.jotas,
       dosTreboles: r.dosTreboles ? 2 : 0,
       diezDiamantes: r.diezDiamantes ? 3 : 0,
-      pishtis: pishtis[b].puntos,
+      pishtis: pishtis[b]!.puntos,
     } as const;
     return {
       ...p,
       total: p.cartas + p.asesYJotas + p.dosTreboles + p.diezDiamantes + p.pishtis,
     };
-  }) as [PuntosPishti, PuntosPishti];
+  });
   return { recuento, puntos };
 }
 
@@ -178,8 +185,9 @@ const CARTAS_POR_REPARTO = 4;
 const TAPADAS = 3;
 const SIN_PISHTIS: PishtisBando = { cuantos: 0, puntos: 0 };
 
+/** Alguien llegó a la meta y nadie le iguala arriba (con empate arriba, otra mano). */
 const terminada = (e: Pick<EstadoPishti, 'puntos' | 'config'>) =>
-  Math.max(...e.puntos) >= e.config.meta && e.puntos[0] !== e.puntos[1];
+  Math.max(...e.puntos) >= e.config.meta && unicoMaximo(e.puntos) !== null;
 
 /** Reparte 4 cartas a cada uno desde `desde`. */
 function repartir(
@@ -215,8 +223,8 @@ function nuevaMano(
     monton: [cartas[TAPADAS]!],
     manos: reparto.manos,
     turno: sale,
-    recogidas: [[], []],
-    pishtis: [SIN_PISHTIS, SIN_PISHTIS],
+    recogidas: Array.from({ length: numBandos(base.config) }, () => []),
+    pishtis: new Array<PishtisBando>(numBandos(base.config)).fill(SIN_PISHTIS),
     vistasMano: [cartas[TAPADAS]!],
     ultimoEnRecoger: null,
     ultimaJugada: null,
@@ -225,14 +233,13 @@ function nuevaMano(
 
 /** El montón va al último que se llevó uno; se puntúa y se reparte otra o termina. */
 function cerrarMano(e: EstadoPishti): EstadoPishti {
-  const recogidas: [IdCarta[], IdCarta[]] = [[...e.recogidas[0]], [...e.recogidas[1]]];
+  const recogidas = e.recogidas.map((r) => [...r]);
   const enMesa = [...e.tapadas, ...e.monton];
-  if (e.ultimoEnRecoger !== null) recogidas[bandoDe(e.ultimoEnRecoger)].push(...enMesa);
+  if (e.ultimoEnRecoger !== null) {
+    recogidas[bandoSegun(e.config, e.ultimoEnRecoger)]!.push(...enMesa);
+  }
   const { recuento, puntos: puntosMano } = puntuarManoPishti(recogidas, e.pishtis);
-  const puntos: [number, number] = [
-    e.puntos[0] + puntosMano[0].total,
-    e.puntos[1] + puntosMano[1].total,
-  ];
+  const puntos = e.puntos.map((p, b) => p + puntosMano[b]!.total);
   const cerrado: EstadoPishti = {
     ...e,
     tapadas: e.ultimoEnRecoger === null ? e.tapadas : [],
@@ -251,16 +258,25 @@ export const pishti: Juego<ConfigPishti, EstadoPishti, AccionPishti, VistaPishti
   id: 'pishti',
 
   crear(config, semilla) {
-    if (config.jugadores !== 2 && config.jugadores !== 4) {
-      return error('El Pishti se juega con 2 jugadores o con 4 en parejas');
+    if (![2, 3, 4].includes(config.jugadores)) {
+      return error('El Pishti se juega de 2 a 4 jugadores');
     }
+    if (config.parejas !== undefined && typeof config.parejas !== 'boolean') {
+      return error('Opción de parejas inválida');
+    }
+    const parejas = config.parejas ?? config.jugadores === 4;
+    if (parejas && config.jugadores !== 4) return error('Solo se juega en parejas con 4 jugadores');
     if (!Number.isInteger(config.meta) || config.meta < 1)
       return error('La meta debe ser positiva');
-    const limpia: ConfigPishti = { jugadores: config.jugadores, meta: config.meta };
+    const limpia: ConfigPishti = { jugadores: config.jugadores, parejas, meta: config.meta };
     // Reparte el último asiento, así sale el asiento 0.
     return ok(
       nuevaMano(
-        { config: limpia, puntos: [0, 0], resultadosManos: [] },
+        {
+          config: limpia,
+          puntos: new Array<number>(numBandos(limpia)).fill(0),
+          resultadosManos: [],
+        },
         limpia.jugadores - 1,
         crearAzar(semilla),
       ),
@@ -276,17 +292,17 @@ export const pishti: Juego<ConfigPishti, EstadoPishti, AccionPishti, VistaPishti
 
   transicion(e, asiento, accion) {
     const n = e.config.jugadores;
-    const bando = bandoDe(asiento);
+    const bando = bandoSegun(e.config, asiento);
     let manos = e.manos.map((m, a) => (a === asiento ? m.filter((c) => c !== accion.carta) : m));
     let mazo = e.mazo;
     const { lleva, pishti: puntosPishti } = efectoPishti(e.monton, e.tapadas.length, accion.carta);
-    const recogidas: [IdCarta[], IdCarta[]] = [[...e.recogidas[0]], [...e.recogidas[1]]];
-    const pishtis: [PishtisBando, PishtisBando] = [e.pishtis[0], e.pishtis[1]];
-    if (lleva) recogidas[bando].push(...e.tapadas, ...e.monton, accion.carta);
+    const recogidas = e.recogidas.map((r) => [...r]);
+    const pishtis = [...e.pishtis];
+    if (lleva) recogidas[bando]!.push(...e.tapadas, ...e.monton, accion.carta);
     if (puntosPishti > 0) {
       pishtis[bando] = {
-        cuantos: pishtis[bando].cuantos + 1,
-        puntos: pishtis[bando].puntos + puntosPishti,
+        cuantos: pishtis[bando]!.cuantos + 1,
+        puntos: pishtis[bando]!.puntos + puntosPishti,
       };
     }
     const turno = siguiente(asiento, n);
@@ -327,7 +343,7 @@ export const pishti: Juego<ConfigPishti, EstadoPishti, AccionPishti, VistaPishti
       monton: [...e.monton],
       turno: terminada(e) ? null : e.turno,
       repartidor: e.repartidor,
-      cartasRecogidas: [e.recogidas[0].length, e.recogidas[1].length],
+      cartasRecogidas: e.recogidas.map((r) => r.length),
       pishtis: e.pishtis,
       vistasMano: [...e.vistasMano],
       ultimoEnRecoger: e.ultimoEnRecoger,
@@ -340,11 +356,11 @@ export const pishti: Juego<ConfigPishti, EstadoPishti, AccionPishti, VistaPishti
   resultado(e): Fin | null {
     if (!terminada(e)) return null;
     const asientos = Array.from({ length: e.config.jugadores }, (_, a) => a);
-    const bando = e.puntos[0] > e.puntos[1] ? 0 : 1;
+    const bando = unicoMaximo(e.puntos);
     return {
-      ganadores: asientos.filter((a) => bandoDe(a) === bando),
+      ganadores: asientos.filter((a) => bandoSegun(e.config, a) === bando),
       empate: false,
-      puntos: asientos.map((a) => e.puntos[bandoDe(a)]),
+      puntos: asientos.map((a) => e.puntos[bandoSegun(e.config, a)]!),
     };
   },
 };

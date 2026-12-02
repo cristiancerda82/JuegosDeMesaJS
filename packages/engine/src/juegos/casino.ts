@@ -2,6 +2,7 @@ import { crearAzar, type EstadoAzar } from '../baraja/azar';
 import { barajar } from '../baraja/barajar';
 import { cartaDeId, crearBaraja, type IdCarta } from '../baraja/cartas';
 import { repartir } from '../baraja/repartir';
+import { bandoSegun, numBandos } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
 import { error, ok } from '../resultado';
 
@@ -137,9 +138,9 @@ const rangoDe = (id: IdCarta) => cartaDeId(id)!.valor;
 const esPica = (id: IdCarta) => id.startsWith('picas-');
 const esAs = (id: IdCarta) => rangoDe(id) === 1;
 
-export const numBandosCasino = (config: ConfigCasino) => (config.parejas ? 2 : config.jugadores);
-export const bandoCasino = (config: ConfigCasino, asiento: Asiento) =>
-  config.parejas ? asiento % 2 : asiento;
+// El Casino lleva siempre la marca de parejas; usa los bandos comunes con los demás juegos.
+export const numBandosCasino: (config: ConfigCasino) => number = numBandos;
+export const bandoCasino: (config: ConfigCasino, asiento: Asiento) => number = bandoSegun;
 
 export const cartasDeElemento = (el: ElementoMesaCasino): readonly IdCarta[] =>
   el.tipo === 'carta' ? [el.carta] : el.cartas;

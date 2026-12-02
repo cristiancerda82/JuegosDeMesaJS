@@ -342,8 +342,8 @@ export const JUEGOS4 = {
     seLleva: (quien: string, n: number) => `${verbo(quien, 'take', 'takes')} ${n} cards`,
     montonCartas: (n: number) => plural(n, 'card', 'cards'),
     montonPishtis: (n: number) => plural(n, 'pishti', 'pishtis'),
-    puntos: (tuyos: number, suyos: number, meta: number) =>
-      `Points: ${tuyos} – ${suyos} (to ${meta})`,
+    puntos: (puntos: readonly number[], meta: number) =>
+      `Points: ${puntos.join(' – ')} (to ${meta})`,
     finMano: 'End of the hand',
     siguienteMano: 'Next hand',
     concepto: 'Item',
@@ -371,8 +371,8 @@ export const JUEGOS4 = {
       quien === TU ? 'Caída and limpia!' : `Caída and limpia for ${quien}!`,
     recoge: (quien: string, n: number) => `${verbo(quien, 'capture', 'captures')} ${n} cards`,
     montonCartas: (n: number) => plural(n, 'card', 'cards'),
-    puntos: (tuyos: number, suyos: number, meta: number) =>
-      `Points: ${tuyos} – ${suyos} (to ${meta})`,
+    puntos: (puntos: readonly number[], meta: number) =>
+      `Points: ${puntos.join(' – ')} (to ${meta})`,
     ronda: (quien: string, numero: string) =>
       quien === TU ? `You have a ronda of ${numero}` : `${quien}: ronda of ${numero}`,
     numeros: [

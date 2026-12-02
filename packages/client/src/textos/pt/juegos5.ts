@@ -188,8 +188,8 @@ export const JUEGOS5 = {
     recoge: (quien: string, n: number) => `${quien} captura ${n} cartas`,
     montonCartas: (n: number) => plural(n, 'carta', 'cartas'),
     montonScopas: (n: number) => plural(n, 'scopa', 'scopas'),
-    puntos: (tuyos: number, suyos: number, meta: number) =>
-      `Pontos: ${tuyos} – ${suyos} (a ${meta})`,
+    puntos: (puntos: readonly number[], meta: number) =>
+      `Pontos: ${puntos.join(' – ')} (a ${meta})`,
     finMano: 'Fim da mão',
     siguienteMano: 'Próxima mão',
     concepto: 'Item',

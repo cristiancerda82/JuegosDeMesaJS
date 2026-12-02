@@ -228,6 +228,13 @@ export const PARTE1 = {
       ],
     },
     {
+      titulo: 'Com 3 jogadores',
+      texto: [
+        'Cada um joga por si. Antes de dar as cartas, tira-se o 2 de ouros: ficam 39 cartas e todos jogam a mesma quantidade, 13 vazas.',
+        'Ganha a mão quem somar mais pontos; se dois empatarem no topo, é empate. Com 3 não há sinais.',
+      ],
+    },
+    {
       titulo: 'Dicas',
       texto: [
         'Não gaste um trunfo numa vaza sem pontos.',
@@ -249,7 +256,7 @@ export const PARTE1 = {
     {
       titulo: 'O objetivo',
       texto: [
-        'Joga-se com o baralho espanhol de 40 cartas (ouros, copas, espadas e paus), contra o computador: a 2 jogadores, ou a 4 em duplas.',
+        'Joga-se com o baralho espanhol de 40 cartas (ouros, copas, espadas e paus), contra o computador: a 2 jogadores, a 3 cada um por si ou a 4 em duplas.',
         'Ganha a mão quem tiver mais pontos no final, contando as vazas ganhas, os cantos e os 10 da última.',
       ],
     },
@@ -312,6 +319,13 @@ export const PARTE1 = {
       ],
     },
     {
+      titulo: 'Com 3 jogadores',
+      texto: [
+        'Cada um joga por si. Cada jogador recebe 13 cartas e não sobra monte. A carta que sobra fica virada para cima na mesa: o naipe dela é o trunfo e ninguém a joga.',
+        'As obrigações valem desde a primeira vaza, e sempre é preciso superar a vaza, porque não há parceiro. Ganha a mão quem somar mais com suas vazas, seus cantos e os 10 da última.',
+      ],
+    },
+    {
       titulo: 'Dicas',
       texto: [
         'Não jogue o Rei nem o Cavalo de um par que ainda possa cantar.',
@@ -335,7 +349,7 @@ export const PARTE1 = {
     {
       titulo: 'O objetivo',
       texto: [
-        'Joga-se com o baralho espanhol de 40 cartas, contra o computador: a 2 jogadores, ou a 4 em duplas.',
+        'Joga-se com o baralho espanhol de 40 cartas, contra o computador: a 2 ou 3 jogadores, ou a 4 em duplas ou cada um por si.',
         'Ao jogar uma carta, você tenta pegar cartas da mesa que, junto com a sua, somem exatamente 15. Ao fim de cada mão se distribuem pontos, e ganha quem chegar primeiro à meta da partida (21 por padrão).',
       ],
     },
@@ -375,6 +389,13 @@ export const PARTE1 = {
       texto: [
         'Toque numa carta da sua mão: iluminam-se as cartas da mesa que você pode pegar com ela. Toque nas que quer levar (você verá a soma) e aperte Pegar, ou aperte Deixar na mesa.',
         'Também pode arrastar a carta até a mesa ou tocá-la duas vezes: se houver várias formas de pegar, você escolhe qual prefere.',
+      ],
+    },
+    {
+      titulo: 'Com 3 ou 4, cada um por si',
+      texto: [
+        'Com 3 jogadores, ou com 4 se você escolher jogar sem duplas, cada um pega e soma para si. A distribuição é a de sempre: 3 cartas para cada um.',
+        'O ponto das cartas, o dos ouros e o dos setes é de quem tiver mais que cada um dos outros. Se dois empatarem no topo, esse ponto não é de ninguém.',
       ],
     },
     {

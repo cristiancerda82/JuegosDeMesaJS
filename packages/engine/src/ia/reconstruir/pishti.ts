@@ -10,7 +10,7 @@ import {
   type EstadoPishti,
   type VistaPishti,
 } from '../../juegos/pishti';
-import { bandoDe } from '../../motor/bazas';
+import { bandoSegun } from '../../motor/bazas';
 import type { Simulable } from '../niveles';
 import { bonoPartida, manosOcultas, Ocultas } from './comun';
 
@@ -31,10 +31,14 @@ export function reconstruirPishti(vista: VistaPishti, azar: EstadoAzar): EstadoP
   const tapadas = ocultas.tomar(vista.tapadas);
   // Lo que queda, con las cartas vistas que ya no están en el montón, son las recogidas.
   const { cartas: monton } = barajar([...fuera, ...ocultas.todas], azarRecogidas);
-  const recogidas: [IdCarta[], IdCarta[]] = [
-    monton.slice(0, vista.cartasRecogidas[0]),
-    monton.slice(vista.cartasRecogidas[0]),
-  ];
+  // Se reparten por orden; el último bando se queda con lo que sobre (coincide con su cuenta).
+  let desde = 0;
+  const recogidas: IdCarta[][] = vista.cartasRecogidas.map((n, b) => {
+    const parte =
+      b === vista.cartasRecogidas.length - 1 ? monton.slice(desde) : monton.slice(desde, desde + n);
+    desde += n;
+    return parte;
+  });
   return {
     config: vista.config,
     azar,
@@ -62,24 +66,19 @@ export const SIMULABLE_PISHTI: Simulable<ConfigPishti, EstadoPishti, AccionPisht
   reconstruir: reconstruirPishti,
   manoTerminada: (inicio, e) => e.resultadosManos.length > inicio.resultadosManos.length,
   valorar(inicio, final, asiento) {
-    const mio = bandoDe(asiento);
-    const otro = (1 - mio) as 0 | 1;
+    const mio = bandoSegun(final.config, asiento);
     const bono = bonoPartida(pishti.resultado(final), asiento);
     const r = final.resultadosManos[inicio.resultadosManos.length];
-    if (r) {
-      return (
-        r.puntos[mio].total -
-        r.puntos[otro].total +
-        0.02 * (r.recuento[mio].cartas - r.recuento[otro].cartas) +
-        bono
-      );
-    }
     // A medias (por el horizonte): los pishtis, los puntos de carta y las cartas recogidas.
-    const valor = (b: 0 | 1) =>
-      final.pishtis[b].puntos +
-      final.recogidas[b].reduce((s, c) => s + puntosCartaPishti(c), 0) +
-      CARTA_A_MEDIAS * final.recogidas[b].length;
-    return valor(mio) - valor(otro) + bono;
+    const valor = r
+      ? (b: number) => r.puntos[b]!.total + 0.02 * r.recuento[b]!.cartas
+      : (b: number) =>
+          final.pishtis[b]!.puntos +
+          final.recogidas[b]!.reduce((s, c) => s + puntosCartaPishti(c), 0) +
+          CARTA_A_MEDIAS * final.recogidas[b]!.length;
+    // Lo propio frente a la media de los demás bandos.
+    const otros = final.recogidas.map((_, b) => b).filter((b) => b !== mio);
+    return valor(mio) - otros.reduce((s, b) => s + valor(b), 0) / otros.length + bono;
   },
   reconstrucciones: 50,
   presupuesto: 500,

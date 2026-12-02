@@ -80,8 +80,8 @@ test('Brisca con señas: se ven las de tu compañero hasta el final de la partid
   page,
 }) => {
   await abrirJuego(page, 'brisca', '&semilla=senas');
-  // Con 2 jugadores la casilla está desactivada; con 4 se puede marcar.
-  await expect(page.getByTestId('opcion-senas')).toBeDisabled();
+  // Con 2 o 3 jugadores no hay casilla de señas; con 4 aparece y se puede marcar.
+  await expect(page.getByTestId('opcion-senas')).toHaveCount(0);
   await page.getByLabel('4 jugadores en parejas').check();
   await page.getByTestId('opcion-senas').check();
   await page.getByTestId('empezar').click();

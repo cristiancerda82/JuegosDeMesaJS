@@ -8,9 +8,9 @@
     type IdCarta,
     type VistaCirulla,
   } from '@juegos/engine';
-  import { bandoDe, porBando, type SesionMesa } from '../sesion/sesion-mesa';
+  import type { SesionMesa } from '../sesion/sesion-mesa';
   import { T } from '../textos';
-  import { nombreAsiento } from './bazas/asientos';
+  import { columnasBandos, enOrden, nombreJugador } from './bandos';
   import MesaCaptura from './captura/MesaCaptura.svelte';
   import ResumenCirulla from './ResumenCirulla.svelte';
 
@@ -22,11 +22,8 @@
 
   const vista = $derived(sesion.vista);
   const yo = $derived(sesion.asiento);
-  const n = $derived(vista.config.jugadores);
-  const lados = $derived<[string, string]>(
-    n === 2 ? [T.brisca.tu, T.brisca.rival] : [T.brisca.nosotros, T.brisca.ellos],
-  );
-  const nombre = (asiento: Asiento) => nombreAsiento(asiento, n, yo, sesion.red);
+  const columnas = $derived(columnasBandos(vista.config, yo, sesion.red));
+  const nombre = (asiento: Asiento) => nombreJugador(vista.config, asiento, yo, sesion.red);
 
   /** La suma de las elegidas, frente al valor de la carta y lo que le falta para 15. */
   const suma = (s: number, carta: IdCarta) => {
@@ -61,13 +58,13 @@
 
 <MesaCaptura
   {sesion}
-  puntos={T.scopa.puntos(...porBando(vista.puntos, yo), vista.config.meta)}
+  puntos={T.scopa.puntos(enOrden(vista.config, vista.puntos, yo), vista.config.meta)}
   {suma}
   {abiertas}
   {avisoExtra}
   escobas={{ monton: T.cirulla.montonEscobas, de: T.cirulla.escobaDe }}
 >
   {#snippet resumen(i: number)}
-    <ResumenCirulla resultado={vista.resultadosManos[i]!} {lados} bando={bandoDe(yo) as 0 | 1} />
+    <ResumenCirulla resultado={vista.resultadosManos[i]!} {columnas} />
   {/snippet}
 </MesaCaptura>

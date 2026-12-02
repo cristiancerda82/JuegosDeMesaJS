@@ -9,8 +9,9 @@
     type VistaBrisca,
   } from '@juegos/engine';
   import { nombreCarta } from '../cartas/dibujo';
-  import { porBando, type SesionMesa } from '../sesion/sesion-mesa';
+  import type { SesionMesa } from '../sesion/sesion-mesa';
   import { T } from '../textos';
+  import { enOrden } from './bandos';
   import MesaBazas from './bazas/MesaBazas.svelte';
 
   interface Props {
@@ -49,7 +50,7 @@
       <span data-testid="senas" title={T.brisca.senasTitulo}>{T.brisca.senas}: <b>{senas}</b></span>
     {/if}
     {#if vista.config.manos > 1}
-      <span>{T.brisca.manosGanadas(...porBando(vista.manosGanadas, sesion.asiento))}</span>
+      <span>{T.brisca.manosGanadas(enOrden(vista.config, vista.manosGanadas, sesion.asiento))}</span>
     {/if}
   {/snippet}
 

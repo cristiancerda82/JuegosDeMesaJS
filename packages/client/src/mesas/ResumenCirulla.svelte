@@ -1,43 +1,40 @@
 <script lang="ts">
   import type { ResultadoManoCirulla } from '@juegos/engine';
   import { T } from '../textos';
-  import ResumenScopa from './ResumenScopa.svelte';
+  import ResumenScopa, { type ColumnaResumen } from './ResumenScopa.svelte';
 
   interface Props {
     resultado: ResultadoManoCirulla;
-    /** Nombres de los dos bandos. */
-    lados: readonly [string, string];
-    /** Bando del jugador: sus valores van en la primera columna. */
-    bando: 0 | 1;
+    /** Los bandos en el orden de las columnas, el del jugador primero. */
+    columnas: readonly ColumnaResumen[];
   }
 
-  let { resultado, lados, bando }: Props = $props();
+  let { resultado, columnas }: Props = $props();
 
   const extras = $derived([
     {
       concepto: T.cirulla.grande,
-      detalle: (b: 0 | 1) => (resultado.puntos[b].grande > 0 ? '✓' : '–'),
-      puntos: (b: 0 | 1) => resultado.puntos[b].grande,
+      detalle: (b: number) => (resultado.puntos[b]!.grande > 0 ? '✓' : '–'),
+      puntos: (b: number) => resultado.puntos[b]!.grande,
     },
     {
       concepto: T.cirulla.pequena,
-      detalle: (b: 0 | 1) => (resultado.puntos[b].pequena > 0 ? '✓' : '–'),
-      puntos: (b: 0 | 1) => resultado.puntos[b].pequena,
+      detalle: (b: number) => (resultado.puntos[b]!.pequena > 0 ? '✓' : '–'),
+      puntos: (b: number) => resultado.puntos[b]!.pequena,
     },
   ]);
 </script>
 
 <ResumenScopa
   {resultado}
-  {lados}
-  {bando}
+  {columnas}
   nombreScopas={T.cirulla.escobas}
   {extras}
   testid="resumen-cirulla"
 />
 {#if resultado.todosLosOros !== null}
   <p class="oros" data-testid="todos-los-oros">
-    {T.cirulla.todosLosOros(lados[resultado.todosLosOros === bando ? 0 : 1]!)}
+    {T.cirulla.todosLosOros(columnas.find((c) => c.b === resultado.todosLosOros)?.nombre ?? '')}
   </p>
 {/if}
 

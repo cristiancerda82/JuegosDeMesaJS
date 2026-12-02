@@ -1,7 +1,7 @@
 import { crearAzar, type EstadoAzar } from '../baraja/azar';
 import { barajar } from '../baraja/barajar';
 import { crearBaraja, type IdCarta } from '../baraja/cartas';
-import { bandoDe, siguiente } from '../motor/bazas';
+import { bandoSegun, numBandos, siguiente, unicoMaximo } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
 import { error, ok } from '../resultado';
 import { combinaciones } from './escoba';
@@ -17,8 +17,8 @@ import {
 // ── Tipos ────────────────────────────────────────────────────────────────────
 
 export interface ConfigCirulla {
-  /** 2 jugadores, o 4 en parejas (asientos 0 y 2 contra 1 y 3). */
-  readonly jugadores: 2 | 4;
+  /** 2 o 3, cada uno por su cuenta, o 4 en parejas (asientos 0 y 2 contra 1 y 3). */
+  readonly jugadores: 2 | 3 | 4;
   /** Puntos para ganar: 51 (más bajo solo en las pruebas). */
   readonly meta: number;
 }
@@ -52,11 +52,12 @@ export interface PuntosCirulla extends PuntosScopa {
 }
 
 export interface ResultadoManoCirulla {
-  readonly recuento: readonly [RecuentoScopa, RecuentoScopa];
-  readonly puntos: readonly [PuntosCirulla, PuntosCirulla];
-  readonly puntosTras: readonly [number, number];
+  /** Por bando: la pareja, o el jugador si no hay parejas. */
+  readonly recuento: readonly RecuentoScopa[];
+  readonly puntos: readonly PuntosCirulla[];
+  readonly puntosTras: readonly number[];
   /** El bando que se llevó los diez oros y gana la partida, si lo hubo. */
-  readonly todosLosOros: 0 | 1 | null;
+  readonly todosLosOros: number | null;
 }
 
 export interface EstadoCirulla {
@@ -69,9 +70,9 @@ export interface EstadoCirulla {
   readonly manos: readonly (readonly IdCarta[])[];
   readonly turno: Asiento;
   /** Cartas recogidas por cada bando en la mano, boca abajo. */
-  readonly recogidas: readonly [readonly IdCarta[], readonly IdCarta[]];
+  readonly recogidas: readonly (readonly IdCarta[])[];
   /** Escobas de cada bando en la mano, con las de los acuses y la mesa inicial. */
-  readonly scopas: readonly [number, number];
+  readonly scopas: readonly number[];
   /** Cartas acusadas que cada jugador aún tiene en la mano, a la vista de todos. */
   readonly acusadas: readonly (readonly IdCarta[])[];
   /** Los acuses de la última ronda repartida. */
@@ -79,7 +80,7 @@ export interface EstadoCirulla {
   readonly mesaInicial: MesaInicialCirulla | null;
   readonly ultimoEnRecoger: Asiento | null;
   readonly ultimaJugada: JugadaScopa | null;
-  readonly puntos: readonly [number, number];
+  readonly puntos: readonly number[];
   readonly resultadosManos: readonly ResultadoManoCirulla[];
 }
 
@@ -99,14 +100,14 @@ export interface VistaCirulla {
   readonly mesa: readonly IdCarta[];
   readonly turno: Asiento | null;
   readonly repartidor: Asiento;
-  readonly cartasRecogidas: readonly [number, number];
-  readonly scopas: readonly [number, number];
+  readonly cartasRecogidas: readonly number[];
+  readonly scopas: readonly number[];
   readonly acusadas: readonly (readonly IdCarta[])[];
   readonly acuses: readonly AcuseCirulla[];
   readonly mesaInicial: MesaInicialCirulla | null;
   readonly ultimoEnRecoger: Asiento | null;
   readonly ultimaJugada: JugadaScopa | null;
-  readonly puntos: readonly [number, number];
+  readonly puntos: readonly number[];
   readonly resultadosManos: readonly ResultadoManoCirulla[];
 }
 
@@ -172,17 +173,17 @@ export function pequenaCirulla(cartas: readonly IdCarta[]): number {
 
 /** Puntos de la mano a partir de lo que recogió cada bando y sus escobas. */
 export function puntuarManoCirulla(
-  recogidas: readonly [readonly IdCarta[], readonly IdCarta[]],
-  scopas: readonly [number, number],
+  recogidas: readonly (readonly IdCarta[])[],
+  scopas: readonly number[],
 ): Pick<ResultadoManoCirulla, 'recuento' | 'puntos' | 'todosLosOros'> {
   const { recuento, puntos: scopa } = puntuarManoScopa(recogidas, scopas);
-  const puntos = ([0, 1] as const).map((b) => {
-    const grande = grandeCirulla(recogidas[b]);
-    const pequena = pequenaCirulla(recogidas[b]);
-    return { ...scopa[b], grande, pequena, total: scopa[b].total + grande + pequena };
-  }) as [PuntosCirulla, PuntosCirulla];
-  const todosLosOros = recuento[0].oros === 10 ? 0 : recuento[1].oros === 10 ? 1 : null;
-  return { recuento, puntos, todosLosOros };
+  const puntos = recogidas.map((r, b) => {
+    const grande = grandeCirulla(r);
+    const pequena = pequenaCirulla(r);
+    return { ...scopa[b]!, grande, pequena, total: scopa[b]!.total + grande + pequena };
+  });
+  const oros = recuento.findIndex((r) => r.oros === 10);
+  return { recuento, puntos, todosLosOros: oros === -1 ? null : oros };
 }
 
 // ── Reglas ───────────────────────────────────────────────────────────────────
@@ -192,7 +193,8 @@ const CARTAS_EN_MESA = 4;
 
 const terminada = (e: Pick<EstadoCirulla, 'puntos' | 'config' | 'resultadosManos'>) =>
   e.resultadosManos.at(-1)?.todosLosOros != null ||
-  (Math.max(...e.puntos) >= e.config.meta && e.puntos[0] !== e.puntos[1]);
+  // Con empate arriba en la meta, otra mano.
+  (Math.max(...e.puntos) >= e.config.meta && unicoMaximo(e.puntos) !== null);
 
 /** Reparte 3 cartas a cada uno desde `desde`, con los acuses de esa ronda. */
 function repartirRonda(
@@ -218,11 +220,12 @@ function repartirRonda(
 
 /** Suma las escobas de los acuses al bando de cada uno. */
 function conAcuses(
-  scopas: readonly [number, number],
+  config: ConfigCirulla,
+  scopas: readonly number[],
   acuses: readonly AcuseCirulla[],
-): [number, number] {
-  const total: [number, number] = [scopas[0], scopas[1]];
-  for (const a of acuses) total[bandoDe(a.asiento)] += a.escobas;
+): number[] {
+  const total = [...scopas];
+  for (const a of acuses) total[bandoSegun(config, a.asiento)]! += a.escobas;
   return total;
 }
 
@@ -245,11 +248,11 @@ function nuevaMano(
     suma === null
       ? null
       : { asiento: repartidor, cartas: inicial, suma, escobas: suma === 30 ? 2 : 1 };
-  const recogidas: [IdCarta[], IdCarta[]] = [[], []];
-  const scopas: [number, number] = [0, 0];
+  const recogidas: IdCarta[][] = Array.from({ length: numBandos(base.config) }, () => []);
+  const scopas = new Array<number>(numBandos(base.config)).fill(0);
   if (mesaInicial !== null) {
-    recogidas[bandoDe(repartidor)].push(...inicial);
-    scopas[bandoDe(repartidor)] += mesaInicial.escobas;
+    recogidas[bandoSegun(base.config, repartidor)]!.push(...inicial);
+    scopas[bandoSegun(base.config, repartidor)]! += mesaInicial.escobas;
   }
   return {
     ...base,
@@ -259,7 +262,7 @@ function nuevaMano(
     mesa: mesaInicial === null ? inicial : [],
     turno: sale,
     recogidas,
-    scopas: conAcuses(scopas, ronda.acuses),
+    scopas: conAcuses(base.config, scopas, ronda.acuses),
     mesaInicial,
     ultimoEnRecoger: mesaInicial === null ? null : repartidor,
     ultimaJugada: null,
@@ -268,13 +271,12 @@ function nuevaMano(
 
 /** Las cartas de la mesa van al último que capturó; se puntúa y se reparte otra o termina. */
 function cerrarMano(e: EstadoCirulla): EstadoCirulla {
-  const recogidas: [IdCarta[], IdCarta[]] = [[...e.recogidas[0]], [...e.recogidas[1]]];
-  if (e.ultimoEnRecoger !== null) recogidas[bandoDe(e.ultimoEnRecoger)].push(...e.mesa);
+  const recogidas = e.recogidas.map((r) => [...r]);
+  if (e.ultimoEnRecoger !== null) {
+    recogidas[bandoSegun(e.config, e.ultimoEnRecoger)]!.push(...e.mesa);
+  }
   const mano = puntuarManoCirulla(recogidas, e.scopas);
-  const puntos: [number, number] = [
-    e.puntos[0] + mano.puntos[0].total,
-    e.puntos[1] + mano.puntos[1].total,
-  ];
+  const puntos = e.puntos.map((p, b) => p + mano.puntos[b]!.total);
   const cerrado: EstadoCirulla = {
     ...e,
     mesa: e.ultimoEnRecoger === null ? e.mesa : [],
@@ -292,8 +294,8 @@ export const cirulla: Juego<ConfigCirulla, EstadoCirulla, AccionCirulla, VistaCi
   id: 'cirulla',
 
   crear(config, semilla) {
-    if (config.jugadores !== 2 && config.jugadores !== 4) {
-      return error('La Cirulla se juega con 2 jugadores o con 4 en parejas');
+    if (![2, 3, 4].includes(config.jugadores)) {
+      return error('La Cirulla se juega con 2 o 3 jugadores, o con 4 en parejas');
     }
     if (!Number.isInteger(config.meta) || config.meta < 1) {
       return error('La meta debe ser positiva');
@@ -302,7 +304,11 @@ export const cirulla: Juego<ConfigCirulla, EstadoCirulla, AccionCirulla, VistaCi
     // Reparte el último asiento, así sale el asiento 0.
     return ok(
       nuevaMano(
-        { config: limpia, puntos: [0, 0], resultadosManos: [] },
+        {
+          config: limpia,
+          puntos: new Array<number>(numBandos(limpia)).fill(0),
+          resultadosManos: [],
+        },
         limpia.jugadores - 1,
         crearAzar(semilla),
       ),
@@ -331,24 +337,24 @@ export const cirulla: Juego<ConfigCirulla, EstadoCirulla, AccionCirulla, VistaCi
       a === asiento ? m.filter((c) => c !== accion.carta) : m,
     );
     let acuses = e.acuses;
-    const bando = bandoDe(asiento);
+    const bando = bandoSegun(e.config, asiento);
     const recoge = accion.captura.length > 0;
     const mesa = recoge
       ? e.mesa.filter((c) => !accion.captura.includes(c))
       : [...e.mesa, accion.carta];
     const ultimaDeLaMano = mazo.length === 0 && manos.every((m) => m.length === 0);
     const hizoScopa = recoge && mesa.length === 0 && !ultimaDeLaMano;
-    const recogidas: [IdCarta[], IdCarta[]] = [[...e.recogidas[0]], [...e.recogidas[1]]];
-    let scopas: [number, number] = [e.scopas[0], e.scopas[1]];
-    if (recoge) recogidas[bando].push(accion.carta, ...accion.captura);
-    if (hizoScopa) scopas[bando]++;
+    const recogidas = e.recogidas.map((r) => [...r]);
+    let scopas = [...e.scopas];
+    if (recoge) recogidas[bando]!.push(accion.carta, ...accion.captura);
+    if (hizoScopa) scopas[bando]!++;
     const turno = siguiente(asiento, n);
 
     if (manos.every((m) => m.length === 0) && mazo.length > 0) {
       // Otras 3 a cada uno, empezando por el que juega ahora, con sus acuses.
       const ronda = repartirRonda(mazo, n, turno);
       ({ manos, mazo, acusadas, acuses } = ronda);
-      scopas = conAcuses(scopas, acuses);
+      scopas = conAcuses(e.config, scopas, acuses);
     }
 
     const jugado: EstadoCirulla = {
@@ -377,8 +383,8 @@ export const cirulla: Juego<ConfigCirulla, EstadoCirulla, AccionCirulla, VistaCi
       mesa: [...e.mesa],
       turno: terminada(e) ? null : e.turno,
       repartidor: e.repartidor,
-      cartasRecogidas: [e.recogidas[0].length, e.recogidas[1].length],
-      scopas: [e.scopas[0], e.scopas[1]],
+      cartasRecogidas: e.recogidas.map((r) => r.length),
+      scopas: [...e.scopas],
       acusadas: e.acusadas.map((m) => [...m]),
       acuses: [...e.acuses],
       mesaInicial: e.mesaInicial,
@@ -393,11 +399,11 @@ export const cirulla: Juego<ConfigCirulla, EstadoCirulla, AccionCirulla, VistaCi
     if (!terminada(e)) return null;
     const asientos = Array.from({ length: e.config.jugadores }, (_, a) => a);
     const oros = e.resultadosManos.at(-1)?.todosLosOros ?? null;
-    const bando = oros ?? (e.puntos[0] > e.puntos[1] ? 0 : 1);
+    const bando = oros ?? unicoMaximo(e.puntos);
     return {
-      ganadores: asientos.filter((a) => bandoDe(a) === bando),
+      ganadores: asientos.filter((a) => bandoSegun(e.config, a) === bando),
       empate: false,
-      puntos: asientos.map((a) => e.puntos[bandoDe(a)]),
+      puntos: asientos.map((a) => e.puntos[bandoSegun(e.config, a)]!),
     };
   },
 };

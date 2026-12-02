@@ -110,6 +110,26 @@ describe('preparación', () => {
     expect(new Set([...e.manos.flat(), ...e.mazo, e.muestra]).size).toBe(40);
   });
 
+  it('3 jugadores: sin el 2 de oros, 3 cartas cada uno y 29 en el mazo además de la muestra', () => {
+    const e = nueva({ jugadores: 3 });
+    expect(e.manos.map((m) => m.length)).toEqual([3, 3, 3]);
+    expect(e.mazo).toHaveLength(29);
+    const todas = [...e.manos.flat(), ...e.mazo, e.muestra!];
+    expect(new Set(todas).size).toBe(39);
+    expect(todas).not.toContain('oros-2');
+  });
+
+  it('3 jugadores: la mano completa reparte los 120 puntos en 13 bazas y gana el que más suma', () => {
+    const fin = jugarMano(nueva({ jugadores: 3 }, 'tres'));
+    const [r] = fin.resultadosManos;
+    expect(r!.puntos).toHaveLength(3);
+    expect(r!.puntos.reduce((s, p) => s + p, 0)).toBe(120);
+    expect(fin.bazas.reduce((s, b) => s + b, 0)).toBe(13);
+    const max = Math.max(...r!.puntos);
+    const unico = r!.puntos.filter((p) => p === max).length === 1;
+    expect(r!.ganador).toBe(unico ? r!.puntos.indexOf(max) : null);
+  });
+
   it('sale el jugador que no reparte', () => {
     const e = nueva();
     expect(e.turno).not.toBe(e.repartidor);
@@ -117,7 +137,7 @@ describe('preparación', () => {
   });
 
   it('rechaza configuraciones inválidas', () => {
-    expect(brisca.crear({ ...CONFIG_BRISCA_POR_DEFECTO, jugadores: 3 as 2 }, 'x')).toMatchObject({
+    expect(brisca.crear({ ...CONFIG_BRISCA_POR_DEFECTO, jugadores: 5 as 2 }, 'x')).toMatchObject({
       ok: false,
       error: expect.stringMatching(/jugadores/),
     });
@@ -272,7 +292,7 @@ describe('fin de la mano', () => {
   it('una mano completa reparte los 120 puntos', () => {
     const fin = jugarMano(nueva({}, 'completa'));
     const [r] = fin.resultadosManos;
-    expect(r!.puntos[0] + r!.puntos[1]).toBe(120);
+    expect(r!.puntos[0]! + r!.puntos[1]!).toBe(120);
     expect(brisca.resultado(fin)).not.toBeNull();
   });
 });
@@ -520,6 +540,7 @@ describirContrato(brisca, {
     CONFIG_BRISCA_POR_DEFECTO,
     { jugadores: 4, cambioMuestra: 'trasGanarBaza', arrastreFinal: true, manos: 1 },
     { jugadores: 2, cambioMuestra: 'libre', arrastreFinal: true, manos: 3 },
+    { jugadores: 3, cambioMuestra: 'libre', arrastreFinal: true, manos: 3 },
     { jugadores: 4, cambioMuestra: 'libre', arrastreFinal: false, manos: 3, senas: true },
   ],
   // Con señas, las cartas señaladas del compañero se ven; el resto de su mano, no.

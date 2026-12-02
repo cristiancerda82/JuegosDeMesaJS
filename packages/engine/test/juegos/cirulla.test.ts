@@ -62,6 +62,14 @@ describe('baraja, reparto y mesa inicial', () => {
     expect(e.mazo).toHaveLength(24);
   });
 
+  it('con 3, cada uno por su cuenta: 3 a cada uno y 27 en el mazo', () => {
+    const e = nueva({ jugadores: 3 });
+    expect(e.manos.map((m) => m.length)).toEqual([3, 3, 3]);
+    expect(e.mazo).toHaveLength(27);
+    expect(e.recogidas).toHaveLength(3);
+    expect(e.puntos).toEqual([0, 0, 0]);
+  });
+
   it('la mesa que suma 30 o 15, también con el 7 de copas', () => {
     expect(sumaMesaInicial(c('12e 12b 6o 4c'))).toBe(30);
     expect(sumaMesaInicial(c('7c 12o 11b 2e'))).toBe(30);
@@ -164,9 +172,9 @@ describe('recuento', () => {
 
   it('el recuento suma la grande y la pequeña al de la Scopa', () => {
     const r = puntuarManoCirulla([c('10o 11o 12o 1o 2o 3o'), c('4b')], [2, 0]);
-    expect(r.puntos[0].grande).toBe(5);
-    expect(r.puntos[0].pequena).toBe(3);
-    expect(r.puntos[0].total).toBe(1 + 1 + 0 + 1 + 2 + 5 + 3);
+    expect(r.puntos[0]!.grande).toBe(5);
+    expect(r.puntos[0]!.pequena).toBe(3);
+    expect(r.puntos[0]!.total).toBe(1 + 1 + 0 + 1 + 2 + 5 + 3);
     expect(r.todosLosOros).toBeNull();
   });
 });
@@ -185,6 +193,24 @@ describe('fin de la partida', () => {
     const d = cirulla.transicion(e, 0, { tipo: 'jugar', carta: 'bastos-4', captura: [] });
     expect(d.resultadosManos[0]!.todosLosOros).toBe(0);
     expect(cirulla.resultado(d)?.ganadores).toEqual([0]);
+  });
+
+  it('con 3, gana el único que va por delante; con empate arriba en la meta, sigue', () => {
+    const e = nueva({ jugadores: 3 });
+    expect(cirulla.resultado({ ...e, puntos: [60, 20, 60] })).toBeNull();
+    expect(cirulla.resultado({ ...e, puntos: [60, 20, 52] })).toEqual({
+      ganadores: [0],
+      empate: false,
+      puntos: [60, 20, 52],
+    });
+  });
+
+  it('con 3, una partida entre jugadas legales termina', () => {
+    let e = nueva({ jugadores: 3, meta: 21 }, 'tres');
+    for (let i = 0; i < 5000 && cirulla.resultado(e) === null; i++) {
+      e = cirulla.transicion(e, e.turno, cirulla.accionesLegales(e, e.turno).at(-1)!);
+    }
+    expect(cirulla.resultado(e)?.ganadores).toHaveLength(1);
   });
 
   it('una partida a 51 entre jugadas legales termina', () => {
@@ -209,6 +235,7 @@ describe('vista', () => {
 describirContrato(cirulla, {
   configs: [
     { jugadores: 2, meta: 15 },
+    { jugadores: 3, meta: 15 },
     { jugadores: 4, meta: 15 },
   ],
   cartasOcultas: (e, asiento) => {

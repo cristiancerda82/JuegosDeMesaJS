@@ -4,7 +4,7 @@ export const PARTE4 = {
     {
       titulo: 'O objetivo',
       texto: [
-        'O jogo de capturar mais popular da Turquia, com o baralho francês de 52 cartas. Joga-se a dois ou a quatro em duplas.',
+        'O jogo de capturar mais popular da Turquia, com o baralho francês de 52 cartas. Joga-se a dois, a três ou a quatro, em duplas ou cada um por si.',
         'Você leva o monte da mesa e, ao fim de cada mão, distribuem-se pontos. Ganha quem chegar primeiro a 151.',
       ],
     },
@@ -33,6 +33,13 @@ export const PARTE4 = {
       titulo: 'Os pontos',
       texto: [
         'Ao fim da mão, o monte vai para o último que levou. 3 pontos por ter mais cartas, 1 por cada Ás e cada Valete, 2 pelo 2 de paus e 3 pelo 10 de ouros, mais os pishtis.',
+      ],
+    },
+    {
+      titulo: 'Com 3 ou 4, cada um por si',
+      texto: [
+        'Com 3 jogadores, ou com 4 se você escolher jogar sem duplas, cada um leva e soma o que é seu. Cada um recebe 4 cartas, como sempre.',
+        'Os 3 pontos das cartas são de quem tiver mais que cada um dos outros; se dois empatarem no topo, não são de ninguém.',
       ],
     },
     {
@@ -314,7 +321,7 @@ export const PARTE4 = {
     {
       titulo: 'O objetivo',
       texto: [
-        'O jogo de capturar mais popular da Itália, com o baralho espanhol de 40 cartas. Joga-se a dois ou a quatro em duplas (Scopone).',
+        'O jogo de capturar mais popular da Itália, com o baralho espanhol de 40 cartas. Joga-se a dois, a três cada um por si ou a quatro em duplas (Scopone).',
         'Capturam-se cartas da mesa e, ao fim de cada mão, distribuem-se pontos. Ganha quem chegar primeiro a 11.',
       ],
     },
@@ -345,6 +352,13 @@ export const PARTE4 = {
       texto: [
         '1 ponto por ter mais de 20 cartas, 1 por mais de 5 ouros, 1 pelo sete de ouros (settebello) e 1 por cada scopa.',
         'E 1 pela primiera: some a melhor carta de cada naipe, com o 7 valendo 21, o 6 18, o Ás 16, o 5 15, o 4 14, o 3 13, o 2 12 e as figuras 10. Ganha a primiera mais alta.',
+      ],
+    },
+    {
+      titulo: 'Com 3 jogadores',
+      texto: [
+        'Cada um joga por si, com as mesmas regras que a 2: 4 cartas na mesa e 3 para cada jogador.',
+        'Os pontos das cartas, dos ouros e da primiera são de quem tiver mais que cada um dos outros; com empate no topo, não são de ninguém. A 4 se joga sempre em duplas (Scopone).',
       ],
     },
     {

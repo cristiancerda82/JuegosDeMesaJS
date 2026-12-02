@@ -133,6 +133,17 @@
   let brisca: Editable<ConfigBrisca> = $state({ ...JUEGOS.brisca.configPorDefecto });
   let tute: Editable<ConfigTute> = $state({ ...JUEGOS.tute.configPorDefecto });
   let escoba: Editable<ConfigEscoba> = $state({ ...JUEGOS.escoba.configPorDefecto });
+  /**
+   * Jugadores de la Escoba y el Pishti: 2, 3, 4 en parejas o 4 cada uno por su cuenta. Se elige en
+   * un solo grupo y al empezar se pasa a `jugadores` y `parejas`.
+   */
+  type ModoJugadores = '2' | '3' | '4p' | '4i';
+  let escobaModo: ModoJugadores = $state('2');
+  let pishtiModo: ModoJugadores = $state('2');
+  const segunModo = (modo: ModoJugadores) => ({
+    jugadores: Number(modo[0]) as 2 | 3 | 4,
+    parejas: modo === '4p',
+  });
   let chinchon: Editable<ConfigChinchon> = $state({ ...JUEGOS.chinchon.configPorDefecto });
   let guinote: Editable<ConfigGuinote> = $state({ ...JUEGOS.guinote.configPorDefecto });
   let sieteYMedia: Editable<ConfigSieteYMedia> = $state({ ...JUEGOS.sieteYMedia.configPorDefecto });
@@ -276,7 +287,7 @@
       klondike,
       brisca,
       tute,
-      escoba,
+      escoba: { ...escoba, ...segunModo(escobaModo) },
       chinchon,
       guinote,
       sieteYMedia,
@@ -339,7 +350,7 @@
       truco: trucoConfig,
       preference: preferenceConfig,
       cuarenta: cuarentaConfig,
-      pishti: pishtiConfig,
+      pishti: { ...pishtiConfig, ...segunModo(pishtiModo) },
       casitaRobada: casitaConfig,
       burroBazas: burroBazasConfig,
       manilla: manillaConfig,
@@ -501,8 +512,16 @@
     {:else if juego === 'escoba'}
       <fieldset>
         <legend>{T.opciones.jugadores}</legend>
-        <label><input type="radio" bind:group={escoba.jugadores} value={2} /> {T.opciones.dosJugadores}</label>
-        <label><input type="radio" bind:group={escoba.jugadores} value={4} /> {T.opciones.cuatroJugadores}</label>
+        <label><input type="radio" bind:group={escobaModo} value="2" /> {T.opciones.dosJugadores}</label>
+        <label
+          ><input type="radio" bind:group={escobaModo} value="3" data-testid="escoba-tres" />
+          {T.opciones.tresJugadores}</label
+        >
+        <label><input type="radio" bind:group={escobaModo} value="4p" /> {T.opciones.cuatroJugadores}</label>
+        <label
+          ><input type="radio" bind:group={escobaModo} value="4i" data-testid="escoba-cuatro-sin-parejas" />
+          {T.opciones.cuatroSinParejas}</label
+        >
       </fieldset>
       <fieldset>
         <legend>{T.opciones.puntosPartida}</legend>
@@ -536,6 +555,10 @@
         <legend>{T.opciones.jugadores}</legend>
         <label><input type="radio" bind:group={scopaConfig.jugadores} value={2} /> {T.opciones.dosJugadores}</label>
         <label
+          ><input type="radio" bind:group={scopaConfig.jugadores} value={3} data-testid="scopa-tres" />
+          {T.opciones.tresJugadores}</label
+        >
+        <label
           ><input type="radio" bind:group={scopaConfig.jugadores} value={4} data-testid="scopa-cuatro" />
           {T.opciones.scopone}</label
         >
@@ -546,6 +569,10 @@
         <label
           ><input type="radio" bind:group={cirullaConfig.jugadores} value={2} data-testid="cirulla-dos" />
           {T.opciones.dosJugadores}</label
+        >
+        <label
+          ><input type="radio" bind:group={cirullaConfig.jugadores} value={3} data-testid="cirulla-tres" />
+          {T.opciones.tresJugadores}</label
         >
         <label
           ><input type="radio" bind:group={cirullaConfig.jugadores} value={4} data-testid="cirulla-cuatro" />
@@ -603,10 +630,18 @@
     {:else if juego === 'pishti'}
       <fieldset>
         <legend>{T.opciones.jugadores}</legend>
-        <label><input type="radio" bind:group={pishtiConfig.jugadores} value={2} /> {T.opciones.dosJugadores}</label>
+        <label><input type="radio" bind:group={pishtiModo} value="2" /> {T.opciones.dosJugadores}</label>
         <label
-          ><input type="radio" bind:group={pishtiConfig.jugadores} value={4} data-testid="pishti-cuatro" />
+          ><input type="radio" bind:group={pishtiModo} value="3" data-testid="pishti-tres" />
+          {T.opciones.tresJugadores}</label
+        >
+        <label
+          ><input type="radio" bind:group={pishtiModo} value="4p" data-testid="pishti-cuatro" />
           {T.opciones.cuatroJugadores}</label
+        >
+        <label
+          ><input type="radio" bind:group={pishtiModo} value="4i" data-testid="pishti-cuatro-sin-parejas" />
+          {T.opciones.cuatroSinParejas}</label
         >
       </fieldset>
     {:else if juego === 'rams'}
@@ -1278,6 +1313,10 @@
       <fieldset>
         <legend>{T.opciones.jugadores}</legend>
         <label><input type="radio" bind:group={tute.jugadores} value={2} /> {T.opciones.dosJugadores}</label>
+        <label
+          ><input type="radio" bind:group={tute.jugadores} value={3} data-testid="tute-tres" />
+          {T.opciones.tresJugadores}</label
+        >
         <label><input type="radio" bind:group={tute.jugadores} value={4} /> {T.opciones.cuatroJugadores}</label>
       </fieldset>
       <fieldset>
@@ -1292,13 +1331,15 @@
           <label><input type="radio" bind:group={tute.manos} value={m} /> {T.opciones.manosJulepeN(m)}</label>
         {/each}
       </fieldset>
-      <fieldset>
-        <legend>{T.opciones.montar}</legend>
-        <label class="casilla">
-          <input type="checkbox" bind:checked={tute.montarSobreCompanero} />
-          {T.opciones.montarDesc}
-        </label>
-      </fieldset>
+      {#if tute.jugadores === 4}
+        <fieldset>
+          <legend>{T.opciones.montar}</legend>
+          <label class="casilla">
+            <input type="checkbox" bind:checked={tute.montarSobreCompanero} />
+            {T.opciones.montarDesc}
+          </label>
+        </fieldset>
+      {/if}
       <fieldset>
         <legend>{T.opciones.sobrefallo}</legend>
         <label class="casilla">
@@ -1310,6 +1351,10 @@
       <fieldset>
         <legend>{T.opciones.jugadores}</legend>
         <label><input type="radio" bind:group={brisca.jugadores} value={2} /> {T.opciones.dosJugadores}</label>
+        <label
+          ><input type="radio" bind:group={brisca.jugadores} value={3} data-testid="brisca-tres" />
+          {T.opciones.tresBrisca}</label
+        >
         <label><input type="radio" bind:group={brisca.jugadores} value={4} /> {T.opciones.cuatroJugadores}</label>
       </fieldset>
       <fieldset>
@@ -1331,18 +1376,15 @@
           {T.opciones.arrastreDesc}
         </label>
       </fieldset>
-      <fieldset>
-        <legend>{T.opciones.senasBrisca}</legend>
-        <label class="casilla">
-          <input
-            type="checkbox"
-            bind:checked={brisca.senas}
-            disabled={brisca.jugadores !== 4}
-            data-testid="opcion-senas"
-          />
-          {T.opciones.senasBriscaDesc}
-        </label>
-      </fieldset>
+      {#if brisca.jugadores === 4}
+        <fieldset>
+          <legend>{T.opciones.senasBrisca}</legend>
+          <label class="casilla">
+            <input type="checkbox" bind:checked={brisca.senas} data-testid="opcion-senas" />
+            {T.opciones.senasBriscaDesc}
+          </label>
+        </fieldset>
+      {/if}
     {/if}
 
     {#if empezarEnRed}

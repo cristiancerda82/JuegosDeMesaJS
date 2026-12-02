@@ -105,7 +105,7 @@ export const PARTE10 = {
     {
       titulo: 'The goal',
       texto: [
-        'It is the variant of Escoba typical of Liguria, in Italy. It is played by 2 or by 4 in partnerships with the 40-card Spanish deck: each card is worth its number, the Jack 8, the Knight 9 and the King 10.',
+        'It is the variant of Escoba typical of Liguria, in Italy. It is played by 2, by 3 each for themselves or by 4 in partnerships with the 40-card Spanish deck: each card is worth its number, the Jack 8, the Knight 9 and the King 10.',
         'You must take cards from the table. At the end of each hand points are counted, and the game is to 51; whoever takes all ten coins in one hand wins on the spot.',
       ],
     },
@@ -150,6 +150,13 @@ export const PARTE10 = {
       titulo: 'At the table',
       texto: [
         'Drag a card to the table, or tap it and tap the table. If it can capture in several ways, you choose which; you can also tap the table cards you want to take and press “Capture”. The sum shows the value of your card and what it needs to make 15.',
+      ],
+    },
+    {
+      titulo: 'With 3 players',
+      texto: [
+        'Everyone plays for themselves, with the same rules: 4 cards on the table and 3 to each player, with their declarations.',
+        'The points for cards, coins and primiera go to whoever has more than each of the others; with a tie at the top, nobody gets them. With 4 it is always played in partnerships.',
       ],
     },
     {

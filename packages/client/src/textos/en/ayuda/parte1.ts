@@ -229,6 +229,13 @@ export const PARTE1 = {
       ],
     },
     {
+      titulo: 'With 3 players',
+      texto: [
+        'Everyone plays for themselves. Before dealing, the 2 of coins is taken out: 39 cards are left and everyone plays the same number, 13 tricks.',
+        'Whoever scores the most points wins the hand; if two tie at the top, it is a draw. There are no signals with 3.',
+      ],
+    },
+    {
       titulo: 'Tips',
       texto: [
         'Don’t spend a trump on a trick with no points.',
@@ -250,7 +257,7 @@ export const PARTE1 = {
     {
       titulo: 'The goal',
       texto: [
-        'It is played with the 40-card Spanish deck (coins, cups, swords and clubs), against the computer: with 2 players, or with 4 in partnerships.',
+        'It is played with the 40-card Spanish deck (coins, cups, swords and clubs), against the computer: with 2 players, with 3 each for themselves or with 4 in partnerships.',
         'Whoever has the most points at the end wins the hand, counting the tricks won, the declarations and the 10 for the last trick.',
       ],
     },
@@ -313,6 +320,13 @@ export const PARTE1 = {
       ],
     },
     {
+      titulo: 'With 3 players',
+      texto: [
+        'Everyone plays for themselves. Each player gets 13 cards and there is no stock. The card left over goes face up on the table: its suit is trumps and nobody plays it.',
+        'The rules for following apply from the first trick, and you must always beat the trick, because there is no partner. Whoever scores the most with their tricks, declarations and the 10 for the last trick wins the hand.',
+      ],
+    },
+    {
       titulo: 'Tips',
       texto: [
         'Don’t play the King or the Knight of a pair you can still declare.',
@@ -336,7 +350,7 @@ export const PARTE1 = {
     {
       titulo: 'The goal',
       texto: [
-        'It is played with the 40-card Spanish deck, against the computer: with 2 players, or with 4 in partnerships.',
+        'It is played with the 40-card Spanish deck, against the computer: with 2 or 3 players, or with 4 in partnerships or each for themselves.',
         'When you play a card, you try to capture cards from the table that, together with yours, add up to exactly 15. At the end of each hand points are given out, and the first to reach the game target (21 by default) wins.',
       ],
     },
@@ -376,6 +390,13 @@ export const PARTE1 = {
       texto: [
         'Tap a card in your hand: the table cards you can capture with it light up. Tap the ones you want to take (you’ll see the sum) and press Capture, or press Leave on the table.',
         'You can also drag the card to the table or tap it twice: if there are several ways to capture, you’ll be asked which you prefer.',
+      ],
+    },
+    {
+      titulo: 'With 3 or 4, each for themselves',
+      texto: [
+        'With 3 players, or with 4 if you choose to play without partnerships, everyone captures and scores for themselves. The deal is the usual one: 3 cards each.',
+        'The point for cards, the one for coins and the one for sevens go to whoever has more than each of the others. If two tie at the top, nobody gets that point.',
       ],
     },
     {
