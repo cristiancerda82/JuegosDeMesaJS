@@ -34,7 +34,10 @@
   const jugable = (carta: IdCarta) => legales.some((a) => a.carta === carta);
   const nombre = (asiento: Asiento) => nombreAsiento(asiento, 4, sesion.asiento, sesion.red);
   const lados: [string, string] = [T.brisca.nosotros, T.brisca.ellos];
-  const palo = (p: PaloEspanol) => p.charAt(0).toUpperCase() + p.slice(1);
+  const palo = (p: PaloEspanol) => {
+    const nombre = T.cartas.palos[p] ?? p;
+    return nombre.charAt(0).toUpperCase() + nombre.slice(1);
+  };
 
   /** La mano ordenada por palo y, dentro de cada palo, de la más baja a la manilla. */
   const manoOrdenada = $derived(

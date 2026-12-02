@@ -44,7 +44,7 @@
   jugar={(carta) => sesion.jugar({ tipo: 'jugar', carta })}
 >
   {#snippet info()}
-    <span>{T.brisca.triunfo}: <b class="triunfo">{vista.triunfo}</b></span>
+    <span>{T.brisca.triunfo}: <b class="triunfo">{T.cartas.palos[vista.triunfo] ?? vista.triunfo}</b></span>
     {#if senas !== null}
       <span data-testid="senas" title={T.brisca.senasTitulo}>{T.brisca.senas}: <b>{senas}</b></span>
     {/if}

@@ -165,7 +165,7 @@
           class="fundacion"
           class:legal={fundacionDestino(palo)}
           data-testid="fundacion-{palo}"
-          aria-label={T.belleLucie.fundacion(palo)}
+          aria-label={T.belleLucie.fundacion(T.cartas.palos[palo] ?? palo)}
           onclick={() => tocarFundacion(palo)}
         >
           {#if carta}

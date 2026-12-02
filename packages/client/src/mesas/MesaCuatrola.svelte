@@ -120,7 +120,7 @@
     } else if (previa.fase === 'triunfo' && ahora.triunfo !== null) {
       anunciado = T.cuatrola.eligio(
         nombre(quien),
-        ahora.triunfo,
+        T.cartas.palos[ahora.triunfo] ?? ahora.triunfo,
         ahora.llamada === null ? null : carta(ahora.llamada),
       );
     } else if (ahora.mesa.length > 0) {
@@ -178,7 +178,7 @@
       {#if vista.triunfo === null}
         {T.cuatrola.sinTriunfo}
       {:else}
-        <b class="triunfo">{vista.triunfo}</b>
+        <b class="triunfo">{T.cartas.palos[vista.triunfo] ?? vista.triunfo}</b>
       {/if}
     </span>
     {#if vista.llamada !== null}
@@ -223,7 +223,7 @@
           >
         {/each}
         <button data-testid="otro-palo" onclick={() => (paloElegido = null)}>
-          {T.cuatrola.triunfo}: {paloElegido}
+          {T.cuatrola.triunfo}: {paloElegido === null ? "" : (T.cartas.palos[paloElegido] ?? paloElegido)}
         </button>
       </div>
     {/if}

@@ -100,8 +100,8 @@
   let opciones: { titulo: string; lista: { texto: string; hacer: () => void }[] } | null =
     $state(null);
 
-  const NUMEROS: Record<number, string> = { 1: 'As', 11: 'Jota', 12: 'Dama', 13: 'Rey', 14: 'As' };
-  const numero = (v: number) => NUMEROS[v] ?? String(v);
+  const numero = (v: number) =>
+    v === 1 || v === 14 ? T.cartas.as : (T.cartas.figurasFrancesas[v] ?? String(v));
   const palo = (p: string) => T.cartas.palos[p] ?? p;
 
   function describir(c: CombinacionCuarenta | NuevaCombinacionCuarenta): string {

@@ -16,7 +16,7 @@
 
 <p class="nota" data-testid="puja-mano">
   {T.tuteSubastado.puja(resultado.puja, quien)} · {T.tuteSubastado.triunfo}:
-  <b class="palo">{resultado.triunfo}</b>
+  <b class="palo">{T.cartas.palos[resultado.triunfo] ?? resultado.triunfo}</b>
 </p>
 {#if resultado.tute !== null}
   <p class="tute" data-testid="tute-mano">{T.tuteSubastado.tuteDe(nombre(resultado.tute))}</p>

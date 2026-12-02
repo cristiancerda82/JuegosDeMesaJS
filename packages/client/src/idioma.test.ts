@@ -5,8 +5,13 @@ import type { Idioma } from './textos';
 
 describe('elegirIdioma', () => {
   it('con solo el español disponible, todo se abre en español', () => {
-    expect(elegirIdioma(null, null, ['de-DE', 'fr-FR'])).toBe('es');
-    expect(elegirIdioma('en', 'pt', ['pt-BR'])).toBe('es');
+    const solo: { id: Idioma }[] = [{ id: 'es' }];
+    expect(elegirIdioma(null, null, ['de-DE', 'fr-FR'], solo)).toBe('es');
+    expect(elegirIdioma('en', 'pt', ['pt-BR'], solo)).toBe('es');
+  });
+
+  it('con los idiomas disponibles, un dispositivo en alemán abre en inglés', () => {
+    expect(elegirIdioma(null, null, ['de-DE'])).toBe('en');
   });
 
   describe('con los tres idiomas', () => {

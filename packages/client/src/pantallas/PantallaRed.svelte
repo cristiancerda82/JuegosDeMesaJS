@@ -3,7 +3,7 @@
   import { LARGO_CODIGO, NOMBRE_MAXIMO, normalizarCodigo } from '@juegos/server/protocolo';
   import Carta from '../cartas/Carta.svelte';
   import { abrirCapa } from '../interfaz/capas';
-  import { CATALOGO, FAMILIAS, juegosDeFamilia, normalizar, type IdFamilia } from '../menu/catalogo';
+  import { CATALOGO, coincideBusqueda, FAMILIAS, juegosDeFamilia, normalizar, type IdFamilia } from '../menu/catalogo';
   import TarjetaFamilia from '../menu/TarjetaFamilia.svelte';
   import { JUEGOS } from '../sesion/juegos';
   import {
@@ -59,7 +59,7 @@
   const encontrados = $derived(
     texto === ''
       ? []
-      : familias.flatMap((f) => f.juegos).filter((id) => normalizar(JUEGOS[id].nombre).includes(texto)),
+      : familias.flatMap((f) => f.juegos).filter((id) => coincideBusqueda(JUEGOS[id].nombre, texto)),
   );
   // Con una familia abierta, el botón atrás vuelve a las familias.
   $effect(() => (eligiendo && familia !== null ? abrirCapa(() => (familia = null)) : undefined));

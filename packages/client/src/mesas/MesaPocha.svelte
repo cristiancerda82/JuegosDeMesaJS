@@ -114,7 +114,7 @@
   {detalle}
 >
   {#snippet info()}
-    <span>{T.brisca.triunfo}: <b class="triunfo">{vista.triunfo}</b></span>
+    <span>{T.brisca.triunfo}: <b class="triunfo">{T.cartas.palos[vista.triunfo] ?? vista.triunfo}</b></span>
     <span data-testid="mano-pocha">
       {T.pocha.mano(vista.indiceMano + 1, vista.totalManos, vista.cartasMano)}
     </span>

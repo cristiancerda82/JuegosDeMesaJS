@@ -2464,6 +2464,8 @@ export const ES = {
     } as Record<string, string>,
     sinContrato: 'Hablando…',
     contratoPido: (quien: string) => (quien === 'Tú' ? 'Pides 5 bazas' : `${quien} pide 5 bazas`),
+    /** Los nombres del bando que cumple o no: «Ana y Luis». */
+    juntar: (nombres: readonly string[]) => nombres.join(' y '),
     contratoSosten: (quien: string, sosten: string, bazas: number) =>
       `${quien} y ${sosten}: ${bazas} bazas`,
     contratoIndependencia: (quien: string) =>

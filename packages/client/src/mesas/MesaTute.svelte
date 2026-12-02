@@ -75,7 +75,7 @@
       return T.tute.tuteGana(nombreBando(tuteCerrado.ganador));
     }
     if (anunciado && vista.mesa.length === 0) {
-      return T.tute.canta(nombre(anunciado.asiento), anunciado.puntos, anunciado.palo);
+      return T.tute.canta(nombre(anunciado.asiento), anunciado.puntos, T.cartas.palos[anunciado.palo] ?? anunciado.palo);
     }
     return null;
   });
@@ -90,7 +90,7 @@
   {aviso}
 >
   {#snippet info()}
-    <span>{T.brisca.triunfo}: <b class="triunfo">{vista.triunfo}</b></span>
+    <span>{T.brisca.triunfo}: <b class="triunfo">{T.cartas.palos[vista.triunfo] ?? vista.triunfo}</b></span>
     {#if vista.config.manos > 1}
       <span>{T.brisca.manosGanadas(...porBando(vista.manosGanadas, sesion.asiento))}</span>
     {/if}
@@ -98,7 +98,7 @@
       <span class="cantes" data-testid="cantes">
         {T.tute.cantes}:
         {#each vista.cantes as c, i (c.palo)}
-          {i > 0 ? ' · ' : ''}{T.tute.cante(nombre(c.asiento), c.puntos, c.palo)}
+          {i > 0 ? ' · ' : ''}{T.tute.cante(nombre(c.asiento), c.puntos, T.cartas.palos[c.palo] ?? c.palo)}
         {/each}
       </span>
     {/if}
@@ -131,7 +131,7 @@
         onclick={() => {
           cancelar();
           sesion.jugar(c);
-        }}>{T.tute.cantar(puntosCante(c.palo), c.palo)}</button
+        }}>{T.tute.cantar(puntosCante(c.palo), T.cartas.palos[c.palo] ?? c.palo)}</button
       >
     {/each}
     {#if cambio && vista.muestra}

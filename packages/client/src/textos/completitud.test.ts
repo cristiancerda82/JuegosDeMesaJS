@@ -2,13 +2,19 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 // `textos.ts` antes que los diccionarios: los nombres de las cartas del asistente leen su `T`.
 import { T, type Textos } from '../textos';
+import { EN } from './en';
+import { PT } from './pt';
 import { recorrer } from './recorrer';
 
 /**
  * Comprobación de completitud de los diccionarios (design, decisión 9): todos los textos tienen
  * contenido y cada función devuelve texto. Cada idioma nuevo se añade a `DICCIONARIOS`.
  */
-const DICCIONARIOS: readonly (readonly [string, Textos])[] = [['es', T]];
+const DICCIONARIOS: readonly (readonly [string, Textos])[] = [
+  ['es', T],
+  ['en', EN],
+  ['pt', PT],
+];
 
 /** Textos vacíos a propósito: huecos de listas por número y una sección que sigue a la anterior. */
 const VACIOS = new Set(['cuarenta.numeros[0]', 'truc.nivelesEnvit[0]', 'ayuda.klondike[2].titulo']);

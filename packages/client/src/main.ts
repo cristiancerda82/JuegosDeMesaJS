@@ -14,7 +14,8 @@ await cargarIdioma(
     navigator.languages ?? [navigator.language],
   ),
 );
-document.documentElement.lang = idiomaActivo;
+// El portugués es el de Brasil: los lectores de pantalla eligen la voz por la región.
+document.documentElement.lang = idiomaActivo === 'pt' ? 'pt-BR' : idiomaActivo;
 document.title = T.app.titulo;
 
 const [{ mount }, { default: App }, { temas }, { pwa }] = await Promise.all([

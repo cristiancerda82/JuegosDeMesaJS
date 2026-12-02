@@ -1,6 +1,7 @@
 import type { IdCarta } from '@juegos/engine';
 import type { IdJuego } from '../sesion/juegos';
 import { T } from '../textos';
+import { ES } from '../textos/es';
 
 /**
  * Lo que el menú sabe de cada juego (spec menu-juegos; design, decisión 1): su familia, la
@@ -349,4 +350,16 @@ export function normalizar(texto: string): string {
     .replace(/\p{Diacritic}/gu, '')
     .toLowerCase()
     .trim();
+}
+
+/**
+ * ¿Encuentra la búsqueda (ya normalizada) el juego de nombre `nombre`? Vale su nombre en el idioma
+ * activo y también el español (spec menu-juegos, «Buscador de juegos»): «corazones» encuentra Hearts.
+ */
+export function coincideBusqueda(nombre: string, busqueda: string): boolean {
+  if (normalizar(nombre).includes(busqueda)) return true;
+  const clave = Object.entries(T.menu).find(([, valor]) => valor === nombre)?.[0];
+  const espanol: unknown =
+    clave === undefined ? undefined : (ES.menu as Record<string, unknown>)[clave];
+  return typeof espanol === 'string' && normalizar(espanol).includes(busqueda);
 }

@@ -100,14 +100,14 @@
   let opciones: { titulo: string; lista: { texto: string; hacer: () => void }[] } | null =
     $state(null);
 
-  const NUMEROS: Record<number, string> = { 1: 'As', 10: 'Sota', 11: 'Caballo', 12: 'Rey' };
-  const numero = (v: number) => NUMEROS[v] ?? String(v);
+  const numero = (v: number) =>
+    v === 1 ? T.cartas.as : (T.cartas.figurasEspanolas[v] ?? String(v));
   const VALORES = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12];
 
   function describir(c: CombinacionRemigio): string {
     if (c.tipo === 'grupo') return T.remigio.grupoDe(numero(c.numero), c.cartas.length);
     const hasta = c.desde + c.puestos.length - 1;
-    return T.remigio.escaleraDe(numero(VALORES[c.desde - 1]!), numero(VALORES[hasta - 1]!), c.palo);
+    return T.remigio.escaleraDe(numero(VALORES[c.desde - 1]!), numero(VALORES[hasta - 1]!), T.cartas.palos[c.palo] ?? c.palo);
   }
 
   function hacerPlanes(lista: PlanRemigio[]) {

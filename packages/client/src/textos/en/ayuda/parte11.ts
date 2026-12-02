@@ -1,0 +1,542 @@
+/** English guide, part 11: Manilla, Forty-Three, Tute Win-Lose, Burro de Bazas, Spider, Mus, Pocha, Pinacle and online play. */
+export const PARTE11 = {
+  manilla: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'It is played with the 48-card Spanish deck (with eights and nines), 4 players in two partnerships: your partner sits opposite. Each receives 12 cards and the whole deck is dealt.',
+        'The first side to reach 40 points (or 20, if you change it in the options) wins the game.',
+      ],
+    },
+    {
+      titulo: 'Trumps: the pinte',
+      texto: [
+        'The dealer deals the cards four at a time and turns up the last one, their own: it is the pinte, and its suit is trumps for the hand.',
+        'The pinte stays in the dealer’s hand, in view of everyone, until it is played.',
+      ],
+    },
+    {
+      titulo: 'What each card is worth',
+      texto: [
+        'From strongest to weakest: the 9 (the manilla), the Ace, the King, the Knight, the Jack, and then the 8, 7, 6, 5, 4, 3 and 2.',
+        'The manilla is worth 5 points, the Ace 4, the King 3, the Knight 2 and the Jack 1; the rest are worth nothing. Besides, each trick is worth 1 point: in total, each hand gives out 72 points.',
+      ],
+      ejemplo: 'valoresManilla',
+    },
+    {
+      titulo: 'How a trick is played',
+      texto: [
+        'The player after the dealer leads. The highest trump wins the trick or, if there are no trumps, the strongest card of the suit led. Whoever wins it leads the next.',
+        'If an opponent is winning the trick, you must follow suit and beat their card if you can; if you don’t have the suit, trump, and beat the highest trump if you can. If you can’t beat it, you can play any card you like.',
+        'If your partner is winning the trick, you only have to follow suit: you don’t need to beat them or trump. The table only lets you play the cards allowed.',
+      ],
+      ejemplo: 'baza',
+    },
+    {
+      titulo: 'Scoring',
+      texto: [
+        'After the 12 tricks, each side counts its card and trick points and scores whatever is above 36. At 36 to 36 nobody scores anything for the cards.',
+        'Besides, the dealer’s side scores what the pinte is worth: 5 if it is the manilla, 4 if it is the Ace, and so on.',
+      ],
+      ejemplo: 'puntuacion',
+    },
+    {
+      titulo: 'When the pinte would win the game',
+      texto: [
+        'If with the pinte the dealer’s side would reach the game target, it only scores it if it has made at least 36 in the hand. If not, it doesn’t score it and the game goes on.',
+      ],
+    },
+    {
+      titulo: 'How to play a card',
+      texto: [
+        'Drag the card to the table, or tap it and tap the table. A double tap also plays it.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'Play as in partnership Tute, except when the trick is already your partner’s: then you don’t have to beat it, and it is the moment to load it with points, like the Ace or the King.',
+        'Lead the manilla of a suit that is not trumps: it is a sure winner. And keep track of the manillas and Aces that have been played.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'It is played above all in Catalonia, the Valencian Community and southern France. Spanish authors say it comes from France, and the French that it comes from Spain; given how widespread it is in Spain, the latter seems more likely. Butifarra came from it, in which trumps are no longer set by the turned-up card but chosen by the dealer. The name comes from the “manilla”, the 9, the strongest card of each suit.',
+      ],
+    },
+  ],
+
+  cuarentaYTres: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'It is played by 3, each on their own, with the 40-card Spanish deck. 13 cards are dealt to each, one at a time, and the one left over, the turn-up, stays face up on the table: its suit is trumps.',
+        'The cards of a hand add up, with the last trick, to 129 points, and a third of that is 43: hence the name. At the end of each hand, each player collects whatever they score above 43 points and pays what they are short. The game lasts 6 hands (or 3, if you change it in the options) and whoever ends with the highest balance wins.',
+      ],
+    },
+    {
+      titulo: 'What each card is worth',
+      texto: [
+        'As in Tute: from strongest to weakest, the Ace, the Three, the King, the Knight, the Jack, and then the 7, 6, 5, 4 and 2.',
+        'The Ace is worth 11 points, the Three 10, the King 4, the Knight 3 and the Jack 2; the rest are worth nothing. Whoever wins the last trick scores 9 more, the 9 for the last trick, instead of Tute’s 10. There are no declarations.',
+      ],
+    },
+    {
+      titulo: 'How a trick is played',
+      texto: [
+        'The player after the dealer leads, and whoever wins a trick leads the next. The highest trump wins or, if there are no trumps, the strongest card of the suit led.',
+        'As in partnership Tute, you must follow suit and beat the winning card if you can. Without the suit, you must trump and beat the highest trump if you can; if you can’t beat it, you can play any card you like. The table only lets you play the cards allowed.',
+      ],
+      ejemplo: 'baza',
+    },
+    {
+      titulo: 'Exchanging the turn-up',
+      texto: [
+        'Once per hand, whoever holds the 7 of trumps can exchange it for the turn-up if it is higher than the 7; if the turn-up is the 7 or lower, it is exchanged for the 2. You don’t need to have won a trick: you can do it on any of your turns, before playing your card, with the button that appears next to your hand.',
+        'The card you hand over stays on the table and is not played. If nobody exchanges the turn-up, its points belong to nobody.',
+      ],
+      ejemplo: 'cambio',
+    },
+    {
+      titulo: 'Settling each hand',
+      texto: [
+        'Each player adds up the points in their tricks and, whoever won the last one, the 9 for the last trick. What you score above 43 is added to your balance, or what you are short is subtracted.',
+      ],
+      ejemplo: 'liquidacion',
+    },
+    {
+      titulo: 'How to play a card',
+      texto: [
+        'Drag the card to the table, or tap it and tap the table. A double tap also plays it.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'Without declarations, there is nothing to save: play your Aces at the right moment, because they almost always help scrape points off the others.',
+        'If you have a long trump suit, draw trumps as soon as possible to take them from the others so they can’t trump your good cards.',
+        'With 13 cards each it is rare for someone to be void in a suit: if you play last and can take the trick with points, take it. And if you have a Three without its Ace, try to save it by first playing a high card of the same suit, better the King than the Knight.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'Núñez Elvira presents it as a “variation on a theme”, that of Tute, as in some musical compositions. It is played with Tute’s cards and obligations, but without declarations, and its name comes from the arithmetic: 129 points per hand among three players makes 43 each. Traditionally it was played for money, collecting and paying for each point, and the game lasted as long as the players agreed.',
+      ],
+    },
+  ],
+
+  tuteGanaPierde: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'It is played by 3, each on their own, with the 40-card Spanish deck without the twos: 36 cards, 12 each.',
+        'At the end of each hand you must have scored more points than anyone or fewer than anyone. Whoever ends up in the middle takes a penalty. The game ends when someone reaches 6 penalties (or 3, if you change it in the options), and those with fewest win.',
+      ],
+    },
+    {
+      titulo: 'What each card is worth',
+      texto: [
+        'As in Tute: from strongest to weakest, the Ace, the Three, the King, the Knight, the Jack, and then the 7, 6, 5 and 4.',
+        'The Ace is worth 11 points, the Three 10, the King 4, the Knight 3 and the Jack 2; the rest are worth nothing. Whoever wins the last trick scores 10 more, the 10 for the last trick: 130 points per hand.',
+      ],
+    },
+    {
+      titulo: 'How a trick is played',
+      texto: [
+        'The player after the dealer leads, and whoever wins a trick leads the next. The highest trump wins or, if there are no trumps, the strongest card of the suit led.',
+        'You must follow suit and beat the winning card if you can. Without the suit, if there are already trumps, you must trump and beat the highest trump if you can; if you can’t beat it, you can play any card you like. While there are no trumps, without the suit you play anything. The table only lets you play the cards allowed.',
+      ],
+    },
+    {
+      titulo: 'Trumps and declarations',
+      texto: [
+        'The hand starts without trumps. When the King and the Knight of the same suit fall in a trick, whoever wins it is forced to declare forty: they score 40 points, and that suit is trumps from the next trick.',
+        'After that, every time the King and the Knight of another suit fall together, whoever wins the trick declares twenty: 20 more points. The hand may end without trumps ever appearing.',
+      ],
+      ejemplo: 'cuarenta',
+    },
+    {
+      titulo: 'Who takes the penalty',
+      texto: [
+        'If all three have different points, the one in the middle. If two tie, those who don’t have the minimum: the third if they have more than them, or both if the third has fewer.',
+      ],
+      ejemplo: 'penalizacion',
+    },
+    {
+      titulo: 'How to play a card',
+      texto: [
+        'Drag the card to the table, or tap it and tap the table. A double tap also plays it.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'With your cards in hand, decide whether you will try to score more than anyone or less, and change your mind if the others make it easy for you.',
+        'If you go for less, never lead a King: someone will throw the Knight so that you declare. And load your Aces and Threes onto the tricks others take.',
+        'Watch who wants to lose: if someone keeps loading Aces and Threes, force them to take a trick as soon as you can.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'It is a variant of Tute, the most popular trick-taking game with declarations in Spain, in which you win the opposite way to normal. Núñez Elvira describes it, considering it one of the few pastimes in which, because of its speed and shifting plans, people play laughing. Its idea, winning by doing the opposite, is the same as in other “win-lose” games.',
+      ],
+    },
+  ],
+
+  burroBazas: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'A trick game without trumps for 3 to 6 players, with the 48-card Spanish deck (with eights and nines). You must run out of cards: the last one left with any is the donkey and takes a penalty.',
+        'The game ends when someone reaches 3 penalties (or 5, if you choose that in the options), and those with fewest win.',
+      ],
+    },
+    {
+      titulo: 'The deal',
+      texto: [
+        'Each receives 4 cards and the rest stays face down in the stock. The player after the dealer leads, and each hand the next player deals.',
+      ],
+    },
+    {
+      titulo: 'The tricks',
+      texto: [
+        'Whoever leads plays any card they like. The others must follow suit, but they don’t need to play a higher card. The highest card of the suit led wins, from King down to Ace: here the Ace is the lowest. Whoever wins leads the next.',
+      ],
+      ejemplo: 'baza',
+    },
+    {
+      titulo: 'Without the suit',
+      texto: [
+        'If you don’t have the suit, you draw from the stock until you get a card of that suit and play it; the other cards you draw stay in your hand. When the stock runs out, whoever doesn’t have the suit passes without playing a card.',
+      ],
+      ejemplo: 'robar',
+    },
+    {
+      titulo: 'The donkey',
+      texto: [
+        'Whoever runs out of cards stops playing, and the others carry on until only one has cards left: that player is the donkey. If the last players run out of cards in the same trick, there is no donkey.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'Keep track of the cards played to know which of yours are now the highest in their suit. When you lead, play them: you win the trick and lead again.',
+        'When leading, choose a suit the others have few cards in: whoever is void will have to draw. And try not to run out of a suit that still has cards out, or you will be the one drawing.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'Several different games are played under the name Burro in Spain and Latin America. This one, with tricks and no trumps, is played in several Spanish regions, although its origin is unclear. It resembles games from other countries in which you also get rid of your cards by following suit, such as the English “Getaway” or the Indian “Bhabhi”, and as in those the loser is “the donkey”.',
+      ],
+    },
+  ],
+
+  spider: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'It is a solitaire with two French decks: 104 cards. You win when you form 8 sequences from King to Ace, each of a single suit: once complete, they leave the table by themselves.',
+        'With 1 suit all the cards are spades and it is quite manageable; with 2 or 4 suits it is much harder.',
+      ],
+    },
+    {
+      titulo: 'The columns',
+      texto: [
+        'There are 10 columns with cards face down and only the last one face up. You can put a card on another exactly one rank higher, whatever its suit: a 7 on any 8. Any card can go in an empty column.',
+        'When a face-down card is left at the end of its column, it turns over by itself.',
+      ],
+      ejemplo: 'escaleraSpider',
+    },
+    {
+      titulo: 'Moving sequences',
+      texto: [
+        'Several cards can be moved together only if they form a descending sequence of the same suit, such as 9, 8 and 7 of spades. If suits are mixed, only the end part of a single suit moves.',
+      ],
+    },
+    {
+      titulo: 'The stock',
+      texto: [
+        'At the top is the stock with the remaining cards. Tapping it deals one card face up to the end of each column (there are 5 deals). You can’t deal if any column is empty, unless you allow it in the options.',
+      ],
+    },
+    {
+      titulo: 'At the table',
+      texto: [
+        'Drag a card (or a sequence) to its destination, or tap it and tap the destination: the places where it can go light up. With a double tap it goes to the best possible place.',
+        'You can undo as many moves as you like, including the deals.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'Try to empty a column: it is the best place to reorganise.',
+        'Before dealing, place everything you can: the deal will cover your sequences.',
+        'When you can choose, put cards on others of their own suit.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'It is one of the best-known two-deck solitaires, and it already appears in solitaire books from the early 20th century. The name is thought to come from the eight complete sequences you have to form, like the eight legs of a spider. It became very popular when it arrived in Windows in 1998.',
+      ],
+    },
+  ],
+
+  mus: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'It is played with the 40-card Spanish deck, four players in two partnerships: your partner sits opposite. Each receives 4 cards.',
+        'The partnerships win stones by betting in four rounds. The first to reach 40 stones wins the game, and the match is best of 3 games (it can be changed in the options).',
+      ],
+    },
+    {
+      titulo: 'The lead and the mus',
+      texto: [
+        'The “lead” (mano) is the player after the dealer: they always speak first and win all ties.',
+        'Before betting, each says “mus” if they want to exchange cards or “cut” if not. If all four say mus, each discards 1 to 4 cards and receives as many, and the question is asked again. As soon as someone cuts, the rounds begin.',
+      ],
+    },
+    {
+      titulo: 'The eight Kings',
+      texto: [
+        'It is usually played with eight Kings: threes count as Kings and twos as Aces. From highest to lowest: King, Knight, Jack, 7, 6, 5, 4 and Ace.',
+      ],
+      ejemplo: 'ochoReyes',
+    },
+    {
+      titulo: 'The four rounds',
+      texto: [
+        'Big (Grande): whoever has the highest cards wins (the highest is compared, then the next…). Small (Chica): whoever has the lowest wins.',
+        'Pairs (Pares): a pair (two equal), medias (three equal) or duples (two pairs or four equal). Duples beat medias and medias beat a pair.',
+        'Game (Juego): the cards are added up (court cards 10, Ace 1, the rest their number). There is game with 31 or more, and the best is 31, then 32, 40, 37, 36, 35, 34 and 33. If nobody has game, Point (Punto) is played: the highest total wins.',
+      ],
+      ejemplo: 'jugadas',
+    },
+    {
+      titulo: 'The bets',
+      texto: [
+        'In each round, in turn starting with the lead, you can pass, bet 2 or 5 stones or go all in with an órdago. Faced with a bet, the next opponent answers first and, if they refuse, their partner: they can accept, refuse, raise or go all in.',
+        'If accepted, the side with the best hand collects at the end. If refused, the betting side collects what had already been accepted, or 1 stone. An accepted órdago is settled on the spot: whoever wins that round wins the whole game.',
+        'In Pairs and Game only those who have the hand bet; when those rounds come, it is shown who has it.',
+      ],
+    },
+    {
+      titulo: 'The count',
+      texto: [
+        'At the end the cards are shown and the rounds are counted in order. Big and Small passed are worth 1 stone. In Pairs, the winning side also collects 1 for a pair, 2 for medias and 3 for duples for each player; in Game, 3 for 31 and 2 for any other game; Point is worth 1.',
+        'As soon as a side reaches 40 it wins the game, even if rounds remain to be counted.',
+      ],
+    },
+    {
+      titulo: 'At the table',
+      texto: [
+        'Press “Mus” or “Cut”. To discard, tap the cards you want to exchange and press “Discard”. In the rounds, the buttons show only what you can say. In the centre you’ll see how each round is going and next to each player the last thing they said.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'Being the lead is a big advantage: with equal hands, you win.',
+        'Don’t accept big bets with middling hands: every stone counts.',
+        'A bluffed órdago only works if the opponent doesn’t have a good hand.',
+        'Cut the mus when your hand is already good for some round (duples, medias or 31): that way the opponents can’t improve with the discard.',
+        'Watch how many cards each opponent asks for: whoever asks for four had nothing to keep; whoever asks for one is usually already well placed in pairs or game.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'It is the most famous betting card game in Spain, probably born in the Basque Country around the 18th century. There are several explanations for its name (from the Basque “musu”, kiss, or from a French game), and none is certain. It is played in partnerships, with signals allowed, and there are championships all over the world.',
+      ],
+    },
+  ],
+
+  pocha: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'It is played with the 40-card Spanish deck, against the computer, with 3 or 4 players. Each plays on their own.',
+        'In each hand you must guess how many tricks you will win, not one more or one fewer. At the end of the game whoever has most points wins.',
+      ],
+    },
+    {
+      titulo: 'The hands',
+      texto: [
+        'In the first hand 1 card is dealt to each player, in the second 2, and so on up to the maximum; then it goes back down to 1. In the short game the maximum is 5 (9 hands); in the full game the whole deck ends up being dealt.',
+        'Each hand the next player deals.',
+      ],
+    },
+    {
+      titulo: 'Trumps',
+      texto: [
+        'After the deal the next card of the stock is turned face up: its suit is trumps. If the whole deck is dealt, trumps are set by the dealer’s last card, which everyone can see.',
+      ],
+    },
+    {
+      titulo: 'The bids',
+      texto: [
+        'Before playing, each says how many tricks they will take, starting with the player after the dealer. You can bid from 0 up to the number of cards in hand.',
+        'The dealer bids last and can’t choose the number that would make the bids add up to as many tricks as there are cards: that way someone always fails. This rule can be turned off in the options.',
+      ],
+    },
+    {
+      titulo: 'How a trick is played',
+      texto: [
+        'The player after the dealer leads. You must follow the suit led and, if you can, win the trick. If you don’t have that suit, you must play a trump and beat the trump on the table if you can. If you have neither the suit nor trumps, you play any card.',
+        'The highest trump wins or, if there is none, the strongest card of the suit led. From strongest to weakest: Ace, 3, King, Knight, Jack, 7, 6, 5, 4 and 2. Whoever wins leads the next.',
+      ],
+      ejemplo: 'baza',
+    },
+    {
+      titulo: 'The points',
+      texto: [
+        'If you take exactly the tricks you bid, you score 10 points plus 5 for each trick bid. If you miss, you lose 5 points for each trick of difference, over or under.',
+      ],
+      ejemplo: 'puntosPocha',
+    },
+    {
+      titulo: 'At the table',
+      texto: [
+        'To bid, press the button with the number of tricks. Next to each player you’ll see their bid, the tricks they have and their points.',
+        'To play, drag the card to the table, or tap it and tap the table; a double tap also plays it. Only the cards you can play light up.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'Aces and high trumps usually win a trick; the rest, hardly ever.',
+        'Bidding 0 is also worth 10 points: with a weak hand, try not to win any.',
+        'Once you have your tricks, get rid of high cards on tricks someone else is winning.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'It is a Spanish game of tricks and bids that was played a lot in the 20th century, in homes and bars. It belongs to the family of the English Oh Hell, in which each player says how many tricks they will win before playing. The origin of its name is unclear.',
+      ],
+    },
+  ],
+
+  pinacle: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'It is played with two French decks and 4 jokers (108 cards), against the computer: with 2 players, or with 4 in partnerships (your partner sits opposite and both players’ points are added together).',
+        'Hands are played until someone reaches 1500 points at the end of a hand. Whoever has most points wins.',
+      ],
+    },
+    {
+      titulo: 'The cards',
+      texto: [
+        'The 4 jokers and the 8 twos are wild cards: they stand for any card in a meld. A two never counts as a normal card.',
+        'Values: joker 30, two 20, Ace 15, 8 to K 10, and 3 to 7 5.',
+      ],
+      ejemplo: 'valores',
+    },
+    {
+      titulo: 'The turn',
+      texto: [
+        'Each receives 11 cards, and one is placed face up to start the pile.',
+        'On your turn, you first draw: the top card of the stock, or the whole pile. You can only take the pile if you can meld its top card that same turn, and the first thing you meld must include it.',
+        'Then you can lay down melds, add cards to yours (or your partner’s) and exchange wild cards. The turn ends when you discard a card onto the pile.',
+      ],
+    },
+    {
+      titulo: 'The melds',
+      texto: [
+        'Set: 3 or more cards of the same rank, from 3 to Ace, of any suit (up to 11).',
+        'Run: 3 or more consecutive cards of the same suit, from 3 to Ace. The Ace only goes high.',
+        'Each meld has at least 2 normal cards. In a run, each wild card takes a specific place.',
+        'If you hold the card that a wild card stands for in one of your melds, you can exchange it: in a run the card takes its place and the wild card moves to an end; in a set the card is added. Each exchange earns a bonus.',
+      ],
+      ejemplo: 'combinaciones',
+    },
+    {
+      titulo: 'End of the hand and points',
+      texto: [
+        'The hand ends when someone runs out of cards (goes out) or the stock runs out.',
+        'Each side adds the value of its melds and subtracts what is left in hand. Going out gives 20; if you go out without laying down wild cards, what you laid down that turn is worth double; and if you go out laying everything down at once, without having laid down before, everything of your side is worth double (quadruple without wild cards).',
+        'Some melds have a bonus: the Pinacle (11 equal cards) is worth 3000 laid down at once and 1500 bit by bit; the complete run from 3 to Ace, 1000 natural, 800 or 750 with one or two wild cards of its suit and 550 mixed; and 8, 7 or 6 equal Aces or court cards without wild cards also have a bonus.',
+      ],
+    },
+    {
+      titulo: 'The barbelé',
+      texto: [
+        'If your side starts the hand with 750 points or more, it is in barbelé: your side’s first meld in the hand must add up to at least 70. If you don’t reach it when discarding, the cards go back to your hand and your side loses 50 points.',
+      ],
+    },
+    {
+      titulo: 'At the table',
+      texto: [
+        'Tap the stock or the pile to draw. Tap cards in your hand to choose them and press “Meld” to form a new meld, or tap one of your melds to add them. To exchange a wild card, choose the card and tap the wild card.',
+        'To discard, choose a single card and press “Discard”. You can sort your hand by suit or by rank and see the whole pile.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'A big pile usually pays off: what you lay down counts for you and what is left in your hand counts against you.',
+        'Don’t discard cards your opponent can add to their melds.',
+        'Holding back your melds to go out all at once can double the hand, but if your opponent goes out first, everything in your hand counts against you.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'It comes from French Bezique and reached the United States with German and Swiss immigrants in the 19th century, where it was called “Pinochle”. It is played with a double deck that only has 9 to Ace.',
+      ],
+    },
+  ],
+
+  red: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'Play with your friends, each from their own phone or computer, any of the games with AI. Any seats nobody takes are played by the computer.',
+      ],
+    },
+    {
+      titulo: 'The server',
+      texto: [
+        'The published version connects by itself to the online room server: there is nothing to set up.',
+        'If you prefer to play on your local network, start a server on a computer with “pnpm servidor” and type its address on the online screen, for example ws://192.168.1.20:8787. This only works from the browser, not from the app.',
+      ],
+    },
+    {
+      titulo: 'Creating and joining',
+      texto: [
+        'Whoever creates the room chooses the game, the options and the AI level, and receives a 5-letter code. The others choose “Join” and type that code and their name.',
+        'The quickest way: in the options of any game with AI, type your online name and press “Start online”. The room is created with those options. You can also go to “Play online”, press “Create room” and choose the game by family or with the search box.',
+        'To invite, press “Invite” in the waiting room and send the link by WhatsApp or however you like. Whoever opens it goes straight into the room (if it is their first time playing online, they just have to type their name). If they have the app installed, the link opens it.',
+        'In the waiting room everyone can move to a free seat. When everyone is there, the host presses “Start”.',
+      ],
+    },
+    {
+      titulo: 'Assisted mode online',
+      texto: [
+        'Whoever creates the room decides whether assisted mode is allowed, and the waiting room tells everyone before starting. If it is allowed, each player turns it on or off from the table: it suggests moves, comments on theirs and gives tips, without the others seeing.',
+        'Online it doesn’t explain why the opponents play as they do: that would require seeing their cards.',
+      ],
+    },
+    {
+      titulo: 'If the connection drops',
+      texto: [
+        'If someone reloads the page or loses the connection, they go back to their seat automatically. If it takes more than 10 seconds, the AI plays for them until they return.',
+        'At the end, the host can ask for a rematch with the same seats.',
+      ],
+    },
+  ],
+} as const;

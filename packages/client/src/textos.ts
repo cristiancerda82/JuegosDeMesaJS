@@ -26,6 +26,8 @@ export type Idioma = 'es' | 'en' | 'pt';
 /** Los idiomas que se ofrecen, cada uno con su nombre en su propio idioma; un idioma entra cuando está completo. */
 export const IDIOMAS_DISPONIBLES: readonly { id: Idioma; nombre: string }[] = [
   { id: 'es', nombre: 'Español' },
+  { id: 'en', nombre: 'English' },
+  { id: 'pt', nombre: 'Português' },
 ];
 
 /**
@@ -39,8 +41,8 @@ export let idiomaActivo: Idioma = 'es';
 
 const CARGADORES: Record<Idioma, () => Promise<Textos>> = {
   es: () => Promise.resolve(ES),
-  en: () => Promise.reject(new Error('El inglés aún no está disponible')),
-  pt: () => Promise.reject(new Error('El portugués aún no está disponible')),
+  en: () => import('./textos/en').then((m) => m.EN),
+  pt: () => import('./textos/pt').then((m) => m.PT),
 };
 
 /** Carga los textos de un idioma (los que no son el español se descargan aparte) y los activa. */

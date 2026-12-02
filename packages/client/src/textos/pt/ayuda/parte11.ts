@@ -1,0 +1,542 @@
+/** Guia em português, parte 11: Manilla, Quarenta e Três, Tute Ganha-Perde, Burro de Bazas, Spider, Mus, Pocha, Pinacle e o jogo on-line. */
+export const PARTE11 = {
+  manilla: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Joga-se com o baralho espanhol de 48 cartas (com oitos e noves), 4 jogadores em duas duplas: o seu parceiro fica à sua frente. Cada um recebe 12 cartas e distribui-se o baralho inteiro.',
+        'A primeira dupla a chegar a 40 pontos (ou a 20, se mudar nas opções) ganha a partida.',
+      ],
+    },
+    {
+      titulo: 'O trunfo: a pinta',
+      texto: [
+        'Quem dá distribui as cartas de quatro em quatro e vira a última, a sua: é a pinta, e o seu naipe é o trunfo da mão.',
+        'A pinta fica na mão de quem dá, à vista de todos, até ser jogada.',
+      ],
+    },
+    {
+      titulo: 'O que vale cada carta',
+      texto: [
+        'Da mais forte à mais fraca: o 9 (a manilha), o Ás, o Rei, o Cavalo, o Valete, e depois o 8, o 7, o 6, o 5, o 4, o 3 e o 2.',
+        'A manilha vale 5 pontos, o Ás 4, o Rei 3, o Cavalo 2 e o Valete 1; as demais não valem nada. Além disso, cada vaza vale 1 ponto: ao todo, cada mão distribui 72 pontos.',
+      ],
+      ejemplo: 'valoresManilla',
+    },
+    {
+      titulo: 'Como se joga uma vaza',
+      texto: [
+        'Sai quem vem depois de quem dá. Ganha a vaza o trunfo mais alto ou, se não há trunfos, a carta mais forte do naipe que saiu. Quem a ganha sai na seguinte.',
+        'Se um adversário está ganhando a vaza, é obrigatório seguir o naipe e superar a carta dele se puder; se não tiver o naipe, cortar, e superar o trunfo mais alto se puder. Se não puder superá-la, pode jogar a carta que quiser.',
+        'Se o seu parceiro está ganhando a vaza, basta seguir o naipe: não é preciso superá-lo nem cortar. A mesa só deixa jogar as cartas permitidas.',
+      ],
+      ejemplo: 'baza',
+    },
+    {
+      titulo: 'A pontuação',
+      texto: [
+        'Depois das 12 vazas, cada dupla conta os seus pontos de cartas e vazas e marca o que passar de 36. Com 36 a 36 ninguém marca nada pelas cartas.',
+        'Além disso, a dupla de quem dá marca o que vale a pinta: 5 se é a manilha, 4 se é o Ás, e assim por diante.',
+      ],
+      ejemplo: 'puntuacion',
+    },
+    {
+      titulo: 'Quando a pinta ganharia a partida',
+      texto: [
+        'Se com a pinta a dupla de quem dá chegaria à meta da partida, só a marca se tiver feito pelo menos 36 na mão. Se não, não a marca e a partida continua.',
+      ],
+    },
+    {
+      titulo: 'Como jogar uma carta',
+      texto: [
+        'Arraste a carta até a mesa, ou toque nela e toque na mesa. Com um toque duplo também se joga.',
+      ],
+    },
+    {
+      titulo: 'Dicas',
+      texto: [
+        'Jogue como no Tute em duplas, menos quando a vaza já é do seu parceiro: então não é preciso superá-la, e é o momento de carregá-la de pontos, como o Ás ou o Rei.',
+        'Saia com a manilha de um naipe que não seja trunfo: é ganhadora certa. E acompanhe as manilhas e os Ases que já saíram.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'Joga-se sobretudo na Catalunha, na Comunidade Valenciana e no sul da França. Os autores espanhóis dizem que vem da França, e os franceses que vem da Espanha; pela difusão que tem na Espanha, parece mais provável o segundo. Dele saiu a Butifarra, na qual o trunfo já não é marcado pela carta virada, mas escolhido por quem dá. O nome vem da «manilha», o 9, a carta mais forte de cada naipe.',
+      ],
+    },
+  ],
+
+  cuarentaYTres: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Jogam 3, cada um por si, com o baralho espanhol de 40 cartas. Distribuem-se 13 cartas a cada um, de uma em uma, e a que sobra, a vira, fica virada para cima na mesa: o seu naipe é o trunfo.',
+        'As cartas de uma mão somam, com a última vaza, 129 pontos, e um terço disso é 43: daí o nome. Ao fim de cada mão, cada jogador cobra o que faz acima de 43 pontos e paga o que lhe falta. A partida dura 6 mãos (ou 3, se mudar nas opções) e ganha quem terminar com o saldo mais alto.',
+      ],
+    },
+    {
+      titulo: 'O que vale cada carta',
+      texto: [
+        'Como no Tute: da mais forte à mais fraca, o Ás, o Três, o Rei, o Cavalo, o Valete, e depois o 7, o 6, o 5, o 4 e o 2.',
+        'O Ás vale 11 pontos, o Três 10, o Rei 4, o Cavalo 3 e o Valete 2; as demais não valem nada. Quem ganha a última vaza marca 9 a mais, os 9 da última, em vez dos 10 do Tute. Não há cantos.',
+      ],
+    },
+    {
+      titulo: 'Como se joga uma vaza',
+      texto: [
+        'Sai quem vem depois de quem dá, e quem ganha uma vaza sai na seguinte. Ganha o trunfo mais alto ou, se não há trunfos, a carta mais forte do naipe que saiu.',
+        'Como no Tute em duplas, é obrigatório seguir o naipe e superar a carta que está ganhando se puder. Sem o naipe, é preciso cortar e superar o trunfo mais alto se puder; se não puder superá-lo, pode jogar a carta que quiser. A mesa só deixa jogar as cartas permitidas.',
+      ],
+      ejemplo: 'baza',
+    },
+    {
+      titulo: 'Trocar a vira',
+      texto: [
+        'Uma vez por mão, quem tiver o 7 de trunfo pode trocá-lo pela vira se ela for maior que o 7; se a vira é o 7 ou menor, troca-se pelo 2. Não é preciso ter ganhado uma vaza: pode-se fazer em qualquer turno seu, antes de jogar a carta, com o botão que aparece ao lado da sua mão.',
+        'A carta que você entrega fica na mesa e não se joga. Se ninguém troca a vira, os seus pontos não são de ninguém.',
+      ],
+      ejemplo: 'cambio',
+    },
+    {
+      titulo: 'O acerto de cada mão',
+      texto: [
+        'Cada jogador soma os pontos das suas vazas e, quem ganhou a última, os 9 da última. O que fizer acima de 43 soma ao seu saldo, ou se subtrai o que faltar.',
+      ],
+      ejemplo: 'liquidacion',
+    },
+    {
+      titulo: 'Como jogar uma carta',
+      texto: [
+        'Arraste a carta até a mesa, ou toque nela e toque na mesa. Com um toque duplo também se joga.',
+      ],
+    },
+    {
+      titulo: 'Dicas',
+      texto: [
+        'Sem cantos, não há nada a guardar: jogue os seus Ases no momento certo, porque quase sempre ajudam a arranhar pontos dos outros.',
+        'Se tiver muitos trunfos, puxe trunfo o quanto antes para tirá-los dos outros e que não cortem as suas cartas boas.',
+        'Com 13 cartas cada um é raro alguém ficar sem um naipe: se você joga por último e pode levar a vaza com pontos, leve-a. E se tiver um Três sem o seu Ás, tente salvá-lo jogando antes uma carta alta do mesmo naipe, melhor o Rei que o Cavalo.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'Núñez Elvira o apresenta como uma «variação sobre um tema», o do Tute, como em algumas composições musicais. Joga-se com as cartas e as obrigações do Tute, mas sem cantos, e o nome vem da aritmética: 129 pontos por mão entre três jogadores dá 43 para cada um. Tradicionalmente jogava-se a dinheiro, cobrando e pagando por cada ponto, e a partida durava o que os jogadores combinassem.',
+      ],
+    },
+  ],
+
+  tuteGanaPierde: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Jogam 3, cada um por si, com o baralho espanhol de 40 cartas sem os dois: 36 cartas, 12 para cada um.',
+        'Ao fim de cada mão é preciso ter feito mais pontos que todos ou menos que todos. Quem fica no meio leva uma penalidade. A partida termina quando alguém chega a 6 penalidades (ou a 3, se mudar nas opções), e ganham os que tiverem menos.',
+      ],
+    },
+    {
+      titulo: 'O que vale cada carta',
+      texto: [
+        'Como no Tute: da mais forte à mais fraca, o Ás, o Três, o Rei, o Cavalo, o Valete, e depois o 7, o 6, o 5 e o 4.',
+        'O Ás vale 11 pontos, o Três 10, o Rei 4, o Cavalo 3 e o Valete 2; as demais não valem nada. Quem ganha a última vaza marca 10 a mais, os 10 da última: 130 pontos por mão.',
+      ],
+    },
+    {
+      titulo: 'Como se joga uma vaza',
+      texto: [
+        'Sai quem vem depois de quem dá, e quem ganha uma vaza sai na seguinte. Ganha o trunfo mais alto ou, se não há trunfos, a carta mais forte do naipe que saiu.',
+        'É obrigatório seguir o naipe e superar a carta que está ganhando se puder. Sem o naipe, se já há trunfo, é preciso cortar e superar o trunfo mais alto se puder; se não puder superá-lo, pode jogar a carta que quiser. Enquanto não há trunfo, sem o naipe joga-se qualquer coisa. A mesa só deixa jogar as cartas permitidas.',
+      ],
+    },
+    {
+      titulo: 'O trunfo e os cantos',
+      texto: [
+        'A mão começa sem trunfo. Quando o Rei e o Cavalo do mesmo naipe caem numa vaza, quem a ganha é obrigado a cantar quarenta: marca 40 pontos, e esse naipe é trunfo a partir da vaza seguinte.',
+        'Depois disso, cada vez que o Rei e o Cavalo de outro naipe caem juntos, quem ganha a vaza canta vinte: mais 20 pontos. A mão pode terminar sem que apareça trunfo.',
+      ],
+      ejemplo: 'cuarenta',
+    },
+    {
+      titulo: 'Quem leva a penalidade',
+      texto: [
+        'Se os três têm pontos diferentes, o do meio. Se dois empatam, os que não têm o mínimo: o terceiro se tiver mais que eles, ou os dois se o terceiro tiver menos.',
+      ],
+      ejemplo: 'penalizacion',
+    },
+    {
+      titulo: 'Como jogar uma carta',
+      texto: [
+        'Arraste a carta até a mesa, ou toque nela e toque na mesa. Com um toque duplo também se joga.',
+      ],
+    },
+    {
+      titulo: 'Dicas',
+      texto: [
+        'Com as suas cartas na mão, decida se vai tentar fazer mais pontos que todos ou menos, e mude de ideia se os outros facilitarem.',
+        'Se for atrás do menos, nunca saia com um Rei: alguém jogará o Cavalo para que você cante. E carregue os seus Ases e Três nas vazas que os outros levarem.',
+        'Repare em quem quer perder: se alguém não para de carregar Ases e Três, obrigue-o a levar uma vaza assim que puder.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'É uma variante do Tute, o jogo de vazas com cantos mais popular da Espanha, na qual se ganha ao contrário do normal. Núñez Elvira a descreve, considerando-a um dos poucos passatempos em que, pela rapidez e pelos planos que mudam, se joga rindo. A sua ideia, ganhar fazendo o contrário, é a mesma de outros jogos de «ganha-perde».',
+      ],
+    },
+  ],
+
+  burroBazas: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Um jogo de vazas sem trunfo de 3 a 6 jogadores, com o baralho espanhol de 48 cartas (com oitos e noves). É preciso ficar sem cartas: o último que ainda tiver alguma é o burro e leva uma penalidade.',
+        'A partida termina quando alguém chega a 3 penalidades (ou a 5, se escolher nas opções), e ganham os que tiverem menos.',
+      ],
+    },
+    {
+      titulo: 'A distribuição',
+      texto: [
+        'Cada um recebe 4 cartas e o resto fica virado para baixo no monte. Sai quem vem depois de quem dá, e a cada mão dá o seguinte.',
+      ],
+    },
+    {
+      titulo: 'As vazas',
+      texto: [
+        'Quem sai joga a carta que quiser. Os demais têm que seguir o naipe, mas não é preciso jogar uma carta mais alta. Ganha a carta mais alta do naipe que saiu, do Rei até o Ás: aqui o Ás é a mais baixa. Quem ganha sai na seguinte.',
+      ],
+      ejemplo: 'baza',
+    },
+    {
+      titulo: 'Sem o naipe',
+      texto: [
+        'Se você não tem o naipe, compra do monte até tirar uma carta desse naipe e a joga; as outras que comprar ficam na sua mão. Quando o monte acaba, quem não tem o naipe passa sem jogar carta.',
+      ],
+      ejemplo: 'robar',
+    },
+    {
+      titulo: 'O burro',
+      texto: [
+        'Quem fica sem cartas deixa de jogar, e os outros continuam até só um ter cartas: esse é o burro. Se os últimos ficam sem cartas na mesma vaza, não há burro.',
+      ],
+    },
+    {
+      titulo: 'Dicas',
+      texto: [
+        'Acompanhe as cartas que saem para saber quais das suas já são as mais altas do naipe. Quando sair, jogue-as: você ganha a vaza e volta a sair.',
+        'Ao sair, escolha um naipe de que os outros tenham poucas cartas: quem não o tiver vai ter que comprar. E procure não ficar sem um naipe do qual ainda restam cartas, ou quem vai comprar é você.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'Com o nome de Burro jogam-se vários jogos diferentes na Espanha e na América Latina. Este, de vazas e sem trunfo, joga-se em várias regiões espanholas, embora a sua origem não seja clara. Parece-se com jogos de outros países nos quais também é preciso se livrar das cartas seguindo o naipe, como o inglês «Getaway» ou o indiano «Bhabhi», e como neles quem perde é «o burro».',
+      ],
+    },
+  ],
+
+  spider: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'É uma paciência com dois baralhos franceses: 104 cartas. Você ganha quando forma 8 sequências do Rei ao Ás, cada uma de um só naipe: completas, elas saem sozinhas da mesa.',
+        'Com 1 naipe todas as cartas são de espadas e é bem acessível; com 2 ou 4 naipes é muito mais difícil.',
+      ],
+    },
+    {
+      titulo: 'As colunas',
+      texto: [
+        'Há 10 colunas com cartas viradas para baixo e só a última virada para cima. Você pode pôr uma carta sobre outra exatamente um número acima, seja do naipe que for: um 7 sobre qualquer 8. Numa coluna vazia pode ir qualquer carta.',
+        'Quando uma carta virada para baixo fica no fim da sua coluna, ela se vira sozinha.',
+      ],
+      ejemplo: 'escaleraSpider',
+    },
+    {
+      titulo: 'Mover sequências',
+      texto: [
+        'Várias cartas só podem ser movidas juntas se formam uma sequência descendente do mesmo naipe, como 9, 8 e 7 de espadas. Se os naipes estiverem misturados, só se move a parte final de um mesmo naipe.',
+      ],
+    },
+    {
+      titulo: 'O monte',
+      texto: [
+        'No alto está o monte com as cartas que sobram. Ao tocá-lo, distribui-se uma carta virada para cima no fim de cada coluna (há 5 distribuições). Não se pode distribuir se alguma coluna estiver vazia, a não ser que permita nas opções.',
+      ],
+    },
+    {
+      titulo: 'Na mesa',
+      texto: [
+        'Arraste uma carta (ou uma sequência) até o destino, ou toque nela e toque no destino: iluminam-se os lugares aonde pode ir. Com um toque duplo ela vai ao melhor lugar possível.',
+        'Você pode desfazer quantos movimentos quiser, inclusive as distribuições.',
+      ],
+    },
+    {
+      titulo: 'Dicas',
+      texto: [
+        'Procure esvaziar uma coluna: é o melhor lugar para reorganizar.',
+        'Antes de distribuir, coloque tudo o que puder: a distribuição vai cobrir as suas sequências.',
+        'Quando puder escolher, ponha as cartas sobre outras do mesmo naipe.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'É uma das paciências de dois baralhos mais conhecidas, e já aparece em livros de paciências do começo do século XX. Acredita-se que o nome («aranha») venha das oito sequências completas que é preciso formar, como as oito patas de uma aranha. Ficou muito popular quando chegou ao Windows em 1998.',
+      ],
+    },
+  ],
+
+  mus: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Joga-se com o baralho espanhol de 40 cartas, quatro jogadores em duas duplas: o seu parceiro fica à sua frente. Cada um recebe 4 cartas.',
+        'As duplas ganham pedras apostando em quatro lances. A primeira a chegar a 40 pedras ganha o jogo, e a partida é a melhor de 3 jogos (pode-se mudar nas opções).',
+      ],
+    },
+    {
+      titulo: 'O mão e o mus',
+      texto: [
+        'O «mão» é quem vem depois de quem dá: sempre fala primeiro e ganha todos os empates.',
+        'Antes de apostar, cada um diz «mus» se quer trocar cartas ou «corto» se não. Se os quatro dizem mus, cada um descarta de 1 a 4 cartas e recebe outras tantas, e pergunta-se de novo. Assim que alguém corta, começam os lances.',
+      ],
+    },
+    {
+      titulo: 'Os oito reis',
+      texto: [
+        'Costuma-se jogar com oito reis: os três contam como Reis e os dois como Ases. Da maior à menor: Rei, Cavalo, Valete, 7, 6, 5, 4 e Ás.',
+      ],
+      ejemplo: 'ochoReyes',
+    },
+    {
+      titulo: 'Os quatro lances',
+      texto: [
+        'Grande: ganha quem tem as cartas mais altas (compara-se a mais alta, depois a seguinte…). Pequena: ganha quem tem as mais baixas.',
+        'Pares: um par (duas iguais), trinca (três iguais) ou duplas (dois pares ou quatro iguais). As duplas ganham da trinca e a trinca do par.',
+        'Jogo: somam-se as cartas (as figuras 10, o Ás 1, as demais o seu número). Há jogo com 31 ou mais, e o melhor é 31, depois 32, 40, 37, 36, 35, 34 e 33. Se ninguém tem jogo, joga-se o Ponto: ganha a soma mais alta.',
+      ],
+      ejemplo: 'jugadas',
+    },
+    {
+      titulo: 'As apostas',
+      texto: [
+        'Em cada lance, por turnos começando pelo mão, você pode passar, apostar 2 ou 5 pedras ou ir com tudo com um órdago. Diante de uma aposta, responde primeiro o adversário seguinte e, se ele recusa, o seu parceiro: podem aceitar, recusar, subir ou ir com tudo.',
+        'Se aceitam, o lado com a melhor jogada cobra no final. Se recusam, o lado que apostou cobra o que já se tinha aceitado, ou 1 pedra. Um órdago aceito se resolve na hora: quem ganha esse lance ganha o jogo inteiro.',
+        'Em Pares e Jogo só apostam os que têm a jogada; ao chegar esses lances, mostra-se quem a tem.',
+      ],
+    },
+    {
+      titulo: 'A contagem',
+      texto: [
+        'No final as cartas são mostradas e os lances se contam em ordem. A Grande e a Pequena passadas valem 1 pedra. Em Pares, o lado que ganha cobra também 1 pelo par, 2 pela trinca e 3 pelas duplas de cada jogador; em Jogo, 3 pelo 31 e 2 por qualquer outro jogo; o Ponto vale 1.',
+        'Assim que um lado chega a 40 ganha o jogo, mesmo que faltem lances para contar.',
+      ],
+    },
+    {
+      titulo: 'Na mesa',
+      texto: [
+        'Aperte «Mus» ou «Corto». Para descartar, toque nas cartas que quer trocar e aperte «Descartar». Nos lances, os botões mostram só o que você pode dizer. No centro você verá como vai cada lance e ao lado de cada jogador o último que ele disse.',
+      ],
+    },
+    {
+      titulo: 'Dicas',
+      texto: [
+        'Ser mão é uma grande vantagem: com jogadas iguais, você ganha.',
+        'Não aceite apostas grandes com mãos médias: cada pedra conta.',
+        'Um órdago de blefe só funciona se o adversário não tiver uma boa jogada.',
+        'Corte o mus quando a sua mão já for boa para algum lance (duplas, trinca ou 31): assim os adversários não podem melhorar com o descarte.',
+        'Repare em quantas cartas cada adversário pede: quem pede quatro não tinha nada para guardar; quem pede uma costuma já estar bem servido de pares ou de jogo.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'É o jogo de cartas de apostas mais famoso da Espanha, provavelmente nascido no País Basco por volta do século XVIII. Há várias explicações para o nome (do basco «musu», beijo, ou de um jogo francês), e nenhuma é certa. Joga-se em duplas, com sinais permitidos, e há campeonatos no mundo inteiro.',
+      ],
+    },
+  ],
+
+  pocha: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Joga-se com o baralho espanhol de 40 cartas, contra o computador, a 3 ou 4 jogadores. Cada um joga por si.',
+        'Em cada mão é preciso acertar quantas vazas você vai ganhar, nem uma a mais nem uma a menos. Ao fim da partida ganha quem tiver mais pontos.',
+      ],
+    },
+    {
+      titulo: 'As mãos',
+      texto: [
+        'Na primeira mão distribui-se 1 carta a cada jogador, na segunda 2, e assim até o máximo; depois desce de volta até 1. Na partida curta o máximo é 5 (9 mãos); na completa chega-se a distribuir o baralho inteiro.',
+        'A cada mão dá o seguinte.',
+      ],
+    },
+    {
+      titulo: 'O trunfo',
+      texto: [
+        'Depois da distribuição vira-se a carta seguinte do monte: o seu naipe é o trunfo. Se o baralho inteiro é distribuído, o trunfo é marcado pela última carta de quem dá, que todos podem ver.',
+      ],
+    },
+    {
+      titulo: 'Os pedidos',
+      texto: [
+        'Antes de jogar, cada um diz quantas vazas vai fazer, começando por quem vem depois de quem dá. Pode-se pedir de 0 até o número de cartas da mão.',
+        'Quem dá pede por último e não pode escolher o número que faria os pedidos somarem tantas vazas quanto cartas: assim alguém sempre falha. Essa regra pode ser desativada nas opções.',
+      ],
+    },
+    {
+      titulo: 'Como se joga uma vaza',
+      texto: [
+        'Sai quem vem depois de quem dá. É obrigatório seguir o naipe que saiu e, se puder, ganhar a vaza. Se não tiver esse naipe, é preciso jogar trunfo e superar o trunfo da mesa se puder. Se não tiver nem o naipe nem trunfos, joga qualquer carta.',
+        'Ganha o trunfo mais alto ou, se não houver, a carta mais forte do naipe que saiu. Da mais forte à mais fraca: Ás, 3, Rei, Cavalo, Valete, 7, 6, 5, 4 e 2. Quem ganha sai na seguinte.',
+      ],
+      ejemplo: 'baza',
+    },
+    {
+      titulo: 'Os pontos',
+      texto: [
+        'Se você faz exatamente as vazas que pediu, marca 10 pontos mais 5 por cada vaza pedida. Se erra, perde 5 pontos por cada vaza de diferença, a mais ou a menos.',
+      ],
+      ejemplo: 'puntosPocha',
+    },
+    {
+      titulo: 'Na mesa',
+      texto: [
+        'Para pedir, aperte o botão com o número de vazas. Ao lado de cada jogador você verá o seu pedido, as vazas que tem e os seus pontos.',
+        'Para jogar, arraste a carta até a mesa, ou toque nela e toque na mesa; com um toque duplo também se joga. Só se iluminam as cartas que você pode jogar.',
+      ],
+    },
+    {
+      titulo: 'Dicas',
+      texto: [
+        'Os Ases e os trunfos altos costumam ganhar uma vaza; os demais, quase nunca.',
+        'Pedir 0 também vale 10 pontos: com uma mão fraca, procure não ganhar nenhuma.',
+        'Depois de fazer as suas vazas, livre-se das cartas altas nas vazas que outro está ganhando.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'É um jogo espanhol de vazas e pedidos que se jogou muito no século XX, em casas e bares. É da família do Oh Hell inglês, no qual cada jogador diz quantas vazas vai ganhar antes de jogar. A origem do nome não é clara.',
+      ],
+    },
+  ],
+
+  pinacle: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Joga-se com dois baralhos franceses e 4 curingas (108 cartas), contra o computador: a 2 jogadores, ou a 4 em duplas (o seu parceiro fica à sua frente e os pontos dos dois se somam).',
+        'Jogam-se mãos até alguém chegar a 1500 pontos ao fim de uma mão. Ganha quem tiver mais pontos.',
+      ],
+    },
+    {
+      titulo: 'As cartas',
+      texto: [
+        'Os 4 curingas e os 8 dois são coringas: substituem qualquer carta numa combinação. Um dois nunca conta como carta normal.',
+        'Valores: curinga 30, dois 20, Ás 15, do 8 ao Rei 10, e do 3 ao 7 5.',
+      ],
+      ejemplo: 'valores',
+    },
+    {
+      titulo: 'O turno',
+      texto: [
+        'Cada um recebe 11 cartas, e uma se põe virada para cima para começar o lixo.',
+        'No seu turno, primeiro você compra: a carta de cima do monte, ou o lixo inteiro. Só pode levar o lixo se puder baixar a sua carta de cima nesse mesmo turno, e a primeira coisa que baixar tem que incluí-la.',
+        'Depois pode baixar combinações, acrescentar cartas às suas (ou às do seu parceiro) e trocar coringas. O turno termina quando você descarta uma carta no lixo.',
+      ],
+    },
+    {
+      titulo: 'As combinações',
+      texto: [
+        'Trinca: 3 ou mais cartas do mesmo número, do 3 ao Ás, de qualquer naipe (até 11).',
+        'Sequência: 3 ou mais cartas seguidas do mesmo naipe, do 3 ao Ás. O Ás só vai em cima.',
+        'Cada combinação tem pelo menos 2 cartas normais. Numa sequência, cada coringa ocupa um lugar concreto.',
+        'Se você tem a carta que um coringa substitui numa das suas combinações, pode trocá-la: na sequência a carta ocupa o seu lugar e o coringa passa para uma ponta; na trinca a carta se acrescenta. Cada troca dá um bônus.',
+      ],
+      ejemplo: 'combinaciones',
+    },
+    {
+      titulo: 'Fim da mão e pontos',
+      texto: [
+        'A mão termina quando alguém fica sem cartas (bate) ou o monte acaba.',
+        'Cada lado soma o valor das suas combinações e subtrai o que resta na mão. Bater dá 20; se bate sem baixar coringas, o que baixou nesse turno vale o dobro; e se bate baixando tudo de uma vez, sem ter baixado antes, tudo do seu lado vale o dobro (o quádruplo sem coringas).',
+        'Algumas combinações têm bônus: o Pinacle (11 cartas iguais) vale 3000 baixado de uma vez e 1500 aos poucos; a sequência completa do 3 ao Ás, 1000 natural, 800 ou 750 com um ou dois coringas do seu naipe e 550 mista; e 8, 7 ou 6 Ases ou figuras iguais sem coringas também têm bônus.',
+      ],
+    },
+    {
+      titulo: 'O barbelé',
+      texto: [
+        'Se o seu lado começa a mão com 750 pontos ou mais, está em barbelé: a primeira combinação do seu lado na mão tem que somar pelo menos 70. Se não chegar ao descartar, as cartas voltam à sua mão e o seu lado perde 50 pontos.',
+      ],
+    },
+    {
+      titulo: 'Na mesa',
+      texto: [
+        'Toque no monte ou no lixo para comprar. Toque em cartas da mão para escolhê-las e aperte «Baixar» para formar uma combinação nova, ou toque numa das suas combinações para acrescentá-las. Para trocar um coringa, escolha a carta e toque no coringa.',
+        'Para descartar, escolha uma só carta e aperte «Descartar». Você pode ordenar a mão por naipe ou por número e ver o lixo inteiro.',
+      ],
+    },
+    {
+      titulo: 'Dicas',
+      texto: [
+        'Um lixo grande costuma compensar: o que você baixa conta a seu favor e o que fica na mão, contra.',
+        'Não descarte cartas que o adversário possa acrescentar às suas combinações.',
+        'Guardar as combinações para bater de uma vez pode dobrar a mão, mas se o adversário bater antes, tudo o que estiver na sua mão conta contra você.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'Vem do Bezique francês e chegou aos Estados Unidos com os imigrantes alemães e suíços no século XIX, onde foi chamado de «Pinochle». Joga-se com um baralho duplo que só tem do 9 ao Ás.',
+      ],
+    },
+  ],
+
+  red: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Jogue com os seus amigos, cada um do seu celular ou computador, qualquer um dos jogos com IA. Os lugares que ninguém ocupar são jogados pelo computador.',
+      ],
+    },
+    {
+      titulo: 'O servidor',
+      texto: [
+        'A versão publicada se conecta sozinha ao servidor de salas on-line: não há nada a configurar.',
+        'Se preferir jogar na sua rede local, inicie um servidor num computador com «pnpm servidor» e escreva o endereço dele na tela on-line, por exemplo ws://192.168.1.20:8787. Isso só funciona no navegador, não no aplicativo.',
+      ],
+    },
+    {
+      titulo: 'Criar e entrar',
+      texto: [
+        'Quem cria a sala escolhe o jogo, as opções e o nível da IA, e recebe um código de 5 letras. Os outros escolhem «Entrar» e escrevem esse código e o seu nome.',
+        'O mais rápido: nas opções de qualquer jogo com IA, escreva o seu nome on-line e aperte «Começar on-line». A sala é criada com essas opções. Também pode ir a «Jogar on-line», apertar «Criar sala» e escolher o jogo por família ou com o buscador.',
+        'Para convidar, aperte «Convidar» na sala de espera e envie o link pelo WhatsApp ou como preferir. Quem o abrir entra direto na sala (se for a primeira vez que joga on-line, só precisa escrever o nome). Se tiver o aplicativo instalado, o link o abre.',
+        'Na sala de espera cada um pode mudar para um lugar livre. Quando todos estiverem, o anfitrião aperta «Começar».',
+      ],
+    },
+    {
+      titulo: 'O modo assistido on-line',
+      texto: [
+        'Quem cria a sala decide se o modo assistido é permitido, e a sala de espera avisa todos antes de começar. Se for permitido, cada jogador o ativa ou desativa na mesa: sugere jogadas, comenta as suas e dá dicas, sem que os outros vejam.',
+        'On-line ele não explica por que os adversários jogam como jogam: para isso seria preciso ver as cartas deles.',
+      ],
+    },
+    {
+      titulo: 'Se a conexão cair',
+      texto: [
+        'Se alguém recarregar a página ou perder a conexão, volta ao seu lugar sozinho. Se demorar mais de 10 segundos, a IA joga por ele até que volte.',
+        'No final, o anfitrião pode pedir a revanche com os mesmos lugares.',
+      ],
+    },
+  ],
+} as const;

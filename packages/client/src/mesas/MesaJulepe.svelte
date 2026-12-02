@@ -159,7 +159,7 @@
   {detalle}
 >
   {#snippet info()}
-    <span>{T.julepe.triunfo}: <b class="triunfo">{vista.triunfo}</b></span>
+    <span>{T.julepe.triunfo}: <b class="triunfo">{T.cartas.palos[vista.triunfo] ?? vista.triunfo}</b></span>
     <b class="bote" data-testid="bote">{T.julepe.bote(vista.bote)}</b>
     <span data-testid="mano-julepe">
       {T.julepe.mano(Math.min(vista.numeroMano + 1, vista.config.manos), vista.config.manos)}

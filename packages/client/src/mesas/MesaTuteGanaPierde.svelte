@@ -38,7 +38,10 @@
   const jugable = (carta: IdCarta) => legales.some((a) => a.carta === carta);
   // Cada uno contra todos: los rivales se numeran, sin compañero.
   const nombre = (asiento: Asiento) => nombreNumerado(asiento, 3, yo, sesion.red, T.brisca.rivalN);
-  const palo = (p: PaloEspanol) => p.charAt(0).toUpperCase() + p.slice(1);
+  const palo = (p: PaloEspanol) => {
+    const nombre = T.cartas.palos[p] ?? p;
+    return nombre.charAt(0).toUpperCase() + nombre.slice(1);
+  };
 
   const detalle = (asiento: Asiento) => {
     const marcas = [T.tuteGanaPierde.tantosCortos(vista.tantos[asiento] ?? 0)];
@@ -65,8 +68,8 @@
     if (cante === null || vista.mesa.length > 0) return null;
     const quien = nombre(cante.asiento);
     return cante.puntos === 40
-      ? T.tuteGanaPierde.cantaCuarenta(quien, cante.palo)
-      : T.tuteGanaPierde.cantaVeinte(quien, cante.palo);
+      ? T.tuteGanaPierde.cantaCuarenta(quien, T.cartas.palos[cante.palo] ?? cante.palo)
+      : T.tuteGanaPierde.cantaVeinte(quien, T.cartas.palos[cante.palo] ?? cante.palo);
   });
 
   // ── Resumen al terminar cada mano ──────────────────────────────────────────

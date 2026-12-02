@@ -91,7 +91,7 @@
     const quien = previa.turno;
     if (ahora.cantes.length > previa.cantes.length) {
       const c = ahora.cantes.at(-1)!;
-      anunciado = T.tute.canta(nombre(c.asiento), c.puntos, c.palo);
+      anunciado = T.tute.canta(nombre(c.asiento), c.puntos, T.cartas.palos[c.palo] ?? c.palo);
     } else if (previa.fase === 'subasta' && ahora.todosPasaron) {
       anunciado = T.tuteSubastado.todosPasaron;
     } else if (previa.fase === 'subasta' && ahora.fase === 'triunfo') {
@@ -105,7 +105,7 @@
             ? T.tuteSubastado.puja2(nombre(quien), dicho)
             : null;
     } else if (previa.fase === 'triunfo' && ahora.triunfo !== null) {
-      anunciado = T.tuteSubastado.eligio(nombre(quien), ahora.triunfo);
+      anunciado = T.tuteSubastado.eligio(nombre(quien), T.cartas.palos[ahora.triunfo] ?? ahora.triunfo);
     } else if (ahora.mesa.length > 0) {
       anunciado = null;
     }
@@ -163,14 +163,14 @@
       {#if vista.triunfo === null}
         {T.tuteSubastado.sinTriunfo}
       {:else}
-        <b class="triunfo">{vista.triunfo}</b>
+        <b class="triunfo">{T.cartas.palos[vista.triunfo] ?? vista.triunfo}</b>
       {/if}
     </span>
     {#if vista.cantes.length > 0}
       <span data-testid="cantes">
         {T.tute.cantes}:
         {#each vista.cantes as c, i (c.palo)}
-          {i > 0 ? ' · ' : ''}{T.tute.cante(nombre(c.asiento), c.puntos, c.palo)}
+          {i > 0 ? ' · ' : ''}{T.tute.cante(nombre(c.asiento), c.puntos, T.cartas.palos[c.palo] ?? c.palo)}
         {/each}
       </span>
     {/if}
@@ -212,7 +212,7 @@
         onclick={() => {
           cancelar();
           sesion.jugar(c);
-        }}>{T.tute.cantar(puntosCante(c.palo), c.palo)}</button
+        }}>{T.tute.cantar(puntosCante(c.palo), T.cartas.palos[c.palo] ?? c.palo)}</button
       >
     {/each}
   {/snippet}

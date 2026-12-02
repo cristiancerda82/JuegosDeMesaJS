@@ -1,0 +1,417 @@
+import type { Textos } from '../../textos';
+import { PALOS_FRANCESES, plural, TU, verbo } from './comun';
+
+type Puja = { tipo: string; bazas?: number; palo?: string };
+
+const SIMBOLO_PUJA: Readonly<Record<string, string>> = {
+  picas: '♠',
+  treboles: '♣',
+  diamantes: '♦',
+  corazones: '♥',
+  sin: 'NT',
+};
+const SIMBOLO_PUJA_LARGO: Readonly<Record<string, string>> = {
+  ...SIMBOLO_PUJA,
+  sin: 'no trumps',
+};
+const PALO_PUJA: Readonly<Record<string, string>> = {
+  ...PALOS_FRANCESES,
+  sin: 'no trumps',
+};
+const SIMBOLO: Readonly<Record<string, string>> = {
+  treboles: '♣',
+  picas: '♠',
+  corazones: '♥',
+  diamantes: '♦',
+};
+
+const malasBuenas = (p: number) => (p <= 15 ? `${p} malas` : `${p - 15} buenas`);
+
+/** “Misère”, “3 ♠”, “4 no trumps”… for Five Hundred. */
+const puja500 = (
+  p: Puja,
+  palos: Readonly<Record<string, string>>,
+  misere: string,
+  abierto: string,
+) => (p.tipo === 'bazas' ? `${p.bazas} ${palos[p.palo!]}` : p.tipo === 'misere' ? misere : abierto);
+
+/** English: Preference, Truco, Schafkopf, Tressette, Scopa, Cirulla, Rams, Crapette, Boston, Escalera a Cuarenta and Five Hundred. */
+export const JUEGOS5 = {
+  preference: {
+    reparte: 'Dealer',
+    juega: 'Declarer',
+    haceWhist: 'Whist',
+    paso: 'Pass',
+    pasar: 'Pass',
+    whist: 'Whist',
+    miseria: 'Misère',
+    raspasy: 'Raspasy: every player for themselves',
+    subasta: 'Bidding',
+    bazasPuja: 'Tricks bid',
+    viuda: 'Widow:',
+    pujaCorta: (p: Puja) =>
+      p.tipo === 'miseria' ? 'Misère' : `${p.bazas} ${SIMBOLO_PUJA[p.palo!]}`,
+    pujaLarga: (p: Puja) => {
+      if (p.tipo === 'miseria') return 'misère';
+      const palos: Record<string, string> = {
+        picas: 'in ♠ spades',
+        treboles: 'in ♣ clubs',
+        diamantes: 'in ♦ diamonds',
+        corazones: 'in ♥ hearts',
+        sin: 'no trumps',
+      };
+      return `${p.bazas} ${palos[p.palo!]}`;
+    },
+    contrato: (quien: string, contrato: string) => `${quien}: ${contrato}`,
+    mejor: (quien: string, puja: string) => `Highest bid: ${puja} (${quien})`,
+    cuenta: (pulka: number, montana: number, meta: number) =>
+      `Pulka ${pulka}/${meta} · Mountain ${montana}`,
+    tuPuja: 'Your turn to bid',
+    pujando: (quien: string) => `${quien} is bidding`,
+    descarta: (n: number) => (n === 1 ? 'Discard 1 card' : `Discard ${n} cards`),
+    descartando: (quien: string) => `${quien} is discarding`,
+    declara: 'Declare your contract',
+    declarando: (quien: string) => `${quien} is declaring their contract`,
+    decideWhist: 'Will you whist?',
+    decidiendoWhist: (quien: string) => `${quien} is deciding whether to whist`,
+    cumple: 'makes it',
+    falla: 'fails',
+    sinWhist: 'nobody whists',
+    finMano: (n: number) => `End of hand ${n}`,
+    siguienteMano: 'Next hand',
+    jugadorCol: 'Player',
+    bazasCol: 'Tricks',
+    pulkaCol: 'Pulka',
+    montanaCol: 'Mountain',
+    whistsCol: 'Whists',
+    saldoCol: 'Balance',
+  },
+
+  truco: {
+    malasBuenas,
+    marcador: (nuestros: number, suyos: number) =>
+      `Points: ${malasBuenas(nuestros)} – ${malasBuenas(suyos)}`,
+    valeMano: (n: number) => `The hand is worth ${n}`,
+    pendiente: (que: string) => `${que} unanswered`,
+    cantos: { envido: 'Envido', real: 'Real envido', falta: 'Falta envido' } as Record<
+      'envido' | 'real' | 'falta',
+      string
+    >,
+    trucos: ['Truco', 'Retruco', 'Vale cuatro'] as readonly string[],
+    quiero: 'Quiero',
+    noQuiero: 'No quiero',
+    meVoy: 'I fold',
+    parda: 'Tied trick',
+    envidoQuerido: (valor: number) => `Envido accepted (${valor})`,
+    envidoNoQuerido: 'Envido refused',
+    puntosEnvido: (quien: string, puntos: number) => `${quien} ${puntos}`,
+    detalleEnvido: (puntos: number) => `envido ${puntos}`,
+    /** What a player calls. `quien` is “You” for the player. */
+    dice: (quien: string, que: string) =>
+      quien === TU ? `You call “${que}”` : `${quien}: “${que}”`,
+    seVa: (quien: string) => `${verbo(quien, 'fold', 'folds')}`,
+    finMano: (n: number) => (n === 1 ? 'End of the first hand' : `End of hand ${n}`),
+    concepto: 'Item',
+    filaEnvido: 'Envido',
+    filaTruco: 'Truco',
+    totalMano: 'Hand total',
+    puntosPartida: 'Game points',
+    sinEnvido: 'Nobody called envido.',
+    envidoResumen: (cantos: string, querido: boolean, gana: string) =>
+      querido
+        ? `${cantos}: accepted · won by: ${gana}`
+        : `${cantos}: refused · collected by: ${gana}`,
+    trucoResumen: (nivel: string | null, gana: string) =>
+      `${nivel ?? 'No truco'} · hand won by: ${gana}`,
+    seFueResumen: (quien: string, gana: string) =>
+      `${quien === TU ? 'You folded' : `${quien} folded`} · collected by: ${gana}`,
+    siguienteMano: 'Next hand',
+  },
+
+  schafkopf: {
+    reparte: 'Dealer',
+    bazas: (n: number) => plural(n, 'trick', 'tricks'),
+    puntos: (n: number) => `${n} pts`,
+    anunciando: 'Choosing the game',
+    paso: 'Pass',
+    pasar: 'Pass',
+    contrato: (c: { tipo: string; palo?: string }) => {
+      if (c.tipo === 'rufspiel') return `Rufspiel with the Ace of ${PALOS_FRANCESES[c.palo!]}`;
+      if (c.tipo === 'wenz') return 'Wenz';
+      return `Solo in ${PALOS_FRANCESES[c.palo!]}`;
+    },
+    boton: (c: { tipo: string; palo?: string }) => {
+      if (c.tipo === 'rufspiel') return `Ace ${SIMBOLO[c.palo!]}`;
+      if (c.tipo === 'wenz') return 'Wenz';
+      return `Solo ${SIMBOLO[c.palo!]}`;
+    },
+    juega: (quien: string, contrato: string) => `${quien}: ${contrato}`,
+    triunfo: (c: { tipo: string; palo?: string }) => {
+      if (c.tipo === 'wenz') return 'Trumps: the Jacks';
+      return `Trumps: Queens, Jacks and ${SIMBOLO[c.tipo === 'solo' ? c.palo! : 'corazones']}`;
+    },
+    juegaCorto: 'Player',
+    companeroCorto: 'Partner',
+    companero: (quien: string) => `Partner: ${quien}`,
+    eresCompanero: 'You have the Ace: you are the partner',
+    manoDe: (n: number, total: number) => `Hand ${n} of ${total}`,
+    tusFichas: (n: number) => `Your chips: ${n > 0 ? '+' : ''}${n}`,
+    finMano: (n: number) => `End of hand ${n}`,
+    siguienteMano: 'Next hand',
+    nadieJuega: 'Everyone passes: nobody plays this hand',
+    puntosLados: (jugador: number, otros: number) => `${jugador} to ${otros}`,
+    gana: 'the player wins',
+    pierde: 'the player loses',
+    schneider: 'Schneider',
+    schwarz: 'Schwarz',
+    laufende: (n: number) => `${n} Laufende`,
+    tarifa: (n: number) => `Rate: ${n}`,
+    jugadorCol: 'Player',
+    manoCol: 'Hand',
+    totalCol: 'Total',
+    clasificacion: 'Chips',
+  },
+
+  tressette: {
+    reparte: 'Dealer',
+    bazasDe: (n: number) => plural(n, 'trick', 'tricks'),
+    puntos: (lado: string, mano: string, partida: number) => `${lado}: ${mano} · total ${partida}`,
+    finMano: (n: number) => `End of hand ${n}`,
+    parejaCol: 'Side',
+    cartasCol: 'Cards',
+    anotaCol: 'Scores',
+    totalCol: 'Total',
+    ultima: (lado: string) => `Last trick: ${lado}`,
+    siguienteMano: 'Next hand',
+  },
+
+  scopa: {
+    mesa: 'Table',
+    recoger: 'Capture',
+    dejar: 'Leave on the table',
+    cancelar: 'Cancel',
+    suma: (n: number, objetivo: number) => `${n} / ${objetivo}`,
+    elegirCaptura: 'What do you take with this card?',
+    recogerCartas: (n: number) => (n === 1 ? 'Take 1 card' : `Take ${n} cards`),
+    scopaDe: (quien: string) => (quien === TU ? 'Scopa!' : `Scopa for ${quien}!`),
+    recoge: (quien: string, n: number) => `${verbo(quien, 'capture', 'captures')} ${n} cards`,
+    montonCartas: (n: number) => plural(n, 'card', 'cards'),
+    montonScopas: (n: number) => plural(n, 'scopa', 'scopas'),
+    puntos: (tuyos: number, suyos: number, meta: number) =>
+      `Points: ${tuyos} – ${suyos} (to ${meta})`,
+    finMano: 'End of the hand',
+    siguienteMano: 'Next hand',
+    concepto: 'Item',
+    scopas: 'Scopas',
+    cartas: 'Most cards',
+    oros: 'Most coins',
+    settebello: 'Settebello (7 of coins)',
+    primiera: 'Primiera',
+    totalMano: 'Hand total',
+    totalPartida: 'Game total',
+  },
+
+  cirulla: {
+    escobas: 'Sweeps',
+    escobaDe: (quien: string) => (quien === TU ? 'Sweep!' : `Sweep for ${quien}!`),
+    montonEscobas: (n: number) => plural(n, 'sweep', 'sweeps'),
+    suma: (n: number, valor: number) => `${n} / ${valor} or ${15 - valor}`,
+    acuse: (quien: string, escobas: number, iguales: boolean) =>
+      `${quien}: ${iguales ? 'three of a kind' : 'under 10'}, ${escobas} sweeps`,
+    mesaInicial: (quien: string, suma: number, escobas: number) =>
+      `The table adds up to ${suma}: ${plural(escobas, 'sweep', 'sweeps')} for ${quien === TU ? 'you' : quien}`,
+    grande: 'Big cirulla',
+    pequena: 'Small cirulla',
+    todosLosOros: (lado: string) => `${lado}: all ten coins win the game.`,
+  },
+
+  rams: {
+    triunfo: 'Trumps',
+    pinte: 'Pinte',
+    fichas: (n: number) => plural(n, 'chip', 'chips'),
+    tusFichas: (n: number) => (n === 1 ? 'You have 1 chip' : `You have ${n} chips`),
+    canasta: (n: number) => `Basket: ${n}`,
+    manoN: (n: number) => `Hand ${n}`,
+    sinFichas: 'No chips',
+    reparte: 'Dealer',
+    juega: 'Plays',
+    pasa: 'Passes',
+    nina: 'Widow',
+    bazas: (n: number) => plural(n, 'trick', 'tricks'),
+    rams: 'Rams!',
+    paso: 'Pass',
+    cogerNina: 'Take the widow',
+    habla: 'Your turn: will you play this hand?',
+    descarta: 'You deal: leave one card and keep the pinte',
+    dice: (quien: string, dicho: string) =>
+      dicho === 'nina'
+        ? `${verbo(quien, 'take', 'takes')} the widow`
+        : dicho === 'rams'
+          ? verbo(quien, 'play', 'plays')
+          : verbo(quien, 'pass', 'passes'),
+    sinJugar: (quien: string) =>
+      quien === TU
+        ? 'Everyone passes: you win the hand without playing it'
+        : `Everyone passes: ${quien} wins the hand without playing it`,
+    ramse: (quienes: readonly string[]) =>
+      quienes.length === 1 && quienes[0] === TU
+        ? 'You are ramsé: you take chips from the basket'
+        : `Ramsé: ${quienes.join(', ')}`,
+    retira: (quienes: readonly string[]) => `No chips: ${quienes.join(', ')}`,
+    bazasCol: 'Tricks',
+    fichasCol: 'Chips',
+    dichoCol: 'Said',
+    clasificacion: 'Ran out of chips',
+    manoFin: (n: number | null) => (n === null ? 'Loses' : `In hand ${n}`),
+  },
+
+  crapette: {
+    crapette: 'Crapette',
+    mazo: 'Stock',
+    pozo: 'Waste pile',
+    vuelta: 'Turned card',
+    volver: 'Turn a card from the stock',
+    alPozo: 'To the waste pile',
+    pasar: 'Pass',
+    turnoDe: (quien: string) => `${quien}’s turn`,
+    elige: 'Choose a card to move, or turn one from the stock',
+    destino: 'Choose where to put it',
+    colocaVuelta: 'Place the turned card or leave it on the waste pile',
+    casilla: (n: number, cartas: number) => `Space ${n}: ${plural(cartas, 'card', 'cards')}`,
+    base: (cartas: number) =>
+      cartas === 0 ? 'Empty foundation' : `Foundation with ${cartas} cards`,
+    destinos: {
+      base: 'on a foundation',
+      casilla: 'on a space',
+      crapetteRival: 'onto your crapette',
+      pozoRival: 'onto your waste pile',
+    } as Record<string, string>,
+    mueve: (quien: string, carta: string, destino: string) =>
+      `${verbo(quien, 'put', 'puts')} ${carta} ${destino}`,
+    vuelve: (quien: string, carta: string) => `${verbo(quien, 'turn', 'turns')} ${carta}`,
+    alPozoDe: (quien: string, carta: string) =>
+      `${verbo(quien, 'leave', 'leaves')} ${carta} on ${quien === TU ? 'your' : 'their'} waste pile`,
+    pasa: (quien: string) => verbo(quien, 'pass', 'passes'),
+    quedan: (n: number) => plural(n, 'card', 'cards'),
+    bloqueada: 'The game is blocked: whoever has fewer cards wins.',
+    clasificacion: 'Cards left',
+  },
+
+  boston: {
+    triunfo: 'Trumps',
+    cartaTriunfo: 'Trumps',
+    elBoston: (carta: string) => `Boston: ${carta}`,
+    reparte: 'Dealer',
+    enBando: 'Contract',
+    bazas: (n: number) => plural(n, 'trick', 'tricks'),
+    dichos: {
+      paso: 'Pass',
+      pido: 'Propose',
+      sostengo: 'Support',
+      independencia: 'Independence',
+    } as Record<string, string>,
+    sinContrato: 'Bidding…',
+    /** The names of the side that makes it or not: “Ana and Luis”. */
+    juntar: (nombres: readonly string[]) => nombres.join(' and '),
+    contratoPido: (quien: string) => `${verbo(quien, 'propose', 'proposes')} 5 tricks`,
+    contratoSosten: (quien: string, sosten: string, bazas: number) =>
+      `${quien} and ${sosten}: ${bazas} tricks`,
+    contratoIndependencia: (quien: string) =>
+      quien === TU ? 'Independence: 8 tricks' : `${quien}: independence, 8 tricks`,
+    plato: (n: number) => `Pool: ${n}`,
+    tusFichas: (n: number) => `Your chips: ${n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0'}`,
+    manoDe: (n: number, total: number) => `Hand ${n} of ${total}`,
+    todosPasan: 'Everyone passed: the cards are dealt again',
+    saldo: (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0'),
+    cumple: (quien: string, hechas: number, pedidas: number) =>
+      `${quien === TU ? 'You make it' : `${quien} ${quien.includes(' and ') ? 'make' : 'makes'} it`}: ${hechas} tricks of ${pedidas}`,
+    noCumple: (quien: string, hechas: number, pedidas: number) =>
+      `${quien === TU ? 'You fail' : `${quien} ${quien.includes(' and ') ? 'fail' : 'fails'}`}: ${hechas} tricks of ${pedidas}`,
+    capote: (quien: string) => `Slam for ${quien}! All 13 tricks`,
+    bazasCol: 'Tricks',
+    manoCol: 'Hand',
+    fichasCol: 'Chips',
+    platoTras: (n: number) =>
+      n === 0 ? 'The pool is empty.' : `${plural(n, 'chip', 'chips')} left in the pool.`,
+    clasificacion: 'Chips',
+  },
+
+  escaleraCuarenta: {
+    limite: 'Eliminated above 101',
+    paraTirar: (llevas: number, minimo: number) => `To open: ${llevas} of ${minimo}`,
+    haTirado: 'has opened',
+    faseRobarSinTirar: 'Draw from the stock: take the pile only if it lets you open',
+    faseRobarParaTirar: 'Draw from the stock, or take the pile to open',
+    faseTirar: 'Lay down 40 points to open, or choose a card to discard',
+    debeTirar: 'You took the pile: open using that card',
+    ponObligada: 'Put the card you took from the pile on the table',
+    retirar: 'Take back',
+    retira: (quien: string) =>
+      `${verbo(quien, 'take', 'takes')} back ${quien === TU ? 'your' : 'their'} melds`,
+    antesTira: 'To add to the table or exchange a joker, you must open first.',
+    eligePunta: 'Which end do you put it on?',
+    abajo: 'Bottom',
+    arriba: 'Top',
+  },
+
+  fiveHundred: {
+    reparte: 'Dealer',
+    juega: 'Declarer',
+    pasar: 'Pass',
+    pujaCorta: (p: Puja) =>
+      p.tipo === 'misere'
+        ? 'Misère'
+        : p.tipo === 'misereAbierto'
+          ? 'Open misère'
+          : `${p.bazas}${SIMBOLO_PUJA[p.palo!]}`,
+    puja: (p: Puja | 'paso') =>
+      p === 'paso' ? 'Pass' : puja500(p, SIMBOLO_PUJA_LARGO, 'Misère', 'Open misère'),
+    contrato: (p: Puja, quien: string) =>
+      `${puja500(p, PALO_PUJA, 'Misère', 'Open misère')} · ${quien === TU ? 'you play' : `${quien} plays`}`,
+    mejor: (p: Puja, quien: string) =>
+      `Highest: ${puja500(p, SIMBOLO_PUJA_LARGO, 'misère', 'open misère')} (${quien})`,
+    jugo: (quien: string, p: Puja) => `${quien}: ${puja500(p, PALO_PUJA, 'misère', 'open misère')}`,
+    palo: (palo: string) =>
+      (
+        ({
+          picas: '♠ Spades',
+          corazones: '♥ Hearts',
+          diamantes: '♦ Diamonds',
+          treboles: '♣ Clubs',
+        }) as Record<string, string>
+      )[palo]!,
+    puntos: (lado: string, bazas: number, partida: number) =>
+      `${lado}: ${plural(bazas, 'trick', 'tricks')} · ${partida}`,
+    abiertas: (quien: string) => `${quien}:`,
+    tuPuja: 'Bid or pass',
+    bazasPuja: 'Tricks bid',
+    pujando: (quien: string) => `${quien} is bidding…`,
+    descarta: (n: number) => `Tap ${plural(n, 'card', 'cards')} to discard`,
+    descartando: (quien: string) => `${quien} is discarding…`,
+    nombraPalo: 'Name the suit to be followed',
+    nombrado: (palo: string) => `Joker: ${PALOS_FRANCESES[palo]} must be followed`,
+    finMano: (n: number) => `End of hand ${n}`,
+    sinContrato: 'Everyone passed: another hand is dealt',
+    parejaCol: 'Side',
+    bazasCol: 'Tricks',
+    sumaCol: 'Score',
+    partidaCol: 'Game',
+    cumple: 'Contract made',
+    noCumple: 'Contract failed',
+    siguienteMano: 'Next hand',
+    clasificacion: 'Points',
+  },
+} satisfies Pick<
+  Textos,
+  | 'preference'
+  | 'truco'
+  | 'schafkopf'
+  | 'tressette'
+  | 'scopa'
+  | 'cirulla'
+  | 'rams'
+  | 'crapette'
+  | 'boston'
+  | 'escaleraCuarenta'
+  | 'fiveHundred'
+>;

@@ -91,19 +91,13 @@
   let opciones: { titulo: string; lista: { texto: string; hacer: () => void }[] } | null =
     $state(null);
 
-  const NUMEROS: Record<number, string> = { 11: 'J', 12: 'Q', 13: 'K', 14: 'As' };
-  const numero = (r: number) => NUMEROS[r] ?? String(r);
-  const PALOS: Record<string, string> = {
-    picas: 'picas',
-    corazones: 'corazones',
-    diamantes: 'diamantes',
-    treboles: 'tréboles',
-  };
+  const NUMEROS: Record<number, string> = { 11: 'J', 12: 'Q', 13: 'K' };
+  const numero = (r: number) => (r === 14 ? T.cartas.as : (NUMEROS[r] ?? String(r)));
 
   function describir(c: Combinacion): string {
     if (c.tipo === 'grupo') return T.pinacle.grupoDe(numero(c.numero), c.cartas.length);
     const hasta = c.desde + c.puestos.length - 1;
-    return T.pinacle.escaleraDe(numero(c.desde), numero(hasta), PALOS[c.palo]!);
+    return T.pinacle.escaleraDe(numero(c.desde), numero(hasta), T.cartas.palos[c.palo] ?? c.palo);
   }
 
   function hacerPlanes(planes: PlanBajada[]) {

@@ -57,7 +57,7 @@
   const aviso = $derived.by(() => {
     const cante: CanteGuinote | null = anunciado;
     if (!enPausa || cante === null || vista.mesa.length > 0) return null;
-    return T.guinote.canta(nombre(cante.asiento), cante.puntos, cante.palo);
+    return T.guinote.canta(nombre(cante.asiento), cante.puntos, T.cartas.palos[cante.palo] ?? cante.palo);
   });
 
   // ── Resumen al terminar cada mano ──────────────────────────────────────────
@@ -88,7 +88,7 @@
   {aviso}
 >
   {#snippet info()}
-    <span>{T.brisca.triunfo}: <b class="triunfo">{vista.triunfo}</b></span>
+    <span>{T.brisca.triunfo}: <b class="triunfo">{T.cartas.palos[vista.triunfo] ?? vista.triunfo}</b></span>
     <span data-testid="marcador">
       {T.guinote.puntos}: <b>{T.guinote.marcador(...porBando(vista.totales, sesion.asiento), vista.config.meta)}</b>
     </span>
@@ -99,7 +99,7 @@
       <span class="cantes" data-testid="cantes">
         {T.tute.cantes}:
         {#each vista.cantes as c, i (c.palo)}
-          {i > 0 ? ' · ' : ''}{T.tute.cante(nombre(c.asiento), c.puntos, c.palo)}
+          {i > 0 ? ' · ' : ''}{T.tute.cante(nombre(c.asiento), c.puntos, T.cartas.palos[c.palo] ?? c.palo)}
         {/each}
       </span>
     {/if}
@@ -122,7 +122,7 @@
         onclick={() => {
           cancelar();
           sesion.jugar(c);
-        }}>{T.tute.cantar(puntosCante(c.palo), c.palo)}</button
+        }}>{T.tute.cantar(puntosCante(c.palo), T.cartas.palos[c.palo] ?? c.palo)}</button
       >
     {/each}
     {#if cambio && vista.muestra}

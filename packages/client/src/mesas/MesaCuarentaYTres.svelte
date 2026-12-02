@@ -42,7 +42,10 @@
   const cambio = $derived(legales.find((a) => a.tipo === 'cambiarSiete'));
   // Cada uno contra todos: los rivales se numeran, sin compañero.
   const nombre = (asiento: Asiento) => nombreNumerado(asiento, 3, yo, sesion.red, T.brisca.rivalN);
-  const palo = (p: PaloEspanol) => p.charAt(0).toUpperCase() + p.slice(1);
+  const palo = (p: PaloEspanol) => {
+    const nombre = T.cartas.palos[p] ?? p;
+    return nombre.charAt(0).toUpperCase() + nombre.slice(1);
+  };
   const carta = (id: IdCarta) => nombreCarta(id).toLowerCase();
 
   const detalle = (asiento: Asiento) => {

@@ -1,0 +1,402 @@
+import type { Textos } from '../../textos';
+import { PALOS_FRANCESES, plural, TU } from './comun';
+
+type Puja = { tipo: string; bazas?: number; palo?: string };
+
+const SIMBOLO_PUJA: Readonly<Record<string, string>> = {
+  picas: '♠',
+  treboles: '♣',
+  diamantes: '♦',
+  corazones: '♥',
+  sin: 'ST',
+};
+const SIMBOLO_PUJA_LARGO: Readonly<Record<string, string>> = { ...SIMBOLO_PUJA, sin: 'sem trunfo' };
+const PALO_PUJA: Readonly<Record<string, string>> = { ...PALOS_FRANCESES, sin: 'sem trunfo' };
+const SIMBOLO: Readonly<Record<string, string>> = {
+  treboles: '♣',
+  picas: '♠',
+  corazones: '♥',
+  diamantes: '♦',
+};
+
+const malasBuenas = (p: number) => (p <= 15 ? `${p} más` : `${p - 15} boas`);
+
+/** «Misère», «3 ♠», «4 sem trunfo»… para o Five Hundred. */
+const puja500 = (
+  p: Puja,
+  palos: Readonly<Record<string, string>>,
+  misere: string,
+  abierto: string,
+) => (p.tipo === 'bazas' ? `${p.bazas} ${palos[p.palo!]}` : p.tipo === 'misere' ? misere : abierto);
+
+/** Português: Preferans, Truco, Schafkopf, Tressette, Scopa, Cirulla, Rams, Crapette, Boston, Escalera a Cuarenta e Five Hundred. */
+export const JUEGOS5 = {
+  preference: {
+    reparte: 'Dá as cartas',
+    juega: 'Joga',
+    haceWhist: 'Whist',
+    paso: 'Passo',
+    pasar: 'Passar',
+    whist: 'Whist',
+    miseria: 'Miséria',
+    raspasy: 'Raspasy: cada um por si',
+    subasta: 'Leilão',
+    bazasPuja: 'Vazas do lance',
+    viuda: 'Viúva:',
+    pujaCorta: (p: Puja) =>
+      p.tipo === 'miseria' ? 'Miséria' : `${p.bazas} ${SIMBOLO_PUJA[p.palo!]}`,
+    pujaLarga: (p: Puja) => {
+      if (p.tipo === 'miseria') return 'miséria';
+      const palos: Record<string, string> = {
+        picas: 'de ♠ espadas',
+        treboles: 'de ♣ paus',
+        diamantes: 'de ♦ ouros',
+        corazones: 'de ♥ copas',
+        sin: 'sem trunfo',
+      };
+      return `${p.bazas} ${palos[p.palo!]}`;
+    },
+    contrato: (quien: string, contrato: string) => `${quien}: ${contrato}`,
+    mejor: (quien: string, puja: string) => `Lance mais alto: ${puja} (${quien})`,
+    cuenta: (pulka: number, montana: number, meta: number) =>
+      `Pulka ${pulka}/${meta} · Montanha ${montana}`,
+    tuPuja: 'Sua vez de dar lance',
+    pujando: (quien: string) => `${quien} dá lance`,
+    descarta: (n: number) => (n === 1 ? 'Descarte 1 carta' : `Descarte ${n} cartas`),
+    descartando: (quien: string) => `${quien} descarta`,
+    declara: 'Declare seu contrato',
+    declarando: (quien: string) => `${quien} declara o contrato`,
+    decideWhist: 'Você faz whist?',
+    decidiendoWhist: (quien: string) => `${quien} decide se faz whist`,
+    cumple: 'cumpre',
+    falla: 'falha',
+    sinWhist: 'ninguém faz whist',
+    finMano: (n: number) => `Fim da mão ${n}`,
+    siguienteMano: 'Próxima mão',
+    jugadorCol: 'Jogador',
+    bazasCol: 'Vazas',
+    pulkaCol: 'Pulka',
+    montanaCol: 'Montanha',
+    whistsCol: 'Whists',
+    saldoCol: 'Saldo',
+  },
+
+  truco: {
+    malasBuenas,
+    marcador: (nuestros: number, suyos: number) =>
+      `Pontos: ${malasBuenas(nuestros)} – ${malasBuenas(suyos)}`,
+    valeMano: (n: number) => `A mão vale ${n}`,
+    pendiente: (que: string) => `${que} sem resposta`,
+    cantos: { envido: 'Envido', real: 'Real envido', falta: 'Falta envido' } as Record<
+      'envido' | 'real' | 'falta',
+      string
+    >,
+    trucos: ['Truco', 'Retruco', 'Vale quatro'] as readonly string[],
+    quiero: 'Quero',
+    noQuiero: 'Não quero',
+    meVoy: 'Vou ao baralho',
+    parda: 'Vaza empatada',
+    envidoQuerido: (valor: number) => `Envido aceito (${valor})`,
+    envidoNoQuerido: 'Envido recusado',
+    puntosEnvido: (quien: string, puntos: number) => `${quien} ${puntos}`,
+    detalleEnvido: (puntos: number) => `envido ${puntos}`,
+    /** O que um jogador canta. `quien` é «Você» para o próprio. */
+    dice: (quien: string, que: string) =>
+      quien === TU ? `Você canta «${que}»` : `${quien}: «${que}»`,
+    seVa: (quien: string) => `${quien} vai ao baralho`,
+    finMano: (n: number) => (n === 1 ? 'Fim da primeira mão' : `Fim da mão ${n}`),
+    concepto: 'Item',
+    filaEnvido: 'Envido',
+    filaTruco: 'Truco',
+    totalMano: 'Total da mão',
+    puntosPartida: 'Pontos da partida',
+    sinEnvido: 'Ninguém cantou envido.',
+    envidoResumen: (cantos: string, querido: boolean, gana: string) =>
+      querido ? `${cantos}: aceito · ganha: ${gana}` : `${cantos}: recusado · recebe: ${gana}`,
+    trucoResumen: (nivel: string | null, gana: string) =>
+      `${nivel ?? 'Sem truco'} · ganha a mão: ${gana}`,
+    seFueResumen: (quien: string, gana: string) => `${quien} foi ao baralho · recebe: ${gana}`,
+    siguienteMano: 'Próxima mão',
+  },
+
+  schafkopf: {
+    reparte: 'Dá as cartas',
+    bazas: (n: number) => plural(n, 'vaza', 'vazas'),
+    puntos: (n: number) => `${n} pts`,
+    anunciando: 'Escolha do contrato',
+    paso: 'Passo',
+    pasar: 'Passar',
+    contrato: (c: { tipo: string; palo?: string }) => {
+      if (c.tipo === 'rufspiel') return `Rufspiel com o Ás de ${PALOS_FRANCESES[c.palo!]}`;
+      if (c.tipo === 'wenz') return 'Wenz';
+      return `Solo de ${PALOS_FRANCESES[c.palo!]}`;
+    },
+    boton: (c: { tipo: string; palo?: string }) => {
+      if (c.tipo === 'rufspiel') return `Ás ${SIMBOLO[c.palo!]}`;
+      if (c.tipo === 'wenz') return 'Wenz';
+      return `Solo ${SIMBOLO[c.palo!]}`;
+    },
+    juega: (quien: string, contrato: string) => `${quien}: ${contrato}`,
+    triunfo: (c: { tipo: string; palo?: string }) => {
+      if (c.tipo === 'wenz') return 'Trunfo: os Valetes';
+      return `Trunfo: Damas, Valetes e ${SIMBOLO[c.tipo === 'solo' ? c.palo! : 'corazones']}`;
+    },
+    juegaCorto: 'Joga',
+    companeroCorto: 'Parceiro',
+    companero: (quien: string) => `Parceiro: ${quien}`,
+    eresCompanero: 'Você tem o Ás: é o parceiro',
+    manoDe: (n: number, total: number) => `Mão ${n} de ${total}`,
+    tusFichas: (n: number) => `Suas fichas: ${n > 0 ? '+' : ''}${n}`,
+    finMano: (n: number) => `Fim da mão ${n}`,
+    siguienteMano: 'Próxima mão',
+    nadieJuega: 'Todos passam: ninguém joga esta mão',
+    puntosLados: (jugador: number, otros: number) => `${jugador} a ${otros}`,
+    gana: 'ganha quem joga',
+    pierde: 'perde quem joga',
+    schneider: 'Schneider',
+    schwarz: 'Schwarz',
+    laufende: (n: number) => `${n} Laufende`,
+    tarifa: (n: number) => `Tarifa: ${n}`,
+    jugadorCol: 'Jogador',
+    manoCol: 'Mão',
+    totalCol: 'Total',
+    clasificacion: 'Fichas',
+  },
+
+  tressette: {
+    reparte: 'Dá as cartas',
+    bazasDe: (n: number) => plural(n, 'vaza', 'vazas'),
+    puntos: (lado: string, mano: string, partida: number) => `${lado}: ${mano} · total ${partida}`,
+    finMano: (n: number) => `Fim da mão ${n}`,
+    parejaCol: 'Dupla',
+    cartasCol: 'Cartas',
+    anotaCol: 'Marca',
+    totalCol: 'Total',
+    ultima: (lado: string) => `Última vaza: ${lado}`,
+    siguienteMano: 'Próxima mão',
+  },
+
+  scopa: {
+    mesa: 'Mesa',
+    recoger: 'Capturar',
+    dejar: 'Deixar na mesa',
+    cancelar: 'Cancelar',
+    suma: (n: number, objetivo: number) => `${n} / ${objetivo}`,
+    elegirCaptura: 'O que você leva com esta carta?',
+    recogerCartas: (n: number) => (n === 1 ? 'Levar 1 carta' : `Levar ${n} cartas`),
+    scopaDe: (quien: string) => (quien === TU ? 'Scopa!' : `Scopa de ${quien}!`),
+    recoge: (quien: string, n: number) => `${quien} captura ${n} cartas`,
+    montonCartas: (n: number) => plural(n, 'carta', 'cartas'),
+    montonScopas: (n: number) => plural(n, 'scopa', 'scopas'),
+    puntos: (tuyos: number, suyos: number, meta: number) =>
+      `Pontos: ${tuyos} – ${suyos} (a ${meta})`,
+    finMano: 'Fim da mão',
+    siguienteMano: 'Próxima mão',
+    concepto: 'Item',
+    scopas: 'Scopas',
+    cartas: 'Mais cartas',
+    oros: 'Mais ouros',
+    settebello: 'Settebello (7 de ouros)',
+    primiera: 'Primiera',
+    totalMano: 'Total da mão',
+    totalPartida: 'Total da partida',
+  },
+
+  cirulla: {
+    escobas: 'Escovas',
+    escobaDe: (quien: string) => (quien === TU ? 'Escova!' : `Escova de ${quien}!`),
+    montonEscobas: (n: number) => plural(n, 'escova', 'escovas'),
+    suma: (n: number, valor: number) => `${n} / ${valor} ou ${15 - valor}`,
+    acuse: (quien: string, escobas: number, iguales: boolean) =>
+      `${quien}: ${iguales ? 'três iguais' : 'menos de 10'}, ${escobas} escovas`,
+    mesaInicial: (quien: string, suma: number, escobas: number) =>
+      `A mesa soma ${suma}: ${plural(escobas, 'escova', 'escovas')} para ${quien === TU ? 'você' : quien}`,
+    grande: 'Cirulla grande',
+    pequena: 'Cirulla pequena',
+    todosLosOros: (lado: string) => `${lado}: os dez ouros dão a partida.`,
+  },
+
+  rams: {
+    triunfo: 'Trunfo',
+    pinte: 'Pinte',
+    fichas: (n: number) => plural(n, 'ficha', 'fichas'),
+    tusFichas: (n: number) => (n === 1 ? 'Você tem 1 ficha' : `Você tem ${n} fichas`),
+    canasta: (n: number) => `Cesta: ${n}`,
+    manoN: (n: number) => `Mão ${n}`,
+    sinFichas: 'Sem fichas',
+    reparte: 'Dá as cartas',
+    juega: 'Joga',
+    pasa: 'Passa',
+    nina: 'Viúva',
+    bazas: (n: number) => plural(n, 'vaza', 'vazas'),
+    rams: 'Rams!',
+    paso: 'Passo',
+    cogerNina: 'Pegar a viúva',
+    habla: 'Sua vez: você joga esta mão?',
+    descarta: 'Você dá as cartas: deixe uma carta e fique com o pinte',
+    dice: (quien: string, dicho: string) =>
+      dicho === 'nina'
+        ? `${quien} pega a viúva`
+        : dicho === 'rams'
+          ? `${quien} joga`
+          : `${quien} passa`,
+    sinJugar: (quien: string) => `Todos passam: ${quien} ganha a mão sem jogá-la`,
+    ramse: (quienes: readonly string[]) =>
+      quienes.length === 1 && quienes[0] === TU
+        ? 'Você fica ramsé: pega fichas da cesta'
+        : `Ramsé: ${quienes.join(', ')}`,
+    retira: (quienes: readonly string[]) => `Sem fichas: ${quienes.join(', ')}`,
+    bazasCol: 'Vazas',
+    fichasCol: 'Fichas',
+    dichoCol: 'Disse',
+    clasificacion: 'Ficaram sem fichas',
+    manoFin: (n: number | null) => (n === null ? 'Perde' : `Na mão ${n}`),
+  },
+
+  crapette: {
+    crapette: 'Crapette',
+    mazo: 'Monte',
+    pozo: 'Lixo',
+    vuelta: 'Virada',
+    volver: 'Virar uma carta do monte',
+    alPozo: 'Ao lixo',
+    pasar: 'Passar',
+    turnoDe: (quien: string) => `Vez de ${quien}`,
+    elige: 'Escolha uma carta para mover, ou vire uma do monte',
+    destino: 'Escolha onde colocá-la',
+    colocaVuelta: 'Coloque a carta virada ou deixe-a no lixo',
+    casilla: (n: number, cartas: number) => `Casa ${n}: ${plural(cartas, 'carta', 'cartas')}`,
+    base: (cartas: number) => (cartas === 0 ? 'Base vazia' : `Base com ${cartas} cartas`),
+    destinos: {
+      base: 'numa base',
+      casilla: 'numa casa',
+      crapetteRival: 'na sua crapette',
+      pozoRival: 'no seu lixo',
+    } as Record<string, string>,
+    mueve: (quien: string, carta: string, destino: string) => `${quien} põe ${carta} ${destino}`,
+    vuelve: (quien: string, carta: string) => `${quien} vira ${carta}`,
+    alPozoDe: (quien: string, carta: string) => `${quien} deixa ${carta} no seu lixo`,
+    pasa: (quien: string) => `${quien} passa`,
+    quedan: (n: number) => plural(n, 'carta', 'cartas'),
+    bloqueada: 'A partida travou: ganha quem tem menos cartas.',
+    clasificacion: 'Cartas que restam',
+  },
+
+  boston: {
+    triunfo: 'Trunfo',
+    cartaTriunfo: 'Trunfo',
+    elBoston: (carta: string) => `Boston: ${carta}`,
+    reparte: 'Dá as cartas',
+    enBando: 'Contrato',
+    bazas: (n: number) => plural(n, 'vaza', 'vazas'),
+    dichos: {
+      paso: 'Passo',
+      pido: 'Peço',
+      sostengo: 'Apoio',
+      independencia: 'Independência',
+    } as Record<string, string>,
+    sinContrato: 'Falando…',
+    /** Os nomes do lado que cumpre ou não: «Ana e Luís». */
+    juntar: (nombres: readonly string[]) => nombres.join(' e '),
+    contratoPido: (quien: string) => `${quien} pede 5 vazas`,
+    contratoSosten: (quien: string, sosten: string, bazas: number) =>
+      `${quien} e ${sosten}: ${bazas} vazas`,
+    contratoIndependencia: (quien: string) =>
+      quien === TU ? 'Independência: 8 vazas' : `${quien}: independência, 8 vazas`,
+    plato: (n: number) => `Prato: ${n}`,
+    tusFichas: (n: number) => `Suas fichas: ${n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0'}`,
+    manoDe: (n: number, total: number) => `Mão ${n} de ${total}`,
+    todosPasan: 'Todos passaram: distribui-se de novo',
+    saldo: (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0'),
+    cumple: (quien: string, hechas: number, pedidas: number) =>
+      `${quien} ${quien.includes(' e ') ? 'cumprem' : 'cumpre'}: ${hechas} vazas de ${pedidas}`,
+    noCumple: (quien: string, hechas: number, pedidas: number) =>
+      `${quien} não ${quien.includes(' e ') ? 'cumprem' : 'cumpre'}: ${hechas} vazas de ${pedidas}`,
+    capote: (quien: string) => `Capote de ${quien}! As 13 vazas`,
+    bazasCol: 'Vazas',
+    manoCol: 'Mão',
+    fichasCol: 'Fichas',
+    platoTras: (n: number) =>
+      n === 0 ? 'O prato fica vazio.' : `No prato restam ${plural(n, 'ficha', 'fichas')}.`,
+    clasificacion: 'Fichas',
+  },
+
+  escaleraCuarenta: {
+    limite: 'Eliminado ao passar de 101',
+    paraTirar: (llevas: number, minimo: number) => `Para abrir: ${llevas} de ${minimo}`,
+    haTirado: 'abriu',
+    faseRobarSinTirar: 'Compre do monte: o lixo, só se com ele você abrir',
+    faseRobarParaTirar: 'Compre do monte, ou pegue o lixo para abrir',
+    faseTirar: 'Baixe 40 pontos para abrir, ou escolha uma carta para descartar',
+    debeTirar: 'Você pegou o lixo: abra usando essa carta',
+    ponObligada: 'Ponha na mesa a carta que pegou do lixo',
+    retirar: 'Retirar',
+    retira: (quien: string) => `${quien} retira as combinações`,
+    antesTira: 'Para acrescentar à mesa ou trocar um curinga, primeiro você tem que abrir.',
+    eligePunta: 'Em que ponta você a põe?',
+    abajo: 'Embaixo',
+    arriba: 'Em cima',
+  },
+
+  fiveHundred: {
+    reparte: 'Dá as cartas',
+    juega: 'Joga',
+    pasar: 'Passar',
+    pujaCorta: (p: Puja) =>
+      p.tipo === 'misere'
+        ? 'Misère'
+        : p.tipo === 'misereAbierto'
+          ? 'Misère aberto'
+          : `${p.bazas}${SIMBOLO_PUJA[p.palo!]}`,
+    puja: (p: Puja | 'paso') =>
+      p === 'paso' ? 'Passa' : puja500(p, SIMBOLO_PUJA_LARGO, 'Misère', 'Misère aberto'),
+    contrato: (p: Puja, quien: string) =>
+      `${puja500(p, PALO_PUJA, 'Misère', 'Misère aberto')} · joga ${quien === TU ? 'você' : quien}`,
+    mejor: (p: Puja, quien: string) =>
+      `Mais alto: ${puja500(p, SIMBOLO_PUJA_LARGO, 'misère', 'misère aberto')} (${quien})`,
+    jugo: (quien: string, p: Puja) =>
+      `${quien}: ${puja500(p, PALO_PUJA, 'misère', 'misère aberto')}`,
+    palo: (palo: string) =>
+      (
+        ({
+          picas: '♠ Espadas',
+          corazones: '♥ Copas',
+          diamantes: '♦ Ouros',
+          treboles: '♣ Paus',
+        }) as Record<string, string>
+      )[palo]!,
+    puntos: (lado: string, bazas: number, partida: number) =>
+      `${lado}: ${plural(bazas, 'vaza', 'vazas')} · ${partida}`,
+    abiertas: (quien: string) => `${quien}:`,
+    tuPuja: 'Dê lance ou passe',
+    bazasPuja: 'Vazas do lance',
+    pujando: (quien: string) => `${quien} dá lance…`,
+    descarta: (n: number) => `Toque em ${plural(n, 'carta', 'cartas')} para descartá-las`,
+    descartando: (quien: string) => `${quien} descarta…`,
+    nombraPalo: 'Nomeie o naipe que se deve seguir',
+    nombrado: (palo: string) => `Curinga: é preciso seguir ${PALOS_FRANCESES[palo]}`,
+    finMano: (n: number) => `Fim da mão ${n}`,
+    sinContrato: 'Todos passaram: distribui-se outra mão',
+    parejaCol: 'Dupla',
+    bazasCol: 'Vazas',
+    sumaCol: 'Soma',
+    partidaCol: 'Partida',
+    cumple: 'Contrato cumprido',
+    noCumple: 'Contrato não cumprido',
+    siguienteMano: 'Próxima mão',
+    clasificacion: 'Pontos',
+  },
+} satisfies Pick<
+  Textos,
+  | 'preference'
+  | 'truco'
+  | 'schafkopf'
+  | 'tressette'
+  | 'scopa'
+  | 'cirulla'
+  | 'rams'
+  | 'crapette'
+  | 'boston'
+  | 'escaleraCuarenta'
+  | 'fiveHundred'
+>;

@@ -3,6 +3,7 @@
   import SelectorTemas from '../cartas/SelectorTemas.svelte';
   import AccesosRapidos from '../menu/AccesosRapidos.svelte';
   import {
+    coincideBusqueda,
     FAMILIAS,
     juegosDeFamilia,
     juegosEnOrden,
@@ -71,7 +72,7 @@ ull. */
     busqueda === ''
       ? []
       : juegosEnOrden().filter(
-          (id) => pasaFiltro(id, preferencias.filtro) && normalizar(JUEGOS[id].nombre).includes(busqueda),
+          (id) => pasaFiltro(id, preferencias.filtro) && coincideBusqueda(JUEGOS[id].nombre, busqueda),
         ),
   );
 

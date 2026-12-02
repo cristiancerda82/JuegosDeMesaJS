@@ -17,7 +17,7 @@
 
 <p class="nota" data-testid="modalidad-mano">
   {T.cuatrola.juega(quien, resultado.modalidad)} · {T.cuatrola.triunfo}:
-  <b class="palo">{resultado.triunfo}</b>
+  <b class="palo">{T.cartas.palos[resultado.triunfo] ?? resultado.triunfo}</b>
 </p>
 {#if resultado.llamada !== null && resultado.companero !== null}
   <p class="nota" data-testid="llamada-mano">

@@ -14,7 +14,7 @@
   const orden = $derived(
     Array.from({ length: JUGADORES_BOSTON }, (_, i) => (yo + i) % JUGADORES_BOSTON),
   );
-  const quienes = $derived(resultado.bando.map(nombre).join(' y '));
+  const quienes = $derived(T.boston.juntar(resultado.bando.map(nombre)));
   const nota = $derived(
     resultado.capote
       ? T.boston.capote(quienes)
