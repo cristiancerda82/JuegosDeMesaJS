@@ -20,7 +20,6 @@ import {
   ganaDurak,
   jugadaBigTwo,
   mejorManoPoker,
-  NOMBRES_MANO_POKER,
   pares,
   posicionCinquillo,
   puedeIr,
@@ -321,7 +320,7 @@ test('Truco y Truc: la jerarquía y los puntos de envido', () => {
 test("Texas Hold'em: las nueve manos, cada una la que dice y de mayor a menor", () => {
   const filas = envite.ejemplo('holdem', 'manos', 'jugadas').filas;
   const manos = filas.map((f) => mejorManoPoker(f.cartas));
-  filas.forEach((f, i) => expect(NOMBRES_MANO_POKER[manos[i]!.categoria]).toBe(f.nombre));
+  filas.forEach((f, i) => expect(T.manosPoker[manos[i]!.categoria]).toBe(f.nombre));
   expect(creciente(manos.map((m) => m.valor).reverse())).toBe(true);
   expect(filas).toHaveLength(9);
 });

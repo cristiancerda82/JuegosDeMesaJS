@@ -107,7 +107,6 @@
   import BotonFavorito from '../menu/BotonFavorito.svelte';
   import ComoSeJuega from './ComoSeJuega.svelte';
   import { guardarAsistido, guardarNivel, leerAsistido, leerNivel } from './nivel';
-  import { TEXTOS_ASISTENTE } from '../asistente/textos';
 
   interface Props {
     juego: IdJuego;
@@ -417,7 +416,7 @@
       {#if !red}
         <label class="asistido">
           <input type="checkbox" bind:checked={asistido} data-testid="modo-asistido" />
-          <span><b>{TEXTOS_ASISTENTE.opcion}</b> · {TEXTOS_ASISTENTE.opcionDesc}</span>
+          <span><b>{T.asistente.opcion}</b> · {T.asistente.opcionDesc}</span>
         </label>
       {/if}
       {#if red || empezarEnRed}

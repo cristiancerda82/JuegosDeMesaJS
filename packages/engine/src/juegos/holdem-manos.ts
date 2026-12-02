@@ -20,18 +20,6 @@ export const CATEGORIAS_POKER = [
 
 export type CategoriaPoker = (typeof CATEGORIAS_POKER)[number];
 
-export const NOMBRES_MANO_POKER: Readonly<Record<CategoriaPoker, string>> = {
-  cartaAlta: 'Carta alta',
-  pareja: 'Pareja',
-  doblePareja: 'Doble pareja',
-  trio: 'Trío',
-  escalera: 'Escalera',
-  color: 'Color',
-  full: 'Full',
-  poker: 'Póker',
-  escaleraColor: 'Escalera de color',
-};
-
 export interface ManoPoker {
   /** Comparable: más alto, mejor. */
   readonly valor: number;

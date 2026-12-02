@@ -18,7 +18,8 @@
   import { ritmo } from '../ritmo/ritmo.svelte';
   import type { Guardado } from '../sesion/guardado';
   import { JUEGOS, type IdJuego } from '../sesion/juegos';
-  import { T } from '../textos';
+  import { cambiarIdioma } from '../idioma';
+  import { IDIOMAS_DISPONIBLES, idiomaActivo, T, type Idioma } from '../textos';
 
   interface Props {
     guardado: Guardado | null;
@@ -200,6 +201,21 @@ ull. */
         {/each}
       </select>
     </label>
+    {#if IDIOMAS_DISPONIBLES.length > 1}
+      <label>
+        {T.menu.idioma}
+        <select
+          data-testid="idioma"
+          value={idiomaActivo}
+          onchange={(e) => cambiarIdioma(e.currentTarget.value as Idioma)}
+        >
+          <!-- Cada idioma con su nombre en su propio idioma (design, decisión 4). -->
+          {#each IDIOMAS_DISPONIBLES as i (i.id)}
+            <option value={i.id} lang={i.id}>{i.nombre}</option>
+          {/each}
+        </select>
+      </label>
+    {/if}
     <button class="enlace" onclick={verEstadisticas} data-testid="ver-estadisticas">{T.menu.estadisticas}</button>
     <button class="enlace" onclick={verCartas}>{T.menu.verCartas}</button>
     <a class="enlace" href="./privacidad.html" data-testid="privacidad">{T.menu.privacidad}</a>

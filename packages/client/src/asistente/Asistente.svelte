@@ -11,8 +11,9 @@
     fraseComentario,
     fraseLectura,
     fraseMotivo,
-    TEXTOS_ASISTENTE as TA,
   } from './textos';
+
+  const TA = T.asistente;
 
   /**
    * Modo asistido en la mesa (spec modo-asistido): interruptor, consejo de fase, sugerencia con

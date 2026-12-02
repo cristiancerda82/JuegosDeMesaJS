@@ -1,11 +1,28 @@
-import { mount } from 'svelte';
-import App from './App.svelte';
-import { temas } from './cartas/tema.svelte';
-import { pwa } from './pwa/registro.svelte';
+import { elegirIdioma, idiomaGuardado } from './idioma';
+import { cargarIdioma, idiomaActivo, T } from './textos';
 import './estilos.css';
 
 const destino = document.getElementById('app');
 if (destino === null) throw new Error('Falta el elemento #app');
+
+// El idioma se fija antes de cargar el resto: hay módulos que leen `T` al importarse (las familias
+// del menú, los nombres de los juegos), y deben leerlo ya en el idioma elegido (design, decisión 2).
+await cargarIdioma(
+  elegirIdioma(
+    new URLSearchParams(location.search).get('idioma'),
+    idiomaGuardado(),
+    navigator.languages ?? [navigator.language],
+  ),
+);
+document.documentElement.lang = idiomaActivo;
+document.title = T.app.titulo;
+
+const [{ mount }, { default: App }, { temas }, { pwa }] = await Promise.all([
+  import('svelte'),
+  import('./App.svelte'),
+  import('./cartas/tema.svelte'),
+  import('./pwa/registro.svelte'),
+]);
 
 pwa.iniciar();
 

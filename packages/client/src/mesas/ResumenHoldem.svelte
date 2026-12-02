@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { NOMBRES_MANO_POKER, type Asiento, type ResultadoManoHoldem } from '@juegos/engine';
+  import { type Asiento, type ResultadoManoHoldem } from '@juegos/engine';
   import Carta from '../cartas/Carta.svelte';
   import { T } from '../textos';
 
@@ -36,7 +36,7 @@
               <span class="mini"><Carta {id} /></span>
             {/each}
           </span>
-          <span class="jugada" data-testid="jugada-{m.asiento}">{NOMBRES_MANO_POKER[m.categoria]}</span>
+          <span class="jugada" data-testid="jugada-{m.asiento}">{T.manosPoker[m.categoria]}</span>
         </li>
       {/each}
     </ul>

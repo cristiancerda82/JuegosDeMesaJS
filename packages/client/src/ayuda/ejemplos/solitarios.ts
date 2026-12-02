@@ -1,244 +1,309 @@
 import type { IdJuego } from '../../sesion/juegos';
 import type { EjemplosJuego } from '../tipos';
+import { T } from '../../textos';
+
+const E = T.ayuda.ejemplos;
 
 /** Ejemplos de las guías de los solitarios. */
 export const SOLITARIOS: Partial<Record<IdJuego, EjemplosJuego>> = {
   klondike: {
     escalera: {
       tipo: 'antesDespues',
-      descripcion:
-        'El 10 de tréboles pasa sobre la J de diamantes: un valor menos y de color contrario. La carta tapada de debajo se da la vuelta.',
+      descripcion: E.klondike.escalera.descripcion,
       antes: [
         {
-          nombre: 'Columna 1',
+          nombre: E.klondike.escalera.antes[0].nombre,
           cartas: ['corazones-13', 'picas-12', 'diamantes-11'],
           forma: 'columna',
         },
-        { nombre: 'Columna 2', cartas: [null, 'treboles-10'], forma: 'columna' },
+        {
+          nombre: E.klondike.escalera.antes[1].nombre,
+          cartas: [null, 'treboles-10'],
+          forma: 'columna',
+        },
       ],
       despues: [
         {
-          nombre: 'Columna 1',
+          nombre: E.klondike.escalera.despues[0].nombre,
           cartas: ['corazones-13', 'picas-12', 'diamantes-11', 'treboles-10'],
           forma: 'columna',
         },
-        { nombre: 'Columna 2', cartas: ['corazones-4'], forma: 'columna' },
+        {
+          nombre: E.klondike.escalera.despues[1].nombre,
+          cartas: ['corazones-4'],
+          forma: 'columna',
+        },
       ],
       resaltadas: ['treboles-10'],
-      explicacion:
-        'El 10 negro va sobre la J roja. La carta tapada que queda al final de la columna se da la vuelta sola.',
+      explicacion: E.klondike.escalera.explicacion,
     },
   },
 
   freecell: {
     escalera: {
       tipo: 'antesDespues',
-      descripcion:
-        'El 9 de picas pasa sobre el 10 de corazones: un valor menos y de color contrario.',
+      descripcion: E.freecell.escalera.descripcion,
       antes: [
-        { nombre: 'Columna 1', cartas: ['treboles-4', 'corazones-10'], forma: 'columna' },
-        { nombre: 'Columna 2', cartas: ['diamantes-12', 'picas-9'], forma: 'columna' },
+        {
+          nombre: E.freecell.escalera.antes[0].nombre,
+          cartas: ['treboles-4', 'corazones-10'],
+          forma: 'columna',
+        },
+        {
+          nombre: E.freecell.escalera.antes[1].nombre,
+          cartas: ['diamantes-12', 'picas-9'],
+          forma: 'columna',
+        },
       ],
       despues: [
         {
-          nombre: 'Columna 1',
+          nombre: E.freecell.escalera.despues[0].nombre,
           cartas: ['treboles-4', 'corazones-10', 'picas-9'],
           forma: 'columna',
         },
-        { nombre: 'Columna 2', cartas: ['diamantes-12'], forma: 'columna' },
+        {
+          nombre: E.freecell.escalera.despues[1].nombre,
+          cartas: ['diamantes-12'],
+          forma: 'columna',
+        },
       ],
       resaltadas: ['picas-9'],
-      explicacion: 'Solo se mueve la última carta de cada columna: el 9 negro va sobre el 10 rojo.',
+      explicacion: E.freecell.escalera.explicacion,
     },
   },
 
   spider: {
     escaleraSpider: {
       tipo: 'antesDespues',
-      descripcion:
-        'La escalera 8, 7 y 6 de picas se mueve entera sobre el 9 de corazones, porque es del mismo palo.',
+      descripcion: E.spider.escaleraSpider.descripcion,
       antes: [
-        { nombre: 'Columna 1', cartas: [null, 'corazones-9'], forma: 'columna' },
-        { nombre: 'Columna 2', cartas: [null, 'picas-8', 'picas-7', 'picas-6'], forma: 'columna' },
+        {
+          nombre: E.spider.escaleraSpider.antes[0].nombre,
+          cartas: [null, 'corazones-9'],
+          forma: 'columna',
+        },
+        {
+          nombre: E.spider.escaleraSpider.antes[1].nombre,
+          cartas: [null, 'picas-8', 'picas-7', 'picas-6'],
+          forma: 'columna',
+        },
       ],
       despues: [
         {
-          nombre: 'Columna 1',
+          nombre: E.spider.escaleraSpider.despues[0].nombre,
           cartas: [null, 'corazones-9', 'picas-8', 'picas-7', 'picas-6'],
           forma: 'columna',
         },
-        { nombre: 'Columna 2', cartas: ['diamantes-3'], forma: 'columna' },
+        {
+          nombre: E.spider.escaleraSpider.despues[1].nombre,
+          cartas: ['diamantes-3'],
+          forma: 'columna',
+        },
       ],
       resaltadas: ['picas-8', 'picas-7', 'picas-6'],
-      explicacion:
-        'El 8 va sobre cualquier 9, sea del palo que sea; y el 8, el 7 y el 6 de picas se mueven juntos porque son del mismo palo.',
+      explicacion: E.spider.escaleraSpider.explicacion,
     },
   },
 
   belleLucie: {
     mover: {
       tipo: 'antesDespues',
-      descripcion: 'El 6 de picas, arriba de un abanico, pasa sobre el 7 de picas de otro abanico.',
+      descripcion: E.belleLucie.mover.descripcion,
       antes: [
-        { nombre: 'Abanico 1', cartas: ['diamantes-2', 'treboles-13', 'picas-7'] },
-        { nombre: 'Abanico 2', cartas: ['corazones-12', 'treboles-4', 'picas-6'] },
+        {
+          nombre: E.belleLucie.mover.antes[0].nombre,
+          cartas: ['diamantes-2', 'treboles-13', 'picas-7'],
+        },
+        {
+          nombre: E.belleLucie.mover.antes[1].nombre,
+          cartas: ['corazones-12', 'treboles-4', 'picas-6'],
+        },
       ],
       despues: [
-        { nombre: 'Abanico 1', cartas: ['diamantes-2', 'treboles-13', 'picas-7', 'picas-6'] },
-        { nombre: 'Abanico 2', cartas: ['corazones-12', 'treboles-4'] },
+        {
+          nombre: E.belleLucie.mover.despues[0].nombre,
+          cartas: ['diamantes-2', 'treboles-13', 'picas-7', 'picas-6'],
+        },
+        { nombre: E.belleLucie.mover.despues[1].nombre, cartas: ['corazones-12', 'treboles-4'] },
       ],
       resaltadas: ['picas-6'],
-      explicacion:
-        'Sobre una carta va la siguiente más baja de su mismo palo. Ahora el 4 de tréboles queda arriba.',
+      explicacion: E.belleLucie.mover.explicacion,
     },
   },
 
   scorpion: {
     mover: {
       tipo: 'antesDespues',
-      descripcion:
-        'El 6 de picas pasa sobre el 7 de picas llevándose las dos cartas que tiene encima, aunque estén desordenadas.',
+      descripcion: E.scorpion.mover.descripcion,
       antes: [
-        { nombre: 'Columna 1', cartas: ['diamantes-9', 'picas-7'], forma: 'columna' },
         {
-          nombre: 'Columna 2',
+          nombre: E.scorpion.mover.antes[0].nombre,
+          cartas: ['diamantes-9', 'picas-7'],
+          forma: 'columna',
+        },
+        {
+          nombre: E.scorpion.mover.antes[1].nombre,
           cartas: ['corazones-3', 'picas-6', 'corazones-11', 'treboles-2'],
           forma: 'columna',
         },
       ],
       despues: [
         {
-          nombre: 'Columna 1',
+          nombre: E.scorpion.mover.despues[0].nombre,
           cartas: ['diamantes-9', 'picas-7', 'picas-6', 'corazones-11', 'treboles-2'],
           forma: 'columna',
         },
-        { nombre: 'Columna 2', cartas: ['corazones-3'], forma: 'columna' },
+        { nombre: E.scorpion.mover.despues[1].nombre, cartas: ['corazones-3'], forma: 'columna' },
       ],
       resaltadas: ['picas-6', 'corazones-11', 'treboles-2'],
-      explicacion:
-        'Lo que importa es la carta que mueves: el 6 de picas va sobre el 7 de picas, y lo que tiene encima viaja con ella.',
+      explicacion: E.scorpion.mover.explicacion,
     },
   },
 
   cuarentaLadrones: {
     mover: {
       tipo: 'antesDespues',
-      descripcion: 'El 7 de picas pasa sobre el 8 de picas: un número menos y del mismo palo.',
+      descripcion: E.cuarentaLadrones.mover.descripcion,
       antes: [
-        { nombre: 'Columna 1', cartas: ['corazones-12', 'picas-8'], forma: 'columna' },
-        { nombre: 'Columna 2', cartas: ['diamantes-5', 'picas-7'], forma: 'columna' },
+        {
+          nombre: E.cuarentaLadrones.mover.antes[0].nombre,
+          cartas: ['corazones-12', 'picas-8'],
+          forma: 'columna',
+        },
+        {
+          nombre: E.cuarentaLadrones.mover.antes[1].nombre,
+          cartas: ['diamantes-5', 'picas-7'],
+          forma: 'columna',
+        },
       ],
       despues: [
-        { nombre: 'Columna 1', cartas: ['corazones-12', 'picas-8', 'picas-7'], forma: 'columna' },
-        { nombre: 'Columna 2', cartas: ['diamantes-5'], forma: 'columna' },
+        {
+          nombre: E.cuarentaLadrones.mover.despues[0].nombre,
+          cartas: ['corazones-12', 'picas-8', 'picas-7'],
+          forma: 'columna',
+        },
+        {
+          nombre: E.cuarentaLadrones.mover.despues[1].nombre,
+          cartas: ['diamantes-5'],
+          forma: 'columna',
+        },
       ],
       resaltadas: ['picas-7'],
-      explicacion: 'Aquí no vale el color contrario: tiene que ser del mismo palo.',
+      explicacion: E.cuarentaLadrones.mover.explicacion,
     },
   },
 
   canfield: {
     fundacion: {
       tipo: 'cartas',
-      descripcion:
-        'Si la base es el 7, la fundación de diamantes sigue después del Rey con el As y el 2.',
+      descripcion: E.canfield.fundacion.descripcion,
       cartas: [
-        { id: 'diamantes-7', etiqueta: 'Base' },
+        { id: 'diamantes-7', etiqueta: E.canfield.fundacion.cartas[0].etiqueta },
         { id: 'diamantes-8' },
         { id: 'diamantes-12' },
         { id: 'diamantes-13' },
         { id: 'diamantes-1' },
         { id: 'diamantes-2' },
       ],
-      nota: 'Con base 7: 7, 8, 9… Q, K, As, 2… hasta el 6. Las otras fundaciones también empiezan por un 7.',
+      nota: E.canfield.fundacion.nota,
     },
     vuelta: {
       tipo: 'antesDespues',
-      descripcion: 'La K de picas del descarte pasa sobre el As de corazones de una columna.',
+      descripcion: E.canfield.vuelta.descripcion,
       antes: [
-        { nombre: 'Columna', cartas: ['treboles-2', 'corazones-1'], forma: 'columna' },
-        { nombre: 'Descarte', cartas: ['picas-13'] },
+        {
+          nombre: E.canfield.vuelta.antes[0].nombre,
+          cartas: ['treboles-2', 'corazones-1'],
+          forma: 'columna',
+        },
+        { nombre: E.canfield.vuelta.antes[1].nombre, cartas: ['picas-13'] },
       ],
       despues: [
-        { nombre: 'Columna', cartas: ['treboles-2', 'corazones-1', 'picas-13'], forma: 'columna' },
-        { nombre: 'Descarte', cartas: [] },
+        {
+          nombre: E.canfield.vuelta.despues[0].nombre,
+          cartas: ['treboles-2', 'corazones-1', 'picas-13'],
+          forma: 'columna',
+        },
+        { nombre: E.canfield.vuelta.despues[1].nombre, cartas: [] },
       ],
       resaltadas: ['picas-13'],
-      explicacion:
-        'En las columnas se baja alternando colores, con vuelta: la K negra va sobre el As rojo.',
+      explicacion: E.canfield.vuelta.explicacion,
     },
   },
 
   yukon: {
     mover: {
       tipo: 'antesDespues',
-      descripcion:
-        'El 9 de tréboles pasa sobre el 10 de corazones con todas las cartas que tiene encima, aunque no estén ordenadas.',
+      descripcion: E.yukon.mover.descripcion,
       antes: [
-        { nombre: 'Columna 1', cartas: [null, 'corazones-10'], forma: 'columna' },
+        { nombre: E.yukon.mover.antes[0].nombre, cartas: [null, 'corazones-10'], forma: 'columna' },
         {
-          nombre: 'Columna 2',
+          nombre: E.yukon.mover.antes[1].nombre,
           cartas: [null, 'treboles-9', 'diamantes-4', 'picas-12'],
           forma: 'columna',
         },
       ],
       despues: [
         {
-          nombre: 'Columna 1',
+          nombre: E.yukon.mover.despues[0].nombre,
           cartas: [null, 'corazones-10', 'treboles-9', 'diamantes-4', 'picas-12'],
           forma: 'columna',
         },
-        { nombre: 'Columna 2', cartas: ['corazones-6'], forma: 'columna' },
+        { nombre: E.yukon.mover.despues[1].nombre, cartas: ['corazones-6'], forma: 'columna' },
       ],
       resaltadas: ['treboles-9', 'diamantes-4', 'picas-12'],
-      explicacion:
-        'Solo la carta que mueves tiene que encajar: el 9 negro sobre el 10 rojo. Las de encima van con ella, y la tapada se da la vuelta.',
+      explicacion: E.yukon.mover.explicacion,
     },
   },
 
   tripeaks: {
     racha: {
       tipo: 'cartas',
-      descripcion:
-        'Sobre el 8 de picas del descarte se quitan seguidas el 9 de diamantes, el 10 de tréboles y el 9 de corazones: una racha de 3 que suma 1 + 2 + 3 puntos.',
+      descripcion: E.tripeaks.racha.descripcion,
       cartas: [
-        { id: 'picas-8', etiqueta: 'Descarte' },
-        { id: 'diamantes-9', etiqueta: '+1' },
-        { id: 'treboles-10', etiqueta: '+2' },
-        { id: 'corazones-9', etiqueta: '+3' },
+        { id: 'picas-8', etiqueta: E.tripeaks.racha.cartas[0].etiqueta },
+        { id: 'diamantes-9', etiqueta: E.tripeaks.racha.cartas[1].etiqueta },
+        { id: 'treboles-10', etiqueta: E.tripeaks.racha.cartas[2].etiqueta },
+        { id: 'corazones-9', etiqueta: E.tripeaks.racha.cartas[3].etiqueta },
       ],
-      resultado: '= 6',
-      nota: 'Cada carta vale uno más o uno menos que la anterior, sin importar el palo: 8, 9, 10 y vuelta al 9.',
+      resultado: E.tripeaks.racha.resultado,
+      nota: E.tripeaks.racha.nota,
     },
   },
 
   golf: {
     mover: {
       tipo: 'antesDespues',
-      descripcion:
-        'El 6 de corazones, al final de una columna, pasa al descarte sobre el 7 de tréboles.',
+      descripcion: E.golf.mover.descripcion,
       antes: [
-        { nombre: 'Columna', cartas: ['picas-12', 'diamantes-2', 'corazones-6'], forma: 'columna' },
-        { nombre: 'Descarte', cartas: ['treboles-7'] },
+        {
+          nombre: E.golf.mover.antes[0].nombre,
+          cartas: ['picas-12', 'diamantes-2', 'corazones-6'],
+          forma: 'columna',
+        },
+        { nombre: E.golf.mover.antes[1].nombre, cartas: ['treboles-7'] },
       ],
       despues: [
-        { nombre: 'Columna', cartas: ['picas-12', 'diamantes-2'], forma: 'columna' },
-        { nombre: 'Descarte', cartas: ['treboles-7', 'corazones-6'] },
+        {
+          nombre: E.golf.mover.despues[0].nombre,
+          cartas: ['picas-12', 'diamantes-2'],
+          forma: 'columna',
+        },
+        { nombre: E.golf.mover.despues[1].nombre, cartas: ['treboles-7', 'corazones-6'] },
       ],
       resaltadas: ['corazones-6'],
-      explicacion:
-        'Sobre un 7 va un 6 o un 8, del palo que sea. Ahora la siguiente sería un 5 o un 7.',
+      explicacion: E.golf.mover.explicacion,
     },
   },
 
   piramide: {
     parejas: {
       tipo: 'jugadas',
-      descripcion: 'Parejas que suman 13: un 8 y un 5, una Q y un As. La K se quita sola.',
+      descripcion: E.piramide.parejas.descripcion,
       filas: [
-        { nombre: '8 + 5 = 13', cartas: ['treboles-8', 'diamantes-5'] },
-        { nombre: 'Q (12) + As (1) = 13', cartas: ['corazones-12', 'picas-1'] },
-        { nombre: 'K (13), sola', cartas: ['treboles-13'] },
+        { nombre: E.piramide.parejas.filas[0].nombre, cartas: ['treboles-8', 'diamantes-5'] },
+        { nombre: E.piramide.parejas.filas[1].nombre, cartas: ['corazones-12', 'picas-1'] },
+        { nombre: E.piramide.parejas.filas[2].nombre, cartas: ['treboles-13'] },
       ],
     },
   },

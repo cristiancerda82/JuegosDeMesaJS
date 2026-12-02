@@ -1,5 +1,6 @@
 import type { MensajeCliente, MensajeServidor } from '@juegos/server/protocolo';
 import { esNativa } from '../plataforma';
+import { T } from '../textos';
 
 /**
  * Conexión con el servidor de salas (spec partidas-en-red; design, decisión 5): el socket, la
@@ -259,7 +260,11 @@ export class ClienteRed {
         this.alRecibirPartida?.(m);
         break;
       case 'error':
-        this.error = { codigo: m.codigo, mensaje: m.mensaje };
+        // El texto del idioma activo; el del servidor solo si el código es nuevo para este cliente.
+        this.error = {
+          codigo: m.codigo,
+          mensaje: (T.red.errores as Readonly<Record<string, string>>)[m.codigo] ?? m.mensaje,
+        };
         // Un testigo que ya no vale: la sala no existe o el asiento se liberó.
         if (m.codigo === 'testigo' || (m.codigo === 'sin-sala' && this.entrada)) {
           olvidarSala();

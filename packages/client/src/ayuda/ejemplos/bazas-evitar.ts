@@ -3,12 +3,14 @@ import { T } from '../../textos';
 import type { EjemplosJuego } from '../tipos';
 import { baza, CUATRO, TRES } from './bazas-puntos';
 
+const E = T.ayuda.ejemplos;
+
 /** Ejemplos de las guías de los juegos de bazas para evitar. */
 export const BAZAS_EVITAR: Partial<Record<IdJuego, EjemplosJuego>> = {
   corazones: {
     puntosCorazones: {
       tipo: 'cartas',
-      descripcion: 'Las cartas que puntúan: cada corazón 1 punto y la Q de picas 13.',
+      descripcion: E.corazones.puntosCorazones.descripcion,
       cartas: [
         { id: 'corazones-1', etiqueta: T.ayuda.puntos(1) },
         { id: 'corazones-7', etiqueta: T.ayuda.puntos(1) },
@@ -16,110 +18,112 @@ export const BAZAS_EVITAR: Partial<Record<IdJuego, EjemplosJuego>> = {
       ],
     },
     baza: baza(
-      'Sale el 10 de tréboles, sigue el K de tréboles, el tercero, sin tréboles, suelta la Q de picas y el último echa el 4 de tréboles: el K se lleva la Q.',
+      E.corazones.baza.descripcion,
       CUATRO,
       ['treboles-10', 'treboles-13', 'picas-12', 'treboles-4'],
       undefined,
       1,
-      'Gana la carta más alta del palo de salida, y quien gana se lleva lo que haya en la baza: 13 puntos que no quería.',
+      E.corazones.baza.porque,
     ),
   },
 
   barbu: {
     baza: baza(
-      'En «Sin damas» sale la Q de diamantes, sigue el As de diamantes, el tercero suelta la Q de corazones y el último echa el 5 de diamantes: el As se lleva dos damas.',
+      E.barbu.baza.descripcion,
       CUATRO,
       ['diamantes-12', 'diamantes-1', 'corazones-12', 'diamantes-5'],
       undefined,
       1,
-      'Gana el As, la más alta del palo de salida, y se lleva las dos damas: −12 puntos.',
+      E.barbu.baza.porque,
     ),
     domino: {
       tipo: 'antesDespues',
-      descripcion:
-        'En el dominó, la fila de picas va del 10 a la Q: encaja el 9 de picas por abajo.',
+      descripcion: E.barbu.domino.descripcion,
       antes: [
-        { nombre: 'Fila de picas', cartas: ['picas-10', 'picas-11', 'picas-12'] },
-        { nombre: 'Tu mano', cartas: ['picas-9', 'corazones-4'] },
+        { nombre: E.barbu.domino.antes[0].nombre, cartas: ['picas-10', 'picas-11', 'picas-12'] },
+        { nombre: E.barbu.domino.antes[1].nombre, cartas: ['picas-9', 'corazones-4'] },
       ],
       despues: [
-        { nombre: 'Fila de picas', cartas: ['picas-9', 'picas-10', 'picas-11', 'picas-12'] },
-        { nombre: 'Tu mano', cartas: ['corazones-4'] },
+        {
+          nombre: E.barbu.domino.despues[0].nombre,
+          cartas: ['picas-9', 'picas-10', 'picas-11', 'picas-12'],
+        },
+        { nombre: E.barbu.domino.despues[1].nombre, cartas: ['corazones-4'] },
       ],
       resaltadas: ['picas-9'],
-      explicacion:
-        'Cada fila crece de uno en uno por arriba y por abajo: aquí encajarían el 9 o el K de picas. El 4 de corazones no encaja hasta que se abra su fila con la J.',
+      explicacion: E.barbu.domino.explicacion,
     },
   },
 
   rentz: {
     baza: baza(
-      'En «Sin el K de corazones» sale el 8 de corazones, sigue el As de corazones, el tercero echa el K de corazones y el último el 7 de picas: el As se lleva el K.',
+      E.rentz.baza.descripcion,
       CUATRO,
       ['corazones-8', 'corazones-1', 'corazones-13', 'picas-7'],
       undefined,
       1,
-      'No hay triunfo: gana la más alta del palo de salida, el As, y quien la gana se lleva el K de corazones: −40.',
+      E.rentz.baza.porque,
     ),
     domino: {
       tipo: 'antesDespues',
-      descripcion:
-        'En el dominó, la fila de diamantes va de la J a la Q: encaja el K de diamantes por arriba.',
+      descripcion: E.rentz.domino.descripcion,
       antes: [
-        { nombre: 'Fila de diamantes', cartas: ['diamantes-11', 'diamantes-12'] },
-        { nombre: 'Tu mano', cartas: ['diamantes-13', 'treboles-8'] },
+        { nombre: E.rentz.domino.antes[0].nombre, cartas: ['diamantes-11', 'diamantes-12'] },
+        { nombre: E.rentz.domino.antes[1].nombre, cartas: ['diamantes-13', 'treboles-8'] },
       ],
       despues: [
-        { nombre: 'Fila de diamantes', cartas: ['diamantes-11', 'diamantes-12', 'diamantes-13'] },
-        { nombre: 'Tu mano', cartas: ['treboles-8'] },
+        {
+          nombre: E.rentz.domino.despues[0].nombre,
+          cartas: ['diamantes-11', 'diamantes-12', 'diamantes-13'],
+        },
+        { nombre: E.rentz.domino.despues[1].nombre, cartas: ['treboles-8'] },
       ],
       resaltadas: ['diamantes-13'],
-      explicacion: 'Cada palo empieza por su J y crece de uno en uno hacia arriba y hacia abajo.',
+      explicacion: E.rentz.domino.explicacion,
     },
   },
 
   polignac: {
     baza: baza(
-      'Sale el 10 de diamantes, sigue la J de diamantes, el tercero echa el As de diamantes y el último, sin diamantes, suelta la J de picas: el As se lleva las dos J.',
+      E.polignac.baza.descripcion,
       CUATRO,
       ['diamantes-10', 'diamantes-11', 'diamantes-1', 'picas-11'],
       undefined,
       2,
-      'No hay triunfo: gana el As, la más alta del palo de salida, y quien la gana resta 1 por la J de diamantes y 2 por la de picas: −3.',
+      E.polignac.baza.porque,
     ),
     sotas: {
       tipo: 'cartas',
-      descripcion: 'Lo que resta cada J: la de picas, el «Polignac», 2 puntos, y las otras 1.',
+      descripcion: E.polignac.sotas.descripcion,
       cartas: [
-        { id: 'picas-11', etiqueta: '−2' },
-        { id: 'corazones-11', etiqueta: '−1' },
-        { id: 'diamantes-11', etiqueta: '−1' },
-        { id: 'treboles-11', etiqueta: '−1' },
+        { id: 'picas-11', etiqueta: E.polignac.sotas.cartas[0].etiqueta },
+        { id: 'corazones-11', etiqueta: E.polignac.sotas.cartas[1].etiqueta },
+        { id: 'diamantes-11', etiqueta: E.polignac.sotas.cartas[2].etiqueta },
+        { id: 'treboles-11', etiqueta: E.polignac.sotas.cartas[3].etiqueta },
       ],
-      resultado: '= −5',
-      nota: 'Las demás cartas no restan nada.',
+      resultado: E.polignac.sotas.resultado,
+      nota: E.polignac.sotas.nota,
     },
   },
 
   tuteGanaPierde: {
     cuarenta: baza(
-      'Aún no hay triunfo. Sales con el Rey de espadas, la Derecha echa el Caballo de espadas y la Izquierda el As de espadas: gana el As y la Izquierda canta las cuarenta.',
+      E.tuteGanaPierde.cuarenta.descripcion,
       TRES,
       ['espadas-12', 'espadas-11', 'espadas-1'],
       undefined,
       2,
-      'Gana el As, la carta más fuerte del palo. Con el Rey y el Caballo en su baza, la Izquierda canta las cuarenta: 18 tantos de cartas y 40 del cante. Desde ahora, las espadas son triunfo.',
+      E.tuteGanaPierde.cuarenta.porque,
     ),
     penalizacion: {
       tipo: 'tabla',
-      descripcion:
-        'Quién se lleva la penalización según los tantos de los tres: el del medio o, con empates, los que no tienen el mínimo.',
-      titulo: 'Tantos de los tres y quién se lleva la penalización',
+      descripcion: E.tuteGanaPierde.penalizacion.descripcion,
+      titulo: E.tuteGanaPierde.penalizacion.titulo,
       filas: [
-        ['120, 10 y 0', 'El de 10'],
-        ['100, 15 y 15', 'El de 100'],
-        ['10, 60 y 60', 'Los dos de 60'],
-        ['130, 0 y 0', 'El de 130'],
+        [E.tuteGanaPierde.penalizacion.filas[0][0], E.tuteGanaPierde.penalizacion.filas[0][1]],
+        [E.tuteGanaPierde.penalizacion.filas[1][0], E.tuteGanaPierde.penalizacion.filas[1][1]],
+        [E.tuteGanaPierde.penalizacion.filas[2][0], E.tuteGanaPierde.penalizacion.filas[2][1]],
+        [E.tuteGanaPierde.penalizacion.filas[3][0], E.tuteGanaPierde.penalizacion.filas[3][1]],
       ],
     },
   },

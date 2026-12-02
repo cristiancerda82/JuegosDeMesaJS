@@ -10,7 +10,8 @@ import {
 import { describe, expect, it } from 'vitest';
 import { JUEGOS, type DefJuego, type IdJuego } from '../sesion/juegos';
 import { contextoAsistente } from './contexto';
-import { claveConsejo, consejoDe, CONSEJOS_JUEGO, fraseLectura, fraseMotivo } from './textos';
+import { T } from '../textos';
+import { claveConsejo, consejoDe, fraseLectura, fraseMotivo } from './textos';
 
 // Contrato del modo asistido en cada juego con IA (tarea 3.7) y lo que tarda (tarea 3.8).
 
@@ -181,7 +182,9 @@ describe('explicaciones concretas en partidas reales', () => {
 
 describe('consejos de fase', () => {
   it('cada juego con IA tiene el consejo de su jugada principal', () => {
-    const sinConsejo = CON_IA.map(([id]) => id).filter((id) => !CONSEJOS_JUEGO[id]);
+    const sinConsejo = CON_IA.map(([id]) => id).filter(
+      (id) => !T.asistente.juegosConConsejo.includes(id),
+    );
     expect(sinConsejo).toEqual([]);
   });
 

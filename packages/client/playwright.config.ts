@@ -10,6 +10,8 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PUERTO}/`,
     trace: 'retain-on-failure',
+    // Los tests existentes son en español; los de otros idiomas lo eligen con `conIdioma`.
+    locale: 'es-ES',
     // Permite usar un Chromium ya instalado si no coincide con la versión de Playwright.
     ...(process.env.CHROMIUM_PATH
       ? { launchOptions: { executablePath: process.env.CHROMIUM_PATH } }

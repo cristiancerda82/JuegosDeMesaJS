@@ -89,7 +89,9 @@
       preferencias.registrarReciente(juego);
       pantalla = { tipo: 'partida', partida: r.valor };
     } else {
-      aviso = r.error;
+      // El texto del motor es para depurar; el jugador ve un aviso en su idioma.
+      console.warn(r.error);
+      aviso = T.errores.noSePudoEmpezar;
     }
   }
 

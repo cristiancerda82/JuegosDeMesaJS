@@ -89,7 +89,7 @@ async function esperarTurno(page: Page): Promise<Fase> {
 test('pasar la primera carta y robar del mazo', async ({ page }) => {
   await empezarGin(page, 'rapido&semilla=gin-pasar');
   await expect(page.locator('.carta-mano')).toHaveCount(10);
-  await expect(page.getByTestId('turno')).toHaveText('Coge la carta del descarte o pasa');
+  await expect(page.getByTestId('turno')).toHaveText('Toma la carta del descarte o pasa');
   await page.screenshot({ path: 'test-results/gin-primera.png' });
   await page.getByTestId('pasar').click();
   // La IA se queda la carta o pasa; después le toca al humano robar.
