@@ -1339,7 +1339,7 @@ Los botones MUST activarse solo cuando las cartas marcadas forman una jugada leg
 - **THEN** aparece una combinación de jotas de su pareja y las tres jotas salen de su mano
 
 #### Scenario: Llevarse el pozo desde la mesa
-- **WHEN** arriba del pozo hay un 6, el jugador marca dos seises de su mano y pulsa «Coger el pozo»
+- **WHEN** arriba del pozo hay un 6, el jugador marca dos seises de su mano y pulsa «Tomar el pozo»
 - **THEN** su pareja tiene una combinación de seises y las demás cartas del pozo pasan a su mano
 
 ### Requirement: Resumen de la mano y fin de la Canasta
@@ -2467,7 +2467,7 @@ La mesa del Sheepshead MUST mostrar:
 - el marcador de la partida y la mano en curso de las 10.
 
 Cuando le toca, el jugador MUST tener:
-- al coger, los botones «Coger» y «Pasar»;
+- al tomar, los botones «Tomar» y «Pasar»;
 - como picker, para enterrar: tocar cada carta que entierra.
 
 Al acabar cada mano, la mesa MUST mostrar un resumen con:
@@ -2475,7 +2475,7 @@ Al acabar cada mano, la mesa MUST mostrar un resumen con:
 - lo que anota cada uno y el marcador.
 
 #### Scenario: Coger y enterrar
-- **WHEN** el jugador toca «Coger» y luego dos cartas
+- **WHEN** el jugador toca «Tomar» y luego dos cartas
 - **THEN** le quedan 6 cartas y empieza la primera baza
 
 #### Scenario: Resumen de la mano
@@ -3367,13 +3367,13 @@ La mesa del Rams MUST mostrar:
 - el triunfo, el número de la mano y las fichas del jugador;
 - la baza en curso y a quién le toca.
 
-Cuando le toca hablar, la mesa MUST ofrecer al jugador jugar, pasar y, si puede, coger la niña. Cuando reparte y le toca descartar, MUST dejarle elegir la carta que deja. Al terminar cada mano, MUST mostrar un resumen con las bazas y las fichas de cada jugador, quién queda ramsé y quién se retira.
+Cuando le toca hablar, la mesa MUST ofrecer al jugador jugar, pasar y, si puede, tomar la niña. Cuando reparte y le toca descartar, MUST dejarle elegir la carta que deja. Al terminar cada mano, MUST mostrar un resumen con las bazas y las fichas de cada jugador, quién queda ramsé y quién se retira.
 
 La pantalla de fin MUST mostrar el orden en que los jugadores se quedaron sin fichas y quién pierde.
 
 #### Scenario: Hablar desde la mesa
 - **WHEN** al jugador le toca hablar
-- **THEN** la mesa le ofrece «¡Rams!», «Paso» y, si nadie la ha cogido y no reparte, «Coger la niña»
+- **THEN** la mesa le ofrece «¡Rams!», «Paso» y, si nadie la ha tomado y no reparte, «Tomar la niña»
 
 #### Scenario: Resumen de la mano
 - **WHEN** termina una mano
@@ -3458,3 +3458,29 @@ La pantalla de fin MUST mostrar cuántas cartas le quedan a cada jugador y quié
 #### Scenario: Volver y dejar en el pozo
 - **WHEN** el jugador toca su mazo y después «Al pozo»
 - **THEN** la carta vuelta queda en su pozo y el turno pasa al rival
+
+### Requirement: Elegir jugar sin pareja
+En las opciones de la Escoba, la Scopa, la Brisca, la Cirulla, el Tute y el Pishti, el jugador MUST poder elegir el número de jugadores:
+- **Escoba y Pishti:** 2 jugadores, 3 cada uno por su cuenta, 4 en parejas o 4 cada uno por su cuenta.
+- **Scopa, Cirulla, Brisca y Tute:** 2 jugadores, 3 cada uno por su cuenta, o 4 en parejas. En la Brisca, la opción de 3 avisa de que se juega sin el 2 de oros.
+
+Las opciones que solo tienen sentido en parejas, como las señas de la Brisca o montar sobre el compañero en el Tute, MUST ocultarse cuando no hay parejas. La misma elección MUST estar disponible al crear una sala en red.
+
+#### Scenario: Escoba de 3
+- **WHEN** el jugador elige 3 jugadores en las opciones de la Escoba y empieza
+- **THEN** la mesa muestra tres asientos, el suyo y dos rivales controlados por la IA
+
+#### Scenario: Escoba de 4 sin parejas
+- **WHEN** el jugador elige «4 jugadores, cada uno por su cuenta» en la Escoba
+- **THEN** la partida se juega cada uno por su cuenta y los marcadores muestran a los cuatro jugadores
+
+#### Scenario: Tute de 3
+- **WHEN** el jugador elige 3 jugadores en el Tute
+- **THEN** la opción de montar sobre el compañero no se muestra, y la mesa muestra el pinte
+
+### Requirement: Marcadores por jugador sin parejas
+En estos seis juegos, cuando la partida es sin parejas, los marcadores de la mesa, el resumen de la mano y la pantalla final MUST mostrar los puntos de cada jugador por separado, con su nombre o su asiento, en lugar de «nosotros» y «ellos». La guía de cada juego MUST explicar la variante de 3 jugadores y, en la Escoba y el Pishti, la de 4 sin parejas.
+
+#### Scenario: Resumen de la mano de 3
+- **WHEN** termina una mano de una Escoba de 3
+- **THEN** el resumen muestra una columna de puntos para cada uno de los tres jugadores
