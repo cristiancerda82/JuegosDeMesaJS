@@ -168,7 +168,7 @@
     flex-direction: column;
     gap: 8px;
     width: min(100%, 760px);
-    min-height: calc(100dvh - 60px - var(--alto-asistente, 0px));
+    min-height: calc(var(--alto-pantalla) - 60px - var(--alto-asistente, 0px));
     margin: 0 auto;
     padding: 0 8px 12px;
   }

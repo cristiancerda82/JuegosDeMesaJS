@@ -328,7 +328,7 @@
       'abajo abajo abajo';
     gap: 8px;
     width: min(100%, 860px);
-    min-height: calc(100dvh - 60px - var(--alto-asistente, 0px));
+    min-height: calc(var(--alto-pantalla) - 60px - var(--alto-asistente, 0px));
     margin: 0 auto;
     padding: 0 8px 12px;
   }
@@ -513,7 +513,7 @@
 
   .dialogo {
     width: min(100%, 420px);
-    max-height: calc(100dvh - 32px);
+    max-height: calc(var(--alto-pantalla) - 32px);
     overflow-y: auto;
     padding: 16px;
     border-radius: 16px;

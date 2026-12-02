@@ -261,7 +261,7 @@
       calc(var(--alto-carta) * 0.2),
       min(
         calc(var(--alto-carta) * 0.36),
-        calc((100dvh - 150px - 2.3 * var(--alto-carta)) / var(--divisor))
+        calc((var(--alto-pantalla) - 150px - 2.3 * var(--alto-carta)) / var(--divisor))
       )
     );
     width: min(100%, calc(8 * 88px + 7 * 10px + 16px));

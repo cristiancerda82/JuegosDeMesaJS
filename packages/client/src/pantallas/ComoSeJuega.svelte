@@ -78,7 +78,7 @@
 <style>
   .ayuda {
     width: min(100% - 24px, 560px);
-    max-height: min(100dvh - 24px, 760px);
+    max-height: min(var(--alto-pantalla) - 24px, 760px);
     padding: 0;
     border: 1px solid rgb(255 255 255 / 0.2);
     border-radius: 16px;

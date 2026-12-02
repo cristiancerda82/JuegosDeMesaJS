@@ -271,7 +271,7 @@
     align-items: center;
     gap: 10px;
     width: min(100%, 760px);
-    min-height: calc(100dvh - 60px - var(--alto-asistente, 0px));
+    min-height: calc(var(--alto-pantalla) - 60px - var(--alto-asistente, 0px));
     margin: 0 auto;
     padding: 0 8px 12px;
     touch-action: manipulation;
@@ -545,7 +545,7 @@
 
   .dialogo {
     width: min(100%, 440px);
-    max-height: calc(100dvh - 32px);
+    max-height: calc(var(--alto-pantalla) - 32px);
     overflow-y: auto;
     padding: 14px;
     border-radius: 16px;

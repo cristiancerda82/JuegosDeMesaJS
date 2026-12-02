@@ -176,7 +176,7 @@
 <style>
   .tripeaks {
     /* La fila de abajo son 10 cartas seguidas: caben en 360 px de ancho. */
-    --ancho-carta: min(calc((100vw - 24px) / 10), 62px, calc((100dvh - 300px) / (2.5 * 1.4)));
+    --ancho-carta: min(calc((100vw - 24px) / 10), 62px, calc((var(--alto-pantalla) - 300px) / (2.5 * 1.4)));
     --alto-carta: calc(var(--ancho-carta) * 1.4);
     /* Cada fila baja media carta sobre la anterior. */
     --paso: calc(var(--alto-carta) * 0.5);

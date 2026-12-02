@@ -1,4 +1,9 @@
 :root {
+  /* Zonas del sistema (barra de estado, muesca y barra de navegación) y el alto que dejan: las
+     mesas miden su altura con --alto-pantalla, no con 100dvh, para no quedar debajo de ellas. */
+  --zona-arriba: env(safe-area-inset-top, 0px);
+  --zona-abajo: env(safe-area-inset-bottom, 0px);
+  --alto-pantalla: calc(100dvh - var(--zona-arriba) - var(--zona-abajo));
   --tapete: #0f5132;
   --tapete-claro: #177245;
   --tapete-oscuro: #0a3a24;
@@ -65,8 +70,7 @@ body {
   /* Zonas del sistema (barra de estado, muesca y barra de navegación): en la app Android y en
      los móviles con muesca, nada queda debajo de ellas (spec app-android). Los elementos fijos
      suman su propia zona. */
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
-    env(safe-area-inset-left);
+  padding: var(--zona-arriba) env(safe-area-inset-right) var(--zona-abajo) env(safe-area-inset-left);
   background: radial-gradient(
     ellipse at 50% 30%,
     var(--tapete-claro),

@@ -184,7 +184,7 @@
 
   .dialogo {
     width: min(100%, 460px);
-    max-height: calc(100dvh - 32px);
+    max-height: calc(var(--alto-pantalla) - 32px);
     overflow-y: auto;
     padding: 14px;
     border-radius: 16px;

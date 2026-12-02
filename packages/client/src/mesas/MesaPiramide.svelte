@@ -225,7 +225,7 @@
 <style>
   .piramide {
     /* 7 cartas de ancho con huecos, y la pirámide y las pilas caben en la altura. */
-    --ancho-carta: min(12.5vw, 70px, calc((100dvh - 210px) / (6.3 * 1.4)));
+    --ancho-carta: min(12.5vw, 70px, calc((var(--alto-pantalla) - 210px) / (6.3 * 1.4)));
     --alto-carta: calc(var(--ancho-carta) * 1.4);
     --hueco: calc(var(--ancho-carta) * 0.08);
     width: min(100%, calc(7 * 70px + 6 * 6px + 16px));
