@@ -12,6 +12,7 @@ import {
   type CartaJugada,
 } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 export { VALORES_BUTIFARRA } from '../motor/bazas';
@@ -374,4 +375,11 @@ export const butifarra: Juego<ConfigButifarra, EstadoButifarra, AccionButifarra,
       puntos: [0, 1, 2, 3].map((a) => e.totales[bandoDe(a)]),
     };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      butifarra.resultado(e),
+      e.resultadosManos.at(-1)?.totalesTras,
+      'mas',
+      butifarra.asientos(e),
+    ),
 };

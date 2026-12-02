@@ -9,6 +9,7 @@ import {
 } from '../baraja/cartas';
 import { repartir } from '../baraja/repartir';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -225,4 +226,11 @@ export const sevens: Juego<ConfigSevens, EstadoSevens, AccionSevens, VistaSevens
     const ganadores = e.totales.flatMap((t, a) => (t === minimo ? [a] : []));
     return { ganadores, empate: false, puntos: [...e.totales] };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      sevens.resultado(e),
+      e.resultadosManos.at(-1)?.totalesTras,
+      'menos',
+      sevens.asientos(e),
+    ),
 };

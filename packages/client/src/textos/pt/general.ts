@@ -23,6 +23,10 @@ export const GENERAL = {
       'servidor-lleno': 'O servidor está cheio: tente mais tarde',
       'demasiadas-salas': 'Você já tem salas demais abertas: feche alguma antes de criar outra',
       'demasiados-mensajes': 'Mensagens demais',
+      'sin-fin-anticipado': 'Esta partida não pode ser encerrada antes',
+      'votacion-abierta': 'Já há uma votação aberta para encerrar',
+      'espera-para-proponer': 'Espere um pouco antes de propor encerrar de novo',
+      'sin-votacion': 'Não há nenhuma votação aberta',
     },
     titulo: 'Jogar on-line',
     nombre: 'Seu nome',
@@ -119,6 +123,7 @@ export const GENERAL = {
     recordTiempo: 'Novo recorde de tempo!',
     recordMovimientos: 'Novo recorde de movimentos!',
     recordPuntos: 'Novo recorde de pontos!',
+    terminadasAntes: 'Encerradas antes',
   },
 
   fin: {
@@ -126,6 +131,8 @@ export const GENERAL = {
     derrota: 'Você perdeu',
     empate: 'Empate',
     abandono: 'Partida abandonada',
+    anticipada: 'Partida encerrada antes do tempo',
+    anticipadaExplica: 'Foi decidida com as mãos já terminadas.',
     solitarioGanado: 'Paciência completada!',
     puntos: 'Pontos',
     manos: 'Mãos ganhas',

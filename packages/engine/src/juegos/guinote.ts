@@ -21,6 +21,7 @@ import {
   type CartaJugada,
 } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 export { VALORES_GUINOTE, type ValoresBazas } from '../motor/bazas';
@@ -367,4 +368,11 @@ export const guinote: Juego<ConfigGuinote, EstadoGuinote, AccionGuinote, VistaGu
     const bando = e.totales[0] > e.totales[1] ? 0 : 1;
     return { ganadores: asientos.filter((a) => bandoDe(a) === bando), empate: false, puntos };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      guinote.resultado(e),
+      e.resultadosManos.at(-1)?.totalesTras,
+      'mas',
+      guinote.asientos(e),
+    ),
 };

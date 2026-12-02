@@ -9,6 +9,7 @@ import {
 } from '../baraja/cartas';
 import type { CartaJugada } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -533,4 +534,5 @@ export const schnapsen: Juego<ConfigSchnapsen, EstadoSchnapsen, AccionSchnapsen,
     const gana = e.puntos[0] >= PUNTOS_PARTIDA_SCHNAPSEN ? 0 : 1;
     return { ganadores: [gana], empate: false, puntos: [e.puntos[0], e.puntos[1]] };
   },
+  finAnticipado: (e) => anticipado(schnapsen.resultado(e), e.puntos, 'mas', schnapsen.asientos(e)),
 };

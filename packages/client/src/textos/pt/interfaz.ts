@@ -487,6 +487,25 @@ export const INTERFAZ = {
 
   partida: {
     menu: 'Menu',
+    terminar: 'Encerrar partida',
+    terminarTitulo: 'Encerrar a partida agora?',
+    terminarExplica:
+      'Ganha quem estiver melhor nas mãos já terminadas; a mão em andamento não conta. A partida fica à parte nas suas estatísticas.',
+    terminarGana: (quien: string) => `Se você encerrar agora, ganha: ${quien}.`,
+    terminarEmpate: 'Se você encerrar agora, é empate.',
+    terminarConfirmar: 'Encerrar',
+    terminarSeguir: 'Continuar jogando',
+    proponerTitulo: 'Propor encerrar a partida?',
+    proponerExplica:
+      'Só termina se todos os jogadores conectados aceitarem. Ganha quem estiver melhor nas mãos já terminadas.',
+    proponer: 'Propor',
+    votacionPropone: (quien: string) =>
+      quien === 'Você' ? 'Você propôs encerrar a partida' : `${quien} propõe encerrar a partida`,
+    votacionEsperando: 'Esperando os outros…',
+    votacionQuedan: (segundos: number) => `${segundos} s`,
+    votacionAceptar: 'Aceitar',
+    votacionRechazar: 'Recusar',
+    votacionRechazada: 'A partida não foi encerrada: o jogo continua.',
     seguir: 'Seguir',
     ultimaBaza: 'Última vaza',
     vuelta: 'Jogadas anteriores da rodada',

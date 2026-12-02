@@ -2,6 +2,7 @@ import { crearAzar, type EstadoAzar } from '../baraja/azar';
 import { barajar } from '../baraja/barajar';
 import { cartaDeId, crearBaraja, type IdCarta } from '../baraja/cartas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -445,4 +446,11 @@ export const treintaYUno: Juego<
     if (ganadores.length === e.config.jugadores) return { ganadores: [], empate: true, puntos };
     return { ganadores, empate: false, puntos };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      treintaYUno.resultado(e),
+      e.resultadosRondas.at(-1)?.vidasTras,
+      'mas',
+      treintaYUno.asientos(e),
+    ),
 };

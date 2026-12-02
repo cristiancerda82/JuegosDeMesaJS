@@ -3,6 +3,7 @@ import { barajar } from '../baraja/barajar';
 import { cartaDeId, crearBaraja, type IdCarta, type PaloEspanol } from '../baraja/cartas';
 import type { CartaJugada } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -528,4 +529,11 @@ export const tresillo: Juego<ConfigTresillo, EstadoTresillo, AccionTresillo, Vis
     if (ganadores.length === JUGADORES) return { ganadores: [], empate: true, puntos };
     return { ganadores, empate: false, puntos };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      tresillo.resultado(e),
+      e.resultadosManos.at(-1)?.fichasTras,
+      'mas',
+      tresillo.asientos(e),
+    ),
 };

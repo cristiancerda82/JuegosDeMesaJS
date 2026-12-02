@@ -10,6 +10,7 @@ import {
 import { repartir } from '../baraja/repartir';
 import type { CartaJugada } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -356,4 +357,11 @@ export const corazones: Juego<ConfigCorazones, EstadoCorazones, AccionCorazones,
       return { ganadores: [], empate: true, puntos };
     return { ganadores, empate: false, puntos };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      corazones.resultado(e),
+      e.resultadosManos.at(-1)?.totalesTras,
+      'menos',
+      corazones.asientos(e),
+    ),
 };

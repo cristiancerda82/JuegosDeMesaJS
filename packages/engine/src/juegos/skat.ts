@@ -3,6 +3,7 @@ import { barajar } from '../baraja/barajar';
 import { cartaDeId, crearBaraja, type IdCarta, type PaloFrances } from '../baraja/cartas';
 import type { CartaJugada } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -629,4 +630,5 @@ export const skat: Juego<ConfigSkat, EstadoSkat, AccionSkat, VistaSkat> = {
     const ganadores = e.puntos.flatMap((p, a) => (p === max ? [a] : []));
     return { ganadores, empate: ganadores.length > 1, puntos: [...e.puntos] };
   },
+  finAnticipado: (e) => anticipado(skat.resultado(e), e.puntos, 'mas', skat.asientos(e)),
 };

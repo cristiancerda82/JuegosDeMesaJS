@@ -11,6 +11,7 @@ import {
   type CartaJugada,
 } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -303,4 +304,11 @@ export const tuteGanaPierde: Juego<
     const ganadores = e.penalizaciones.flatMap((p, a) => (p === minimo ? [a] : []));
     return { ganadores, empate: false, puntos: e.penalizaciones.map((p) => 0 - p) };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      tuteGanaPierde.resultado(e),
+      e.resultadosManos.at(-1)?.penalizacionesTras,
+      'menos',
+      tuteGanaPierde.asientos(e),
+    ),
 };

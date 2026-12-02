@@ -3,6 +3,7 @@ import { barajar } from '../baraja/barajar';
 import { cartaDeId, crearBaraja, type IdCarta, type PaloFrances } from '../baraja/cartas';
 import type { CartaJugada } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -381,4 +382,11 @@ export const polignac: Juego<ConfigPolignac, EstadoPolignac, AccionPolignac, Vis
     }
     return { ganadores, empate: false, puntos: [...e.totales] };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      polignac.resultado(e),
+      e.resultadosManos.at(-1)?.totalesTras,
+      'mas',
+      polignac.asientos(e),
+    ),
 };

@@ -3,6 +3,7 @@ import { barajar } from '../baraja/barajar';
 import { cartaDeId, crearBaraja, type IdCarta } from '../baraja/cartas';
 import { bandoSegun, enParejas, numBandos, siguiente, unicoMaximo } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 import { combinaciones, valorEscoba } from './escoba';
 
@@ -341,4 +342,6 @@ export const scopa: Juego<ConfigScopa, EstadoScopa, AccionScopa, VistaScopa> = {
       puntos: asientos.map((a) => e.puntos[bandoSegun(e.config, a)]!),
     };
   },
+  finAnticipado: (e) =>
+    anticipado(scopa.resultado(e), e.resultadosManos.at(-1)?.puntosTras, 'mas', scopa.asientos(e)),
 };

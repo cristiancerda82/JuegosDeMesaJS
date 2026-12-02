@@ -63,3 +63,37 @@ describe('el modo asistido no cambia la partida', () => {
     120_000,
   );
 });
+
+describe('terminar antes en local', () => {
+  it('termina con el marcador, sin manos terminadas es empate y va aparte en las estadísticas', () => {
+    const datos = new Map<string, string>();
+    vi.stubGlobal('localStorage', {
+      getItem: (k: string) => datos.get(k) ?? null,
+      setItem: (k: string, v: string) => datos.set(k, v),
+      removeItem: (k: string) => datos.delete(k),
+    });
+    const def = JUEGOS.escoba as Def;
+    const r = Sesion.nueva(def, def.configPorDefecto, 'terminar-antes', 'normal');
+    if (!r.ok) throw new Error(r.error);
+    const sesion = r.valor;
+    expect(sesion.puedeTerminar).toBe(true);
+    expect(sesion.marcadorAnticipado).toMatchObject({ empate: true });
+    sesion.terminar();
+    expect(sesion.fin).toMatchObject({ anticipado: true, empate: true });
+    expect(sesion.puedeTerminar).toBe(false);
+    expect(sesion.legales).toEqual([]);
+    expect(sesion.novedades?.resultado).toBe('empatada');
+    const est = JSON.parse(datos.get('juegos-de-mesa/estadisticas')!);
+    expect(est.juegos.escoba).toMatchObject({ jugadas: 0, terminadasAntes: 1 });
+    sesion.cerrar();
+    vi.unstubAllGlobals();
+  });
+
+  it('un solitario no se puede terminar antes', () => {
+    const def = JUEGOS.klondike as Def;
+    const r = Sesion.nueva(def, def.configPorDefecto, 'terminar-antes', 'normal');
+    if (!r.ok) throw new Error(r.error);
+    expect(r.valor.puedeTerminar).toBe(false);
+    r.valor.cerrar();
+  });
+});

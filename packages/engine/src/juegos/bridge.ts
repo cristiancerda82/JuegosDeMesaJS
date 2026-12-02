@@ -4,6 +4,7 @@ import { cartaDeId, crearBaraja, type IdCarta, type PaloFrances } from '../baraj
 import { repartir } from '../baraja/repartir';
 import type { CartaJugada } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -504,4 +505,11 @@ export const bridge: Juego<ConfigBridge, EstadoBridge, AccionBridge, VistaBridge
     const gana = e.puntos[0] > e.puntos[1] ? 0 : 1;
     return { ganadores: [gana, gana + 2], empate: false, puntos };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      bridge.resultado(e),
+      e.resultadosManos.at(-1)?.puntosTras,
+      'mas',
+      bridge.asientos(e),
+    ),
 };

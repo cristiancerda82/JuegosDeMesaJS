@@ -9,6 +9,7 @@ import {
 } from '../baraja/cartas';
 import type { CartaJugada } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -428,4 +429,6 @@ export const euchre: Juego<ConfigEuchre, EstadoEuchre, AccionEuchre, VistaEuchre
       puntos: Array.from({ length: JUGADORES }, (_, a) => e.puntos[parejaEuchre(a)]),
     };
   },
+  finAnticipado: (e) =>
+    anticipado(euchre.resultado(e), e.resultadosManos.at(-1)?.totales, 'mas', euchre.asientos(e)),
 };

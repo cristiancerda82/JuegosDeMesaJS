@@ -2,6 +2,7 @@ import { crearAzar, type EstadoAzar } from '../baraja/azar';
 import { barajar } from '../baraja/barajar';
 import { cartaDeId, crearBaraja, type IdCarta, type PaloFrances } from '../baraja/cartas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -352,4 +353,6 @@ export const bigTwo: Juego<ConfigBigTwo, EstadoBigTwo, AccionBigTwo, VistaBigTwo
       puntos: [...e.totales],
     };
   },
+  finAnticipado: (e) =>
+    anticipado(bigTwo.resultado(e), e.resultadosManos.at(-1)?.totales, 'menos', bigTwo.asientos(e)),
 };

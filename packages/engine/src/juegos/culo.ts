@@ -2,6 +2,7 @@ import { crearAzar, type EstadoAzar } from '../baraja/azar';
 import { barajar } from '../baraja/barajar';
 import { cartaDeId, crearBaraja, PALOS_ESPANOLES, type IdCarta } from '../baraja/cartas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -434,4 +435,6 @@ export const culo: Juego<ConfigCulo, EstadoCulo, AccionCulo, VistaCulo> = {
     const clasificacion = clasificacionCulo(e.puntos, e.resultadosManos.at(-1)!.orden);
     return { ganadores: [clasificacion[0]!], empate: false, puntos: [...e.puntos] };
   },
+  finAnticipado: (e) =>
+    anticipado(culo.resultado(e), e.resultadosManos.at(-1)?.totalesTras, 'mas', culo.asientos(e)),
 };

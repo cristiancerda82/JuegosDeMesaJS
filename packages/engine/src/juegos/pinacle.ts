@@ -3,6 +3,7 @@ import { barajar } from '../baraja/barajar';
 import { repartir } from '../baraja/repartir';
 import { siguiente } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 import {
   aplicarBajada,
@@ -453,4 +454,12 @@ export const pinacle: Juego<ConfigPinacle, EstadoPinacle, AccionPinacle, VistaPi
       puntos: asientos.map((a) => e.puntos[bandoPinacle(a)]!),
     };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      pinacle.resultado(e),
+      // Los puntos de las manos ya terminadas: los de la mano en curso (el barbelé) no cuentan.
+      e.puntosInicioMano,
+      'mas',
+      pinacle.asientos(e),
+    ),
 };

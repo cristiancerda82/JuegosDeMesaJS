@@ -9,6 +9,7 @@ import {
 } from '../baraja/cartas';
 import type { CartaJugada } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -273,4 +274,11 @@ export const tressette: Juego<ConfigTressette, EstadoTressette, AccionTressette,
       puntos: Array.from({ length: JUGADORES }, (_, a) => e.puntos[parejaTressette(a)]),
     };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      tressette.resultado(e),
+      e.resultadosManos.at(-1)?.puntosTras,
+      'mas',
+      tressette.asientos(e),
+    ),
 };

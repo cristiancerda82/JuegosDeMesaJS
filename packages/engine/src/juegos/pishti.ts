@@ -3,6 +3,7 @@ import { barajar } from '../baraja/barajar';
 import { cartaDeId, crearBaraja, type IdCarta } from '../baraja/cartas';
 import { bandoSegun, numBandos, siguiente, unicoMaximo } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -363,4 +364,11 @@ export const pishti: Juego<ConfigPishti, EstadoPishti, AccionPishti, VistaPishti
       puntos: asientos.map((a) => e.puntos[bandoSegun(e.config, a)]!),
     };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      pishti.resultado(e),
+      e.resultadosManos.at(-1)?.puntosTras,
+      'mas',
+      pishti.asientos(e),
+    ),
 };

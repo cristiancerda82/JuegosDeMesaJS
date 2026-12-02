@@ -4,6 +4,7 @@ import { cartaDeId, crearBaraja, type IdCarta } from '../baraja/cartas';
 import { repartir } from '../baraja/repartir';
 import { bandoSegun, numBandos } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -559,4 +560,6 @@ export const casino: Juego<ConfigCasino, EstadoCasino, AccionCasino, VistaCasino
       puntos: asientos.map((a) => totales[bandoCasino(e.config, a)]!),
     };
   },
+  finAnticipado: (e) =>
+    anticipado(casino.resultado(e), e.resultadosManos.at(-1)?.totales, 'mas', casino.asientos(e)),
 };

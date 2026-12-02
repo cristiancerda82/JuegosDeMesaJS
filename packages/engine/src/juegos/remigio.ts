@@ -2,6 +2,7 @@ import { crearAzar, type EstadoAzar } from '../baraja/azar';
 import { barajar } from '../baraja/barajar';
 import { repartir } from '../baraja/repartir';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 import {
   anadidosRemigio,
@@ -445,4 +446,11 @@ export const remigio: Juego<ConfigRemigio, EstadoRemigio, AccionRemigio, VistaRe
     const ganadores = e.eliminados.flatMap((x, a) => (x ? [] : [a]));
     return { ganadores, empate: false, puntos: [...e.puntos] };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      remigio.resultado(e),
+      e.resultadosManos.at(-1)?.totalesTras,
+      'menos',
+      remigio.asientos(e),
+    ),
 };

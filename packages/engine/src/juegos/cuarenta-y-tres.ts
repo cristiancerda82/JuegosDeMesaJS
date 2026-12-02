@@ -11,6 +11,7 @@ import {
   type CartaJugada,
 } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -292,4 +293,11 @@ export const cuarentaYTres: Juego<
     const ganadores = e.saldos.flatMap((s, a) => (s === maximo ? [a] : []));
     return { ganadores, empate: false, puntos: [...e.saldos] };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      cuarentaYTres.resultado(e),
+      e.resultadosManos.at(-1)?.saldosTras,
+      'mas',
+      cuarentaYTres.asientos(e),
+    ),
 };

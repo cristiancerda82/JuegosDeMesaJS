@@ -17,6 +17,7 @@ import {
   type CartaJugada,
 } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // El modelo de bazas vive en el motor común; se reexporta para quien ya lo usaba desde aquí.
@@ -337,4 +338,13 @@ export const brisca: Juego<ConfigBrisca, EstadoBrisca, AccionBrisca, VistaBrisca
       puntos,
     };
   },
+  finAnticipado: (e) =>
+    e.config.manos === 1
+      ? null
+      : anticipado(
+          brisca.resultado(e),
+          e.resultadosManos.length > 0 ? manosGanadas(e) : undefined,
+          'mas',
+          brisca.asientos(e),
+        ),
 };

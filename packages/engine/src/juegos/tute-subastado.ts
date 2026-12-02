@@ -11,6 +11,7 @@ import {
   type CartaJugada,
 } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 import { palosCantables, tieneTute, type Cante } from './tute';
 
@@ -436,4 +437,11 @@ export const tuteSubastado: Juego<
     if (ganadores.length === e.fichas.length) return { ganadores: [], empate: true, puntos };
     return { ganadores, empate: false, puntos };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      tuteSubastado.resultado(e),
+      e.resultadosManos.at(-1)?.fichasTras,
+      'mas',
+      tuteSubastado.asientos(e),
+    ),
 };

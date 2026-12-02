@@ -9,6 +9,7 @@ import {
 } from '../baraja/cartas';
 import type { CartaJugada } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -467,4 +468,11 @@ export const klaverjas: Juego<ConfigKlaverjas, EstadoKlaverjas, AccionKlaverjas,
     const gana = e.puntos[0] > e.puntos[1] ? 0 : 1;
     return { ganadores: [gana, gana + 2], empate: false, puntos };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      klaverjas.resultado(e),
+      e.resultadosManos.at(-1)?.puntosTras,
+      'mas',
+      klaverjas.asientos(e),
+    ),
 };

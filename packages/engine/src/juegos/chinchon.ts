@@ -4,6 +4,7 @@ import { crearBaraja, esComodin, type IdCarta } from '../baraja/cartas';
 import { repartir } from '../baraja/repartir';
 import { siguiente } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 import {
   combinacionChinchon,
@@ -470,4 +471,11 @@ export const chinchon: Juego<ConfigChinchon, EstadoChinchon, AccionChinchon, Vis
     }
     return { ganadores, empate: ganadores.length > 1, puntos: [...e.puntos] };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      chinchon.resultado(e),
+      e.resultadosManos.at(-1)?.puntosTras,
+      'menos',
+      chinchon.asientos(e),
+    ),
 };

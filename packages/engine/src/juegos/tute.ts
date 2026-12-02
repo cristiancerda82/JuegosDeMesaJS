@@ -22,6 +22,7 @@ import {
   type CartaJugada,
 } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -412,4 +413,13 @@ export const tute: Juego<ConfigTute, EstadoTute, AccionTute, VistaTute> = {
       puntos,
     };
   },
+  finAnticipado: (e) =>
+    e.config.manos === 1
+      ? null
+      : anticipado(
+          tute.resultado(e),
+          e.resultadosManos.length > 0 ? manosGanadas(e) : undefined,
+          'mas',
+          tute.asientos(e),
+        ),
 };

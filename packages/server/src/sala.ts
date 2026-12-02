@@ -5,6 +5,7 @@ import {
   JUEGOS_EN_RED,
   type Asiento,
   type EstadoAzar,
+  type Fin,
   type IdJuegoRed,
   type JuegoEnRed,
   type NivelIA,
@@ -14,6 +15,7 @@ import {
   type CodigoError,
   type InfoAsiento,
   type MensajeServidor,
+  type VotacionFin,
 } from './protocolo';
 
 /**
@@ -28,6 +30,18 @@ export const RELEVO_MS = 10_000;
 export const PAUSA_IA_MS = 900;
 /** Una pausa pedida por un jugador (resumen de mano, guía) dura como mucho esto. */
 export const PAUSA_MAXIMA_MS = 60_000;
+/** Una votación para terminar antes caduca pasado este tiempo sin respuesta de todos. */
+export const VOTACION_MS = 60_000;
+/** Quien propuso terminar y no salió adelante espera esto para volver a proponerlo. */
+export const ESPERA_PROPUESTA_MS = 60_000;
+
+/** La votación abierta para terminar antes. */
+interface Votacion {
+  readonly propone: Asiento;
+  readonly votantes: Set<Asiento>;
+  readonly aceptan: Set<Asiento>;
+  readonly desde: number;
+}
 
 export type IdConexion = number;
 
@@ -80,6 +94,13 @@ export class Sala {
   #programadas = new Map<Asiento, Programada>();
   /** Hora desde la que no hay nadie conectado, o `null`. */
   #vaciaDesde: number | null = null;
+  /** El resultado de una partida terminada antes por acuerdo, o `null`. */
+  #finForzado: Fin | null = null;
+  #votacion: Votacion | null = null;
+  /** Hasta cuándo no puede proponer terminar cada asiento al que se le rechazó. */
+  #bloqueos = new Map<Asiento, number>();
+  /** Quién propuso la votación que acaba de fallar: se avisa una vez. */
+  #rechazada: Asiento | null = null;
 
   private constructor(
     codigo: string,
@@ -202,6 +223,12 @@ export class Sala {
       j.conexion = null;
       j.desconectadoDesde = ahora;
       j.pausaDesde = null;
+      // Su voto deja de hacer falta.
+      if (this.#votacion !== null) {
+        this.#votacion.votantes.delete(asiento);
+        this.#votacion.aceptan.delete(asiento);
+        this.#cerrarSiUnanime();
+      }
     }
     this.#actualizar(ahora);
   }
@@ -238,7 +265,7 @@ export class Sala {
   revancha(asiento: Asiento, ahora: number): Respuesta {
     if (asiento !== this.#anfitrion) return mal('no-anfitrion');
     if (!this.empezada) return mal('no-empezada');
-    if (this.#def.juego.resultado(this.#estado) === null) return mal('empezada');
+    if (this.#resultado() === null) return mal('empezada');
     this.#nuevaPartida();
     this.#actualizar(ahora);
     return bien(undefined);
@@ -250,6 +277,7 @@ export class Sala {
    */
   jugar(asiento: Asiento, accion: unknown, n: number, ahora: number): Respuesta {
     if (!this.empezada) return mal('no-empezada');
+    if (this.#finForzado !== null) return mal('accion-ilegal');
     if (n !== this.#jugadas && this.#def.retrasoIA === null) return mal('desfase');
     const legales = this.#def.juego.accionesLegales(this.#estado, asiento);
     if (!legales.some((a) => igualesJSON(a, accion))) return mal('accion-ilegal');
@@ -264,6 +292,36 @@ export class Sala {
     if (!j) return;
     j.pausaDesde = activa ? ahora : null;
     this.#actualizar(ahora);
+  }
+
+  /**
+   * Un jugador propone terminar la partida antes (spec partidas-en-red, «Votación para terminar
+   * antes en red»). Votan los humanos conectados; si es el único, termina en el acto.
+   */
+  proponerFin(asiento: Asiento, ahora: number): Respuesta {
+    if (!this.empezada) return mal('no-empezada');
+    if (this.#marcador() === null) return mal('sin-fin-anticipado');
+    if (this.#votacion !== null) return mal('votacion-abierta');
+    if ((this.#bloqueos.get(asiento) ?? 0) > ahora) return mal('espera-para-proponer');
+    const votantes = new Set(this.#jugadores.flatMap((j, a) => (j?.conexion != null ? [a] : [])));
+    this.#votacion = { propone: asiento, votantes, aceptan: new Set([asiento]), desde: ahora };
+    this.#cerrarSiUnanime();
+    this.#actualizar(ahora);
+    return bien(undefined);
+  }
+
+  /** Un jugador acepta o rechaza la propuesta de terminar; un rechazo la cierra sin más. */
+  votarFin(asiento: Asiento, acepta: boolean, ahora: number): Respuesta {
+    const v = this.#votacion;
+    if (v === null || !v.votantes.has(asiento)) return mal('sin-votacion');
+    if (acepta) {
+      v.aceptan.add(asiento);
+      this.#cerrarSiUnanime();
+    } else {
+      this.#fallarVotacion(ahora);
+    }
+    this.#actualizar(ahora);
+    return bien(undefined);
   }
 
   /** Mensaje de error para una conexión. */
@@ -283,6 +341,7 @@ export class Sala {
         }
         if (j?.pausaDesde != null) momentos.push(j.pausaDesde + PAUSA_MAXIMA_MS);
       }
+      if (this.#votacion !== null) momentos.push(this.#votacion.desde + VOTACION_MS);
       const pausada = this.#pausada(ahora);
       if (!pausada) for (const p of this.#programadas.values()) momentos.push(p.cuando);
     }
@@ -295,6 +354,9 @@ export class Sala {
     if (!this.empezada) return;
     for (const j of this.#jugadores) {
       if (j?.pausaDesde != null && ahora - j.pausaDesde >= PAUSA_MAXIMA_MS) j.pausaDesde = null;
+    }
+    if (this.#votacion !== null && ahora - this.#votacion.desde >= VOTACION_MS) {
+      this.#fallarVotacion(ahora);
     }
     if (!this.#pausada(ahora)) {
       const vencidas = [...this.#programadas.entries()]
@@ -332,6 +394,38 @@ export class Sala {
     this.#partida++;
     this.#azares = this.#jugadores.map((_, a) => crearAzar(`${semilla}/ia${a}`));
     this.#programadas.clear();
+    this.#finForzado = null;
+    this.#votacion = null;
+    this.#bloqueos.clear();
+    this.#rechazada = null;
+  }
+
+  /** El resultado de la partida: el acordado al terminar antes, o el del juego. */
+  #resultado(): Fin | null {
+    return this.#finForzado ?? this.#def.juego.resultado(this.#estado);
+  }
+
+  /** El resultado si se terminara ahora, o `null` si no se puede terminar antes. */
+  #marcador(): Fin | null {
+    if (!this.empezada || this.#finForzado !== null) return null;
+    return this.#def.juego.finAnticipado?.(this.#estado) ?? null;
+  }
+
+  /** Si ya han aceptado todos los que votan, la partida termina con el marcador. */
+  #cerrarSiUnanime() {
+    const v = this.#votacion;
+    if (v === null || [...v.votantes].some((a) => !v.aceptan.has(a))) return;
+    this.#finForzado = this.#marcador();
+    this.#votacion = null;
+    this.#programadas.clear();
+  }
+
+  /** La votación se rechaza o caduca: se avisa y quien la propuso espera para repetirla. */
+  #fallarVotacion(ahora: number) {
+    const v = this.#votacion!;
+    this.#votacion = null;
+    this.#rechazada = v.propone;
+    this.#bloqueos.set(v.propone, ahora + ESPERA_PROPUESTA_MS);
   }
 
   #aplicar(asiento: Asiento, accion: unknown) {
@@ -346,6 +440,8 @@ export class Sala {
   }
 
   #pausada(ahora: number): boolean {
+    // Mientras se vota terminar, la IA espera.
+    if (this.#votacion !== null) return true;
     return this.#jugadores.some(
       (j) => j?.conexion != null && j.pausaDesde != null && ahora - j.pausaDesde < PAUSA_MAXIMA_MS,
     );
@@ -376,7 +472,7 @@ export class Sala {
 
   #programar(ahora: number) {
     const juego = this.#def.juego;
-    if (juego.resultado(this.#estado) !== null) {
+    if (this.#resultado() !== null) {
       this.#programadas.clear();
       return;
     }
@@ -416,6 +512,19 @@ export class Sala {
     );
   }
 
+  #infoVotacion(ahora: number): VotacionFin | null {
+    const v = this.#votacion;
+    const marcador = this.#marcador();
+    if (v === null || marcador === null) return null;
+    return {
+      propone: v.propone,
+      votantes: [...v.votantes],
+      aceptan: [...v.aceptan],
+      quedanMs: Math.max(0, v.desde + VOTACION_MS - ahora),
+      marcador,
+    };
+  }
+
   #enviarSala(ahora = 0) {
     const mensaje: MensajeServidor = {
       tipo: 'sala',
@@ -428,14 +537,18 @@ export class Sala {
       asientos: this.#infoAsientos(ahora),
       empezada: this.empezada,
       partida: this.#partida,
+      puedeTerminar: this.#marcador() !== null,
+      votacion: this.#infoVotacion(ahora),
+      rechazada: this.#rechazada,
     };
+    this.#rechazada = null;
     for (const j of this.#jugadores)
       if (j?.conexion != null) this.#deps.enviar(j.conexion, mensaje);
   }
 
   #enviarPartida() {
     const juego = this.#def.juego;
-    const fin = juego.resultado(this.#estado);
+    const fin = this.#resultado();
     // El asiento de la IA que juega antes (en los juegos por turnos, el único).
     let piensa: Asiento | null = null;
     let antes = Infinity;
@@ -452,7 +565,7 @@ export class Sala {
         partida: this.#partida,
         n: this.#jugadas,
         vista: juego.vistaDe(this.#estado, a),
-        legales: juego.accionesLegales(this.#estado, a),
+        legales: fin === null ? juego.accionesLegales(this.#estado, a) : [],
         fin,
         piensa: this.#def.retrasoIA === null ? piensa : null,
       });

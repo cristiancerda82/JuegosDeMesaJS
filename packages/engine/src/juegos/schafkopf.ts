@@ -3,6 +3,7 @@ import { barajar } from '../baraja/barajar';
 import { cartaDeId, crearBaraja, type IdCarta, type PaloFrances } from '../baraja/cartas';
 import type { CartaJugada } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -528,4 +529,11 @@ export const schafkopf: Juego<ConfigSchafkopf, EstadoSchafkopf, AccionSchafkopf,
       return { ganadores: [], empate: true, puntos: [...e.fichas] };
     return { ganadores, empate: false, puntos: [...e.fichas] };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      schafkopf.resultado(e),
+      e.resultadosManos.at(-1)?.fichasTras,
+      'mas',
+      schafkopf.asientos(e),
+    ),
 };

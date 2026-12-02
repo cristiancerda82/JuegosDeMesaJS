@@ -2,6 +2,7 @@ import { crearAzar, type EstadoAzar } from '../baraja/azar';
 import { barajar } from '../baraja/barajar';
 import { crearBaraja, type IdCarta } from '../baraja/cartas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 import { mejorManoPoker, type CategoriaPoker } from './holdem-manos';
 
@@ -547,4 +548,11 @@ export const holdem: Juego<ConfigHoldem, EstadoHoldem, AccionHoldem, VistaHoldem
     [...e.eliminacion].reverse().forEach((a, i) => (puntos[a] = i + 2));
     return { ganadores: [ganador], empate: false, puntos };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      holdem.resultado(e),
+      e.resultadosManos.at(-1)?.fichasTras,
+      'mas',
+      holdem.asientos(e),
+    ),
 };

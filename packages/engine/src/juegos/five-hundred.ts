@@ -9,6 +9,7 @@ import {
 } from '../baraja/cartas';
 import type { CartaJugada } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -538,4 +539,11 @@ export const fiveHundred: Juego<
       puntos: Array.from({ length: JUGADORES }, (_, a) => e.puntos[parejaFiveHundred(a)]),
     };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      fiveHundred.resultado(e),
+      e.resultadosManos.at(-1)?.puntosTras,
+      'mas',
+      fiveHundred.asientos(e),
+    ),
 };

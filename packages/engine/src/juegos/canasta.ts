@@ -2,6 +2,7 @@ import { crearAzar, type EstadoAzar } from '../baraja/azar';
 import { barajar } from '../baraja/barajar';
 import { cartaDeId, esComodin, PALOS_FRANCESES, type PaloFrances } from '../baraja/cartas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 import { basePinacle, cartasPinacle, type CartaPinacle } from './pinacle-combinaciones';
 
@@ -757,6 +758,13 @@ export const canasta: Juego<ConfigCanasta, EstadoCanasta, AccionCanasta, VistaCa
       puntos: [0, 1, 2, 3].map((a) => e.puntos[bandoCanasta(a)]!),
     };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      canasta.resultado(e),
+      e.resultadosManos.at(-1)?.puntosTras,
+      'mas',
+      canasta.asientos(e),
+    ),
 };
 
 /** La acción legal de la misma firma que estas cartas (mismo valor, naturales, jokers y doses). */

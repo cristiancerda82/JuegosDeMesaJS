@@ -10,6 +10,8 @@ export interface Fin {
   readonly empate: boolean;
   /** Puntuación por asiento, en los juegos que la tienen. */
   readonly puntos?: readonly number[];
+  /** La partida se terminó antes de tiempo, por acuerdo, con el marcador de las manos jugadas. */
+  readonly anticipado?: true;
 }
 
 /**
@@ -32,6 +34,12 @@ export interface Juego<Config, Estado, Accion, Vista> {
   vistaDe(estado: Estado, asiento: Asiento | null): Vista;
   /** `null` mientras la partida sigue. */
   resultado(estado: Estado): Fin | null;
+  /**
+   * El resultado de terminar la partida ahora, por acuerdo, con el marcador de las manos ya
+   * terminadas (la mano en curso no cuenta). Solo en los juegos con marcador de partida; `null`
+   * si la configuración no lo tiene o la partida ya terminó. No modifica `estado`.
+   */
+  finAnticipado?(estado: Estado): Fin | null;
 }
 
 /** Acción registrada en el historial de una partida. */

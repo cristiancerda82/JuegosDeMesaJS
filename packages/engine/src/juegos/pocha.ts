@@ -10,6 +10,7 @@ import {
   type CartaJugada,
 } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -338,4 +339,6 @@ export const pocha: Juego<ConfigPocha, EstadoPocha, AccionPocha, VistaPocha> = {
     if (ganadores.length === e.totales.length) return { ganadores: [], empate: true, puntos };
     return { ganadores, empate: false, puntos };
   },
+  finAnticipado: (e) =>
+    anticipado(pocha.resultado(e), e.resultadosManos.at(-1)?.totalesTras, 'mas', pocha.asientos(e)),
 };

@@ -3,6 +3,7 @@ import { barajar } from '../baraja/barajar';
 import { cartaDeId, crearBaraja, type IdCarta } from '../baraja/cartas';
 import { bandoDe, siguiente } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 import { combinaciones } from './escoba';
 
@@ -429,4 +430,11 @@ export const cuarenta: Juego<ConfigCuarenta, EstadoCuarenta, AccionCuarenta, Vis
       puntos: asientos.map((a) => e.puntos[bandoDe(a)]),
     };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      cuarenta.resultado(e),
+      e.resultadosManos.at(-1)?.puntosTras,
+      'mas',
+      cuarenta.asientos(e),
+    ),
 };

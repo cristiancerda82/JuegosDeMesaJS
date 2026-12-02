@@ -32,6 +32,10 @@ export type MensajeCliente =
   /** `n`: número de jugadas de la partida que el cliente ha visto al decidir. */
   | { readonly tipo: 'jugar'; readonly accion: unknown; readonly n: number }
   | { readonly tipo: 'pausa'; readonly activa: boolean }
+  /** Propone terminar la partida antes, con el marcador de las manos jugadas. */
+  | { readonly tipo: 'proponer-fin' }
+  /** Acepta o rechaza la propuesta abierta de terminar antes. */
+  | { readonly tipo: 'votar-fin'; readonly acepta: boolean }
   | { readonly tipo: 'salir' }
   | { readonly tipo: 'ping' };
 
@@ -42,6 +46,18 @@ export interface InfoAsiento {
   readonly conectado: boolean;
   /** La IA está jugando por él (lleva desconectado más de lo permitido). */
   readonly relevado: boolean;
+}
+
+/** Una votación abierta para terminar la partida antes (spec partidas-en-red). */
+export interface VotacionFin {
+  readonly propone: Asiento;
+  /** Los que votan: los humanos conectados al proponer, menos los que se han ido. */
+  readonly votantes: readonly Asiento[];
+  readonly aceptan: readonly Asiento[];
+  /** Milisegundos que quedan para que caduque. */
+  readonly quedanMs: number;
+  /** El resultado con el que terminaría la partida. */
+  readonly marcador: Fin;
 }
 
 export type CodigoError =
@@ -61,7 +77,11 @@ export type CodigoError =
   | 'desfase'
   | 'servidor-lleno'
   | 'demasiadas-salas'
-  | 'demasiados-mensajes';
+  | 'demasiados-mensajes'
+  | 'sin-fin-anticipado'
+  | 'votacion-abierta'
+  | 'espera-para-proponer'
+  | 'sin-votacion';
 
 export type MensajeServidor =
   | {
@@ -84,6 +104,12 @@ export type MensajeServidor =
       readonly empezada: boolean;
       /** Número de partida en la sala (sube con cada revancha). */
       readonly partida: number;
+      /** El juego y la partida admiten terminar antes ahora. Ausente en servidores anteriores. */
+      readonly puedeTerminar?: boolean;
+      /** La votación para terminar antes que está abierta, o `null`. */
+      readonly votacion?: VotacionFin | null;
+      /** Quién propuso la última votación que se rechazó o caducó, una sola vez. */
+      readonly rechazada?: Asiento | null;
     }
   | {
       readonly tipo: 'partida';
@@ -117,6 +143,10 @@ export const MENSAJES_ERROR: Readonly<Record<CodigoError, string>> = {
   'servidor-lleno': 'El servidor está lleno: inténtalo más tarde',
   'demasiadas-salas': 'Ya tienes demasiadas salas abiertas: cierra alguna antes de crear otra',
   'demasiados-mensajes': 'Demasiados mensajes',
+  'sin-fin-anticipado': 'Esta partida no se puede terminar antes',
+  'votacion-abierta': 'Ya hay una votación abierta para terminar',
+  'espera-para-proponer': 'Espera un poco antes de volver a proponer terminar',
+  'sin-votacion': 'No hay ninguna votación abierta',
 };
 
 // ── Validación ───────────────────────────────────────────────────────────────
@@ -181,6 +211,9 @@ export function leerMensajeCliente(texto: string): MensajeCliente | null {
       return { tipo: 'jugar', accion: m.accion, n: m.n };
     case 'pausa':
       return typeof m.activa === 'boolean' ? { tipo: 'pausa', activa: m.activa } : null;
+    case 'votar-fin':
+      return typeof m.acepta === 'boolean' ? { tipo: 'votar-fin', acepta: m.acepta } : null;
+    case 'proponer-fin':
     case 'empezar':
     case 'revancha':
     case 'salir':

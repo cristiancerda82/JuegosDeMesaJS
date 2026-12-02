@@ -19,7 +19,7 @@
   const jugados = $derived(
     ID_JUEGOS.flatMap((id) => {
       const e = estadisticas[id];
-      return e && e.jugadas > 0 ? [{ id, e }] : [];
+      return e && (e.jugadas > 0 || e.terminadasAntes > 0) ? [{ id, e }] : [];
     }),
   );
   const total = $derived(
@@ -78,6 +78,12 @@
               <div>
                 <dt>{T.estadisticas.menosMovimientos}</dt>
                 <dd data-testid="menos-movimientos">{e.menosMovimientos}</dd>
+              </div>
+            {/if}
+            {#if e.terminadasAntes > 0}
+              <div>
+                <dt>{T.estadisticas.terminadasAntes}</dt>
+                <dd data-testid="terminadas-antes">{e.terminadasAntes}</dd>
               </div>
             {/if}
             {#if e.mejorPuntuacion !== null}

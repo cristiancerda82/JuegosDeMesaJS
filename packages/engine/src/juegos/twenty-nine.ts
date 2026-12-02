@@ -3,6 +3,7 @@ import { barajar } from '../baraja/barajar';
 import { cartaDeId, crearBaraja, type IdCarta, type PaloFrances } from '../baraja/cartas';
 import type { CartaJugada } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -479,4 +480,11 @@ export const twentyNine: Juego<
     if (gana === null) return { ganadores: [], empate: true, puntos };
     return { ganadores: gana === 0 ? [0, 2] : [1, 3], empate: false, puntos };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      twentyNine.resultado(e),
+      e.resultadosManos.at(-1)?.marcadorTras,
+      'mas',
+      twentyNine.asientos(e),
+    ),
 };

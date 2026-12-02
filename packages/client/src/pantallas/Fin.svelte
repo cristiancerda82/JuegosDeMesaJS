@@ -216,6 +216,11 @@
 <div class="velo">
   <div class="dialogo" role="dialog" aria-modal="true" aria-labelledby="fin-titulo" data-testid="fin">
     <h2 id="fin-titulo">{titulo}</h2>
+    {#if fin.anticipado}
+      <p class="nota anticipada" data-testid="fin-anticipado">
+        <b>{T.fin.anticipada}</b>. {T.fin.anticipadaExplica}
+      </p>
+    {/if}
 
     {#if partida.id === 'klondike' || partida.id === 'yukon' || partida.id === 'canfield' || partida.id === 'cuarentaLadrones' || partida.id === 'scorpion' || partida.id === 'belleLucie'}
       <p>{T.fin.resumenKlondike(partida.sesion.vista.movimientos, formatoTiempo(partida.sesion.tiempoMs()))}</p>

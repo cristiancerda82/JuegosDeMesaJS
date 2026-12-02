@@ -9,6 +9,7 @@ import {
 } from '../baraja/cartas';
 import type { CartaJugada } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -523,4 +524,5 @@ export const belote: Juego<ConfigBelote, EstadoBelote, AccionBelote, VistaBelote
       puntos: Array.from({ length: JUGADORES }, (_, a) => e.puntos[parejaBelote(a)]),
     };
   },
+  finAnticipado: (e) => anticipado(belote.resultado(e), e.puntos, 'mas', belote.asientos(e)),
 };

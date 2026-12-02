@@ -10,6 +10,7 @@ import {
 import { repartir } from '../baraja/repartir';
 import type { CartaJugada } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -467,4 +468,11 @@ export const boston: Juego<ConfigBoston, EstadoBoston, AccionBoston, VistaBoston
     const ganadores = e.saldos.flatMap((s, a) => (s === maximo ? [a] : []));
     return { ganadores, empate: ganadores.length > 1, puntos: [...e.saldos] };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      boston.resultado(e),
+      e.resultadosManos.at(-1)?.saldosTras,
+      'mas',
+      boston.asientos(e),
+    ),
 };

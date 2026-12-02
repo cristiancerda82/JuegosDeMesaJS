@@ -12,6 +12,7 @@ import {
   type CartaJugada,
 } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -292,4 +293,11 @@ export const manilla: Juego<ConfigManilla, EstadoManilla, AccionManilla, VistaMa
       puntos: [0, 1, 2, 3].map((a) => e.totales[bandoDe(a)]),
     };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      manilla.resultado(e),
+      e.resultadosManos.at(-1)?.totalesTras,
+      'mas',
+      manilla.asientos(e),
+    ),
 };

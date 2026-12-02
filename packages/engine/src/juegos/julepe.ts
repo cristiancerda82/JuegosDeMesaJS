@@ -4,6 +4,7 @@ import { crearBaraja, type IdCarta, type PaloEspanol } from '../baraja/cartas';
 import { repartir } from '../baraja/repartir';
 import { cartaGanadora, cartasObligadas, paloDe, type CartaJugada } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -515,4 +516,11 @@ export const julepe: Juego<ConfigJulepe, EstadoJulepe, AccionJulepe, VistaJulepe
     if (ganadores.length === e.fichas.length) return { ganadores: [], empate: true, puntos };
     return { ganadores, empate: false, puntos };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      julepe.resultado(e),
+      e.resultadosManos.at(-1)?.fichasTras,
+      'mas',
+      julepe.asientos(e),
+    ),
 };

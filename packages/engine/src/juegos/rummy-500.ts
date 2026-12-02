@@ -4,6 +4,7 @@ import { crearBaraja, type IdCarta } from '../baraja/cartas';
 import { repartir } from '../baraja/repartir';
 import { siguiente } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 import {
   anadidosRummy,
@@ -349,6 +350,13 @@ export const rummy500: Juego<ConfigRummy500, EstadoRummy500, AccionRummy500, Vis
     const ganador = ganadorPartida(e.puntos)!;
     return { ganadores: [ganador], empate: false, puntos: [...e.puntos] };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      rummy500.resultado(e),
+      e.resultadosManos.at(-1)?.totalesTras,
+      'mas',
+      rummy500.asientos(e),
+    ),
 };
 
 /** Las cartas de una bajada forman una combinación válida (para el cliente). */

@@ -11,6 +11,7 @@ import {
 } from '../baraja/cartas';
 import type { CartaJugada } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 import { quitarUna } from './spite-malice';
 
@@ -620,4 +621,6 @@ export const tarot: Juego<ConfigTarot, EstadoTarot, AccionTarot, VistaTarot> = {
     const ganadores = e.puntos.flatMap((p, a) => (p === max ? [a] : []));
     return { ganadores, empate: ganadores.length > 1, puntos: [...e.puntos] };
   },
+  finAnticipado: (e) =>
+    anticipado(tarot.resultado(e), e.resultadosManos.at(-1)?.puntosTras, 'mas', tarot.asientos(e)),
 };

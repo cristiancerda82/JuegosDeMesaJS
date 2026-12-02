@@ -3,6 +3,7 @@ import { barajar } from '../baraja/barajar';
 import { cartaDeId, crearBaraja, type IdCarta, type PaloFrances } from '../baraja/cartas';
 import type { CartaJugada } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 import { quitarUna } from './spite-malice';
 
@@ -500,4 +501,11 @@ export const bezique: Juego<ConfigBezique, EstadoBezique, AccionBezique, VistaBe
     const gana = e.puntos[0] > e.puntos[1] ? 0 : 1;
     return { ganadores: [gana], empate: false, puntos: [...e.puntos] };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      bezique.resultado(e),
+      e.resultadosManos.at(-1)?.puntosTras,
+      'mas',
+      bezique.asientos(e),
+    ),
 };

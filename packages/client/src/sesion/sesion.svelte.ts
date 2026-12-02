@@ -93,7 +93,21 @@ export class Sesion<C, E, A, V> implements SesionMesa<C, E, A, V> {
   lecturas = $state.raw<readonly Lectura[]>([]);
 
   readonly vista: V = $derived.by(() => this.def.juego.vistaDe(this.#estado, HUMANO));
-  readonly fin: Fin | null = $derived.by(() => this.def.juego.resultado(this.#estado));
+  /** El resultado acordado al terminar antes (spec terminar-partida-antes), o `null`. */
+  #finAnticipado = $state.raw<Fin | null>(null);
+  readonly fin: Fin | null = $derived.by(
+    () => this.#finAnticipado ?? this.def.juego.resultado(this.#estado),
+  );
+  /** El resultado si se terminara ahora con las manos jugadas; `null` si no se puede. */
+  readonly marcadorAnticipado: Fin | null = $derived.by(() =>
+    this.fin !== null ? null : (this.def.juego.finAnticipado?.(this.#estado) ?? null),
+  );
+  get puedeTerminar(): boolean {
+    return this.marcadorAnticipado !== null;
+  }
+  /** En local no se vota: el jugador termina al confirmar. */
+  readonly votacion = null;
+  readonly rechazada = null;
   readonly legales: readonly A[] = $derived.by(() =>
     this.bloqueada || this.fin !== null ? [] : this.def.juego.accionesLegales(this.#estado, HUMANO),
   );
@@ -289,6 +303,25 @@ export class Sesion<C, E, A, V> implements SesionMesa<C, E, A, V> {
   }
 
   /** Guarda el tiempo y detiene la IA. La sesión deja de responder. */
+  /** Termina la partida ahora con el marcador de las manos jugadas, si se puede. */
+  terminar(): void {
+    const fin = this.marcadorAnticipado;
+    if (fin === null || this.#cerrada) return;
+    if (this.#temporizador !== null) clearTimeout(this.#temporizador);
+    this.#temporizador = null;
+    this.#cancelarEsperas();
+    this.#finAnticipado = fin;
+    this.#tiempoPrevio += Date.now() - this.#desde;
+    this.pensando = null;
+    this.bloqueada = false;
+    this.retenida = false;
+    borrarGuardado();
+    this.#registrarFin(fin);
+  }
+
+  /** En local no hay votaciones. */
+  votarFin(): void {}
+
   cerrar(): void {
     if (this.#cerrada) return;
     this.#guardar();
@@ -459,6 +492,7 @@ export class Sesion<C, E, A, V> implements SesionMesa<C, E, A, V> {
   }
 
   #jugarIA(asiento: Asiento): void {
+    if (this.fin !== null) return;
     const juego = this.def.juego;
     const azar = this.#azarDe(asiento);
     const vista = juego.vistaDe(this.#estado, asiento);
@@ -501,6 +535,7 @@ export class Sesion<C, E, A, V> implements SesionMesa<C, E, A, V> {
       tiempoMs: this.tiempoMs(),
       movimientos,
       puntos,
+      anticipada: fin.anticipado === true,
     });
   }
 

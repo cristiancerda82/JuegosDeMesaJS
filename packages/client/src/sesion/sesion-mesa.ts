@@ -1,5 +1,6 @@
 import type { Asiento, Asistencia, CodigoComentario, Fin, Motivo, NivelIA } from '@juegos/engine';
 import type { InfoAsiento } from '@juegos/server/protocolo';
+import type { VotacionFin } from '@juegos/server/protocolo';
 import type { Novedades } from '../estadisticas/estadisticas';
 import type { DefJuego } from './juegos';
 
@@ -66,6 +67,19 @@ export interface SesionMesa<C, E, A, V> {
   reanudar(): void;
   guardarAhora(): void;
   cerrar(): void;
+  // ── Terminar antes (spec terminar-partida-antes) ──
+  /** Se puede terminar ahora la partida con el marcador de las manos jugadas. */
+  readonly puedeTerminar: boolean;
+  /** En local, el resultado si se terminara ahora (para confirmarlo); en red, `null`. */
+  readonly marcadorAnticipado: Fin | null;
+  /** En red, la votación abierta para terminar; en local, `null`. */
+  readonly votacion: VotacionFin | null;
+  /** En red, quién propuso la votación que acaba de rechazarse o caducar. */
+  readonly rechazada: Asiento | null;
+  /** En local, termina ahora; en red, propone terminar a los demás. */
+  terminar(): void;
+  /** En red, acepta o rechaza la votación abierta. */
+  votarFin(acepta: boolean): void;
 }
 
 /** El estado de la sesión que no depende de los tipos del juego. */

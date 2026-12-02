@@ -402,3 +402,88 @@ describe('cada asiento recibe solo su vista', () => {
     expect(n).toBeGreaterThanOrEqual(2);
   });
 });
+
+// ── Terminar antes ───────────────────────────────────────────────────────────
+
+describe('votación para terminar antes', () => {
+  /** Una Brisca al mejor de 3, que tiene marcador desde el principio, con Ana y Luis. */
+  function conDos() {
+    const s = nueva('brisca', { ...(JUEGOS_EN_RED.brisca.configPorDefecto as object), manos: 3 });
+    s.sala.unirse('Luis', 2, 0);
+    s.sala.empezar(0, 0);
+    return s;
+  }
+
+  it('con un solo humano, la partida termina al proponer', () => {
+    const { sala, ultimo } = nueva('brisca', {
+      ...(JUEGOS_EN_RED.brisca.configPorDefecto as object),
+      manos: 3,
+    });
+    sala.empezar(0, 0);
+    expect(ultimo(1, 'sala')?.puedeTerminar).toBe(true);
+    expect(sala.proponerFin(0, 10).ok).toBe(true);
+    const p = ultimo(1, 'partida')!;
+    expect(p.fin).toMatchObject({ anticipado: true, empate: true });
+    expect(p.legales).toEqual([]);
+    expect(sala.proximoDespertar(10)).toBeNull();
+    expect(sala.jugar(0, { tipo: 'jugar', carta: 'oros-1' }, p.n, 20)).toEqual({
+      ok: false,
+      codigo: 'accion-ilegal',
+    });
+    // La revancha empieza otra partida normal.
+    expect(sala.revancha(0, 30).ok).toBe(true);
+    expect(ultimo(1, 'partida')?.fin).toBeNull();
+  });
+
+  it('con dos humanos, termina cuando el otro acepta y la IA espera mientras se vota', () => {
+    const { sala, ultimo } = conDos();
+    expect(sala.proponerFin(0, 10).ok).toBe(true);
+    const v = ultimo(2, 'sala')!.votacion!;
+    expect(v).toMatchObject({ propone: 0, votantes: [0, 1], aceptan: [0], quedanMs: 60_000 });
+    expect(v.marcador.anticipado).toBe(true);
+    const n = ultimo(1, 'partida')!.n;
+    correr(sala, 10, 30_000);
+    expect(ultimo(1, 'partida')!.n).toBe(n);
+    expect(sala.proponerFin(1, 30_000)).toEqual({ ok: false, codigo: 'votacion-abierta' });
+    expect(sala.votarFin(1, true, 30_000).ok).toBe(true);
+    expect(ultimo(2, 'partida')?.fin?.anticipado).toBe(true);
+    expect(ultimo(2, 'sala')?.votacion).toBeNull();
+  });
+
+  it('si alguien rechaza, sigue la partida y quien propuso espera un minuto para repetir', () => {
+    const { sala, ultimo } = conDos();
+    sala.proponerFin(0, 10);
+    expect(sala.votarFin(1, false, 20).ok).toBe(true);
+    expect(ultimo(1, 'sala')).toMatchObject({ votacion: null, rechazada: 0 });
+    expect(ultimo(1, 'partida')?.fin).toBeNull();
+    expect(sala.proponerFin(0, 30)).toEqual({ ok: false, codigo: 'espera-para-proponer' });
+    expect(sala.proponerFin(0, 60_030).ok).toBe(true);
+    expect(sala.votarFin(0, true, 60_040)).toEqual({ ok: true, valor: undefined });
+  });
+
+  it('caduca a los 60 segundos sin respuesta de todos', () => {
+    const { sala, ultimo } = conDos();
+    sala.proponerFin(1, 10);
+    correr(sala, 10, 60_020);
+    expect(ultimo(1, 'sala')?.votacion).toBeNull();
+    expect(ultimo(1, 'partida')?.fin).toBeNull();
+    expect(sala.votarFin(0, true, 60_030)).toEqual({ ok: false, codigo: 'sin-votacion' });
+  });
+
+  it('si un votante se desconecta, su voto deja de hacer falta', () => {
+    const { sala, ultimo } = conDos();
+    sala.proponerFin(0, 10);
+    sala.desconectar(1, 20);
+    expect(ultimo(1, 'partida')?.fin?.anticipado).toBe(true);
+  });
+
+  it('los juegos sin marcador, y la Brisca a una mano, no se pueden terminar antes', () => {
+    const durak = nueva('durak').sala;
+    durak.empezar(0, 0);
+    expect(durak.proponerFin(0, 10)).toEqual({ ok: false, codigo: 'sin-fin-anticipado' });
+    const { sala, ultimo } = nueva('brisca');
+    sala.empezar(0, 0);
+    expect(ultimo(1, 'sala')?.puedeTerminar).toBe(false);
+    expect(sala.proponerFin(0, 10)).toEqual({ ok: false, codigo: 'sin-fin-anticipado' });
+  });
+});

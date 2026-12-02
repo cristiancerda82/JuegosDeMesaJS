@@ -2,6 +2,7 @@ import { crearAzar, type EstadoAzar } from '../baraja/azar';
 import { barajar } from '../baraja/barajar';
 import { cartaDeId, crearBaraja, type IdCarta, type PaloFrances } from '../baraja/cartas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -473,4 +474,11 @@ export const cribbage: Juego<ConfigCribbage, EstadoCribbage, AccionCribbage, Vis
     const gana = e.puntos[0] >= PUNTOS_PARTIDA_CRIBBAGE ? 0 : 1;
     return { ganadores: [gana], empate: false, puntos: [...e.puntos] };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      cribbage.resultado(e),
+      e.resultadosManos.at(-1)?.totales,
+      'mas',
+      cribbage.asientos(e),
+    ),
 };

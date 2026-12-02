@@ -3,6 +3,7 @@ import { barajar } from '../baraja/barajar';
 import { cartaDeId, crearBaraja, type IdCarta, type PaloFrances } from '../baraja/cartas';
 import type { CartaJugada } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -610,6 +611,19 @@ export const preference: Juego<
     const puntos = saldosPreference(e.pulka, e.montana, e.whists);
     if (ganadores.length === JUGADORES) return { ganadores: [], empate: true, puntos };
     return { ganadores, empate: false, puntos };
+  },
+  finAnticipado(e) {
+    // El ganador sale de los saldos (en tercios, para no redondear) tras la última mano; los
+    // puntos que se muestran son los saldos, como al terminar.
+    const r = e.resultadosManos.at(-1);
+    const fin = anticipado(
+      preference.resultado(e),
+      r && saldosTripledPreference(r.pulkaTras, r.montanaTras, r.whistsTras),
+      'mas',
+      JUGADORES,
+    );
+    if (fin === null || r === undefined) return fin;
+    return { ...fin, puntos: saldosPreference(r.pulkaTras, r.montanaTras, r.whistsTras) };
   },
 };
 

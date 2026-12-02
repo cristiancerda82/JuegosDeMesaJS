@@ -9,6 +9,7 @@ import {
 } from '../baraja/cartas';
 import { repartir } from '../baraja/repartir';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -454,4 +455,11 @@ export const ochoLoco: Juego<ConfigOchoLoco, EstadoOchoLoco, AccionOchoLoco, Vis
       puntos: [...e.totales],
     };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      ochoLoco.resultado(e),
+      e.resultadosManos.at(-1)?.totalesTras,
+      'mas',
+      ochoLoco.asientos(e),
+    ),
 };

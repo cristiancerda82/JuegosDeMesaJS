@@ -9,6 +9,7 @@ import {
 } from '../baraja/cartas';
 import type { CartaJugada } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -449,4 +450,6 @@ export const rentz: Juego<ConfigRentz, EstadoRentz, AccionRentz, VistaRentz> = {
       return { ganadores: [], empate: true, puntos: [...e.totales] };
     return { ganadores, empate: false, puntos: [...e.totales] };
   },
+  finAnticipado: (e) =>
+    anticipado(rentz.resultado(e), e.resultadosManos.at(-1)?.totalesTras, 'mas', rentz.asientos(e)),
 };

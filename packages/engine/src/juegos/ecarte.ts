@@ -3,6 +3,7 @@ import { barajar } from '../baraja/barajar';
 import { cartaDeId, crearBaraja, type IdCarta, type PaloFrances } from '../baraja/cartas';
 import type { CartaJugada } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -420,4 +421,11 @@ export const ecarte: Juego<ConfigEcarte, EstadoEcarte, AccionEcarte, VistaEcarte
     const ganador = e.puntos[0] >= e.config.meta ? 0 : 1;
     return { ganadores: [ganador], empate: false, puntos: [...e.puntos] };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      ecarte.resultado(e),
+      e.resultadosManos.at(-1)?.puntosTras,
+      'mas',
+      ecarte.asientos(e),
+    ),
 };

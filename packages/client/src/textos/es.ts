@@ -572,6 +572,25 @@ export const ES = {
 
   partida: {
     menu: 'Menú',
+    terminar: 'Terminar partida',
+    terminarTitulo: '¿Terminar la partida ahora?',
+    terminarExplica:
+      'Gana quien va mejor con las manos ya terminadas; lo de la mano en curso no cuenta. La partida irá aparte en tus estadísticas.',
+    terminarGana: (quien: string) => `Si terminas ahora, gana: ${quien}.`,
+    terminarEmpate: 'Si terminas ahora, es empate.',
+    terminarConfirmar: 'Terminar',
+    terminarSeguir: 'Seguir jugando',
+    proponerTitulo: '¿Proponer terminar la partida?',
+    proponerExplica:
+      'Termina solo si aceptan todos los jugadores conectados. Gana quien va mejor con las manos ya terminadas.',
+    proponer: 'Proponer',
+    votacionPropone: (quien: string) =>
+      quien === 'Tú' ? 'Has propuesto terminar la partida' : `${quien} propone terminar la partida`,
+    votacionEsperando: 'Esperando a los demás…',
+    votacionQuedan: (segundos: number) => `${segundos} s`,
+    votacionAceptar: 'Aceptar',
+    votacionRechazar: 'Rechazar',
+    votacionRechazada: 'No se terminó: siguen jugando.',
     seguir: 'Seguir',
     ultimaBaza: 'Última baza',
     vuelta: 'Jugadas anteriores de la vuelta',
@@ -3441,6 +3460,10 @@ export const ES = {
       'servidor-lleno': 'El servidor está lleno: inténtalo más tarde',
       'demasiadas-salas': 'Ya tienes demasiadas salas abiertas: cierra alguna antes de crear otra',
       'demasiados-mensajes': 'Demasiados mensajes',
+      'sin-fin-anticipado': 'Esta partida no se puede terminar antes',
+      'votacion-abierta': 'Ya hay una votación abierta para terminar',
+      'espera-para-proponer': 'Espera un poco antes de volver a proponer terminar',
+      'sin-votacion': 'No hay ninguna votación abierta',
     } satisfies Record<CodigoError, string>,
     titulo: 'Jugar en red',
     nombre: 'Tu nombre',
@@ -3812,6 +3835,7 @@ export const ES = {
     recordTiempo: '¡Nuevo récord de tiempo!',
     recordMovimientos: '¡Nuevo récord de movimientos!',
     recordPuntos: '¡Nuevo récord de puntos!',
+    terminadasAntes: 'Terminadas antes',
   },
 
   fin: {
@@ -3819,6 +3843,8 @@ export const ES = {
     derrota: 'Has perdido',
     empate: 'Empate',
     abandono: 'Partida abandonada',
+    anticipada: 'Partida terminada antes de tiempo',
+    anticipadaExplica: 'Se decidió con las manos ya terminadas.',
     solitarioGanado: '¡Solitario completado!',
     puntos: 'Puntos',
     manos: 'Manos ganadas',

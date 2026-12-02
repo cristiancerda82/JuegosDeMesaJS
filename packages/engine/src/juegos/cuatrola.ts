@@ -4,6 +4,7 @@ import { crearBaraja, PALOS_ESPANOLES, type IdCarta, type PaloEspanol } from '..
 import { repartir } from '../baraja/repartir';
 import { paloDe, siguiente, valorDe, type CartaJugada } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -483,4 +484,11 @@ export const cuatrola: Juego<ConfigCuatrola, EstadoCuatrola, AccionCuatrola, Vis
     if (ganadores.length === JUGADORES) return { ganadores: [], empate: true, puntos };
     return { ganadores, empate: false, puntos };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      cuatrola.resultado(e),
+      e.resultadosManos.at(-1)?.fichasTras,
+      'mas',
+      cuatrola.asientos(e),
+    ),
 };

@@ -10,6 +10,7 @@ import {
   type CartaJugada,
 } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -371,6 +372,13 @@ export const briscolaChiamata: Juego<
     if (ganadores.length === JUGADORES) return { ganadores: [], empate: true, puntos };
     return { ganadores, empate: false, puntos };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      briscolaChiamata.resultado(e),
+      e.resultadosManos.at(-1)?.marcadorTras,
+      'mas',
+      briscolaChiamata.asientos(e),
+    ),
 };
 
 export { paloDe as paloBriscolaChiamata, valorDe as valorBriscolaChiamata };

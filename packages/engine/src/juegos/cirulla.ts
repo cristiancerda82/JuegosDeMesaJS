@@ -3,6 +3,7 @@ import { barajar } from '../baraja/barajar';
 import { crearBaraja, type IdCarta } from '../baraja/cartas';
 import { bandoSegun, numBandos, siguiente, unicoMaximo } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 import { combinaciones } from './escoba';
 import {
@@ -406,4 +407,11 @@ export const cirulla: Juego<ConfigCirulla, EstadoCirulla, AccionCirulla, VistaCi
       puntos: asientos.map((a) => e.puntos[bandoSegun(e.config, a)]!),
     };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      cirulla.resultado(e),
+      e.resultadosManos.at(-1)?.puntosTras,
+      'mas',
+      cirulla.asientos(e),
+    ),
 };

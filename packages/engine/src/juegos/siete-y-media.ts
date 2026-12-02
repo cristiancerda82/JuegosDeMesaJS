@@ -2,6 +2,7 @@ import { crearAzar, type EstadoAzar } from '../baraja/azar';
 import { barajar } from '../baraja/barajar';
 import { cartaDeId, crearBaraja, type IdCarta } from '../baraja/cartas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -394,4 +395,11 @@ export const sieteYMedia: Juego<
     if (ganadores.length === e.fichas.length) return { ganadores: [], empate: true, puntos };
     return { ganadores, empate: false, puntos };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      sieteYMedia.resultado(e),
+      e.resultadosManos.at(-1)?.fichasTras,
+      'mas',
+      sieteYMedia.asientos(e),
+    ),
 };

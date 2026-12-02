@@ -2,6 +2,7 @@ import { crearAzar, type EstadoAzar } from '../baraja/azar';
 import { barajar } from '../baraja/barajar';
 import { cartaDeId, crearBaraja, type IdCarta, type PaloEspanol } from '../baraja/cartas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 import { posicionEscalera } from './chinchon-combinaciones';
 
@@ -381,4 +382,11 @@ export const conquian: Juego<ConfigConquian, EstadoConquian, AccionConquian, Vis
     if (puntos[0] === puntos[1]) return { ganadores: [], empate: true, puntos };
     return { ganadores: [puntos[0]! > puntos[1]! ? 0 : 1], empate: false, puntos };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      conquian.resultado(e),
+      e.resultadosManos.at(-1)?.ganadas,
+      'mas',
+      conquian.asientos(e),
+    ),
 };

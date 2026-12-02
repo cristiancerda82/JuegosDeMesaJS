@@ -2,6 +2,7 @@ import { crearAzar, type EstadoAzar } from '../baraja/azar';
 import { barajar } from '../baraja/barajar';
 import { PALOS_FRANCESES } from '../baraja/cartas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 import {
   compararCanasta,
@@ -763,4 +764,6 @@ export const handAndFoot: Juego<
       puntos,
     };
   },
+  finAnticipado: (e) =>
+    anticipado(handAndFoot.resultado(e), e.puntos, 'mas', handAndFoot.asientos(e)),
 };

@@ -4,6 +4,7 @@ import { cartaDeId, crearBaraja, type IdCarta } from '../baraja/cartas';
 import { repartir } from '../baraja/repartir';
 import { bandoSegun, numBandos, siguiente, unicoMaximo } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -397,4 +398,11 @@ export const escoba: Juego<ConfigEscoba, EstadoEscoba, AccionEscoba, VistaEscoba
       puntos,
     };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      escoba.resultado(e),
+      e.resultadosManos.length > 0 ? puntosPartida(e.config, e.resultadosManos) : undefined,
+      'mas',
+      escoba.asientos(e),
+    ),
 };

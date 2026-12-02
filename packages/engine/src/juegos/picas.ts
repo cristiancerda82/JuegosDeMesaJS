@@ -10,6 +10,7 @@ import {
 import { repartir } from '../baraja/repartir';
 import type { CartaJugada } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -350,4 +351,6 @@ export const picas: Juego<ConfigPicas, EstadoPicas, AccionPicas, VistaPicas> = {
       puntos: Array.from({ length: JUGADORES }, (_, a) => e.puntos[parejaPicas(a)]),
     };
   },
+  finAnticipado: (e) =>
+    anticipado(picas.resultado(e), e.resultadosManos.at(-1)?.puntosTras, 'mas', picas.asientos(e)),
 };

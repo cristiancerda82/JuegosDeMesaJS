@@ -3,6 +3,7 @@ import { barajar } from '../baraja/barajar';
 import { cartaDeId, crearBaraja, type IdCarta, type PaloFrances } from '../baraja/cartas';
 import type { CartaJugada } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -576,4 +577,11 @@ export const tysiacha: Juego<ConfigTysiacha, EstadoTysiacha, AccionTysiacha, Vis
     if (ganadores.length === JUGADORES) return { ganadores: [], empate: true, puntos };
     return { ganadores, empate: false, puntos };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      tysiacha.resultado(e),
+      e.resultadosManos.at(-1)?.marcadorTras,
+      'mas',
+      tysiacha.asientos(e),
+    ),
 };

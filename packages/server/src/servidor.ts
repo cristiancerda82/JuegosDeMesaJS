@@ -184,6 +184,12 @@ export function crearServidor(opciones: OpcionesServidor): Promise<Servidor> {
       case 'pausa':
         sala.pausa(asiento, m.activa, t);
         break;
+      case 'proponer-fin':
+        r = sala.proponerFin(asiento, t);
+        break;
+      case 'votar-fin':
+        r = sala.votarFin(asiento, m.acepta, t);
+        break;
       case 'salir':
         sala.desconectar(asiento, t);
         c.sala = null;

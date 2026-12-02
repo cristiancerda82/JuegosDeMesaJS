@@ -97,6 +97,7 @@
   import ComoSeJuega from './ComoSeJuega.svelte';
   import Fin from './Fin.svelte';
   import FranjaRed from './FranjaRed.svelte';
+  import TerminarPartida from './TerminarPartida.svelte';
   import { SesionRed } from '../sesion/sesion-red.svelte';
   import { ritmo } from '../ritmo/ritmo.svelte';
   import Asistente from '../asistente/Asistente.svelte';
@@ -132,6 +133,7 @@
     <button onclick={menu} data-testid="volver-menu">← {T.partida.menu}</button>
     <h1>{partida.sesion.def.nombre}</h1>
     <Asistente juego={partida.id} sesion={sesionMesa} {raiz} parte="interruptor" />
+    <TerminarPartida sesion={sesionMesa} />
     <button
       class="ayuda"
       onclick={() => (verAyuda = true)}

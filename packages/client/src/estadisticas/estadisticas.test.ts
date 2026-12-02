@@ -23,6 +23,18 @@ function serie(partidas: PartidaTerminada[], juego: 'brisca' | 'klondike' = 'bri
 }
 
 describe('registrar', () => {
+  it('las partidas terminadas antes van aparte, sin jugadas, racha ni récords', () => {
+    const { est, novedades } = serie([ganada, ganada, { ...ganada, anticipada: true }]);
+    expect(est).toMatchObject({
+      jugadas: 2,
+      ganadas: 2,
+      racha: 2,
+      mejorRacha: 2,
+      terminadasAntes: 1,
+    });
+    expect(novedades).toMatchObject({ racha: 2, mejorRacha: false });
+  });
+
   it('cuenta jugadas, ganadas, empatadas y perdidas', () => {
     const { est } = serie([ganada, perdida, { ...ganada, resultado: 'empatada' }, ganada]);
     expect(est).toMatchObject({ jugadas: 4, ganadas: 2, empatadas: 1, perdidas: 1 });
@@ -137,7 +149,9 @@ describe('almacenamiento', () => {
       version: 1,
       juegos: { brisca: antigua },
     });
-    expect(leerEstadisticas()).toEqual({ brisca: { ...antigua, mejorPuntuacion: null } });
+    expect(leerEstadisticas()).toEqual({
+      brisca: { ...antigua, mejorPuntuacion: null, terminadasAntes: 0 },
+    });
   });
 
   it('si el almacenamiento falla, sigue funcionando', () => {

@@ -63,6 +63,16 @@ describe('mensajes del cliente', () => {
     expect(leer({ ...crear, asistido: 'si' })).toBeNull();
   });
 
+  it('proponer y votar terminar antes', () => {
+    expect(leerMensajeCliente('{"tipo":"proponer-fin"}')).toEqual({ tipo: 'proponer-fin' });
+    expect(leerMensajeCliente('{"tipo":"votar-fin","acepta":false}')).toEqual({
+      tipo: 'votar-fin',
+      acepta: false,
+    });
+    expect(leerMensajeCliente('{"tipo":"votar-fin","acepta":"si"}')).toBeNull();
+    expect(leerMensajeCliente('{"tipo":"votar-fin"}')).toBeNull();
+  });
+
   it('normaliza el código escrito', () => {
     expect(normalizarCodigo(' ab cde ')).toBe('ABCDE');
   });

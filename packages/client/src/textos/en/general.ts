@@ -23,6 +23,10 @@ export const GENERAL = {
       'servidor-lleno': 'The server is full: try again later',
       'demasiadas-salas': 'You already have too many rooms open: close one before creating another',
       'demasiados-mensajes': 'Too many messages',
+      'sin-fin-anticipado': 'This game cannot be ended early',
+      'votacion-abierta': 'There is already an open vote to end the game',
+      'espera-para-proponer': 'Wait a little before proposing to end again',
+      'sin-votacion': 'There is no open vote',
     },
     titulo: 'Play online',
     nombre: 'Your name',
@@ -119,6 +123,7 @@ export const GENERAL = {
     recordTiempo: 'New time record!',
     recordMovimientos: 'New moves record!',
     recordPuntos: 'New points record!',
+    terminadasAntes: 'Ended early',
   },
 
   fin: {
@@ -126,6 +131,8 @@ export const GENERAL = {
     derrota: 'You lost',
     empate: 'Draw',
     abandono: 'Game abandoned',
+    anticipada: 'Game ended early',
+    anticipadaExplica: 'It was decided with the hands already finished.',
     solitarioGanado: 'Solitaire completed!',
     puntos: 'Points',
     manos: 'Hands won',

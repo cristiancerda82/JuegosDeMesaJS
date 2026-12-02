@@ -3,6 +3,7 @@ import { barajar } from '../baraja/barajar';
 import { cartaDeId, crearBaraja, type IdCarta } from '../baraja/cartas';
 import { repartir } from '../baraja/repartir';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 import {
   mejorReparto,
@@ -462,4 +463,11 @@ export const ginRummy: Juego<ConfigGinRummy, EstadoGinRummy, AccionGinRummy, Vis
     const marcador = marcadorFinal(e.puntos, e.manosGanadas, ganador);
     return { ganadores: [ganador], empate: false, puntos: marcador.map((m) => m.total) };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      ginRummy.resultado(e),
+      e.resultadosManos.at(-1)?.puntosTras,
+      'mas',
+      ginRummy.asientos(e),
+    ),
 };

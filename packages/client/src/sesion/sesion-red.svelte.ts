@@ -2,6 +2,7 @@ import type { Asiento, Asistencia, CodigoComentario, Fin, Motivo, NivelIA } from
 import { contextoAsistente } from '../asistente/contexto';
 import { leerAsistido } from '../pantallas/nivel';
 import { ritmo } from '../ritmo/ritmo.svelte';
+import type { VotacionFin } from '@juegos/server/protocolo';
 import type { DefJuego } from './juegos';
 import { AsistenteSesion } from './asistencia.svelte';
 import type { ClienteRed, MensajePartida } from './red.svelte';
@@ -65,6 +66,21 @@ export class SesionRed<C, E, A, V> implements SesionMesa<C, E, A, V> {
     return s ? { codigo: s.codigo, asientos: s.asientos, anfitrion: s.anfitrion } : null;
   });
 
+  // ── Terminar antes (spec partidas-en-red, «Votación para terminar antes en red») ──
+  /** El servidor dice si se puede terminar ahora; uno anterior no lo envía: no se ofrece. */
+  get puedeTerminar(): boolean {
+    return this.fin === null && this.cliente.sala?.puedeTerminar === true;
+  }
+  /** En red el marcador llega con la votación. */
+  readonly marcadorAnticipado = null;
+  get votacion(): VotacionFin | null {
+    return this.cliente.sala?.votacion ?? null;
+  }
+  /** Quién propuso la votación que acaba de rechazarse o caducar. */
+  get rechazada(): Asiento | null {
+    return this.cliente.sala?.rechazada ?? null;
+  }
+
   /** Jugadas de la última vista mostrada: se envían con cada acción. */
   #n = 0;
   #cola: MensajePartida[] = [];
@@ -117,6 +133,17 @@ export class SesionRed<C, E, A, V> implements SesionMesa<C, E, A, V> {
     this.cliente.enviar({ tipo: 'jugar', accion, n: this.#n });
     this.#asistente.alJugar(previa, accion, `${this.#azar()}/${this.#n}/comentario`);
     return true;
+  }
+
+  /** Propone terminar la partida: termina si todos los humanos conectados aceptan. */
+  terminar(): void {
+    if (!this.#cerrada && this.puedeTerminar) this.cliente.enviar({ tipo: 'proponer-fin' });
+  }
+
+  votarFin(acepta: boolean): void {
+    if (!this.#cerrada && this.votacion !== null) {
+      this.cliente.enviar({ tipo: 'votar-fin', acepta });
+    }
   }
 
   pedirPista(): A | null {

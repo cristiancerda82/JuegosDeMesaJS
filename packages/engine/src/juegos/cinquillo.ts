@@ -9,6 +9,7 @@ import {
 } from '../baraja/cartas';
 import { repartir } from '../baraja/repartir';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -237,4 +238,11 @@ export const cinquillo: Juego<ConfigCinquillo, EstadoCinquillo, AccionCinquillo,
     if (ganadores.length === e.totales.length) return { ganadores: [], empate: true, puntos };
     return { ganadores, empate: false, puntos };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      cinquillo.resultado(e),
+      e.resultadosManos.at(-1)?.totalesTras,
+      'menos',
+      cinquillo.asientos(e),
+    ),
 };

@@ -14,6 +14,7 @@ import {
   type ValoresBazas,
 } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -420,4 +421,6 @@ export const rams: Juego<ConfigRams, EstadoRams, AccionRams, VistaRams> = {
     const puntos = e.terminoEn.map((t, a) => (t === null ? -manos - e.fichas[a]! : -t));
     return { ganadores, empate: false, puntos };
   },
+  finAnticipado: (e) =>
+    anticipado(rams.resultado(e), e.resultadosManos.at(-1)?.fichasTras, 'mas', rams.asientos(e)),
 };

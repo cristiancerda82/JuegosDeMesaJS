@@ -3,6 +3,7 @@ import { barajar } from '../baraja/barajar';
 import { crearBaraja, type IdCarta } from '../baraja/cartas';
 import { repartir } from '../baraja/repartir';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 import {
   ganadorLance,
@@ -608,4 +609,13 @@ export const mus: Juego<ConfigMus, EstadoMus, AccionMus, VistaMus> = {
       puntos,
     };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      mus.resultado(e),
+      ((r) => r && r.juegosTras.map((j, b) => j * 1000 + r.piedrasTras[b]!))(
+        e.resultadosManos.at(-1),
+      ),
+      'mas',
+      mus.asientos(e),
+    ),
 };

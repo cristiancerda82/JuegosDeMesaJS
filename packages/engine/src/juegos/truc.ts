@@ -4,6 +4,7 @@ import { crearBaraja, type IdCarta } from '../baraja/cartas';
 import { repartir } from '../baraja/repartir';
 import { bandoDe, paloDe, siguiente, valorDe, type CartaJugada } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -586,4 +587,13 @@ export const truc: Juego<ConfigTruc, EstadoTruc, AccionTruc, VistaTruc> = {
       puntos: asientos.map((a) => e.cames[bandoDe(a)]),
     };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      truc.resultado(e),
+      ((r) => r && r.camesTras.map((j, b) => j * 1000 + r.piedrasTras[b]!))(
+        e.resultadosManos.at(-1),
+      ),
+      'mas',
+      truc.asientos(e),
+    ),
 };

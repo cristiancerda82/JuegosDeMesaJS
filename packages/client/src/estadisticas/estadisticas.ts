@@ -19,6 +19,11 @@ export interface EstadisticasJuego {
   readonly menosMovimientos: number | null;
   /** Solo en los solitarios con puntos (TriPeaks): la mejor de todas las partidas terminadas. */
   readonly mejorPuntuacion: number | null;
+  /**
+   * Partidas terminadas antes por acuerdo (spec estadisticas): van aparte, sin sumar a las
+   * jugadas ni tocar la racha ni los récords. Ausente en las estadísticas de antes: 0.
+   */
+  readonly terminadasAntes: number;
 }
 
 export type Estadisticas = Partial<Record<IdJuego, EstadisticasJuego>>;
@@ -32,6 +37,8 @@ export interface PartidaTerminada {
   readonly movimientos: number | null;
   /** Puntos en los solitarios que los cuentan (TriPeaks); `null` o ausente en el resto. */
   readonly puntos?: number | null;
+  /** Se terminó antes por acuerdo: solo suma a las terminadas antes. */
+  readonly anticipada?: boolean;
 }
 
 /** Lo que la partida ha cambiado y merece un aviso en la pantalla de fin. */
@@ -54,6 +61,7 @@ const VACIAS: EstadisticasJuego = {
   mejorTiempoMs: null,
   menosMovimientos: null,
   mejorPuntuacion: null,
+  terminadasAntes: 0,
 };
 
 export function resultadoDe(fin: Fin, humano: Asiento): ResultadoPartida {
@@ -68,6 +76,20 @@ export function registrar(
   partida: PartidaTerminada,
 ): { estadisticas: Estadisticas; novedades: Novedades } {
   const antes = est[juego] ?? VACIAS;
+  if (partida.anticipada === true) {
+    // Aparte: ni jugadas, ni racha, ni récords.
+    return {
+      estadisticas: { ...est, [juego]: { ...antes, terminadasAntes: antes.terminadasAntes + 1 } },
+      novedades: {
+        resultado: partida.resultado,
+        racha: antes.racha,
+        mejorRacha: false,
+        mejorTiempo: false,
+        menosMovimientos: false,
+        mejorPuntuacion: false,
+      },
+    };
+  }
   const gana = partida.resultado === 'ganada';
   const racha = gana ? antes.racha + 1 : 0;
   const mejoraTiempo =
@@ -91,6 +113,7 @@ export function registrar(
       partida.movimientos !== null && mejoraTiempo ? partida.tiempoMs : antes.mejorTiempoMs,
     menosMovimientos: mejoraMovimientos ? partida.movimientos : antes.menosMovimientos,
     mejorPuntuacion: mejoraPuntuacion ? puntos : antes.mejorPuntuacion,
+    terminadasAntes: antes.terminadasAntes,
   };
   return {
     estadisticas: { ...est, [juego]: despues },
@@ -133,7 +156,8 @@ function esValida(e: unknown): e is EstadisticasJuego {
     esEnteroONulo(x.mejorTiempoMs) &&
     esEnteroONulo(x.menosMovimientos) &&
     // Las estadísticas guardadas antes de este récord no lo tienen.
-    (x.mejorPuntuacion === undefined || esEnteroONulo(x.mejorPuntuacion))
+    (x.mejorPuntuacion === undefined || esEnteroONulo(x.mejorPuntuacion)) &&
+    (x.terminadasAntes === undefined || esEntero(x.terminadasAntes))
   );
 }
 
@@ -153,7 +177,11 @@ export function leerEstadisticas(): Estadisticas {
     const est: Estadisticas = {};
     for (const [juego, valor] of Object.entries(datos.juegos)) {
       if (ID_JUEGOS.includes(juego as IdJuego) && esValida(valor)) {
-        est[juego as IdJuego] = { ...valor, mejorPuntuacion: valor.mejorPuntuacion ?? null };
+        est[juego as IdJuego] = {
+          ...valor,
+          mejorPuntuacion: valor.mejorPuntuacion ?? null,
+          terminadasAntes: valor.terminadasAntes ?? 0,
+        };
       }
     }
     return est;

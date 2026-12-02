@@ -9,6 +9,7 @@ import {
 } from '../baraja/cartas';
 import type { CartaJugada } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -579,4 +580,6 @@ export const jass: Juego<ConfigJass, EstadoJass, AccionJass, VistaJass> = {
       puntos: Array.from({ length: JUGADORES }, (_, a) => e.puntos[parejaJass(a)]),
     };
   },
+  finAnticipado: (e) =>
+    anticipado(jass.resultado(e), e.resultadosManos.at(-1)?.puntosTras, 'mas', jass.asientos(e)),
 };

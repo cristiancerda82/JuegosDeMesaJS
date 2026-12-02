@@ -487,6 +487,25 @@ export const INTERFAZ = {
 
   partida: {
     menu: 'Menu',
+    terminar: 'End game',
+    terminarTitulo: 'End the game now?',
+    terminarExplica:
+      'Whoever is ahead after the finished hands wins; the hand in progress does not count. The game is counted separately in your statistics.',
+    terminarGana: (quien: string) => `If you end now, the winner is: ${quien}.`,
+    terminarEmpate: 'If you end now, it is a draw.',
+    terminarConfirmar: 'End',
+    terminarSeguir: 'Keep playing',
+    proponerTitulo: 'Propose ending the game?',
+    proponerExplica:
+      'It only ends if every connected player agrees. Whoever is ahead after the finished hands wins.',
+    proponer: 'Propose',
+    votacionPropone: (quien: string) =>
+      quien === 'You' ? 'You proposed ending the game' : `${quien} proposes ending the game`,
+    votacionEsperando: 'Waiting for the others…',
+    votacionQuedan: (segundos: number) => `${segundos} s`,
+    votacionAceptar: 'Accept',
+    votacionRechazar: 'Reject',
+    votacionRechazada: 'The game was not ended: play goes on.',
     seguir: 'Continue',
     ultimaBaza: 'Last trick',
     vuelta: 'Earlier plays this round',

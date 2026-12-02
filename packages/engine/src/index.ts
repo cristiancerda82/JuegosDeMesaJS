@@ -8,6 +8,7 @@ export * from './baraja/repartir';
 export * from './motor/contrato';
 export * from './motor/json';
 export * from './motor/aplicar';
+export * from './motor/fin-anticipado';
 export { bandoSegun, enParejas, numBandos, unicoMaximo, type ConfigBandos } from './motor/bazas';
 export * from './juegos/klondike';
 export * from './juegos/yukon';

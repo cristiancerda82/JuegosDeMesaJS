@@ -8,6 +8,7 @@ import {
   type PaloEspanol,
 } from '../baraja/cartas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 import {
   encajaEnEscaleras,
@@ -285,4 +286,11 @@ export const cuatroSeises: Juego<
     if (ganadores.length === e.saldos.length) return { ganadores: [], empate: true, puntos };
     return { ganadores, empate: false, puntos };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      cuatroSeises.resultado(e),
+      e.resultadosManos.at(-1)?.saldosTras,
+      'mas',
+      cuatroSeises.asientos(e),
+    ),
 };

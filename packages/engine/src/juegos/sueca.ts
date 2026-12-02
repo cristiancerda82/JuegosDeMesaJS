@@ -9,6 +9,7 @@ import {
 } from '../baraja/cartas';
 import type { CartaJugada } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -284,4 +285,6 @@ export const sueca: Juego<ConfigSueca, EstadoSueca, AccionSueca, VistaSueca> = {
       puntos: Array.from({ length: JUGADORES }, (_, a) => e.juegos[parejaSueca(a)]),
     };
   },
+  finAnticipado: (e) =>
+    anticipado(sueca.resultado(e), e.resultadosManos.at(-1)?.juegosTras, 'mas', sueca.asientos(e)),
 };

@@ -10,6 +10,7 @@ import {
 import { repartir } from '../baraja/repartir';
 import type { CartaJugada } from '../motor/bazas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
+import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
@@ -275,4 +276,13 @@ export const whist: Juego<ConfigWhist, EstadoWhist, AccionWhist, VistaWhist> = {
       puntos: Array.from({ length: JUGADORES }, (_, a) => e.juegos[parejaWhist(a)]),
     };
   },
+  finAnticipado: (e) =>
+    anticipado(
+      whist.resultado(e),
+      ((r) => r && r.juegosTras.map((j, b) => j * 1000 + r.puntosTras[b]!))(
+        e.resultadosManos.at(-1),
+      ),
+      'mas',
+      whist.asientos(e),
+    ),
 };
