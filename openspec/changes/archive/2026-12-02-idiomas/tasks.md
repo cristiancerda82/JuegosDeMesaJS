@@ -75,4 +75,4 @@
 
 - [x] 11.1 Añadir a la guía y a la memoria del proyecto que cada juego nuevo debe traer sus textos en los tres idiomas
 - [ ] 11.2 Generar las capturas en los tres idiomas y un AAB nuevo
-- [ ] 11.3 Que el usuario añada las fichas en-US y pt-BR en la Play Console con los textos de `docs/ficha-play.md`
+- [x] 11.3 Que el usuario añada las fichas en-US y pt-BR en la Play Console con los textos de `docs/ficha-play.md`
