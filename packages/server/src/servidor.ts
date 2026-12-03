@@ -191,7 +191,7 @@ export function crearServidor(opciones: OpcionesServidor): Promise<Servidor> {
         r = sala.votarFin(asiento, m.acepta, t);
         break;
       case 'salir':
-        sala.desconectar(asiento, t);
+        sala.desconectar(asiento, t, true);
         c.sala = null;
         break;
     }

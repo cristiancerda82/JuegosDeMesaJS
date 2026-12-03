@@ -26,6 +26,11 @@ import {
 
 /** La IA juega por un jugador desconectado pasado este tiempo. */
 export const RELEVO_MS = 10_000;
+/**
+ * Antes de empezar, el asiento de quien pierde la conexión (por ejemplo, al compartir la
+ * invitación en otra app, que deja la sala en segundo plano) se le guarda este tiempo.
+ */
+export const RESERVA_MS = 5 * 60_000;
 /** Pausa de la IA en los juegos por turnos, para que se pueda seguir la partida. */
 export const PAUSA_IA_MS = 900;
 /** Una pausa pedida por un jugador (resumen de mano, guía) dura como mucho esto. */
@@ -207,18 +212,19 @@ export class Sala {
   }
 
   /**
-   * Se cierra la conexión de un jugador. Antes de empezar deja libre su asiento; con la partida
+   * Se cierra la conexión de un jugador, o sale (`sale`). Antes de empezar, quien sale deja
+   * libre su asiento y quien pierde la conexión lo conserva `RESERVA_MS`; con la partida
    * empezada queda desconectado y la IA lo releva pasado `RELEVO_MS`.
    */
-  desconectar(asiento: Asiento, ahora: number): void {
+  desconectar(asiento: Asiento, ahora: number, sale = false): void {
     const j = this.#jugadores[asiento];
     if (!j) return;
-    if (!this.empezada) {
-      this.#jugadores[asiento] = null;
-      if (asiento === this.#anfitrion) {
-        const otro = this.#jugadores.findIndex((x) => x?.conexion != null);
-        this.#anfitrion = otro < 0 ? 0 : otro;
-      }
+    if (!this.empezada && sale) {
+      this.#liberar(asiento);
+    } else if (!this.empezada) {
+      j.conexion = null;
+      j.desconectadoDesde = ahora;
+      j.pausaDesde = null;
     } else {
       j.conexion = null;
       j.desconectadoDesde = ahora;
@@ -334,7 +340,11 @@ export class Sala {
   /** Milisegundos hasta que haya que llamar a `despertar`, o `null` si no hace falta. */
   proximoDespertar(ahora: number): number | null {
     const momentos: number[] = [];
-    if (this.empezada) {
+    if (!this.empezada) {
+      for (const j of this.#jugadores) {
+        if (j?.desconectadoDesde != null) momentos.push(j.desconectadoDesde + RESERVA_MS);
+      }
+    } else {
       for (const j of this.#jugadores) {
         if (j?.desconectadoDesde != null && ahora - j.desconectadoDesde < RELEVO_MS) {
           momentos.push(j.desconectadoDesde + RELEVO_MS);
@@ -351,7 +361,16 @@ export class Sala {
 
   /** Juega lo que le toque a la IA y avisa de los relevos que hayan vencido. */
   despertar(ahora: number): void {
-    if (!this.empezada) return;
+    if (!this.empezada) {
+      // Se liberan los asientos guardados que han caducado.
+      this.#jugadores.forEach((j, a) => {
+        if (j?.desconectadoDesde != null && ahora - j.desconectadoDesde >= RESERVA_MS) {
+          this.#liberar(a);
+        }
+      });
+      this.#actualizar(ahora);
+      return;
+    }
     for (const j of this.#jugadores) {
       if (j?.pausaDesde != null && ahora - j.pausaDesde >= PAUSA_MAXIMA_MS) j.pausaDesde = null;
     }
@@ -372,6 +391,15 @@ export class Sala {
   }
 
   // ── Interno ────────────────────────────────────────────────────────────────
+
+  /** Deja libre un asiento antes de empezar; si era del anfitrión, lo es el siguiente conectado. */
+  #liberar(asiento: Asiento) {
+    this.#jugadores[asiento] = null;
+    if (asiento === this.#anfitrion) {
+      const otro = this.#jugadores.findIndex((x) => x?.conexion != null);
+      this.#anfitrion = otro < 0 ? 0 : otro;
+    }
+  }
 
   #sentar(asiento: Asiento, nombre: string, conexion: IdConexion) {
     const testigo = this.#deps.testigo();

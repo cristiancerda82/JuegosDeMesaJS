@@ -7,7 +7,14 @@ import {
 } from '@juegos/engine';
 import { describe, expect, it } from 'vitest';
 import type { MensajeServidor } from '../src/protocolo';
-import { PAUSA_IA_MS, PAUSA_MAXIMA_MS, RELEVO_MS, Sala, type IdConexion } from '../src/sala';
+import {
+  PAUSA_IA_MS,
+  PAUSA_MAXIMA_MS,
+  RELEVO_MS,
+  RESERVA_MS,
+  Sala,
+  type IdConexion,
+} from '../src/sala';
 
 // ── Utilidades ───────────────────────────────────────────────────────────────
 
@@ -164,10 +171,10 @@ describe('crear una sala y unirse', () => {
     expect(sala.cambiarAsiento(3, 0, 0)).toEqual({ ok: false, codigo: 'asiento-ocupado' });
   });
 
-  it('si el anfitrión se va antes de empezar, lo es el siguiente conectado', () => {
+  it('si el anfitrión sale antes de empezar, lo es el siguiente conectado', () => {
     const { sala } = nueva('mus');
     sala.unirse('Luis', 2, 0);
-    sala.desconectar(0, 0);
+    sala.desconectar(0, 0, true);
     expect(sala.anfitrion).toBe(1);
     expect(sala.empezar(0, 0)).toEqual({ ok: false, codigo: 'no-anfitrion' });
   });
@@ -294,11 +301,37 @@ describe('desconexión y reconexión', () => {
     expect(sala.volver('falso', 9, 0)).toEqual({ ok: false, codigo: 'testigo' });
   });
 
-  it('antes de empezar, desconectarse deja libre el asiento', () => {
+  it('antes de empezar, salir deja libre el asiento', () => {
     const { sala, ultimo } = nueva('mus');
     sala.unirse('Luis', 2, 0);
-    sala.desconectar(1, 0);
+    sala.desconectar(1, 0, true);
     expect(ultimo(1, 'sala')!.asientos[1]).toBeNull();
+  });
+
+  it('antes de empezar, quien pierde la conexión conserva su asiento un tiempo y puede volver', () => {
+    const { sala, ultimo } = nueva('mus');
+    sala.unirse('Luis', 2, 0);
+    const testigo = 'testigo-1';
+    // El anfitrión comparte la invitación en otra app y su conexión se cierra.
+    sala.desconectar(0, 1000);
+    expect(ultimo(2, 'sala')!.asientos[0]).toMatchObject({ nombre: 'Ana', conectado: false });
+    expect(sala.anfitrion).toBe(0);
+    expect(sala.unirse('Eva', 3, 1000)).toEqual({ ok: true, valor: 2 });
+    expect(sala.proximoDespertar(1000)).toBe(RESERVA_MS);
+    expect(sala.volver(testigo, 4, 1000 + RESERVA_MS - 1)).toEqual({ ok: true, valor: 0 });
+    expect(sala.empezar(0, 1000 + RESERVA_MS)).toEqual({ ok: true, valor: undefined });
+  });
+
+  it('antes de empezar, el asiento guardado se libera pasado RESERVA_MS', () => {
+    const { sala, ultimo } = nueva('mus');
+    sala.unirse('Luis', 2, 0);
+    sala.desconectar(0, 0);
+    sala.despertar(RESERVA_MS - 1);
+    expect(ultimo(2, 'sala')!.asientos[0]).not.toBeNull();
+    sala.despertar(RESERVA_MS);
+    expect(ultimo(2, 'sala')!.asientos[0]).toBeNull();
+    expect(sala.anfitrion).toBe(1);
+    expect(sala.volver('testigo-1', 4, RESERVA_MS)).toEqual({ ok: false, codigo: 'testigo' });
   });
 
   it('una sala sin conectados recuerda desde cuándo está vacía', () => {

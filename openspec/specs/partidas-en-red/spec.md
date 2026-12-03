@@ -51,7 +51,7 @@ Solo el anfitrión MUST poder empezar la partida. Al empezar, los asientos libre
 Al entrar en una sala, cada jugador MUST recibir un testigo secreto, que solo él conoce, ligado a su asiento.
 - **Desconexión:** si un jugador se desconecta con la partida empezada, los demás lo ven desconectado. Si no vuelve en 10 segundos, la IA juega por él hasta que vuelva.
 - **Reconexión:** al reconectar con el código y su testigo, el jugador MUST recuperar su asiento y recibir la vista actual.
-- **Sala de espera:** quien se desconecta antes de empezar deja libre su asiento. Si es el anfitrión, el anfitrión pasa al siguiente jugador conectado.
+- **Sala de espera:** quien sale de la sala antes de empezar deja libre su asiento. Quien pierde la conexión, por ejemplo al compartir la invitación desde otra app, lo conserva 5 minutos y puede volver a él; pasado ese tiempo se libera. Al liberarse el del anfitrión, el anfitrión pasa al siguiente jugador conectado.
 
 #### Scenario: Volver tras recargar la página
 - **WHEN** a mitad de una partida un jugador recarga la página
@@ -152,7 +152,7 @@ Si el jugador cancela la hoja de compartir, MUST NOT mostrarse ningún error.
 Al abrir el juego con un enlace de invitación válido, el jugador MUST entrar en esa sala sin tener que escribir el código:
 - si tiene un nombre guardado, MUST unirse directamente y ver la sala de espera;
 - si no tiene nombre, MUST ver la pantalla de red con el código ya escrito, y le basta con escribir su nombre y pulsar «Entrar»;
-- si el enlace es el de la sala en la que ya estaba, MUST volver a su asiento en lugar de ocupar otro. Si su asiento ya se liberó (antes de empezar, el servidor libera el asiento de quien se desconecta), MUST entrar de nuevo como en una invitación nueva, sin mostrar ningún error;
+- si el enlace es el de la sala en la que ya estaba, MUST volver a su asiento en lugar de ocupar otro. Si su asiento ya se liberó (antes de empezar, el servidor libera el asiento de quien sale o lleva 5 minutos desconectado), MUST entrar de nuevo como en una invitación nueva, sin mostrar ningún error;
 - si está en otra sala o en una partida en red, MUST confirmar antes que quiere salir de ella; si no confirma, MUST seguir donde estaba;
 - si está en una partida local, esta MUST quedar guardada para retomarla desde el menú.
 
