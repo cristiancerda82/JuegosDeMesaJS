@@ -235,8 +235,8 @@
 
   .carta-apuesta {
     display: block;
-    width: min(5.4vw, 22px);
-    height: calc(min(13vw, 54px) * 1.4);
+    width: min(calc(5.4 * var(--vw)), 22px);
+    height: calc(min(calc(13 * var(--vw)), 54px) * 1.4);
     position: relative;
   }
 
@@ -244,8 +244,8 @@
     position: absolute;
     top: 0;
     left: 0;
-    width: min(13vw, 54px);
-    height: calc(min(13vw, 54px) * 1.4);
+    width: min(calc(13 * var(--vw)), 54px);
+    height: calc(min(calc(13 * var(--vw)), 54px) * 1.4);
   }
 
   .botones-apuesta {

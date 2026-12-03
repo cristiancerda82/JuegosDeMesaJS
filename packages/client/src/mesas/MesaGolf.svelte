@@ -152,7 +152,7 @@
 
 <style>
   .golf {
-    --ancho-carta: min(12.5vw, 70px, calc((var(--alto-pantalla) - 230px) / (3.1 * 1.4)));
+    --ancho-carta: min(calc(12.5 * var(--vw)), 70px, calc((var(--alto-pantalla) - 230px) / (3.1 * 1.4)));
     --alto-carta: calc(var(--ancho-carta) * 1.4);
     --hueco: calc(var(--ancho-carta) * 0.08);
     /* Paso entre las cartas de una columna: deja ver el índice de todas. */

@@ -467,7 +467,7 @@
     align-items: center;
     gap: 12px;
     width: max-content;
-    max-width: calc(100vw - 32px);
+    max-width: calc(calc(100 * var(--vw)) - 32px);
     padding: 8px 8px 8px 16px;
     border-radius: 14px;
     background: var(--tapete-oscuro);

@@ -236,10 +236,10 @@
 
 <style>
   .pishti {
-    --ancho-carta: min(19vw, 13dvh, 104px);
+    --ancho-carta: min(calc(19 * var(--vw)), 13dvh, 104px);
     --alto-carta: calc(var(--ancho-carta) * 1.4);
-    --ancho-rival: min(10vw, 7dvh, 54px);
-    --ancho-mesa: min(17vw, 12dvh, 92px);
+    --ancho-rival: min(calc(10 * var(--vw)), 7dvh, 54px);
+    --ancho-mesa: min(calc(17 * var(--vw)), 12dvh, 92px);
     display: grid;
     grid-template-columns: auto 1fr auto;
     grid-template-rows: auto auto 1fr auto;
@@ -259,9 +259,9 @@
   }
 
   .pishti.cuatro {
-    --ancho-carta: min(17vw, 11dvh, 96px);
-    --ancho-rival: min(9vw, 6dvh, 48px);
-    --ancho-mesa: min(14vw, 10dvh, 80px);
+    --ancho-carta: min(calc(17 * var(--vw)), 11dvh, 96px);
+    --ancho-rival: min(calc(9 * var(--vw)), 6dvh, 48px);
+    --ancho-mesa: min(calc(14 * var(--vw)), 10dvh, 80px);
   }
 
   .info {
@@ -283,7 +283,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: clamp(6px, 2vw, 20px);
+    gap: clamp(6px, calc(2 * var(--vw)), 20px);
     min-width: 0;
   }
 

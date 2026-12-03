@@ -271,9 +271,9 @@
 
 <style>
   .canfield {
-    --hueco: clamp(4px, 1.2vw, 12px);
+    --hueco: clamp(4px, calc(1.2 * var(--vw)), 12px);
     /* Seis pilas en la fila de arriba, más el abanico del descarte (0,45 de carta). */
-    --ancho-carta: min(calc((100vw - 16px - 5 * var(--hueco)) / 6.45), 100px);
+    --ancho-carta: min(calc((calc(100 * var(--vw)) - 16px - 5 * var(--hueco)) / 6.45), 100px);
     --alto-carta: calc(var(--ancho-carta) * 1.4);
     --paso-visible: min(calc(var(--alto-carta) * 0.3), 3.8vh);
     --paso-abanico: calc(var(--ancho-carta) * 0.22);

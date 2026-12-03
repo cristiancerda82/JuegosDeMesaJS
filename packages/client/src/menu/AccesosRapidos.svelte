@@ -173,7 +173,7 @@
   }
 
   .panel {
-    width: min(320px, calc(100vw - 32px));
+    width: min(320px, calc(calc(100 * var(--vw)) - 32px));
     max-height: min(60vh, 460px);
     overflow-y: auto;
     padding: 12px;

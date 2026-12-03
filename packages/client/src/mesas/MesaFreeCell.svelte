@@ -252,8 +252,8 @@
 
 <style>
   .freecell {
-    --hueco: clamp(3px, 1vw, 10px);
-    --ancho-carta: min(calc((100vw - 16px - 7 * var(--hueco)) / 8), 88px);
+    --hueco: clamp(3px, calc(1 * var(--vw)), 10px);
+    --ancho-carta: min(calc((calc(100 * var(--vw)) - 16px - 7 * var(--hueco)) / 8), 88px);
     --alto-carta: calc(var(--ancho-carta) * 1.4);
     /* Paso entre cartas de una columna: holgado con pocas, más apretado con muchas, pero
        siempre dejando a la vista el índice de cada carta. */

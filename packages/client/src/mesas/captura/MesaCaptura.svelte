@@ -364,10 +364,10 @@
 
 <style>
   .escoba {
-    --ancho-carta: min(19vw, 13dvh, 104px);
+    --ancho-carta: min(calc(19 * var(--vw)), 13dvh, 104px);
     --alto-carta: calc(var(--ancho-carta) * 1.4);
-    --ancho-rival: min(10vw, 7dvh, 54px);
-    --ancho-mesa: min(15vw, 11dvh, 86px);
+    --ancho-rival: min(calc(10 * var(--vw)), 7dvh, 54px);
+    --ancho-mesa: min(calc(15 * var(--vw)), 11dvh, 86px);
     display: grid;
     grid-template-columns: auto 1fr auto;
     grid-template-rows: auto auto 1fr auto;
@@ -387,9 +387,9 @@
   }
 
   .escoba.cuatro {
-    --ancho-carta: min(16vw, 11dvh, 96px);
-    --ancho-rival: min(9vw, 6dvh, 48px);
-    --ancho-mesa: min(12vw, 9dvh, 76px);
+    --ancho-carta: min(calc(16 * var(--vw)), 11dvh, 96px);
+    --ancho-rival: min(calc(9 * var(--vw)), 6dvh, 48px);
+    --ancho-mesa: min(calc(12 * var(--vw)), 9dvh, 76px);
   }
 
   .info {
@@ -411,7 +411,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: clamp(6px, 2vw, 20px);
+    gap: clamp(6px, calc(2 * var(--vw)), 20px);
     min-width: 0;
   }
 

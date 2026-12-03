@@ -281,7 +281,7 @@
 
   .carta-pase {
     display: block;
-    width: min(16vw, 58px);
+    width: min(calc(16 * var(--vw)), 58px);
     aspect-ratio: 100 / 140;
     padding: 0;
     border: none;

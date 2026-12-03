@@ -279,7 +279,7 @@
         {/if}
       </div>
     {/if}
-    <div class="mano" data-testid="mano">
+    <div class="mano" data-testid="mano" style:--en-mano={Math.max(1, (vista.miMano ?? []).length)}>
       {#each vista.miMano ?? [] as c (c)}
         <button
           class="carta-mano"
@@ -314,10 +314,10 @@
 
 <style>
   .canasta-mesa {
-    --ancho-carta: min(15vw, 9dvh, 70px);
+    --ancho-carta: min(calc(15 * var(--vw)), 9dvh, 70px);
     --alto-carta: calc(var(--ancho-carta) * 1.4);
-    --ancho-rival: min(8vw, 5dvh, 40px);
-    --ancho-mini: min(7vw, 4.4dvh, 32px);
+    --ancho-rival: min(calc(8 * var(--vw)), 5dvh, 40px);
+    --ancho-mini: min(calc(7 * var(--vw)), 4.4dvh, 32px);
     display: grid;
     grid-template-columns: auto 1fr auto;
     grid-template-areas:
@@ -361,7 +361,7 @@
 
   .pilas {
     display: flex;
-    gap: clamp(14px, 6vw, 40px);
+    gap: clamp(14px, calc(6 * var(--vw)), 40px);
   }
 
   .pila {
@@ -548,7 +548,12 @@
 
   .carta-mano {
     position: relative;
-    width: calc(var(--ancho-carta) * 0.45);
+    /* Reparte el ancho de la fila entre las cartas: se solapan solo si no caben. */
+    width: clamp(
+      calc(var(--ancho-carta) * 0.45),
+      calc(100% / var(--en-mano)),
+      calc(var(--ancho-carta) + 6px)
+    );
     height: var(--alto-carta);
     padding: 0;
     border: 0;
@@ -571,6 +576,7 @@
   }
 
   .carta-mano.seleccionada {
+    z-index: 1;
     translate: 0 -10px;
   }
 

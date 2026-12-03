@@ -170,7 +170,7 @@
 
 <style>
   .domino {
-    --ancho-hueco: min(calc((100vw - 16px - 7 * 2px - 12px) / 8), 52px);
+    --ancho-hueco: min(calc((calc(100 * var(--vw)) - 16px - 7 * 2px - 12px) / 8), 52px);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -267,7 +267,7 @@
 
   .propio {
     /* La mano entera cabe: cada carta deja a la vista al menos un 30 % de su ancho. */
-    --ancho-carta: min(19vw, 13dvh, 96px, calc((100vw - 24px) / (0.3 * (var(--en-mano) - 1) + 1)));
+    --ancho-carta: min(calc(19 * var(--vw)), 13dvh, 96px, calc((calc(100 * var(--vw)) - 24px) / (0.3 * (var(--en-mano) - 1) + 1)));
     --alto-carta: calc(var(--ancho-carta) * 1.4);
     display: flex;
     flex-direction: column;

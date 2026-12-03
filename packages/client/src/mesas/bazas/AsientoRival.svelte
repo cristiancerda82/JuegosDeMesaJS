@@ -135,7 +135,7 @@
 
   .izquierda .nombre,
   .derecha .nombre {
-    max-width: 22vw;
+    max-width: calc(22 * var(--vw));
     text-align: center;
     font-size: 0.85rem;
     padding: 2px 6px;
@@ -150,7 +150,7 @@
   /* Con 5 o más, los laterales dejan más sitio a la mesa del centro. */
   :global(.muchos) .izquierda .nombre,
   :global(.muchos) .derecha .nombre {
-    max-width: 18vw;
+    max-width: calc(18 * var(--vw));
     font-size: 0.8rem;
   }
 
@@ -195,7 +195,7 @@
   }
 
   .arriba .abierta {
-    --ancho-rival: var(--ancho-abierta, min(11vw, 8dvh, 60px));
+    --ancho-rival: var(--ancho-abierta, min(calc(11 * var(--vw)), 8dvh, 60px));
   }
 
   .izquierda .abierta .dorso + .dorso,

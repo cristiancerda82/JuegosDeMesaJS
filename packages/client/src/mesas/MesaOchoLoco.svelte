@@ -197,7 +197,7 @@
         {/if}
       </div>
     {/if}
-    <div class="mano" data-testid="mano">
+    <div class="mano" data-testid="mano" style:--en-mano={Math.max(1, mano.length)}>
       {#each mano as c (c)}
         <button
           class="carta-mano"
@@ -263,9 +263,9 @@
   }
 
   .ocho-loco {
-    --ancho-carta: min(15vw, 9dvh, 70px);
+    --ancho-carta: min(calc(15 * var(--vw)), 9dvh, 70px);
     --alto-carta: calc(var(--ancho-carta) * 1.4);
-    --ancho-rival: min(8vw, 5dvh, 40px);
+    --ancho-rival: min(calc(8 * var(--vw)), 5dvh, 40px);
     display: grid;
     grid-template-columns: auto 1fr auto;
     grid-template-areas:
@@ -282,7 +282,7 @@
   }
 
   .ocho-loco.muchos {
-    --ancho-rival: min(6vw, 4dvh, 32px);
+    --ancho-rival: min(calc(6 * var(--vw)), 4dvh, 32px);
   }
 
   .ocho-loco :global(.asiento.arriba-izquierda),
@@ -414,7 +414,12 @@
 
   .carta-mano {
     position: relative;
-    width: calc(var(--ancho-carta) * 0.45);
+    /* Reparte el ancho de la fila entre las cartas: se solapan solo si no caben. */
+    width: clamp(
+      calc(var(--ancho-carta) * 0.45),
+      calc(100% / var(--en-mano)),
+      calc(var(--ancho-carta) + 6px)
+    );
     height: var(--alto-carta);
     padding: 0;
     border: 0;

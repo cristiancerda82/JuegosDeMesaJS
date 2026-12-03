@@ -278,8 +278,8 @@
 
 <style>
   .holdem {
-    --ancho-carta: min(14vw, 8dvh, 64px);
-    --ancho-mini: min(6vw, 3.6dvh, 26px);
+    --ancho-carta: min(calc(14 * var(--vw)), 8dvh, 64px);
+    --ancho-mini: min(calc(6 * var(--vw)), 3.6dvh, 26px);
     display: flex;
     flex-direction: column;
     gap: 8px;

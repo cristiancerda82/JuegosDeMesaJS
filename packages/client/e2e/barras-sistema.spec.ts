@@ -42,3 +42,37 @@ for (const [juego, opcion] of [
     expect(caja.y + caja.height).toBeLessThanOrEqual(760 - 48);
   });
 }
+
+/**
+ * Con el móvil de lado, la barra de navegación va a un costado (48 px a la derecha): las mesas
+ * miden su anchura sin ella y ninguna carta queda debajo.
+ */
+test.describe('de lado', () => {
+  test.use({ viewport: { width: 800, height: 360 } });
+
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => {
+        const estilo = document.createElement('style');
+        estilo.textContent =
+          ':root { --zona-arriba: 0px !important; --zona-abajo: 0px !important; --zona-derecha: 48px !important; }';
+        document.head.append(estilo);
+      });
+    });
+  });
+
+  for (const juego of ['spider', 'klondike', 'freecell', 'escoba', 'culo'] as const) {
+    test(`${juego}: ninguna carta queda debajo de la barra de navegación lateral`, async ({
+      page,
+    }) => {
+      await page.goto('./?rapido&semilla=barras');
+      await abrirJuego(page, juego);
+      await page.getByTestId('empezar').click();
+      await expect(page.locator('.carta').first()).toBeVisible();
+      const derecha = await page
+        .locator('.carta')
+        .evaluateAll((cs) => Math.max(...cs.map((c) => c.getBoundingClientRect().right)));
+      expect(derecha).toBeLessThanOrEqual(800 - 48);
+    });
+  }
+});

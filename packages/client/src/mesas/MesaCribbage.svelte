@@ -232,7 +232,7 @@
         <button data-accion="go" class="principal" data-testid="go" onclick={() => sesion.jugar({ tipo: 'go' })}>{T.cribbage.go}</button>
       {/if}
     </div>
-    <div class="mano" data-testid="mano">
+    <div class="mano" data-testid="mano" style:--en-mano={Math.max(1, mano.length)}>
       {#each mano as c (c)}
         <button
           class="carta-mano"
@@ -265,7 +265,7 @@
 
 <style>
   .cribbage {
-    --ancho-mesa: min(14vw, 9dvh, 72px);
+    --ancho-mesa: min(calc(14 * var(--vw)), 9dvh, 72px);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -453,7 +453,7 @@
   }
 
   .propio {
-    --ancho-carta: min(19vw, 13dvh, 96px);
+    --ancho-carta: min(calc(19 * var(--vw)), 13dvh, 96px);
     --alto-carta: calc(var(--ancho-carta) * 1.4);
     display: flex;
     flex-direction: column;
@@ -502,7 +502,12 @@
 
   .carta-mano {
     position: relative;
-    width: calc(var(--ancho-carta) * 0.65);
+    /* Reparte el ancho de la fila entre las cartas: se solapan solo si no caben. */
+    width: clamp(
+      calc(var(--ancho-carta) * 0.65),
+      calc(100% / var(--en-mano)),
+      calc(var(--ancho-carta) + 6px)
+    );
     height: var(--alto-carta);
     padding: 0;
     border: 0;
@@ -525,6 +530,7 @@
   }
 
   .carta-mano.seleccionada {
+    z-index: 1;
     translate: 0 -10px;
   }
 

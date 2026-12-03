@@ -306,9 +306,9 @@
 
 <style>
   .gin {
-    --ancho-carta: min(19vw, 13dvh, 104px);
+    --ancho-carta: min(calc(19 * var(--vw)), 13dvh, 104px);
     --alto-carta: calc(var(--ancho-carta) * 1.4);
-    --ancho-rival: min(8vw, 6dvh, 48px);
+    --ancho-rival: min(calc(8 * var(--vw)), 6dvh, 48px);
     display: grid;
     grid-template-columns: auto 1fr auto;
     grid-template-rows: auto auto 1fr auto;
@@ -365,7 +365,7 @@
 
   .pilas {
     display: flex;
-    gap: clamp(14px, 6vw, 40px);
+    gap: clamp(14px, calc(6 * var(--vw)), 40px);
   }
 
   .pila {

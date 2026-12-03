@@ -315,9 +315,9 @@
 
 <style>
   .mus {
-    --ancho-carta: min(19vw, 13dvh, 100px);
+    --ancho-carta: min(calc(19 * var(--vw)), 13dvh, 100px);
     --alto-carta: calc(var(--ancho-carta) * 1.4);
-    --ancho-rival: min(9vw, 6dvh, 46px);
+    --ancho-rival: min(calc(9 * var(--vw)), 6dvh, 46px);
     display: grid;
     grid-template-columns: auto 1fr auto;
     grid-template-rows: auto auto 1fr auto;
@@ -473,7 +473,7 @@
   .mano {
     display: flex;
     justify-content: center;
-    gap: clamp(4px, 2vw, 12px);
+    gap: clamp(4px, calc(2 * var(--vw)), 12px);
     padding-top: 10px;
   }
 

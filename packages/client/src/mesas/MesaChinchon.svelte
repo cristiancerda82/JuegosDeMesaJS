@@ -301,9 +301,9 @@
 
 <style>
   .chinchon {
-    --ancho-carta: min(19vw, 13dvh, 104px);
+    --ancho-carta: min(calc(19 * var(--vw)), 13dvh, 104px);
     --alto-carta: calc(var(--ancho-carta) * 1.4);
-    --ancho-rival: min(10vw, 7dvh, 54px);
+    --ancho-rival: min(calc(10 * var(--vw)), 7dvh, 54px);
     display: grid;
     grid-template-columns: auto 1fr auto;
     grid-template-rows: auto auto 1fr auto;
@@ -323,7 +323,7 @@
   }
 
   .chinchon.cuatro {
-    --ancho-rival: min(9vw, 6dvh, 48px);
+    --ancho-rival: min(calc(9 * var(--vw)), 6dvh, 48px);
   }
 
   .info {
@@ -353,7 +353,7 @@
 
   .pilas {
     display: flex;
-    gap: clamp(14px, 6vw, 40px);
+    gap: clamp(14px, calc(6 * var(--vw)), 40px);
   }
 
   .pila {

@@ -201,7 +201,7 @@
 
 <style>
   .durak {
-    --ancho-mesa: min(15vw, 10dvh, 80px);
+    --ancho-mesa: min(calc(15 * var(--vw)), 10dvh, 80px);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -272,7 +272,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: clamp(8px, 2vw, 20px);
+    gap: clamp(8px, calc(2 * var(--vw)), 20px);
     width: 100%;
     min-width: 0;
   }
@@ -388,7 +388,7 @@
 
   .propio {
     /* La mano entera cabe: cada carta deja a la vista al menos un 30 % de su ancho. */
-    --ancho-carta: min(19vw, 13dvh, 96px, calc((100vw - 24px) / (0.3 * (var(--en-mano) - 1) + 1)));
+    --ancho-carta: min(calc(19 * var(--vw)), 13dvh, 96px, calc((calc(100 * var(--vw)) - 24px) / (0.3 * (var(--en-mano) - 1) + 1)));
     --alto-carta: calc(var(--ancho-carta) * 1.4);
     display: flex;
     flex-direction: column;

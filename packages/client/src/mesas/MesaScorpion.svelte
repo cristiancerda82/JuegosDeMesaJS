@@ -215,8 +215,8 @@
 
 <style>
   .scorpion {
-    --hueco: clamp(3px, 1vw, 10px);
-    --ancho-carta: min(calc((100vw - 16px - 6 * var(--hueco)) / 7), 92px);
+    --hueco: clamp(3px, calc(1 * var(--vw)), 10px);
+    --ancho-carta: min(calc((calc(100 * var(--vw)) - 16px - 6 * var(--hueco)) / 7), 92px);
     --alto-carta: calc(var(--ancho-carta) * 1.4);
     /* Paso entre cartas: holgado con pocas y más apretado con muchas, sin tapar el índice. */
     --paso: max(

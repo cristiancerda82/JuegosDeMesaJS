@@ -176,8 +176,8 @@
 
 <style>
   .mesa-kings {
-    --ancho-carta: min(15vw, 10dvh, 80px);
-    --ancho-rival: min(5vw, 4dvh, 28px);
+    --ancho-carta: min(calc(15 * var(--vw)), 10dvh, 80px);
+    --ancho-rival: min(calc(5 * var(--vw)), 4dvh, 28px);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -235,7 +235,7 @@
   .cruz {
     display: grid;
     grid-template-columns: repeat(3, var(--ancho-carta));
-    gap: 8px clamp(8px, 4vw, 24px);
+    gap: 8px clamp(8px, calc(4 * var(--vw)), 24px);
     justify-content: center;
   }
 

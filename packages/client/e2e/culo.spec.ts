@@ -210,3 +210,30 @@ test('el Culo de 6 entra en 360 × 640 sin scroll horizontal', async ({ page }) 
   for (let a = 1; a <= 5; a++) await expect(page.getByTestId(`puesto-${a}`)).toBeVisible();
   await page.screenshot({ path: 'test-results/culo6-360.png' });
 });
+
+test('la mano reparte el ancho entre las cartas y la marcada queda por encima', async ({
+  page,
+}) => {
+  await empezarCulo(page, 'rapido&semilla=mano-ancha', 4);
+  await esperar(page);
+  const mano = page.getByTestId('mano');
+  const cartas = mano.locator('.carta-mano');
+  const cajas = await cartas.evaluateAll((bs) =>
+    bs.map((b) => {
+      const r = b.querySelector('.carta')!.getBoundingClientRect();
+      return { x: r.left, derecha: r.right, ancho: r.width };
+    }),
+  );
+  const anchoMano = (await mano.boundingBox())!.width;
+  // Con 10 cartas a 4 jugadores, la fila ocupa casi todo el ancho de la mano.
+  const ocupado = cajas.at(-1)!.derecha - cajas[0]!.x;
+  expect(ocupado).toBeGreaterThan(anchoMano * 0.75);
+
+  const jugar = page.getByTestId('jugar');
+  if (await jugar.isVisible()) {
+    const primera = cartas.first();
+    await primera.click();
+    await expect(primera).toHaveClass(/seleccionada/);
+    expect(await primera.evaluate((b) => getComputedStyle(b).zIndex)).toBe('1');
+  }
+});

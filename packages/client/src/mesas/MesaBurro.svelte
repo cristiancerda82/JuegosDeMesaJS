@@ -259,7 +259,7 @@
   }
 
   .dorsos {
-    --w: min(7.5vw, 40px);
+    --w: min(calc(7.5 * var(--vw)), 40px);
   }
 
   .dorso {
@@ -316,7 +316,7 @@
   .carta {
     position: relative;
     display: block;
-    width: min(20vw, 92px);
+    width: min(calc(20 * var(--vw)), 92px);
     aspect-ratio: 100 / 140;
     padding: 0;
     border: none;

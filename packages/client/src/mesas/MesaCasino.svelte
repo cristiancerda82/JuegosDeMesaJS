@@ -298,7 +298,7 @@
 
 <style>
   .casino {
-    --ancho-mesa: min(14vw, 9dvh, 76px);
+    --ancho-mesa: min(calc(14 * var(--vw)), 9dvh, 76px);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -370,7 +370,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: clamp(6px, 2vw, 16px);
+    gap: clamp(6px, calc(2 * var(--vw)), 16px);
     width: 100%;
     min-width: 0;
   }
@@ -486,7 +486,7 @@
 
   .propio {
     /* La mano entera cabe: cada carta deja a la vista al menos un 30 % de su ancho. */
-    --ancho-carta: min(19vw, 13dvh, 96px, calc((100vw - 24px) / (0.3 * (var(--en-mano) - 1) + 1)));
+    --ancho-carta: min(calc(19 * var(--vw)), 13dvh, 96px, calc((calc(100 * var(--vw)) - 24px) / (0.3 * (var(--en-mano) - 1) + 1)));
     --alto-carta: calc(var(--ancho-carta) * 1.4);
     display: flex;
     flex-direction: column;

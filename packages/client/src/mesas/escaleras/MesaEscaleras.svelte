@@ -265,7 +265,7 @@
 <style>
   .cinquillo {
     --ancho-hueco: min(
-      calc((100vw - 16px - (var(--columnas) - 1) * 3px) / var(--columnas)),
+      calc((calc(100 * var(--vw)) - 16px - (var(--columnas) - 1) * 3px) / var(--columnas)),
       58px
     );
     display: flex;
@@ -375,7 +375,7 @@
 
   .propio {
     /* La mano entera cabe: cada carta deja a la vista al menos un 30 % de su ancho. */
-    --ancho-carta: min(19vw, 13dvh, 96px, calc((100vw - 24px) / (0.3 * (var(--en-mano) - 1) + 1)));
+    --ancho-carta: min(calc(19 * var(--vw)), 13dvh, 96px, calc((calc(100 * var(--vw)) - 24px) / (0.3 * (var(--en-mano) - 1) + 1)));
     --alto-carta: calc(var(--ancho-carta) * 1.4);
     display: flex;
     flex-direction: column;

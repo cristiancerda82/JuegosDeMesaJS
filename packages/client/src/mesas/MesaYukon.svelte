@@ -201,8 +201,8 @@
 
 <style>
   .yukon {
-    --hueco: clamp(4px, 1.2vw, 12px);
-    --ancho-carta: min(calc((100vw - 16px - 6 * var(--hueco)) / 7), 92px);
+    --hueco: clamp(4px, calc(1.2 * var(--vw)), 12px);
+    --ancho-carta: min(calc((calc(100 * var(--vw)) - 16px - 6 * var(--hueco)) / 7), 92px);
     --alto-carta: calc(var(--ancho-carta) * 1.4);
     --paso-oculta: calc(var(--alto-carta) * 0.12);
     /* Las columnas del Yukon son largas: las cartas boca arriba se solapan más. */

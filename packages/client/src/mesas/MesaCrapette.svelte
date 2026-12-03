@@ -259,7 +259,7 @@
 
 <style>
   .crapette {
-    --ancho: min(12vw, 7.5dvh, 58px);
+    --ancho: min(calc(12 * var(--vw)), 7.5dvh, 58px);
     --alto: calc(var(--ancho) * 1.4);
     --paso: calc(var(--ancho) * 0.32);
     display: flex;

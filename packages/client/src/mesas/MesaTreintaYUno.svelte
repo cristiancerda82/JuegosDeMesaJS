@@ -287,9 +287,9 @@
 
 <style>
   .treinta {
-    --ancho-carta: min(20vw, 13dvh, 96px);
+    --ancho-carta: min(calc(20 * var(--vw)), 13dvh, 96px);
     --alto-carta: calc(var(--ancho-carta) * 1.4);
-    --ancho-rival: min(8vw, 5dvh, 40px);
+    --ancho-rival: min(calc(8 * var(--vw)), 5dvh, 40px);
     display: grid;
     grid-template-columns: auto 1fr auto;
     grid-template-rows: auto auto 1fr auto;
@@ -309,7 +309,7 @@
 
   /* Con 5 o 6 jugadores, los rivales de arriba comparten la fila. */
   .treinta.muchos {
-    --ancho-rival: min(6vw, 4dvh, 32px);
+    --ancho-rival: min(calc(6 * var(--vw)), 4dvh, 32px);
   }
 
   .treinta :global(.asiento.arriba-izquierda),
@@ -347,7 +347,7 @@
 
   .pilas {
     display: flex;
-    gap: clamp(12px, 5vw, 32px);
+    gap: clamp(12px, calc(5 * var(--vw)), 32px);
   }
 
   .pila {

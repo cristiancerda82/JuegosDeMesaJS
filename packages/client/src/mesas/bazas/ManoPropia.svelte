@@ -81,11 +81,11 @@
   .ranura {
     flex: 0 1 var(--ancho-carta);
     min-width: calc(var(--ancho-carta) * 0.3);
-    margin-right: clamp(4px, 2vw, 14px);
+    margin-right: clamp(4px, calc(2 * var(--vw)), 14px);
   }
 
   .mano.justa .ranura {
-    margin-right: clamp(0px, 3vw - 8px, 14px);
+    margin-right: clamp(0px, calc(3 * var(--vw)) - 8px, 14px);
   }
 
   .mano.apretada .ranura {

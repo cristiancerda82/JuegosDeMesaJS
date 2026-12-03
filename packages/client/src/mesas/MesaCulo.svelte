@@ -237,7 +237,7 @@
         {/if}
       </div>
     {/if}
-    <div class="mano" data-testid="mano">
+    <div class="mano" data-testid="mano" style:--en-mano={Math.max(1, mano.length)}>
       {#each mano as c (c)}
         <button
           class="carta-mano"
@@ -269,9 +269,9 @@
 
 <style>
   .culo {
-    --ancho-carta: min(15vw, 9dvh, 70px);
+    --ancho-carta: min(calc(15 * var(--vw)), 9dvh, 70px);
     --alto-carta: calc(var(--ancho-carta) * 1.4);
-    --ancho-mini: min(7vw, 4.5dvh, 30px);
+    --ancho-mini: min(calc(7 * var(--vw)), 4.5dvh, 30px);
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -478,7 +478,12 @@
 
   .carta-mano {
     position: relative;
-    width: calc(var(--ancho-carta) * 0.45);
+    /* Reparte el ancho de la fila entre las cartas: se solapan solo si no caben. */
+    width: clamp(
+      calc(var(--ancho-carta) * 0.45),
+      calc(100% / var(--en-mano)),
+      calc(var(--ancho-carta) + 6px)
+    );
     height: var(--alto-carta);
     padding: 0;
     border: 0;
@@ -501,6 +506,7 @@
   }
 
   .carta-mano.seleccionada {
+    z-index: 1;
     translate: 0 -10px;
   }
 

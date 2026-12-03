@@ -1,9 +1,16 @@
 :root {
-  /* Zonas del sistema (barra de estado, muesca y barra de navegación) y el alto que dejan: las
-     mesas miden su altura con --alto-pantalla, no con 100dvh, para no quedar debajo de ellas. */
-  --zona-arriba: env(safe-area-inset-top, 0px);
-  --zona-abajo: env(safe-area-inset-bottom, 0px);
+  /* Zonas del sistema (barra de estado, muesca y barra de navegación) y el espacio que dejan:
+     las mesas miden su altura con --alto-pantalla, no con 100dvh, y su anchura con --vw, no con
+     vw, para no quedar debajo de ellas. Con el móvil de lado, la barra de navegación va a un
+     costado. En Android, Capacitor publica las zonas como --safe-area-inset-* cuando el WebView
+     no las da con env(). */
+  --zona-arriba: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --zona-abajo: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --zona-izquierda: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+  --zona-derecha: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
   --alto-pantalla: calc(100dvh - var(--zona-arriba) - var(--zona-abajo));
+  /* Un 1 % del ancho que dejan las zonas del sistema. */
+  --vw: calc((100vw - var(--zona-izquierda) - var(--zona-derecha)) / 100);
   --tapete: #0f5132;
   --tapete-claro: #177245;
   --tapete-oscuro: #0a3a24;
@@ -24,7 +31,7 @@
 
   /* Tamaño de carta: lo ajusta cada mesa según su espacio. Quien cambie el ancho debe
      redefinir también el alto, porque una variable se calcula donde se declara. */
-  --ancho-carta: clamp(42px, 12vw, 96px);
+  --ancho-carta: clamp(42px, calc(12 * var(--vw)), 96px);
   --alto-carta: calc(var(--ancho-carta) * 1.4);
 
   color-scheme: dark;
@@ -70,7 +77,7 @@ body {
   /* Zonas del sistema (barra de estado, muesca y barra de navegación): en la app Android y en
      los móviles con muesca, nada queda debajo de ellas (spec app-android). Los elementos fijos
      suman su propia zona. */
-  padding: var(--zona-arriba) env(safe-area-inset-right) var(--zona-abajo) env(safe-area-inset-left);
+  padding: var(--zona-arriba) var(--zona-derecha) var(--zona-abajo) var(--zona-izquierda);
   background: radial-gradient(
     ellipse at 50% 30%,
     var(--tapete-claro),

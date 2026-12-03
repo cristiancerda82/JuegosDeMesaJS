@@ -222,8 +222,8 @@
 
 <style>
   .spider {
-    --hueco: clamp(2px, 0.8vw, 8px);
-    --ancho-carta: min(calc((100vw - 16px - 9 * var(--hueco)) / 10), 76px);
+    --hueco: clamp(2px, calc(0.8 * var(--vw)), 8px);
+    --ancho-carta: min(calc((calc(100 * var(--vw)) - 16px - 9 * var(--hueco)) / 10), 76px);
     --alto-carta: calc(var(--ancho-carta) * 1.4);
     /* Paso entre cartas: holgado con pocas y más apretado con muchas, sin tapar el índice. */
     --paso: max(

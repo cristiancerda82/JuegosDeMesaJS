@@ -336,7 +336,7 @@
 
   .carta-descarte {
     display: block;
-    width: min(16vw, 64px);
+    width: min(calc(16 * var(--vw)), 64px);
     aspect-ratio: 100 / 140;
     padding: 0;
     border: none;

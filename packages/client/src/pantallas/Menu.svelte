@@ -284,7 +284,7 @@ ull. */
   }
 
   h1 {
-    font-size: clamp(1.8rem, 7vw, 2.6rem);
+    font-size: clamp(1.8rem, calc(7 * var(--vw)), 2.6rem);
     letter-spacing: 0.02em;
   }
 

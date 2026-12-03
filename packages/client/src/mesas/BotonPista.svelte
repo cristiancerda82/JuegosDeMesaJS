@@ -117,7 +117,7 @@
     right: 0;
     z-index: 20;
     width: max-content;
-    max-width: min(80vw, 260px);
+    max-width: min(calc(80 * var(--vw)), 260px);
     padding: 6px 10px;
     border-radius: 10px;
     font-size: 0.85rem;
