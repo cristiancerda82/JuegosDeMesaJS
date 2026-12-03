@@ -3466,6 +3466,12 @@ export const ES = {
       'sin-votacion': 'No hay ninguna votación abierta',
     } satisfies Record<CodigoError, string>,
     titulo: 'Jugar en red',
+    /** Aviso en el navegador de un Android: abrir la app, o Google Play si no está instalada. */
+    app: {
+      aviso: 'Juega mejor con la app de Android.',
+      abrir: 'Abrir en la app',
+      cerrar: 'Cerrar el aviso',
+    },
     nombre: 'Tu nombre',
     servidor: 'Servidor',
     servidorDesc: 'La dirección del servidor de salas (por ejemplo ws://192.168.1.20:8787).',

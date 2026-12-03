@@ -29,6 +29,11 @@ export const GENERAL = {
       'sin-votacion': 'There is no open vote',
     },
     titulo: 'Play online',
+    app: {
+      aviso: 'Play better with the Android app.',
+      abrir: 'Open in the app',
+      cerrar: 'Close this notice',
+    },
     nombre: 'Your name',
     servidor: 'Server',
     servidorDesc: 'The address of the room server (for example ws://192.168.1.20:8787).',

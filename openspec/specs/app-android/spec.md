@@ -68,3 +68,10 @@ Antes de publicar cada versión en producción, la app MUST:
 #### Scenario: Lista de comprobación de publicación
 - **WHEN** se prepara la primera versión para producción
 - **THEN** se cumplen todos los puntos de la lista y quedan anotados en la guía de publicación
+
+### Requirement: Abrir la app desde la web en Android
+La web abierta en el navegador de un Android MUST ofrecer abrir la app en el menú, en la pantalla de jugar en red y en la sala de espera. El botón «Abrir en la app» MUST abrir la app si está instalada, en la sala de la invitación si la web se abrió con una, y si no, su ficha de Google Play. El aviso MUST poderse cerrar y no volver a salir en el menú; con una invitación MUST salir de nuevo. La app y la web fuera de Android MUST NOT mostrarlo.
+
+#### Scenario: Invitación abierta en el navegador
+- **WHEN** alguien abre en el navegador de su Android el enlace de una sala
+- **THEN** ve «Abrir en la app», que abre la app en esa sala o, si no la tiene, su ficha de Google Play

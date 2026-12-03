@@ -29,6 +29,11 @@ export const GENERAL = {
       'sin-votacion': 'Não há nenhuma votação aberta',
     },
     titulo: 'Jogar on-line',
+    app: {
+      aviso: 'Jogue melhor com o app para Android.',
+      abrir: 'Abrir no app',
+      cerrar: 'Fechar o aviso',
+    },
     nombre: 'Seu nome',
     servidor: 'Servidor',
     servidorDesc: 'O endereço do servidor de salas (por exemplo ws://192.168.1.20:8787).',

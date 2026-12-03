@@ -35,6 +35,7 @@
     type Partida,
   } from './sesion/partida';
   import { T } from './textos';
+  import AvisoApp from './pantallas/AvisoApp.svelte';
 
   // Tres pantallas controladas por un estado simple, sin router (design, decisión 9).
   type Pantalla =
@@ -386,7 +387,15 @@
       document.removeEventListener('visibilitychange', alCambiarVisibilidad);
     };
   });
+
+  /** La web abierta en el navegador de un Android ofrece la app (AvisoApp). */
+  const androidEnNavegador =
+    !esNativa() && /Android/i.test(globalThis.navigator?.userAgent ?? '');
 </script>
+
+{#if androidEnNavegador && ['menu', 'red', 'espera'].includes(pantalla.tipo)}
+  <AvisoApp sala={invitacion?.codigo ?? null} />
+{/if}
 
 {#if pantalla.tipo === 'menu'}
   <Menu

@@ -121,3 +121,36 @@ test('un enlace con un código mal formado se ignora', async ({ browser }) => {
   await expect(luis.getByTestId('jugar-en-red')).toBeVisible();
   await expect(luis.getByTestId('sala-espera')).toHaveCount(0);
 });
+
+test.describe('en el navegador de un Android', () => {
+  test.use({
+    userAgent:
+      'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36',
+  });
+
+  test('el enlace de la invitación ofrece abrir la sala en la app (o su ficha de Play)', async ({
+    page,
+  }) => {
+    await page.goto('./?rapido&sala=ABCDE');
+    const aviso = page.getByTestId('aviso-app');
+    await expect(aviso).toBeVisible();
+    const enlace = await page.getByTestId('abrir-app').getAttribute('href');
+    expect(enlace).toMatch(/^intent:\/\/[^#]+\?sala=ABCDE#Intent;scheme=https;/);
+    expect(enlace).toContain('package=com.crissdeveloper.juegosdemesa;end');
+  });
+
+  test('en el menú se puede cerrar y no vuelve a salir', async ({ page }) => {
+    await page.goto('./?rapido');
+    await page.getByTestId('cerrar-aviso-app').click();
+    await expect(page.getByTestId('aviso-app')).toBeHidden();
+    await page.reload();
+    await expect(page.getByTestId('jugar-en-red')).toBeVisible();
+    await expect(page.getByTestId('aviso-app')).toBeHidden();
+  });
+});
+
+test('fuera de Android no hay aviso de la app', async ({ page }) => {
+  await page.goto('./?rapido&sala=ABCDE');
+  await expect(page.getByTestId('codigo')).toBeVisible();
+  await expect(page.getByTestId('aviso-app')).toHaveCount(0);
+});
