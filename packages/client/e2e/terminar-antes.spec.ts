@@ -1,5 +1,5 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
-import { abrirJuego, elegirJuegoDeSala } from './menu';
+import { abrirJuego, elegirJuegoDeSala, empezarRed } from './menu';
 
 /** Terminar la partida antes (spec terminar-partida-antes). */
 
@@ -80,7 +80,7 @@ test('Escoba en red: uno propone y el otro rechaza; luego propone y el otro acep
   await luis.getByTestId('codigo').fill(codigo.toLowerCase());
   await luis.getByTestId('unirse').click();
   await expect(luis.getByTestId('sala-espera')).toBeVisible();
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis]) await expect(p.locator('.carta-mano')).toHaveCount(3);
 
   // Ana propone; Luis ve la votación y rechaza.

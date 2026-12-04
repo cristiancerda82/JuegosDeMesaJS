@@ -12,6 +12,7 @@ import {
   PAUSA_MAXIMA_MS,
   RELEVO_MS,
   RESERVA_MS,
+  ESPERA_INICIO_MS,
   Sala,
   type IdConexion,
 } from '../src/sala';
@@ -24,6 +25,8 @@ function nueva(
   config?: unknown,
   nivel: NivelIA = 'normal',
   asistido?: boolean,
+  /** Cuenta atrás para empezar sola; por defecto sin ella, como antes de salas-abiertas. */
+  espera: number | null = null,
 ) {
   const recibidos = new Map<IdConexion, MensajeServidor[]>();
   let testigos = 0;
@@ -43,6 +46,7 @@ function nueva(
       nombre: 'Ana',
       conexion: 1,
       ...(asistido !== undefined && { asistido }),
+      espera,
     },
     deps,
   );
@@ -518,5 +522,34 @@ describe('votación para terminar antes', () => {
     sala.empezar(0, 0);
     expect(ultimo(1, 'sala')?.puedeTerminar).toBe(false);
     expect(sala.proponerFin(0, 10)).toEqual({ ok: false, codigo: 'sin-fin-anticipado' });
+  });
+});
+
+// ── Cuenta atrás (change salas-abiertas) ─────────────────────────────────────
+
+describe('la sala empieza sola', () => {
+  it('a los 60 s, con la IA en los asientos libres, y lo dice en la sala', () => {
+    const { sala, ultimo } = nueva('brisca', undefined, 'normal', undefined, ESPERA_INICIO_MS);
+    expect(ultimo(1, 'sala')!.empiezaEnMs).toBe(ESPERA_INICIO_MS);
+    expect(sala.proximoDespertar(0)).toBe(ESPERA_INICIO_MS);
+    expect(sala.abierta(10_000)).toMatchObject({
+      juego: 'brisca',
+      anfitrion: 'Ana',
+      ocupados: 1,
+      asientos: 2,
+      quedanMs: 50_000,
+    });
+    sala.despertar(ESPERA_INICIO_MS - 1);
+    expect(sala.empezada).toBe(false);
+    sala.despertar(ESPERA_INICIO_MS);
+    expect(sala.empezada).toBe(true);
+    expect(ultimo(1, 'sala')!.empiezaEnMs).toBeNull();
+    expect(sala.abierta(ESPERA_INICIO_MS)).toBeNull();
+  });
+
+  it('el anfitrión puede empezar antes', () => {
+    const { sala } = nueva('mus', undefined, 'normal', undefined, ESPERA_INICIO_MS);
+    expect(sala.empezar(0, 5000)).toEqual({ ok: true, valor: undefined });
+    expect(sala.empezada).toBe(true);
   });
 });

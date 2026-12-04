@@ -1,5 +1,5 @@
 import type { IdJuegoRed } from '@juegos/engine';
-import type { CodigoError, MensajeServidor, Plataforma, Presente } from './protocolo';
+import type { CodigoError, MensajeServidor, Plataforma, Presente, SalaAbierta } from './protocolo';
 import type { IdConexion } from './sala';
 
 /**
@@ -20,6 +20,8 @@ export interface DependenciasVestibulo {
   enviar(conexion: IdConexion, mensaje: MensajeServidor): void;
   /** Un identificador nuevo, aleatorio y efímero. */
   id(): string;
+  /** Las salas que esperan jugadores, para «Partidas abiertas» (change salas-abiertas). */
+  salasAbiertas?(): readonly SalaAbierta[];
 }
 
 interface Jugador {
@@ -204,6 +206,11 @@ export class Vestibulo {
     if (this.#caducar(ahora)) this.#difundir();
   }
 
+  /** Vuelve a mandar la lista: una sala ha cambiado (se crea, entra alguien, empieza…). */
+  refrescar(): void {
+    this.#difundir();
+  }
+
   // ── Interno ────────────────────────────────────────────────────────────────
 
   #porId(id: string): Jugador | undefined {
@@ -286,7 +293,9 @@ export class Vestibulo {
 
   /** Manda a cada jugador la lista que ve: los visibles que no se han silenciado. */
   #difundir() {
+    if (this.#jugadores.size === 0) return;
     const avisando = new Set([...this.#avisos.values()].map((a) => a.destino));
+    const salas = this.#deps.salasAbiertas?.() ?? [];
     for (const yo of this.#jugadores.values()) {
       const lista: Presente[] = [...this.#jugadores.values()]
         .filter((j) => j.conexion === yo.conexion || (j.visible && this.#seVen(yo, j)))
@@ -296,7 +305,7 @@ export class Vestibulo {
           plataforma: j.plataforma,
           estado: avisando.has(j.id) ? 'avisando' : 'libre',
         }));
-      this.#deps.enviar(yo.conexion, { tipo: 'presentes', yo: yo.id, lista });
+      this.#deps.enviar(yo.conexion, { tipo: 'presentes', yo: yo.id, lista, salas });
     }
   }
 }

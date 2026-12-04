@@ -51,3 +51,14 @@ export async function abrirAjustes(page: Page): Promise<void> {
   if (!(await page.getByTestId('panel-ajustes').isVisible()))
     await page.getByTestId('abrir-ajustes').click();
 }
+
+/**
+ * El anfitrión empieza la partida en red (change salas-abiertas). Si la sala se llenó, ya
+ * empezó sola al entrar el último y no hay botón: entonces no hace nada.
+ */
+export async function empezarRed(page: Page): Promise<void> {
+  const boton = page.getByTestId('empezar-red');
+  await boton.or(page.getByTestId('volver-menu')).first().waitFor();
+  // Si desaparece justo antes del clic (la sala se llenó y empezó sola), no se espera a que vuelva.
+  if (await boton.isVisible()) await boton.click({ timeout: 3000 }).catch(() => {});
+}

@@ -4,7 +4,7 @@ import { T, type Idioma } from '../src/textos';
 import { EN } from '../src/textos/en';
 import { PT } from '../src/textos/pt';
 import { conIdioma } from './idioma';
-import { abrirAjustes, abrirJuego, elegirJuegoDeSala } from './menu';
+import { abrirAjustes, abrirJuego, elegirJuegoDeSala, empezarRed } from './menu';
 
 // Spec idiomas: el inglés y el portugués en el menú, las opciones, las mesas, la guía, el buscador,
 // el selector y el juego en red.
@@ -202,7 +202,7 @@ test('una sala con un jugador en inglés y otro en español, y un error del serv
   await expect(ana.getByTestId('asiento-sala-1')).toContainText('Luis');
   await expect(ana.getByTestId('sala-espera')).toContainText(EN.red.libresIA);
 
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis]) await expect(p.locator('.carta-mano')).toHaveCount(3);
   await expect(ana.locator('[data-testid="mano"] [aria-label]').first()).toHaveAttribute(
     'aria-label',

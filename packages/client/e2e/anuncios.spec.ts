@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrirJuego, elegirJuegoDeSala } from './menu';
+import { abrirJuego, elegirJuegoDeSala, empezarRed } from './menu';
 
 /**
  * Anuncios con el proveedor falso (`?anuncios=falso`), que apunta en `data-anuncios` de `<body>`
@@ -115,7 +115,7 @@ test('en red, la revancha no pide intersticial y salir de la sala sí, si toca',
   await page.getByTestId('crear-sala').click();
   await elegirJuegoDeSala(page, 'brisca');
   await page.getByTestId('empezar').click();
-  await page.getByTestId('empezar-red').click();
+  await empezarRed(page);
 
   await jugarBriscaHastaElFin(page);
   await page.getByTestId('revancha').click();

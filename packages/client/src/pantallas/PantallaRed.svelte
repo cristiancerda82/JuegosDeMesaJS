@@ -20,6 +20,9 @@
   import type { Presente } from '@juegos/server/protocolo';
   import type { VestibuloRed } from '../sesion/vestibulo.svelte';
   import ListaConectados from './ListaConectados.svelte';
+  import PartidasAbiertas from './PartidasAbiertas.svelte';
+  import TuSala from './TuSala.svelte';
+  import type { ClienteRed } from '../sesion/red.svelte';
 
   interface Props {
     /** Aviso de conexión o del servidor, o `null`. */
@@ -28,13 +31,35 @@
     crear: (juego: IdJuegoRed, invitado?: string) => void;
     /** La lista de jugadores conectados (change jugadores-conectados). */
     vestibulo?: VestibuloRed | null;
+    /** La sala del anfitrión, viva mientras invita (change salas-abiertas). */
+    salaPropia?: ClienteRed | null;
+    volverASala?: () => void;
     unirse: (codigo: string) => void;
     volver: () => void;
     /** Código de una invitación por enlace: ya escrito, solo falta el nombre. */
     codigoInicial?: string;
   }
 
-  let { aviso, crear, unirse, volver, codigoInicial = '', vestibulo = null }: Props = $props();
+  let {
+    aviso,
+    crear,
+    unirse,
+    volver,
+    codigoInicial = '',
+    vestibulo = null,
+    salaPropia = null,
+    volverASala = () => {},
+  }: Props = $props();
+
+  /** Con la sala propia, «Invitar» invita a ella sin elegir el juego otra vez. */
+  function invitarASala(presente: Presente) {
+    salaPropia?.enviar({ tipo: 'invitar', a: presente.id, silenciados: [...(vestibulo?.silenciados ?? [])] });
+  }
+
+  /** Las partidas abiertas, sin la propia. */
+  const abiertas = $derived(
+    (vestibulo?.salas ?? []).filter((s) => s.codigo !== salaPropia?.sala?.codigo),
+  );
 
   let nombre = $state(nombreGuardado());
   let servidor = $state(servidorGuardado());
@@ -175,7 +200,9 @@
   {#if !eligiendo}
     <section>
       <h2>{T.red.crear}</h2>
-      {#if !puedeCrearSalas()}
+      {#if salaPropia}
+        <TuSala cliente={salaPropia} volver={volverASala} />
+      {:else if !puedeCrearSalas()}
         <DescargarApp />
       {:else}
       <p>{T.red.crearDesc}</p>
@@ -214,7 +241,19 @@
     </section>
 
     {#if vestibulo}
-      <ListaConectados {vestibulo} conNombre={nombreValido} {elegirPara} />
+      <PartidasAbiertas
+        salas={abiertas}
+        conNombre={nombreValido}
+        unirse={(c) => {
+          if (preparar()) unirse(c);
+        }}
+      />
+      <ListaConectados
+        {vestibulo}
+        conNombre={nombreValido}
+        {elegirPara}
+        invitarDirecto={salaPropia ? invitarASala : undefined}
+      />
     {/if}
 
     <details>

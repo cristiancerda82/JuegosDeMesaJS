@@ -39,18 +39,18 @@ test('los dos se ven en la lista, con su plataforma', async ({ browser }) => {
   await luis.close();
 });
 
-test('Ana invita desde la app a una Escoba y Luis acepta', async ({ browser }) => {
+test('Ana invita desde la app a un Mus y Luis acepta', async ({ browser }) => {
   const { A, L } = nombres();
   const ana = await jugador(browser, A, true);
   const luis = await jugador(browser, L, false);
   await ana.getByTestId(`invitar-${L}`).click();
   await expect(ana.getByRole('heading', { name: `¿A qué quieres jugar con ${L}?` })).toBeVisible();
-  await elegirJuegoDeSala(ana, 'escoba');
+  await elegirJuegoDeSala(ana, 'mus');
   await ana.getByTestId('empezar').click();
   await expect(ana.getByTestId('codigo-sala')).toBeVisible();
 
   const aviso = luis.getByTestId('aviso-vestibulo');
-  await expect(aviso).toContainText(`${A} te invita a jugar a Escoba`);
+  await expect(aviso).toContainText(`${A} te invita a jugar a Mus`);
   await luis.getByTestId('aceptar-aviso').click();
   await expect(luis.getByTestId('sala-espera')).toBeVisible();
   await expect(ana.getByTestId('sala-espera')).toContainText(L);
@@ -105,4 +105,69 @@ test('quien silencia deja de ver al otro, y el otro a él', async ({ browser }) 
   await expect(ana.getByTestId(`conectado-${L}`)).toBeVisible();
   await ana.close();
   await luis.close();
+});
+
+// ── Salas abiertas (change salas-abiertas) ───────────────────────────────────
+
+test('Ana crea una sala de Mus, sale a invitar sin perderla y Luis entra con la invitación', async ({
+  browser,
+}) => {
+  const { A, L } = nombres();
+  const ana = await jugador(browser, A, true);
+  const luis = await jugador(browser, L, false);
+  await ana.getByTestId('crear-sala').click();
+  await elegirJuegoDeSala(ana, 'mus');
+  await ana.getByTestId('empezar').click();
+  await expect(ana.getByTestId('empieza-en')).toContainText(/Empieza en [01]:\d\d/);
+
+  await ana.getByTestId('invitar-jugadores').click();
+  const tuSala = ana.getByTestId('tu-sala');
+  await expect(tuSala).toContainText('Tu sala: Mus');
+  await expect(ana.getByTestId('tu-sala-faltan')).toHaveText('Faltan 3 jugadores');
+  // «Invitar» va directo a la sala, sin elegir el juego.
+  await ana.getByTestId(`invitar-${L}`).click();
+  await expect(luis.getByTestId('aviso-vestibulo')).toContainText(`${A} te invita a jugar a Mus`);
+  await luis.getByTestId('aceptar-aviso').click();
+  await expect(luis.getByTestId('sala-espera')).toBeVisible();
+  await expect(tuSala).toContainText(L);
+  await expect(ana.getByTestId('tu-sala-faltan')).toHaveText('Faltan 2 jugadores');
+  await ana.getByTestId('volver-a-sala').click();
+  await expect(ana.getByTestId('sala-espera')).toContainText(L);
+  await ana.close();
+  await luis.close();
+});
+
+test('desde la web se ve la partida abierta con los que faltan y se entra con «Unirme»', async ({
+  browser,
+}) => {
+  const { A, L } = nombres();
+  const ana = await jugador(browser, A, true);
+  await ana.getByTestId('crear-sala').click();
+  await elegirJuegoDeSala(ana, 'mus');
+  await ana.getByTestId('empezar').click();
+  const codigo = (await ana.getByTestId('codigo-sala').textContent())!;
+
+  const luis = await jugador(browser, L, false);
+  const abierta = luis.getByTestId(`abierta-${codigo}`);
+  await expect(abierta).toContainText('Mus');
+  await expect(abierta).toContainText(`de ${A}`);
+  await expect(abierta).toContainText('Faltan 3');
+  await expect(abierta.getByTestId('cuenta-atras')).toHaveText(/[01]:\d\d/);
+  await luis.getByTestId(`unirme-${codigo}`).click();
+  await expect(luis.getByTestId('sala-espera')).toBeVisible();
+  await expect(ana.getByTestId('sala-espera')).toContainText(L);
+  await ana.close();
+  await luis.close();
+});
+
+test('si no entra nadie, la sala empieza sola a los 60 segundos', async ({ browser }) => {
+  test.setTimeout(120_000);
+  const { A } = nombres();
+  const ana = await jugador(browser, A, true);
+  await ana.getByTestId('crear-sala').click();
+  await elegirJuegoDeSala(ana, 'brisca');
+  await ana.getByTestId('empezar').click();
+  await expect(ana.getByTestId('sala-espera')).toBeVisible();
+  await expect(ana.locator('.carta-mano')).toHaveCount(3, { timeout: 75_000 });
+  await ana.close();
 });

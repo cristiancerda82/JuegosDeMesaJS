@@ -3500,6 +3500,23 @@ export const ES = {
     codigo: 'Código de la sala',
     entrar: 'Entrar',
     elegirJuego: 'Elige el juego',
+    /** La sala que empieza sola y las partidas abiertas (change salas-abiertas). */
+    empiezaEn: 'Empieza en',
+    invitarJugadores: 'Invitar jugadores',
+    tuSala: {
+      titulo: (juego: string, codigo: string) => `Tu sala: ${juego} · ${codigo}`,
+      dentro: 'Esperando dentro:',
+      faltan: (n: number) => (n === 1 ? 'Falta 1 jugador' : `Faltan ${n} jugadores`),
+      volver: 'Volver a la sala',
+    },
+    abiertas: {
+      titulo: 'Partidas abiertas',
+      vacio: 'Ahora no hay ninguna partida esperando jugadores.',
+      de: (anfitrion: string) => `de ${anfitrion}`,
+      faltan: (n: number) => (n === 1 ? 'Falta 1' : `Faltan ${n}`),
+      unirme: 'Unirme',
+      sinNombre: 'Escribe tu nombre para unirte.',
+    },
     /** La lista de jugadores de «Jugar en red» (change jugadores-conectados). */
     conectados: {
       titulo: 'Jugadores conectados',

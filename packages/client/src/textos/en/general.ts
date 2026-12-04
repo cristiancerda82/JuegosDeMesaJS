@@ -54,6 +54,22 @@ export const GENERAL = {
     codigo: 'Room code',
     entrar: 'Enter',
     elegirJuego: 'Choose the game',
+    empiezaEn: 'Starts in',
+    invitarJugadores: 'Invite players',
+    tuSala: {
+      titulo: (juego: string, codigo: string) => `Your room: ${juego} · ${codigo}`,
+      dentro: 'Waiting inside:',
+      faltan: (n: number) => (n === 1 ? '1 player missing' : `${n} players missing`),
+      volver: 'Back to the room',
+    },
+    abiertas: {
+      titulo: 'Open games',
+      vacio: 'There are no games waiting for players right now.',
+      de: (anfitrion: string) => `by ${anfitrion}`,
+      faltan: (n: number) => (n === 1 ? '1 missing' : `${n} missing`),
+      unirme: 'Join',
+      sinNombre: 'Type your name to join.',
+    },
     conectados: {
       titulo: 'Players online',
       vacio:

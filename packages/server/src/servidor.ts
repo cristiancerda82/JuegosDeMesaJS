@@ -104,8 +104,17 @@ export function crearServidor(opciones: OpcionesServidor): Promise<Servidor> {
   };
 
   // Los jugadores de «Jugar en red» y sus avisos (change jugadores-conectados).
-  const vestibulo = new Vestibulo({ enviar, id: () => randomBytes(8).toString('hex') });
+  const vestibulo = new Vestibulo({
+    enviar,
+    id: () => randomBytes(8).toString('hex'),
+    salasAbiertas: () => {
+      const t = ahora();
+      return [...salas.values()].flatMap((s) => s.abierta(t) ?? []);
+    },
+  });
   let temporizadorVestibulo: ReturnType<typeof setTimeout> | undefined;
+  /** Lo último que se difundió de cada sala en «Partidas abiertas». */
+  const clavesAbiertas = new Map<string, string>();
 
   /** Programa la caducidad del próximo aviso del vestíbulo. */
   function reprogramarVestibulo() {
@@ -120,6 +129,14 @@ export function crearServidor(opciones: OpcionesServidor): Promise<Servidor> {
 
   /** Programa el próximo despertar de la sala (la IA, los relevos y las pausas). */
   function reprogramar(sala: Sala) {
+    // La lista de partidas abiertas cambia cuando cambia lo que se ve de la sala (no con cada
+    // jugada): si está abierta y cuántos hay dentro.
+    const abierta = sala.abierta(ahora());
+    const clave = abierta ? `${abierta.ocupados}/${abierta.asientos}/${abierta.anfitrion}` : '';
+    if (clavesAbiertas.get(sala.codigo) !== clave) {
+      clavesAbiertas.set(sala.codigo, clave);
+      vestibulo.refrescar();
+    }
     clearTimeout(temporizadores.get(sala.codigo));
     temporizadores.delete(sala.codigo);
     const espera = sala.proximoDespertar(ahora());
@@ -149,6 +166,8 @@ export function crearServidor(opciones: OpcionesServidor): Promise<Servidor> {
     temporizadores.delete(codigo);
     salas.delete(codigo);
     ipDeSala.delete(codigo);
+    clavesAbiertas.delete(codigo);
+    vestibulo.refrescar();
   }
 
   const conexionesDe = (ip: string) => [...conexiones.values()].filter((c) => c.ip === ip).length;
@@ -185,13 +204,14 @@ export function crearServidor(opciones: OpcionesServidor): Promise<Servidor> {
       if (m.tipo === 'crear') {
         if (salas.size >= maxSalas) return error(c.id, 'servidor-lleno');
         if (salasDe(c.ip) >= maxSalasPorIp) return error(c.id, 'demasiadas-salas');
-        const r = Sala.crear({ ...m, codigo: codigoNuevo(), conexion: c.id }, deps);
+        const r = Sala.crear({ ...m, codigo: codigoNuevo(), conexion: c.id, ahora: t }, deps);
         if (!r.ok) return error(c.id, r.codigo);
         salas.set(r.valor.codigo, r.valor);
         ipDeSala.set(r.valor.codigo, c.ip);
         c.sala = r.valor;
         vestibulo.salir(c.id, t);
         if (m.peticion) vestibulo.salaParaPeticion(m.peticion, r.valor.codigo, t);
+        reprogramar(r.valor);
         return reprogramarVestibulo();
       }
       const sala = salas.get(m.codigo);

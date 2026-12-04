@@ -54,6 +54,22 @@ export const GENERAL = {
     codigo: 'Código da sala',
     entrar: 'Entrar',
     elegirJuego: 'Escolha o jogo',
+    empiezaEn: 'Começa em',
+    invitarJugadores: 'Convidar jogadores',
+    tuSala: {
+      titulo: (juego: string, codigo: string) => `Sua sala: ${juego} · ${codigo}`,
+      dentro: 'Esperando dentro:',
+      faltan: (n: number) => (n === 1 ? 'Falta 1 jogador' : `Faltam ${n} jogadores`),
+      volver: 'Voltar à sala',
+    },
+    abiertas: {
+      titulo: 'Partidas abertas',
+      vacio: 'Agora não há nenhuma partida esperando jogadores.',
+      de: (anfitrion: string) => `de ${anfitrion}`,
+      faltan: (n: number) => (n === 1 ? 'Falta 1' : `Faltam ${n}`),
+      unirme: 'Entrar',
+      sinNombre: 'Escreva seu nome para entrar.',
+    },
     conectados: {
       titulo: 'Jogadores conectados',
       vacio: 'Agora não há mais ninguém. Fique nesta tela e quem entrar vai aparecer.',

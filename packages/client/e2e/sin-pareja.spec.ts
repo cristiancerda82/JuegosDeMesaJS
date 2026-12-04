@@ -1,5 +1,5 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
-import { abrirJuego, elegir, elegirJuegoDeSala } from './menu';
+import { abrirJuego, elegir, elegirJuegoDeSala, empezarRed } from './menu';
 
 /**
  * Jugar sin pareja (change jugar-sin-pareja): 3 jugadores en la Escoba, la Scopa, la Cirulla, el
@@ -172,7 +172,7 @@ test('Escoba de 3 en red: dos humanos y una IA, cada uno por su cuenta', async (
   await luis.getByTestId('codigo').fill(codigo.toLowerCase());
   await luis.getByTestId('unirse').click();
   await expect(luis.getByTestId('sala-espera')).toBeVisible();
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis]) {
     await expect(p.locator('.carta-mano')).toHaveCount(3);
     await expect(p.getByTestId('monton-2')).toBeVisible();

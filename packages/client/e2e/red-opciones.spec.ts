@@ -1,6 +1,6 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { T } from '../src/textos';
-import { abrirJuego, elegir } from './menu';
+import { abrirJuego, elegir, empezarRed } from './menu';
 
 // Change red-desde-opciones: «Empezar en red» desde las opciones, la elección del juego de la
 // sala por familias y el modo asistido en red con el permiso del anfitrión.
@@ -99,7 +99,7 @@ test('modo asistido en red: con permiso, cada jugador lo activa por su cuenta', 
 
   for (const p of [ana, luis])
     await expect(p.getByTestId('sala-asistido')).toHaveText(T.red.conAsistido);
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
 
   // Los dos tienen el interruptor; empieza apagado porque nadie lo activó en local.
   for (const p of [ana, luis])
@@ -128,7 +128,7 @@ test('modo asistido en red: sin permiso no aparece el interruptor', async ({ bro
   await ana.getByTestId('nombre-red').fill('Ana');
   await ana.getByTestId('empezar-en-red').click();
   await expect(ana.getByTestId('sala-asistido')).toHaveText(T.red.sinAsistido);
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   await expect(ana.locator('.carta-mano').first()).toBeVisible();
   await expect(ana.getByTestId('alternar-asistido')).toHaveCount(0);
   await expect(ana.getByTestId('sugerencia')).toHaveCount(0);

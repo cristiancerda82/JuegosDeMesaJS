@@ -5,13 +5,16 @@
   import type { ClienteRed } from '../sesion/red.svelte';
   import { JUEGOS } from '../sesion/juegos';
   import { T } from '../textos';
+  import CuentaAtras from './CuentaAtras.svelte';
 
   interface Props {
     cliente: ClienteRed;
     salir: () => void;
+    /** Vuelve a «Jugar en red» sin salir de la sala, para invitar (change salas-abiertas). */
+    invitarJugadores?: () => void;
   }
 
-  let { cliente, salir }: Props = $props();
+  let { cliente, salir, invitarJugadores }: Props = $props();
 
   const sala = $derived(cliente.sala);
   const yo = $derived(cliente.entrada?.asiento ?? null);
@@ -115,7 +118,17 @@
         {T.red.sala('')}<b data-testid="codigo-sala">{sala.codigo}</b>
         <button class="enlace" onclick={copiar}>{copiado ? T.red.copiado : T.red.copiar}</button>
       </p>
-      <button class="principal invitar" onclick={invitar} data-testid="invitar">{T.red.invitar}</button>
+      {#if sala.empiezaEnMs != null}
+        <p class="empieza" role="timer" data-testid="empieza-en">
+          {T.red.empiezaEn} <CuentaAtras ms={sala.empiezaEnMs} />
+        </p>
+      {/if}
+      <div class="invitaciones">
+        <button class="principal invitar" onclick={invitar} data-testid="invitar">{T.red.invitar}</button>
+        {#if invitarJugadores && soyAnfitrion}
+          <button onclick={invitarJugadores} data-testid="invitar-jugadores">{T.red.invitarJugadores}</button>
+        {/if}
+      </div>
       {#if panel}
         <div class="panel-invitar" role="dialog" aria-label={T.red.invitarTitulo} data-testid="panel-invitar">
           <p class="enlace-sala" data-testid="enlace-sala">{enlace}</p>
@@ -183,6 +196,17 @@
 </main>
 
 <style>
+  .empieza {
+    margin: 4px 0;
+    font-size: 1.05rem;
+  }
+
+  .invitaciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
   .espera {
     display: flex;
     flex-direction: column;

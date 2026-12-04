@@ -59,6 +59,18 @@ export type MensajeCliente =
 
 export type Plataforma = 'app' | 'web';
 
+/** Una sala que espera jugadores, en «Partidas abiertas». */
+export interface SalaAbierta {
+  readonly codigo: string;
+  readonly juego: IdJuegoRed;
+  /** Nombre del anfitrión. */
+  readonly anfitrion: string;
+  readonly ocupados: number;
+  readonly asientos: number;
+  /** Milisegundos para que empiece sola. */
+  readonly quedanMs: number;
+}
+
 /** Un jugador de la lista de «Jugar en red». */
 export interface Presente {
   /** Identificador efímero, solo para avisarle. */
@@ -147,6 +159,8 @@ export type MensajeServidor =
       readonly votacion?: VotacionFin | null;
       /** Quién propuso la última votación que se rechazó o caducó, una sola vez. */
       readonly rechazada?: Asiento | null;
+      /** Milisegundos para que empiece sola, o `null` (change salas-abiertas). */
+      readonly empiezaEnMs?: number | null;
     }
   | {
       readonly tipo: 'partida';
@@ -160,7 +174,13 @@ export type MensajeServidor =
       readonly piensa: Asiento | null;
     }
   // Vestíbulo (change jugadores-conectados).
-  | { readonly tipo: 'presentes'; readonly yo: string; readonly lista: readonly Presente[] }
+  | {
+      readonly tipo: 'presentes';
+      readonly yo: string;
+      readonly lista: readonly Presente[];
+      /** Salas que esperan jugadores (change salas-abiertas). */
+      readonly salas?: readonly SalaAbierta[];
+    }
   | {
       readonly tipo: 'aviso';
       readonly id: string;

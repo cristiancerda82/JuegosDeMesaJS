@@ -15,9 +15,11 @@
     /** Ya hay un nombre válido: se está en la lista. */
     conNombre: boolean;
     elegirPara: (tipo: 'invitar' | 'pedir', presente: Presente) => void;
+    /** Con la sala propia viva, «Invitar» invita a ella directamente (change salas-abiertas). */
+    invitarDirecto?: ((presente: Presente) => void) | undefined;
   }
 
-  let { vestibulo, conNombre, elegirPara }: Props = $props();
+  let { vestibulo, conNombre, elegirPara, invitarDirecto }: Props = $props();
 
   const T_ = $derived(T.red.conectados);
   const otros = $derived(vestibulo.lista.filter((p) => p.id !== vestibulo.yo));
@@ -73,7 +75,11 @@
             {#if p.estado === 'avisando'}<span class="ocupado">{T_.avisando}</span>{/if}
             <span class="acciones">
               {#if hacer}
-                <button class="principal" onclick={() => elegirPara(hacer, p)} data-testid="{hacer}-{p.nombre}">
+                <button
+                  class="principal"
+                  onclick={() => (hacer === 'invitar' && invitarDirecto ? invitarDirecto(p) : elegirPara(hacer, p))}
+                  data-testid="{hacer}-{p.nombre}"
+                >
                   {hacer === 'invitar' ? T_.invitar : T_.pedir}
                 </button>
               {/if}

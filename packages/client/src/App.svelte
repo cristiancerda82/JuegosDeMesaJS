@@ -80,6 +80,8 @@
   function irAlMenu() {
     cerrarPartida();
     if (pantalla.tipo === 'espera') pantalla.cliente.cerrar();
+    salaPropia?.cerrar();
+    salaPropia = null;
     salaRed = salaGuardada()?.codigo ?? null;
     revisarGuardado();
     pantalla = { tipo: 'menu' };
@@ -183,6 +185,37 @@
         vestibulo = null;
       }
     });
+  });
+
+  // ── La sala propia mientras se invita (change salas-abiertas) ──────────────
+
+  /** La sala de la que el anfitrión salió a «Jugar en red» para invitar; sigue viva. */
+  let salaPropia: ClienteRed | null = $state(null);
+
+  function invitarJugadores() {
+    if (pantalla.tipo !== 'espera') return;
+    salaPropia = pantalla.cliente;
+    pantalla = { tipo: 'red' };
+  }
+
+  function volverASala() {
+    if (salaPropia === null) return;
+    const cliente = salaPropia;
+    salaPropia = null;
+    pantalla = { tipo: 'espera', cliente };
+  }
+
+  // Si la partida empieza (sola o al llenarse) mientras el anfitrión invita, pasa a la mesa.
+  $effect(() => {
+    const cliente = salaPropia;
+    if (cliente === null) return;
+    const primera = cliente.sala?.empezada ? cliente.ultimaPartida : null;
+    if (primera && cliente.entrada) {
+      untrack(() => {
+        salaPropia = null;
+        pantalla = { tipo: 'partida', partida: partidaEnRed(cliente, primera) };
+      });
+    }
   });
 
   /** A quién hay que invitar en cuanto la sala que se está creando dé la entrada. */
@@ -366,6 +399,11 @@
       case 'opcionesRed':
         pantalla = { tipo: 'red' };
         return true;
+      case 'red':
+        // Con la sala propia viva, atrás vuelve a ella en lugar de abandonarla.
+        if (salaPropia) volverASala();
+        else irAlMenu();
+        return true;
       default:
         irAlMenu();
         return true;
@@ -473,8 +511,10 @@
       invitarA = invitado ?? null;
       pantalla = { tipo: 'opcionesRed', juego };
     }}
+    {salaPropia}
+    {volverASala}
     unirse={unirseSala}
-    volver={irAlMenu}
+    volver={salaPropia ? volverASala : irAlMenu}
   />
 {:else if pantalla.tipo === 'opcionesRed'}
   {@const juego = pantalla.juego}
@@ -485,7 +525,7 @@
     volver={() => (pantalla = { tipo: 'red' })}
   />
 {:else if pantalla.tipo === 'espera'}
-  <SalaEspera cliente={pantalla.cliente} salir={irAlMenu} />
+  <SalaEspera cliente={pantalla.cliente} salir={irAlMenu} {invitarJugadores} />
 {:else if pantalla.tipo === 'opciones'}
   {@const juego = pantalla.juego}
   <Opciones

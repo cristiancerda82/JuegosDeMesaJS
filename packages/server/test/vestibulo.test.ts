@@ -169,3 +169,31 @@ describe('filtro de nombres', () => {
     expect(nombrePermitido('Mierdá')).toBe(false);
   });
 });
+
+describe('partidas abiertas (change salas-abiertas)', () => {
+  it('la lista lleva las salas que esperan jugadores y se vuelve a mandar al refrescar', () => {
+    let salas = [
+      {
+        codigo: 'ABCDE',
+        juego: 'escoba' as const,
+        anfitrion: 'Ana',
+        ocupados: 1,
+        asientos: 4,
+        quedanMs: 50_000,
+      },
+    ];
+    const recibidos: MensajeServidor[] = [];
+    const v = new Vestibulo({
+      enviar: (_c, m) => recibidos.push(m),
+      id: () => 'abcdef01',
+      salasAbiertas: () => salas,
+    });
+    v.entrar(1, { nombre: 'Luis', plataforma: 'web', visible: true, silenciados: [] }, 0);
+    const primero = recibidos.filter((m) => m.tipo === 'presentes').at(-1);
+    expect(primero && 'salas' in primero ? primero.salas : null).toEqual(salas);
+    salas = [];
+    v.refrescar();
+    const despues = recibidos.filter((m) => m.tipo === 'presentes').at(-1);
+    expect(despues && 'salas' in despues ? despues.salas : null).toEqual([]);
+  });
+});

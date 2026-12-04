@@ -15,6 +15,7 @@ import {
   type CodigoError,
   type InfoAsiento,
   type MensajeServidor,
+  type SalaAbierta,
   type VotacionFin,
 } from './protocolo';
 
@@ -31,6 +32,8 @@ export const RELEVO_MS = 10_000;
  * invitación en otra app, que deja la sala en segundo plano) se le guarda este tiempo.
  */
 export const RESERVA_MS = 5 * 60_000;
+/** Una sala empieza sola este tiempo después de crearse (change salas-abiertas). */
+export const ESPERA_INICIO_MS = 60_000;
 /** Pausa de la IA en los juegos por turnos, para que se pueda seguir la partida. */
 export const PAUSA_IA_MS = 900;
 /** Una pausa pedida por un jugador (resumen de mano, guía) dura como mucho esto. */
@@ -106,6 +109,8 @@ export class Sala {
   #bloqueos = new Map<Asiento, number>();
   /** Quién propuso la votación que acaba de fallar: se avisa una vez. */
   #rechazada: Asiento | null = null;
+  /** Hora a la que la sala empieza sola, o `null` si solo la empieza el anfitrión. */
+  #empiezaEn: number | null = null;
 
   private constructor(
     codigo: string,
@@ -136,6 +141,10 @@ export class Sala {
       nombre: string;
       conexion: IdConexion;
       asistido?: boolean;
+      /** Hora de creación, para la cuenta atrás. */
+      ahora?: number;
+      /** Cuánto espera antes de empezar sola; `null`, sin cuenta atrás (solo el anfitrión). */
+      espera?: number | null;
     },
     deps: Dependencias,
   ): Respuesta<Sala> {
@@ -151,8 +160,10 @@ export class Sala {
       def.juego.asientos(prueba.valor),
       deps,
     );
+    const ahora = datos.ahora ?? 0;
+    sala.#empiezaEn = datos.espera === null ? null : ahora + (datos.espera ?? ESPERA_INICIO_MS);
     sala.#sentar(0, datos.nombre, datos.conexion);
-    sala.#enviarSala();
+    sala.#enviarSala(ahora);
     return bien(sala);
   }
 
@@ -179,6 +190,26 @@ export class Sala {
   /** Nombre del jugador de un asiento, o `null` si es de la IA. */
   nombreDe(asiento: Asiento): string | null {
     return this.#jugadores[asiento]?.nombre ?? null;
+  }
+
+  /** Milisegundos que faltan para que empiece sola, o `null` (empezada o sin cuenta atrás). */
+  #quedanMs(ahora: number): number | null {
+    return this.empezada || this.#empiezaEn === null ? null : Math.max(0, this.#empiezaEn - ahora);
+  }
+
+  /** La sala tal como sale en «Partidas abiertas», o `null` si no espera jugadores. */
+  abierta(ahora: number): SalaAbierta | null {
+    const quedanMs = this.#quedanMs(ahora);
+    const ocupados = this.#jugadores.filter((j) => j !== null).length;
+    if (quedanMs === null || ocupados >= this.#jugadores.length) return null;
+    return {
+      codigo: this.codigo,
+      juego: this.juego,
+      anfitrion: this.#jugadores[this.#anfitrion]?.nombre ?? '',
+      ocupados,
+      asientos: this.#jugadores.length,
+      quedanMs,
+    };
   }
 
   /** Lleva vacía (sin nadie conectado) desde esta hora, o `null`. */
@@ -349,6 +380,7 @@ export class Sala {
       for (const j of this.#jugadores) {
         if (j?.desconectadoDesde != null) momentos.push(j.desconectadoDesde + RESERVA_MS);
       }
+      if (this.#empiezaEn !== null) momentos.push(this.#empiezaEn);
     } else {
       for (const j of this.#jugadores) {
         if (j?.desconectadoDesde != null && ahora - j.desconectadoDesde < RELEVO_MS) {
@@ -373,6 +405,8 @@ export class Sala {
           this.#liberar(a);
         }
       });
+      // Vencida la cuenta atrás, empieza sola, con la IA en los asientos libres.
+      if (this.#empiezaEn !== null && ahora >= this.#empiezaEn) this.#nuevaPartida();
       this.#actualizar(ahora);
       return;
     }
@@ -573,6 +607,7 @@ export class Sala {
       puedeTerminar: this.#marcador() !== null,
       votacion: this.#infoVotacion(ahora),
       rechazada: this.#rechazada,
+      empiezaEnMs: this.#quedanMs(ahora),
     };
     this.#rechazada = null;
     for (const j of this.#jugadores)

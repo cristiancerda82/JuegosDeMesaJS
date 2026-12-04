@@ -4,6 +4,7 @@ import type {
   MensajeServidor,
   Plataforma,
   Presente,
+  SalaAbierta,
 } from '@juegos/server/protocolo';
 import { T } from '../textos';
 
@@ -66,6 +67,8 @@ export class VestibuloRed {
   readonly servidor: string;
   readonly plataforma: Plataforma;
   lista = $state.raw<readonly Presente[]>([]);
+  /** Salas que esperan jugadores (change salas-abiertas). */
+  salas = $state.raw<readonly SalaAbierta[]>([]);
   /** Mi identificador en la lista. */
   yo = $state<string | null>(null);
   /** Avisos recibidos sin responder, el más antiguo primero. */
@@ -187,6 +190,7 @@ export class VestibuloRed {
       case 'presentes':
         this.yo = m.yo;
         this.lista = m.lista;
+        this.salas = m.salas ?? [];
         break;
       case 'aviso':
         if (!this.silenciados.some((n) => n.toLowerCase() === m.de.toLowerCase())) {

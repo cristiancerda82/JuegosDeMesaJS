@@ -1,7 +1,7 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { T } from '../src/textos';
 import type { IdJuego } from '../src/sesion/juegos';
-import { elegir, elegirJuegoDeSala } from './menu';
+import { elegir, elegirJuegoDeSala, empezarRed } from './menu';
 
 /** Un jugador en su propio navegador (contexto aislado, con su almacenamiento). */
 async function jugador(browser: Browser): Promise<Page> {
@@ -60,7 +60,7 @@ test('Brisca entre dos navegadores, con una recarga a mitad de partida', async (
 
   await expect(ana.getByTestId('asiento-sala-1')).toContainText('Luis');
   await expect(luis.getByTestId('esperando-anfitrion')).toBeVisible();
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
 
   // Cada uno ve su mano abajo y el nombre del otro.
   for (const [p, otro] of [
@@ -107,7 +107,7 @@ test('Mus de 2 humanos y 2 IAs, jugando desde los asientos 0 y 2', async ({ brow
   await luis.getByTestId('sentarse-2').click();
   await expect(ana.getByTestId('asiento-sala-2')).toContainText('Luis');
   await expect(ana.getByTestId('asiento-sala-1')).toContainText('IA');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
 
   // Desde el asiento 2, Ana (asiento 0) está enfrente y es su pareja.
   await expect(luis.getByTestId('asiento-0')).toHaveClass(/arriba/);
@@ -148,7 +148,7 @@ test('Butifarra en red: dos humanos rivales juegan una baza', async ({ browser }
   const codigo = await crearSala(ana, 'butifarra');
   await unirse(luis, codigo, 'Luis');
   await expect(ana.getByTestId('asiento-sala-1')).toContainText('Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis]) await expect(p.locator('.carta-mano')).toHaveCount(12);
 
   // Cada uno decide lo que le toque (pasar, elegir oros) y juega una carta, hasta que los dos
@@ -194,7 +194,7 @@ test('Truc en red: dos humanos juegan una mano completa', async ({ browser }) =>
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'truc');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis]) await expect(p.locator('.carta-mano')).toHaveCount(3);
   await expect(ana.getByTestId('asiento-1')).toContainText('Luis');
 
@@ -243,7 +243,7 @@ test('Julepe con bailarla y la defensa del bote en red: los dos ven lo que decid
     await elegir(p.getByTestId('julepe-defensa'));
   });
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis]) await expect(p.locator('.carta-mano')).toHaveCount(5);
 
   // Reparte una IA: decide si la baila antes que nadie, y después le toca a Ana, que es mano.
@@ -261,7 +261,7 @@ test('Julepe en red: dos humanos y dos IAs juegan una mano', async ({ browser })
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'julepe');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis]) await expect(p.locator('.carta-mano')).toHaveCount(5);
 
   // Los dos juegan la mano, no cambian cartas y juegan su carta menor hasta el resumen.
@@ -320,7 +320,7 @@ test('Tute subastado en red: dos humanos y dos IAs juegan una mano', async ({ br
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'tuteSubastado');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis]) await expect(p.locator('.carta-mano')).toHaveCount(10);
 
   // Los dos pasan en la subasta, eligen el primer palo si la ganan y juegan su carta menor.
@@ -378,7 +378,7 @@ test('Tute subastado de 3 en red: dos humanos y una IA, con 12 cartas y la subas
     await elegir(p.getByTestId('subastado-jugadores-3'));
   });
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis]) await expect(p.locator('.carta-mano')).toHaveCount(12);
 
   // Ana es mano: puja 70, la mínima con 3, y Luis, que habla después, lo ve en su subasta.
@@ -398,7 +398,7 @@ test('Cuatrola en red: dos humanos y dos IAs juegan una mano', async ({ browser 
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'cuatrola');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis]) await expect(p.locator('.carta-mano')).toHaveCount(10);
 
   // Los dos pasan en la subasta, eligen el primer palo y la primera carta si la ganan, y
@@ -455,7 +455,7 @@ test('Mentiroso en red: dos humanos bajan y cada uno ve la bajada del otro', asy
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'mentiroso');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(13);
 
@@ -483,7 +483,7 @@ test('Ocho loco en red: dos humanos juegan y cada uno ve lo que hizo el otro', a
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'ochoLoco');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(5);
 
@@ -524,7 +524,7 @@ test('Picas en red: dos humanos apuestan y ven la apuesta del otro', async ({ br
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'picas');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(13);
 
@@ -543,7 +543,7 @@ test('Blackjack en red: dos humanos apuestan y ven las cartas del otro', async (
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'blackjack');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
 
   // Ana apuesta primero; Luis ve su apuesta y apuesta él.
   await ana.getByTestId('apostar-10').click();
@@ -564,7 +564,7 @@ test('Gin Rummy en red: dos humanos pasan la primera carta, roban y descartan', 
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'ginRummy');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(10);
 
@@ -589,7 +589,7 @@ test('Rummy 500 en red: dos humanos roban y descartan', async ({ browser }) => {
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'rummy500');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(13);
 
@@ -619,7 +619,7 @@ test('Sevens en red: dos humanos ven las mismas escaleras', async ({ browser }) 
     elegir(p.getByLabel('3 jugadores', { exact: true })),
   );
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).not.toHaveCount(0);
   // Si uno de los dos humanos tiene el 7 de diamantes, abre con él; si no, abre la IA. Al final,
@@ -652,7 +652,7 @@ test('Casino en red: dos humanos ven la misma mesa', async ({ browser }) => {
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'casino');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(4);
   const mesa = (p: Page) =>
@@ -682,7 +682,7 @@ test('Durak en red: el ataque de uno lo ve el otro', async ({ browser }) => {
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'durak');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(6);
   await expect(luis.getByTestId('triunfo')).toHaveText(
@@ -708,7 +708,7 @@ test('Euchre en red: los dos ven el triunfo que pide uno', async ({ browser }) =
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'euchre');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(5);
 
@@ -727,7 +727,7 @@ test('Big Two en red: lo que juega uno lo ve el otro', async ({ browser }) => {
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'bigTwo');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(13);
 
@@ -770,7 +770,7 @@ test('Cribbage en red: los dos echan al crib y ven la misma mesa', async ({ brow
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'cribbage');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(6);
 
@@ -798,7 +798,7 @@ test('Belote en red: los dos ven el triunfo que toma uno', async ({ browser }) =
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'belote');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(5);
 
@@ -819,7 +819,7 @@ test('Schnapsen en red: lo que juega uno lo ve el otro', async ({ browser }) => 
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'schnapsen');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(5);
   const triunfo = ana.getByTestId('triunfo');
@@ -840,7 +840,7 @@ test('Sixty-six en red: lo que juega uno lo ve el otro', async ({ browser }) => 
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'sixtySix');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(6);
 
@@ -859,7 +859,7 @@ test('Skat en red: los dos ven la misma subasta', async ({ browser }) => {
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'skat');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(10);
 
@@ -875,7 +875,7 @@ test('Oh Hell en red: la apuesta de uno la ve el otro', async ({ browser }) => {
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'ohHell');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(12);
 
@@ -891,7 +891,7 @@ test('Oh Hell empezando con 1 carta en red: los dos empiezan con 1 carta', async
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'ohHell', (p) => elegir(p.getByTestId('opcion-subiendo')));
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis]) {
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(1);
     await expect(p.getByTestId('mano-oh-hell')).toHaveText('Mano 1 de 12 · 1 carta');
@@ -906,7 +906,7 @@ test('Spite and Malice en red: el descarte de uno lo ve el otro', async ({ brows
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'spiteMalice');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(5);
 
@@ -926,7 +926,7 @@ test('Scopa en red: la carta de uno la ve el otro', async ({ browser }) => {
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'scopa');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(3);
 
@@ -947,7 +947,7 @@ test('Five Hundred en red: la puja de uno la ve el otro', async ({ browser }) =>
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'fiveHundred');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(10);
 
@@ -963,7 +963,7 @@ test('Barbu en red: el contrato que elige uno lo ve el otro', async ({ browser }
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'barbu');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(13);
 
@@ -983,7 +983,7 @@ test('Barbu con el número del dominó elegido en red: el número que elige uno 
     elegir(p.getByTestId('barbu-domino-elegido')),
   );
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(13);
 
@@ -1000,7 +1000,7 @@ test('Klaverjas en red: lo que dice uno lo ve el otro', async ({ browser }) => {
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'klaverjas');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(8);
 
@@ -1016,7 +1016,7 @@ test('Jass en red: el modo que elige uno lo ve el otro', async ({ browser }) => 
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'jass');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(9);
 
@@ -1032,7 +1032,7 @@ test('Piquet en red: el cambio de uno lo ve el otro', async ({ browser }) => {
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'piquet');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(12);
 
@@ -1053,7 +1053,7 @@ test('Sueca en red: la carta de uno la ve el otro', async ({ browser }) => {
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'sueca');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(10);
 
@@ -1072,7 +1072,7 @@ test('Tressette en red: la carta de uno la ve el otro', async ({ browser }) => {
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'tressette');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(10);
 
@@ -1091,7 +1091,7 @@ test('Schafkopf en red: lo que anuncia uno lo ve el otro', async ({ browser }) =
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'schafkopf');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(8);
 
@@ -1107,7 +1107,7 @@ test('Truco en red: la carta de uno la ve el otro', async ({ browser }) => {
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'truco');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(3);
 
@@ -1126,7 +1126,7 @@ test('Écarté en red: lo que decide uno lo ve el otro', async ({ browser }) => 
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'ecarte');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(5);
 
@@ -1144,7 +1144,7 @@ test('Pishti en red: la carta de uno la ve el otro', async ({ browser }) => {
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'pishti');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(4);
 
@@ -1164,7 +1164,7 @@ test('Cuarenta en red: la carta de uno la ve el otro', async ({ browser }) => {
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'cuarenta');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(5);
 
@@ -1186,7 +1186,7 @@ test('Préférence en red: lo que puja uno lo ve el otro', async ({ browser }) =
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'preference');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(10);
 
@@ -1204,7 +1204,7 @@ test('Corazones de 3 en red: los dos ven la mesa de tres', async ({ browser }) =
     elegir(p.getByTestId('corazones-jugadores-3')),
   );
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(17);
   await expect(ana.getByTestId('asiento-1')).toContainText('Luis');
@@ -1217,7 +1217,7 @@ test('Bourré en red: lo que decide uno lo ve el otro', async ({ browser }) => {
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'bourre');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(5);
 
@@ -1233,7 +1233,7 @@ test('Rentz en red: el contrato que elige uno lo ve el otro', async ({ browser }
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'rentz');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(8);
 
@@ -1249,7 +1249,7 @@ test('Polignac en red: el general que pasa uno lo ve el otro', async ({ browser 
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'polignac');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(8);
 
@@ -1269,7 +1269,7 @@ test('Polignac con el orden antiguo en red: los dos juegan con la opción', asyn
     elegir(p.getByTestId('polignac-orden-antiguo')),
   );
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(8);
   // La mano de Luis va ordenada con el orden antiguo: la J antes que el As del mismo palo.
@@ -1291,7 +1291,7 @@ test('Sheepshead en red: lo que decide uno lo ve el otro', async ({ browser }) =
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'sheepshead');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(6);
 
@@ -1307,7 +1307,7 @@ test('Tysiącha en red: lo que puja uno lo ve el otro', async ({ browser }) => {
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'tysiacha');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(7);
 
@@ -1324,7 +1324,7 @@ test('Tarot en red: lo que dice uno en la subasta lo ve el otro', async ({ brows
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'tarot');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(18);
 
@@ -1340,7 +1340,7 @@ test('Doppelkopf en red: la reserva de uno la ve el otro', async ({ browser }) =
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'doppelkopf');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(12);
 
@@ -1358,7 +1358,7 @@ test('Bezique en red: la carta de uno la ve el otro', async ({ browser }) => {
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'bezique');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(8);
 
@@ -1377,7 +1377,7 @@ test('Kings in the Corner en red: el pase de uno lo ve el otro', async ({ browse
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'kingsCorner');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis]) await expect(p.getByTestId('mazo')).toBeVisible();
 
   // Empieza Ana (asiento 0) con 8 cartas tras robar; pasa y Luis roba la suya.
@@ -1394,7 +1394,7 @@ test('Pesca en red: la petición de uno la ve el otro', async ({ browser }) => {
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'pesca');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis]) await expect(p.getByTestId('mar')).toBeVisible();
 
   // Empieza Ana (asiento 0): pide su primer valor a Luis y Luis ve la petición.
@@ -1410,7 +1410,7 @@ test('Bridge en red: la puja de uno la ve el otro', async ({ browser }) => {
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'bridge');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(13);
 
@@ -1428,7 +1428,7 @@ test('Whist en red: dos humanos juegan en la misma baza', async ({ browser }) =>
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'whist');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(13);
   await expect(luis.getByTestId('triunfo')).toHaveText(
@@ -1457,7 +1457,7 @@ test('Canasta en red: dos humanos roban y descartan', async ({ browser }) => {
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'canasta');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(11);
 
@@ -1493,7 +1493,7 @@ test('Culo en red: dos humanos y una IA juegan una ronda', async ({ browser }) =
     elegir(p.getByLabel('3 jugadores', { exact: true })),
   );
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis]) {
     await expect(p.locator('[data-testid="mano"] [data-carta]')).not.toHaveCount(0);
   }
@@ -1534,7 +1534,7 @@ test('Texas Hold’em en red: dos humanos igualan y ven el flop', async ({ brows
     elegir(p.getByLabel('2 jugadores', { exact: true })),
   );
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] [data-carta]')).toHaveCount(2);
 
@@ -1557,7 +1557,7 @@ test('Póker de cinco cartas en red: lo que cambia uno lo ve el otro', async ({ 
     elegir(p.getByTestId('poker-cinco-jugadores-2')),
   );
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] [data-carta]')).toHaveCount(5);
 
@@ -1582,7 +1582,7 @@ test('Casita robada en red: la carta que juega uno la ve el otro', async ({ brow
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'casitaRobada');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] [data-carta]')).toHaveCount(3);
 
@@ -1604,7 +1604,7 @@ test('Burro de bazas en red: la carta con la que sale uno la ve el otro', async 
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'burroBazas');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(4);
 
@@ -1626,7 +1626,7 @@ test('Manilla en red: la carta con la que sale uno la ve el otro, y los dos ven 
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'manilla');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis]) {
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(12);
     await expect(p.getByTestId('triunfo-manilla')).toContainText('pinte');
@@ -1647,7 +1647,7 @@ test('Tute gana-pierde en red: la carta con la que sale uno la ve el otro', asyn
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'tuteGanaPierde');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis]) {
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(12);
     await expect(p.getByTestId('triunfo-gana-pierde')).toContainText('Sin triunfo');
@@ -1668,7 +1668,7 @@ test('Remigio en red: dos humanos roban y descartan', async ({ browser }) => {
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'remigio');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(7);
 
@@ -1700,7 +1700,7 @@ test('Escalera a cuarenta en red: dos humanos roban y descartan', async ({ brows
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'escaleraCuarenta');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis]) {
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(13);
     await expect(p.getByTestId('para-tirar')).toHaveText('Para tirar: 0 de 40');
@@ -1729,7 +1729,7 @@ test('Boston en red: uno pide y el otro lo sostiene', async ({ browser }) => {
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'boston');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(13);
   await ana.getByTestId('hablar-pido').click();
@@ -1743,7 +1743,7 @@ test('Crapette en red: los dos ven la mesa y quien empieza juega', async ({ brow
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'crapette');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis]) {
     await expect(p.locator('[data-testid^="casilla-"]')).toHaveCount(8);
     await expect(p.getByTestId('crapette-propia-cuenta')).toHaveText('11');
@@ -1766,7 +1766,7 @@ test('Remigio de diez cartas en red: la sala empieza con la opción', async ({ b
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'remigio', (p) => elegir(p.getByTestId('remigio-diez')));
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis]) {
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(10);
     await expect(p.getByTestId('sin-ligar')).toBeVisible();
@@ -1792,7 +1792,7 @@ test('Brisca con señas en red: cada uno ve las de su compañero', async ({ brow
     await elegir(p.getByTestId('opcion-senas'));
   });
   for (const [i, p] of otros.entries()) await unirse(p, codigo, ['Luis', 'Eva', 'Juan'][i]!);
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of jugadores) await expect(p.getByTestId('senas')).toContainText('Señas:');
 });
 
@@ -1812,7 +1812,7 @@ test('Tresillo en red: lo que puja uno lo ve el otro', async ({ browser }) => {
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'tresillo');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(9);
 
@@ -1828,7 +1828,7 @@ test('Conquián en red: lo que baja uno lo ve el otro', async ({ browser }) => {
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'conquian');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(10);
 
@@ -1844,7 +1844,7 @@ test('Treinta y uno en red: lo que roba uno lo ve el otro', async ({ browser }) 
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'treintaYUno');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(3);
 
@@ -1860,7 +1860,7 @@ test('Treinta y uno con viuda en red: el cambio de uno lo ve el otro', async ({ 
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'treintaYUno', (p) => elegir(p.getByTestId('opcion-viuda')));
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="viuda"] [data-carta]')).toHaveCount(3);
 
@@ -1885,7 +1885,7 @@ test('Siete y media con cartas tapadas en red: la tapada de uno no la ve el otro
     elegir(p.getByTestId('opcion-tapadas')),
   );
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
 
   // Ana (asiento 0) es la banca: apuesta Luis y pide tapada; Ana ve una carta boca abajo más.
   await luis.getByTestId('apostar').click();
@@ -1911,7 +1911,7 @@ test('Siete y media con el doble para cualquier siete y media en red: la sala em
     elegir(p.getByTestId('opcion-doble-cualquiera')),
   );
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
 
   // Ana (asiento 0) es la banca: apuesta Luis y le toca pedir o plantarse.
   await luis.getByTestId('apostar').click();
@@ -1958,7 +1958,7 @@ async function briscaEmpezada(browser: Browser) {
   const red = await redControlada(luis);
   const codigo = await crearSala(ana, 'brisca');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   await expect(luis.getByTestId('franja-red')).toBeVisible();
   return { ana, luis, red };
 }
@@ -2035,7 +2035,7 @@ test('Twenty-Nine en red: el triunfo es secreto para el otro', async ({ browser 
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'twentyNine');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(4);
 
@@ -2055,7 +2055,7 @@ test('Briscola Chiamata en red: la subasta pasa de un navegador al otro', async 
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'briscolaChiamata');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(8);
 
@@ -2073,7 +2073,7 @@ test('Hand and Foot en red: dos humanos roban 2 y descartan', async ({ browser }
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'handAndFoot');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis])
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(11);
 
@@ -2100,7 +2100,7 @@ test('Cuarenta y tres en red: los dos ven la misma muestra y la carta con la que
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'cuarentaYTres');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis]) {
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(13);
   }
@@ -2124,7 +2124,7 @@ test('Cuatro seises en red: la carta que pone uno la ve el otro en su fila', asy
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'cuatroSeises');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis]) {
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(10);
     await expect(p.getByTestId('fondo-cuatro-seises')).toHaveText('Fondo: 4 fichas');
@@ -2150,7 +2150,7 @@ test('Cirulla en red: la carta que juega uno la ve el otro', async ({ browser })
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'cirulla');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis]) {
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(3);
     await expect(p.getByTestId('puntos-partida')).toContainText('a 51');
@@ -2175,7 +2175,7 @@ test('Rams en red: lo que dice uno lo ve el otro', async ({ browser }) => {
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'rams');
   await unirse(luis, codigo, 'Luis');
-  await ana.getByTestId('empezar-red').click();
+  await empezarRed(ana);
   for (const p of [ana, luis]) {
     await expect(p.locator('[data-testid="mano"] .carta-mano')).toHaveCount(5);
     await expect(p.getByTestId('fichas-propias')).toHaveText('Tienes 5 fichas');
