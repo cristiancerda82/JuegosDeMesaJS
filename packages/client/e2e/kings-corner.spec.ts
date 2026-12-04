@@ -10,7 +10,7 @@ async function empezar(page: Page, query: string, jugadores?: number) {
   await page.goto(`./?${query}`);
   await abrirJuego(page, 'kingsCorner');
   if (jugadores !== undefined) {
-    await elegir(page.getByRole('radio', { name: `${jugadores} jugadores` }));
+    await elegir(page.getByLabel(`${jugadores} jugadores`, { exact: true }));
   }
   await page.getByTestId('empezar').click();
 }

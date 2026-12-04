@@ -62,6 +62,14 @@
   }
 }
 
+/* En los móviles bajos (hasta 700 px de alto en vertical) la mesa crece menos: si no, la mano
+   de las mesas más llenas, como la del Truco, queda por debajo del borde. */
+@media (max-width: 600px) and (max-height: 700px) {
+  :root {
+    --escala-mesa: 1.05;
+  }
+}
+
 /* Móvil de lado: el alto real es tan poco que las cartas medidas por el alto quedaban
    diminutas, y las medidas por el ancho, enormes. Las dos se miden con un alto de referencia
    mayor (la página se desplaza para el resto), y el ancho de referencia no pasa de él. */
