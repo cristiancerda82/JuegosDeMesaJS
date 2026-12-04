@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrirJuego } from './menu';
+import { abrirJuego, elegir } from './menu';
 import type { IdJuego } from '../src/sesion/juegos';
 
 // La mesa de bazas con el máximo de jugadores de cada juego: nada se pisa (change mesa-bazas-legible).
@@ -75,7 +75,7 @@ for (const { juego, jugadores } of CASOS) {
     await page.goto('./?semilla=solapes');
     await abrirJuego(page, juego);
     const radio = page.getByLabel(`${jugadores} jugadores`, { exact: true });
-    if (await radio.isVisible()) await radio.check();
+    if (await radio.isVisible()) await elegir(radio);
     await page.getByTestId('empezar').click();
     await expect(page.getByTestId('mano')).toBeVisible();
     await page.waitForFunction(() => document.getAnimations().length === 0);
@@ -92,7 +92,7 @@ test('Oh Hell con 7: cada carta de la baza va hacia su jugador, con su nombre, s
   test.setTimeout(120_000);
   await page.goto('./?rapido&semilla=solapes-baza');
   await abrirJuego(page, 'ohHell');
-  await page.getByLabel('7 jugadores', { exact: true }).check();
+  await elegir(page.getByLabel('7 jugadores', { exact: true }));
   await page.getByTestId('empezar').click();
   // Apuesta lo primero que pueda hasta que le toca jugar con cartas en la mesa.
   for (let i = 0; i < 60; i++) {
@@ -135,7 +135,7 @@ test.describe('en un móvil grande', () => {
     test.setTimeout(120_000);
     await page.goto('./?rapido&semilla=solapes-movil');
     await abrirJuego(page, 'ohHell');
-    await page.getByLabel('7 jugadores', { exact: true }).check();
+    await elegir(page.getByLabel('7 jugadores', { exact: true }));
     await page.getByTestId('empezar').click();
     for (let i = 0; i < 60; i++) {
       const apuesta = page.locator('[data-accion="apostar"]').first();

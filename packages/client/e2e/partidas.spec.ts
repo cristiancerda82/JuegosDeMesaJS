@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import type { AccionKlondike } from '@juegos/engine';
 import { jugarKlondike, solucionarKlondike } from './klondike-solucion';
-import { abrirJuego as abrirEnMenu } from './menu';
+import { abrirJuego as abrirEnMenu, elegir } from './menu';
 import { ID_JUEGOS, type IdJuego } from '../src/sesion/juegos';
 
 // ── Utilidades ───────────────────────────────────────────────────────────────
@@ -64,7 +64,7 @@ test('partida de Brisca completa contra la IA', async ({ page }) => {
 
 test('Brisca de 4 jugadores: las manos ajenas se ven boca abajo', async ({ page }) => {
   await abrirJuego(page, 'brisca', '&semilla=cuatro');
-  await page.getByLabel('4 jugadores en parejas').check();
+  await elegir(page.getByLabel('4 jugadores en parejas'));
   await page.getByTestId('empezar').click();
   await expect(page.getByTestId('cartas-mazo')).toHaveText('28 cartas en el mazo');
   for (const asiento of [1, 2, 3]) {
@@ -82,8 +82,8 @@ test('Brisca con señas: se ven las de tu compañero hasta el final de la partid
   await abrirJuego(page, 'brisca', '&semilla=senas');
   // Con 2 o 3 jugadores no hay casilla de señas; con 4 aparece y se puede marcar.
   await expect(page.getByTestId('opcion-senas')).toHaveCount(0);
-  await page.getByLabel('4 jugadores en parejas').check();
-  await page.getByTestId('opcion-senas').check();
+  await elegir(page.getByLabel('4 jugadores en parejas'));
+  await elegir(page.getByTestId('opcion-senas'));
   await page.getByTestId('empezar').click();
   await expect(page.getByTestId('senas')).toHaveText(
     /^Señas: (sin triunfo|ninguna|(As|Tres|Rey|Caballo|Sota)(, (Tres|Rey|Caballo|Sota))*)$/,
@@ -95,7 +95,7 @@ test('Brisca con señas: se ven las de tu compañero hasta el final de la partid
 
 test('sin la opción de señas, la Brisca de 4 no las enseña', async ({ page }) => {
   await abrirJuego(page, 'brisca', '&semilla=cuatro');
-  await page.getByLabel('4 jugadores en parejas').check();
+  await elegir(page.getByLabel('4 jugadores en parejas'));
   await page.getByTestId('empezar').click();
   await expect(page.locator('.carta-mano')).toHaveCount(3);
   await expect(page.getByTestId('senas')).toHaveCount(0);
@@ -248,7 +248,7 @@ test.describe('pantalla de 360 × 640', () => {
 
     await page.getByTestId('volver-menu').click();
     await abrirEnMenu(page, 'brisca');
-    await page.getByLabel('4 jugadores en parejas').check();
+    await elegir(page.getByLabel('4 jugadores en parejas'));
     await page.getByTestId('empezar').click();
     await sinScrollHorizontal(page);
     await page.waitForFunction(() => document.getAnimations().length === 0);

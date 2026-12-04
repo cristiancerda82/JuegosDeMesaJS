@@ -107,6 +107,8 @@
   import BotonFavorito from '../menu/BotonFavorito.svelte';
   import ComoSeJuega from './ComoSeJuega.svelte';
   import { guardarAsistido, guardarNivel, leerAsistido, leerNivel } from './nivel';
+  import Eleccion from './Eleccion.svelte';
+  import Interruptor from './Interruptor.svelte';
   import DescargarApp from './DescargarApp.svelte';
 
   interface Props {
@@ -406,115 +408,90 @@
 <main class="opciones">
   <div class="titulo">
     <h1>{T.opciones.titulo(JUEGOS[juego].nombre)}</h1>
+    <button type="button" class="ayuda" onclick={() => (verAyuda = true)} data-testid="ver-ayuda">
+      📖 {T.ayuda.boton}
+    </button>
     <BotonFavorito {juego} />
   </div>
-
-  <button type="button" class="ayuda" onclick={() => (verAyuda = true)} data-testid="ver-ayuda">
-    {T.ayuda.boton}
-  </button>
   {#if verAyuda}
     <ComoSeJuega {juego} cerrar={() => (verAyuda = false)} />
   {/if}
 
   <form onsubmit={enviar}>
     {#if conIA}
-      <fieldset data-testid="nivel-ia">
-        <legend>{T.opciones.nivelIA}</legend>
+      <Eleccion titulo={T.opciones.nivelIA} testid="nivel-ia">
         {#each NIVELES_IA as n (n)}
           <label>
             <input type="radio" bind:group={nivel} value={n} />
             <span><b>{T.opciones.nivel[n]}</b> · {T.opciones.nivelDesc[n]}</span>
           </label>
         {/each}
-      </fieldset>
+      </Eleccion>
       {#if !red}
-        <label class="asistido">
-          <input type="checkbox" bind:checked={asistido} data-testid="modo-asistido" />
-          <span><b>{T.asistente.opcion}</b> · {T.asistente.opcionDesc}</span>
-        </label>
+        <Interruptor titulo={T.asistente.opcion} descripcion={T.asistente.opcionDesc}>
+          <input type="checkbox" role="switch" bind:checked={asistido} data-testid="modo-asistido" />
+        </Interruptor>
       {/if}
       {#if red || empezarEnRed}
-        <label class="asistido">
-          <input type="checkbox" bind:checked={permitirAsistido} data-testid="permitir-asistido" />
-          <span><b>{T.red.permitirAsistido}</b> · {T.red.permitirAsistidoDesc}</span>
-        </label>
+        <Interruptor titulo={T.red.permitirAsistido} descripcion={T.red.permitirAsistidoDesc}>
+          <input type="checkbox" role="switch" bind:checked={permitirAsistido} data-testid="permitir-asistido" />
+        </Interruptor>
       {/if}
     {/if}
     {#if juego === 'klondike'}
-      <fieldset>
-        <legend>{T.opciones.robo}</legend>
+      <Eleccion titulo={T.opciones.robo}>
         <label><input type="radio" bind:group={klondike.robo} value={1} /> {T.opciones.robo1}</label>
         <label><input type="radio" bind:group={klondike.robo} value={3} /> {T.opciones.robo3}</label>
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.vueltas}</legend>
+      </Eleccion>
+      <Eleccion titulo={T.opciones.vueltas}>
         {#each VUELTAS as v (v)}
           <label>
             <input type="radio" bind:group={klondike.reciclajes} value={v} />
             {v === null ? T.opciones.ilimitadas : T.opciones.vueltasN(v)}
           </label>
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'canfield'}
-      <fieldset>
-        <legend>{T.opciones.robo}</legend>
+      <Eleccion titulo={T.opciones.robo}>
         <label><input type="radio" bind:group={canfieldConfig.robo} value={3} /> {T.opciones.robo3}</label>
         <label><input type="radio" bind:group={canfieldConfig.robo} value={1} /> {T.opciones.robo1}</label>
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'yukon'}
-      <fieldset>
-        <legend>{T.opciones.construccion}</legend>
+      <Eleccion titulo={T.opciones.construccion}>
         <label><input type="radio" bind:group={yukonConfig.construccion} value="colores" /> {T.opciones.construccionColores}</label>
         <label><input type="radio" bind:group={yukonConfig.construccion} value="palo" /> {T.opciones.construccionPalo}</label>
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'chinchon'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [2, 3, 4] as n (n)}
           <label><input type="radio" bind:group={chinchon.jugadores} value={n} /> {T.opciones.jugadoresN(n)}</label>
         {/each}
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.baraja}</legend>
+      </Eleccion>
+      <Eleccion titulo={T.opciones.baraja}>
         <label><input type="radio" bind:group={chinchon.baraja} value="espanola40" /> {T.opciones.baraja40}</label>
         <label><input type="radio" bind:group={chinchon.baraja} value="espanola48" /> {T.opciones.baraja48}</label>
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.comodines}</legend>
-        <label class="casilla">
-          <input type="checkbox" bind:checked={chinchon.comodines} />
-          {T.opciones.comodinesDesc}
-        </label>
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.limite}</legend>
+      </Eleccion>
+      <Interruptor titulo={T.opciones.comodines} descripcion={T.opciones.comodinesDesc}>
+        <input type="checkbox" role="switch" bind:checked={chinchon.comodines} />
+      </Interruptor>
+      <Eleccion titulo={T.opciones.limite}>
         {#each [100, 50] as l (l)}
           <label><input type="radio" bind:group={chinchon.limite} value={l} /> {T.opciones.limiteN(l)}</label>
         {/each}
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.cierreMaximo}</legend>
+      </Eleccion>
+      <Eleccion titulo={T.opciones.cierreMaximo}>
         {#each [3, 5, 0] as m (m)}
           <label><input type="radio" bind:group={chinchon.cierreMaximo} value={m} /> {T.opciones.cierreN(m)}</label>
         {/each}
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.colocarSueltas}</legend>
-        <label class="casilla">
-          <input type="checkbox" bind:checked={chinchon.colocarSueltas} data-testid="opcion-colocar" />
-          {T.opciones.colocarSueltasDesc}
-        </label>
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.reenganche}</legend>
-        <label class="casilla">
-          <input type="checkbox" bind:checked={chinchon.reenganche} data-testid="opcion-reenganche" />
-          {T.opciones.reengancheDesc}
-        </label>
-      </fieldset>
+      </Eleccion>
+      <Interruptor titulo={T.opciones.colocarSueltas} descripcion={T.opciones.colocarSueltasDesc}>
+        <input type="checkbox" role="switch" bind:checked={chinchon.colocarSueltas} data-testid="opcion-colocar" />
+      </Interruptor>
+      <Interruptor titulo={T.opciones.reenganche} descripcion={T.opciones.reengancheDesc}>
+        <input type="checkbox" role="switch" bind:checked={chinchon.reenganche} data-testid="opcion-reenganche" />
+      </Interruptor>
     {:else if juego === 'escoba'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         <label><input type="radio" bind:group={escobaModo} value="2" /> {T.opciones.dosJugadores}</label>
         <label
           ><input type="radio" bind:group={escobaModo} value="3" data-testid="escoba-tres" />
@@ -525,37 +502,23 @@
           ><input type="radio" bind:group={escobaModo} value="4i" data-testid="escoba-cuatro-sin-parejas" />
           {T.opciones.cuatroSinParejas}</label
         >
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.puntosPartida}</legend>
+      </Eleccion>
+      <Eleccion titulo={T.opciones.puntosPartida}>
         {#each [15, 21, 31] as p (p)}
           <label><input type="radio" bind:group={escoba.puntosPartida} value={p} /> {T.opciones.puntosN(p)}</label>
         {/each}
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.capturaObligatoria}</legend>
-        <label class="casilla">
-          <input type="checkbox" bind:checked={escoba.capturaObligatoria} />
-          {T.opciones.capturaObligatoriaDesc}
-        </label>
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.escobaInicial}</legend>
-        <label class="casilla">
-          <input type="checkbox" bind:checked={escoba.escobaInicial} />
-          {T.opciones.escobaInicialDesc}
-        </label>
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.premiosEscoba}</legend>
-        <label class="casilla">
-          <input type="checkbox" bind:checked={escoba.premios} data-testid="opcion-premios" />
-          {T.opciones.premiosEscobaDesc}
-        </label>
-      </fieldset>
+      </Eleccion>
+      <Interruptor titulo={T.opciones.capturaObligatoria} descripcion={T.opciones.capturaObligatoriaDesc}>
+        <input type="checkbox" role="switch" bind:checked={escoba.capturaObligatoria} />
+      </Interruptor>
+      <Interruptor titulo={T.opciones.escobaInicial} descripcion={T.opciones.escobaInicialDesc}>
+        <input type="checkbox" role="switch" bind:checked={escoba.escobaInicial} />
+      </Interruptor>
+      <Interruptor titulo={T.opciones.premiosEscoba} descripcion={T.opciones.premiosEscobaDesc}>
+        <input type="checkbox" role="switch" bind:checked={escoba.premios} data-testid="opcion-premios" />
+      </Interruptor>
     {:else if juego === 'scopa'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         <label><input type="radio" bind:group={scopaConfig.jugadores} value={2} /> {T.opciones.dosJugadores}</label>
         <label
           ><input type="radio" bind:group={scopaConfig.jugadores} value={3} data-testid="scopa-tres" />
@@ -565,10 +528,9 @@
           ><input type="radio" bind:group={scopaConfig.jugadores} value={4} data-testid="scopa-cuatro" />
           {T.opciones.scopone}</label
         >
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'cirulla'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         <label
           ><input type="radio" bind:group={cirullaConfig.jugadores} value={2} data-testid="cirulla-dos" />
           {T.opciones.dosJugadores}</label
@@ -581,29 +543,26 @@
           ><input type="radio" bind:group={cirullaConfig.jugadores} value={4} data-testid="cirulla-cuatro" />
           {T.opciones.cuatroParejas}</label
         >
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'cuarenta'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         <label><input type="radio" bind:group={cuarentaConfig.jugadores} value={2} /> {T.opciones.dosJugadores}</label>
         <label
           ><input type="radio" bind:group={cuarentaConfig.jugadores} value={4} data-testid="cuarenta-cuatro" />
           {T.opciones.cuatroJugadores}</label
         >
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'casitaRobada'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [2, 3, 4] as const as n (n)}
           <label
             ><input type="radio" bind:group={casitaConfig.jugadores} value={n} data-testid="casita-jugadores-{n}" />
             {T.opciones.jugadoresN(n)}</label
           >
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'burroBazas'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [3, 4, 5, 6] as const as n (n)}
           <label
             ><input
@@ -615,9 +574,8 @@
             {T.opciones.jugadoresN(n)}</label
           >
         {/each}
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.limiteBurroBazas}</legend>
+      </Eleccion>
+      <Eleccion titulo={T.opciones.limiteBurroBazas}>
         {#each [3, 5] as const as l (l)}
           <label
             ><input
@@ -629,10 +587,9 @@
             {T.opciones.limiteBurroBazasN(l)}</label
           >
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'pishti'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         <label><input type="radio" bind:group={pishtiModo} value="2" /> {T.opciones.dosJugadores}</label>
         <label
           ><input type="radio" bind:group={pishtiModo} value="3" data-testid="pishti-tres" />
@@ -646,30 +603,27 @@
           ><input type="radio" bind:group={pishtiModo} value="4i" data-testid="pishti-cuatro-sin-parejas" />
           {T.opciones.cuatroSinParejas}</label
         >
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'rams'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [4, 3, 5, 6] as const as j (j)}
           <label
             ><input type="radio" bind:group={ramsConfig.jugadores} value={j} data-testid="rams-jugadores-{j}" />
             {T.opciones.jugadoresN(j)}</label
           >
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'boston'}
-      <fieldset>
-        <legend>{T.opciones.manosPartida}</legend>
+      <Eleccion titulo={T.opciones.manosPartida}>
         {#each [8, 4, 12] as const as m (m)}
           <label
             ><input type="radio" bind:group={bostonConfig.manos} value={m} data-testid="boston-manos-{m}" />
             {T.opciones.manosPartidaN(m)}</label
           >
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'escaleraCuarenta'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [2, 3, 4] as const as j (j)}
           <label
             ><input
@@ -681,10 +635,9 @@
             {T.opciones.jugadoresN(j)}</label
           >
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'treintaYUno'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [2, 3, 4, 5, 6] as n (n)}
           <label
             ><input
@@ -696,17 +649,12 @@
             {T.opciones.jugadoresN(n)}</label
           >
         {/each}
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.viudaTreinta}</legend>
-        <label class="casilla">
-          <input type="checkbox" bind:checked={treintaConfig.viuda} data-testid="opcion-viuda" />
-          {T.opciones.viudaTreintaDesc}
-        </label>
-      </fieldset>
+      </Eleccion>
+      <Interruptor titulo={T.opciones.viudaTreinta} descripcion={T.opciones.viudaTreintaDesc}>
+        <input type="checkbox" role="switch" bind:checked={treintaConfig.viuda} data-testid="opcion-viuda" />
+      </Interruptor>
     {:else if juego === 'polignac'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [3, 4, 5, 6] as const as n (n)}
           <label
             ><input
@@ -718,44 +666,30 @@
             {T.opciones.jugadoresN(n)}</label
           >
         {/each}
-      </fieldset>
+      </Eleccion>
       {#if polignacConfig.jugadores !== 4}
         <p class="nota">{T.opciones.sietesPolignac}</p>
       {/if}
-      <fieldset>
-        <legend>{T.opciones.limitePolignac}</legend>
+      <Eleccion titulo={T.opciones.limitePolignac}>
         {#each [10, 20, 30] as const as l (l)}
           <label
             ><input type="radio" bind:group={polignacConfig.limite} value={l} data-testid="polignac-limite-{l}" />
             {T.opciones.limitePolignacN(l)}</label
           >
         {/each}
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.generalPolignac}</legend>
-        <label class="casilla">
-          <input type="checkbox" bind:checked={polignacConfig.general} data-testid="polignac-general" />
-          {T.opciones.generalPolignacDesc}
-        </label>
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.ordenAntiguoPolignac}</legend>
-        <label class="casilla">
-          <input type="checkbox" bind:checked={polignacConfig.ordenAntiguo} data-testid="polignac-orden-antiguo" />
-          {T.opciones.ordenAntiguoPolignacDesc}
-        </label>
-      </fieldset>
+      </Eleccion>
+      <Interruptor titulo={T.opciones.generalPolignac} descripcion={T.opciones.generalPolignacDesc}>
+        <input type="checkbox" role="switch" bind:checked={polignacConfig.general} data-testid="polignac-general" />
+      </Interruptor>
+      <Interruptor titulo={T.opciones.ordenAntiguoPolignac} descripcion={T.opciones.ordenAntiguoPolignacDesc}>
+        <input type="checkbox" role="switch" bind:checked={polignacConfig.ordenAntiguo} data-testid="polignac-orden-antiguo" />
+      </Interruptor>
     {:else if juego === 'barbu'}
-      <fieldset>
-        <legend>{T.opciones.dominoElegidoBarbu}</legend>
-        <label class="casilla">
-          <input type="checkbox" bind:checked={barbuConfig.dominoElegido} data-testid="barbu-domino-elegido" />
-          {T.opciones.dominoElegidoBarbuDesc}
-        </label>
-      </fieldset>
+      <Interruptor titulo={T.opciones.dominoElegidoBarbu} descripcion={T.opciones.dominoElegidoBarbuDesc}>
+        <input type="checkbox" role="switch" bind:checked={barbuConfig.dominoElegido} data-testid="barbu-domino-elegido" />
+      </Interruptor>
     {:else if juego === 'corazones'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [3, 4, 5, 6] as n (n)}
           <label
             ><input
@@ -767,151 +701,124 @@
             {T.opciones.jugadoresN(n)}</label
           >
         {/each}
-      </fieldset>
+      </Eleccion>
       {#if (corazones.jugadores ?? 4) === 4}
-        <fieldset>
-          <legend>{T.opciones.paseCorazones}</legend>
-          <label class="casilla">
-            <input type="checkbox" bind:checked={corazones.pase} data-testid="corazones-pase" />
-            {T.opciones.paseCorazonesDesc}
-          </label>
-        </fieldset>
+        <Interruptor titulo={T.opciones.paseCorazones} descripcion={T.opciones.paseCorazonesDesc}>
+        <input type="checkbox" role="switch" bind:checked={corazones.pase} data-testid="corazones-pase" />
+      </Interruptor>
       {:else}
         <p class="nota" data-testid="corazones-black-lady">{T.opciones.blackLady}</p>
       {/if}
-      <fieldset>
-        <legend>{T.opciones.puntosPartida}</legend>
+      <Eleccion titulo={T.opciones.puntosPartida}>
         {#each [100, 50] as p (p)}
           <label><input type="radio" bind:group={corazones.fin} value={p} /> {T.opciones.puntosN(p)}</label>
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'burro'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [3, 4, 5] as n (n)}
           <label><input type="radio" bind:group={burro.jugadores} value={n} /> {T.opciones.jugadoresN(n)}</label>
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'pinacle'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         <label><input type="radio" bind:group={pinacle.jugadores} value={2} /> {T.opciones.dosJugadores}</label>
         <label><input type="radio" bind:group={pinacle.jugadores} value={4} /> {T.opciones.cuatroJugadores}</label>
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'remigio'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [2, 3, 4, 5] as const as n (n)}
           <label><input type="radio" bind:group={remigioConfig.jugadores} value={n} /> {T.opciones.jugadoresN(n)}</label>
         {/each}
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.variantesRemigio}</legend>
-        <label class="casilla">
-          <input type="checkbox" bind:checked={remigioConfig.diezCartas} data-testid="remigio-diez" />
-          {T.opciones.diezCartasRemigioDesc}
-        </label>
-      </fieldset>
+      </Eleccion>
+      <Interruptor titulo={T.opciones.variantesRemigio} descripcion={T.opciones.diezCartasRemigioDesc}>
+        <input type="checkbox" role="switch" bind:checked={remigioConfig.diezCartas} data-testid="remigio-diez" />
+      </Interruptor>
     {:else if juego === 'durak'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [2, 3, 4, 5, 6] as const as n (n)}
           <label><input type="radio" bind:group={durakConfig.jugadores} value={n} /> {T.opciones.jugadoresN(n)}</label>
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'casino'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [2, 3, 4] as const as n (n)}
           <label><input type="radio" bind:group={casinoConfig.jugadores} value={n} /> {T.opciones.jugadoresN(n)}</label>
         {/each}
-        {#if casinoConfig.jugadores === 4}
-          <label><input type="checkbox" bind:checked={casinoConfig.parejas} data-testid="parejas" /> {T.opciones.enParejas}</label>
-        {/if}
-      </fieldset>
+      </Eleccion>
+      {#if casinoConfig.jugadores === 4}
+        <Interruptor titulo={T.opciones.enParejas}>
+          <input type="checkbox" role="switch" bind:checked={casinoConfig.parejas} data-testid="parejas" />
+        </Interruptor>
+      {/if}
     {:else if juego === 'sevens'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [3, 4, 5, 6] as const as n (n)}
           <label><input type="radio" bind:group={sevensConfig.jugadores} value={n} /> {T.opciones.jugadoresN(n)}</label>
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'culo'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [3, 4, 5, 6] as const as n (n)}
           <label><input type="radio" bind:group={culoConfig.jugadores} value={n} /> {T.opciones.jugadoresN(n)}</label>
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'holdem'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [2, 3, 4, 5, 6] as const as n (n)}
           <label><input type="radio" bind:group={holdemConfig.jugadores} value={n} /> {T.opciones.jugadoresN(n)}</label>
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'pokerCinco'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [2, 3, 4, 5, 6] as const as n (n)}
           <label
             ><input type="radio" bind:group={pokerCincoConfig.jugadores} value={n} data-testid="poker-cinco-jugadores-{n}" />
             {T.opciones.jugadoresN(n)}</label
           >
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'rummy500'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [2, 3, 4] as const as n (n)}
           <label><input type="radio" bind:group={rummy500Config.jugadores} value={n} /> {T.opciones.jugadoresN(n)}</label>
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'blackjack'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [1, 2, 3, 4] as const as n (n)}
           <label><input type="radio" bind:group={blackjackConfig.jugadores} value={n} /> {T.opciones.jugadoresN(n)}</label>
         {/each}
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.manosJulepe}</legend>
+      </Eleccion>
+      <Eleccion titulo={T.opciones.manosJulepe}>
         {#each [5, 10, 20] as const as m (m)}
           <label><input type="radio" bind:group={blackjackConfig.manos} value={m} /> {T.opciones.manosJulepeN(m)}</label>
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'ochoLoco'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [2, 3, 4, 5] as const as n (n)}
           <label><input type="radio" bind:group={ochoLocoConfig.jugadores} value={n} /> {T.opciones.jugadoresN(n)}</label>
         {/each}
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.cartasEspeciales}</legend>
-        <label class="casilla">
-          <input type="checkbox" bind:checked={ochoLocoConfig.cartasEspeciales} data-testid="opcion-especiales" />
-          {T.opciones.cartasEspecialesDesc}
-        </label>
-      </fieldset>
+      </Eleccion>
+      <Interruptor titulo={T.opciones.cartasEspeciales} descripcion={T.opciones.cartasEspecialesDesc}>
+        <input type="checkbox" role="switch" bind:checked={ochoLocoConfig.cartasEspeciales} data-testid="opcion-especiales" />
+      </Interruptor>
     {:else if juego === 'mentiroso'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [3, 4, 5, 6] as const as n (n)}
           <label><input type="radio" bind:group={mentirosoConfig.jugadores} value={n} /> {T.opciones.jugadoresN(n)}</label>
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'cuatrola'}
       <p class="nota-opciones">{T.opciones.siempreCuatro}</p>
-      <fieldset>
-        <legend>{T.opciones.manosJulepe}</legend>
+      <Eleccion titulo={T.opciones.manosJulepe}>
         {#each [8, 4, 12] as const as m (m)}
           <label><input type="radio" bind:group={cuatrolaConfig.manos} value={m} /> {T.opciones.manosJulepeN(m)}</label>
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'tuteSubastado'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [4, 3] as const as n (n)}
           <label>
             <input type="radio" bind:group={subastado.jugadores} value={n} data-testid="subastado-jugadores-{n}" />
@@ -919,70 +826,57 @@
           </label>
         {/each}
         <p class="nota-opciones">{T.opciones.subastadoTresDesc}</p>
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.manosJulepe}</legend>
+      </Eleccion>
+      <Eleccion titulo={T.opciones.manosJulepe}>
         {#each [8, 4, 12] as const as m (m)}
           <label><input type="radio" bind:group={subastado.manos} value={m} /> {T.opciones.manosJulepeN(m)}</label>
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'julepe'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [3, 4, 5, 6] as const as n (n)}
           <label><input type="radio" bind:group={julepeConfig.jugadores} value={n} /> {T.opciones.jugadoresN(n)}</label>
         {/each}
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.manosJulepe}</legend>
+      </Eleccion>
+      <Eleccion titulo={T.opciones.manosJulepe}>
         {#each [12, 6, 20] as const as m (m)}
           <label><input type="radio" bind:group={julepeConfig.manos} value={m} /> {T.opciones.manosJulepeN(m)}</label>
         {/each}
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.variantesJulepe}</legend>
-        <label class="casilla">
-          <input type="checkbox" bind:checked={julepeConfig.bailarla} data-testid="julepe-bailarla" />
-          {T.opciones.bailarlaJulepeDesc}
-        </label>
-        <label class="casilla">
-          <input type="checkbox" bind:checked={julepeConfig.defensa} data-testid="julepe-defensa" />
-          {T.opciones.defensaJulepeDesc}
-        </label>
-      </fieldset>
+      </Eleccion>
+      <Interruptor titulo={T.opciones.bailarlaJulepe} descripcion={T.opciones.bailarlaJulepeDesc}>
+        <input type="checkbox" role="switch" bind:checked={julepeConfig.bailarla} data-testid="julepe-bailarla" />
+      </Interruptor>
+      <Interruptor titulo={T.opciones.defensaJulepe} descripcion={T.opciones.defensaJulepeDesc}>
+        <input type="checkbox" role="switch" bind:checked={julepeConfig.defensa} data-testid="julepe-defensa" />
+      </Interruptor>
     {:else if juego === 'truc'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         <label><input type="radio" bind:group={trucConfig.jugadores} value={2} /> {T.opciones.dosJugadores}</label>
         <label><input type="radio" bind:group={trucConfig.jugadores} value={4} /> {T.opciones.cuatroJugadores}</label>
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.puntosPartida}</legend>
+      </Eleccion>
+      <Eleccion titulo={T.opciones.puntosPartida}>
         <label><input type="radio" bind:group={trucConfig.cames} value={2} /> {T.opciones.dosCames}</label>
         <label><input type="radio" bind:group={trucConfig.cames} value={1} /> {T.opciones.unaCame}</label>
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'truco'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         <label><input type="radio" bind:group={trucoConfig.jugadores} value={2} /> {T.opciones.dosJugadores}</label>
         <label
           ><input type="radio" bind:group={trucoConfig.jugadores} value={4} data-testid="truco-cuatro" />
           {T.opciones.cuatroJugadores}</label
         >
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'manilla'}
-      <fieldset>
-        <legend>{T.opciones.puntosPartida}</legend>
+      <Eleccion titulo={T.opciones.puntosPartida}>
         {#each [40, 20] as const as p (p)}
           <label
             ><input type="radio" bind:group={manillaConfig.objetivo} value={p} data-testid="manilla-objetivo-{p}" />
             {T.opciones.puntosN(p)}</label
           >
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'tuteGanaPierde'}
-      <fieldset>
-        <legend>{T.opciones.limiteBurroBazas}</legend>
+      <Eleccion titulo={T.opciones.limiteBurroBazas}>
         {#each [6, 3] as const as l (l)}
           <label
             ><input
@@ -994,10 +888,9 @@
             {T.opciones.limiteBurroBazasN(l)}</label
           >
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'cuarentaYTres'}
-      <fieldset>
-        <legend>{T.opciones.manosPartida}</legend>
+      <Eleccion titulo={T.opciones.manosPartida}>
         {#each [6, 3] as const as m (m)}
           <label
             ><input
@@ -1009,10 +902,9 @@
             {T.opciones.manosPartidaN(m)}</label
           >
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'cuatroSeises'}
-      <fieldset>
-        <legend>{T.opciones.baraja}</legend>
+      <Eleccion titulo={T.opciones.baraja}>
         {#each [40, 48] as const as b (b)}
           <label
             ><input
@@ -1028,9 +920,8 @@
             {b === 40 ? T.opciones.baraja40 : T.opciones.baraja48}</label
           >
         {/each}
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      </Eleccion>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each JUGADORES_CUATRO_SEISES[cuatroSeisesConfig.baraja] as n (n)}
           <label
             ><input
@@ -1042,112 +933,84 @@
             {T.opciones.jugadoresN(n)}</label
           >
         {/each}
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.manosPartida}</legend>
+      </Eleccion>
+      <Eleccion titulo={T.opciones.manosPartida}>
         {#each [3, 1, 5] as const as m (m)}
           <label
             ><input type="radio" bind:group={cuatroSeisesConfig.manos} value={m} data-testid="cuatro-seises-manos-{m}" />
             {T.opciones.manosPartidaN(m)}</label
           >
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'butifarra'}
-      <fieldset>
-        <legend>{T.opciones.puntosPartida}</legend>
+      <Eleccion titulo={T.opciones.puntosPartida}>
         {#each [101, 51, 151] as const as p (p)}
           <label><input type="radio" bind:group={butifarra.objetivo} value={p} /> {T.opciones.puntosN(p)}</label>
         {/each}
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.sobrefallo}</legend>
-        <label class="casilla">
-          <input type="checkbox" bind:checked={butifarra.sobrefalloLibre} data-testid="opcion-sobrefallo" />
-          {T.opciones.sobrefalloDesc}
-        </label>
-      </fieldset>
+      </Eleccion>
+      <Interruptor titulo={T.opciones.sobrefallo} descripcion={T.opciones.sobrefalloDesc}>
+        <input type="checkbox" role="switch" bind:checked={butifarra.sobrefalloLibre} data-testid="opcion-sobrefallo" />
+      </Interruptor>
     {:else if juego === 'golf'}
-      <fieldset>
-        <legend>{T.opciones.vueltaGolf}</legend>
-        <label class="casilla">
-          <input type="checkbox" bind:checked={golfConfig.vuelta} data-testid="vuelta-golf" />
-          {T.opciones.vueltaGolfDesc}
-        </label>
-      </fieldset>
+      <Interruptor titulo={T.opciones.vueltaGolf} descripcion={T.opciones.vueltaGolfDesc}>
+        <input type="checkbox" role="switch" bind:checked={golfConfig.vuelta} data-testid="vuelta-golf" />
+      </Interruptor>
     {:else if juego === 'piramide'}
-      <fieldset>
-        <legend>{T.opciones.pasadas}</legend>
+      <Eleccion titulo={T.opciones.pasadas}>
         {#each [3, 1, null] as const as p (p)}
           <label><input type="radio" bind:group={piramideConfig.pasadas} value={p} /> {T.opciones.pasadasN(p)}</label>
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'spider'}
-      <fieldset>
-        <legend>{T.opciones.palosSpider}</legend>
+      <Eleccion titulo={T.opciones.palosSpider}>
         {#each [1, 2, 4] as p (p)}
           <label><input type="radio" bind:group={spider.palos} value={p} /> {T.opciones.palosN(p)}</label>
         {/each}
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.repartirConVacias}</legend>
-        <label class="casilla">
-          <input type="checkbox" bind:checked={spider.repartirConVacias} />
-          {T.opciones.repartirConVaciasDesc}
-        </label>
-      </fieldset>
+      </Eleccion>
+      <Interruptor titulo={T.opciones.repartirConVacias} descripcion={T.opciones.repartirConVaciasDesc}>
+        <input type="checkbox" role="switch" bind:checked={spider.repartirConVacias} />
+      </Interruptor>
     {:else if juego === 'mus'}
-      <fieldset>
-        <legend>{T.opciones.reyesMus}</legend>
+      <Eleccion titulo={T.opciones.reyesMus}>
         <label><input type="radio" bind:group={musConfig.reyes} value={8} /> {T.opciones.ochoReyes}</label>
         <label><input type="radio" bind:group={musConfig.reyes} value={4} /> {T.opciones.cuatroReyes}</label>
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.puntosJuegoMus}</legend>
+      </Eleccion>
+      <Eleccion titulo={T.opciones.puntosJuegoMus}>
         {#each [40, 30] as p (p)}
           <label><input type="radio" bind:group={musConfig.puntos} value={p} /> {T.opciones.piedrasN(p)}</label>
         {/each}
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.juegosMus}</legend>
+      </Eleccion>
+      <Eleccion titulo={T.opciones.juegosMus}>
         {#each [3, 1, 5] as j (j)}
           <label><input type="radio" bind:group={musConfig.juegos} value={j} /> {T.opciones.juegosN(j)}</label>
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'pocha'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [4, 3] as n (n)}
           <label><input type="radio" bind:group={pocha.jugadores} value={n} /> {T.opciones.jugadoresN(n)}</label>
         {/each}
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.duracionPocha}</legend>
+      </Eleccion>
+      <Eleccion titulo={T.opciones.duracionPocha}>
         <label><input type="radio" bind:group={pocha.duracion} value="corta" /> {T.opciones.duracionCorta}</label>
         <label><input type="radio" bind:group={pocha.duracion} value="completa" /> {T.opciones.duracionCompleta}</label>
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.restriccionRepartidor}</legend>
-        <label class="casilla">
-          <input type="checkbox" bind:checked={pocha.restriccionRepartidor} data-testid="restriccion-repartidor" />
-          {T.opciones.restriccionRepartidorDesc}
-        </label>
-      </fieldset>
+      </Eleccion>
+      <Interruptor titulo={T.opciones.restriccionRepartidor} descripcion={T.opciones.restriccionRepartidorDesc}>
+        <input type="checkbox" role="switch" bind:checked={pocha.restriccionRepartidor} data-testid="restriccion-repartidor" />
+      </Interruptor>
     {:else if juego === 'cinquillo'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [4, 3, 2] as n (n)}
           <label><input type="radio" bind:group={cinquillo.jugadores} value={n} /> {T.opciones.jugadoresN(n)}</label>
         {/each}
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.manosPartida}</legend>
+      </Eleccion>
+      <Eleccion titulo={T.opciones.manosPartida}>
         {#each [3, 1, 5] as m (m)}
           <label><input type="radio" bind:group={cinquillo.manos} value={m} /> {T.opciones.manosPartidaN(m)}</label>
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'freecell'}
-      <fieldset>
-        <legend>{T.opciones.partidaFreeCell}</legend>
+      <Eleccion titulo={T.opciones.partidaFreeCell}>
         <label><input type="radio" bind:group={freecellModo} value="azar" /> {T.opciones.partidaAzar}</label>
         <label><input type="radio" bind:group={freecellModo} value="numero" /> {T.opciones.partidaNumero}</label>
         {#if freecellModo === 'numero'}
@@ -1164,229 +1027,168 @@
             />
           </label>
         {/if}
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.celdas}</legend>
+      </Eleccion>
+      <Eleccion titulo={T.opciones.celdas}>
         {#each [4, 3, 2, 1] as c (c)}
           <label><input type="radio" bind:group={freecell.celdas} value={c} /> {T.opciones.celdasN(c)}</label>
         {/each}
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.autoFundacion}</legend>
-        <label class="casilla">
-          <input type="checkbox" bind:checked={freecell.autoFundacion} />
-          {T.opciones.autoFundacionDesc}
-        </label>
-      </fieldset>
+      </Eleccion>
+      <Interruptor titulo={T.opciones.autoFundacion} descripcion={T.opciones.autoFundacionDesc}>
+        <input type="checkbox" role="switch" bind:checked={freecell.autoFundacion} />
+      </Interruptor>
     {:else if juego === 'sieteYMedia'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [2, 3, 4] as n (n)}
           <label><input type="radio" bind:group={sieteYMedia.jugadores} value={n} /> {T.opciones.jugadoresN(n)}</label>
         {/each}
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.manosPartida}</legend>
+      </Eleccion>
+      <Eleccion titulo={T.opciones.manosPartida}>
         {#each [10, 5, 20] as m (m)}
           <label><input type="radio" bind:group={sieteYMedia.manos} value={m} /> {T.opciones.manosPartidaN(m)}</label>
         {/each}
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.fichasIniciales}</legend>
+      </Eleccion>
+      <Eleccion titulo={T.opciones.fichasIniciales}>
         {#each [50, 20, 100] as f (f)}
           <label><input type="radio" bind:group={sieteYMedia.fichasIniciales} value={f} /> {T.opciones.fichasN(f)}</label>
         {/each}
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.apuestaMaxima}</legend>
+      </Eleccion>
+      <Eleccion titulo={T.opciones.apuestaMaxima}>
         {#each [10, 5, 20] as a (a)}
           <label><input type="radio" bind:group={sieteYMedia.apuestaMaxima} value={a} /> {T.opciones.apuestaN(a)}</label>
         {/each}
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.cambioBanca}</legend>
+      </Eleccion>
+      <Eleccion titulo={T.opciones.cambioBanca}>
         <label><input type="radio" bind:group={sieteYMedia.cambioBanca} value="rotar" /> {T.opciones.bancaRotar}</label>
         <label><input type="radio" bind:group={sieteYMedia.cambioBanca} value="sieteYMedia" /> {T.opciones.bancaSieteYMedia}</label>
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.pagoDoble}</legend>
-        <label class="casilla">
-          <input type="checkbox" bind:checked={sieteYMedia.pagoDoble} data-testid="opcion-pago-doble" />
-          {T.opciones.pagoDobleDesc}
-        </label>
-        <label class="casilla">
-          <input
-            type="checkbox"
-            bind:checked={sieteYMedia.dobleCualquiera}
-            disabled={!sieteYMedia.pagoDoble}
-            data-testid="opcion-doble-cualquiera"
-          />
-          {T.opciones.dobleCualquieraDesc}
-        </label>
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.tapadasSieteYMedia}</legend>
-        <label class="casilla">
-          <input type="checkbox" bind:checked={sieteYMedia.tapadas} data-testid="opcion-tapadas" />
-          {T.opciones.tapadasSieteYMediaDesc}
-        </label>
-      </fieldset>
+      </Eleccion>
+      <Interruptor titulo={T.opciones.pagoDoble} descripcion={T.opciones.pagoDobleDesc}>
+        <input type="checkbox" role="switch" bind:checked={sieteYMedia.pagoDoble} data-testid="opcion-pago-doble" />
+      </Interruptor>
+      <Interruptor titulo={T.opciones.dobleCualquiera} descripcion={T.opciones.dobleCualquieraDesc}>
+        <input
+          type="checkbox"
+          role="switch"
+          bind:checked={sieteYMedia.dobleCualquiera}
+          disabled={!sieteYMedia.pagoDoble}
+          data-testid="opcion-doble-cualquiera"
+        />
+      </Interruptor>
+      <Interruptor titulo={T.opciones.tapadasSieteYMedia} descripcion={T.opciones.tapadasSieteYMediaDesc}>
+        <input type="checkbox" role="switch" bind:checked={sieteYMedia.tapadas} data-testid="opcion-tapadas" />
+      </Interruptor>
     {:else if juego === 'ohHell'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [3, 4, 5, 6, 7] as n (n)}
           <label><input type="radio" bind:group={ohHellConfig.jugadores} value={n} /> {T.opciones.jugadoresN(n)}</label>
         {/each}
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.subiendoOhHell}</legend>
-        <label class="casilla">
-          <input type="checkbox" bind:checked={ohHellConfig.subiendo} data-testid="opcion-subiendo" />
-          {T.opciones.subiendoOhHellDesc}
-        </label>
-      </fieldset>
+      </Eleccion>
+      <Interruptor titulo={T.opciones.subiendoOhHell} descripcion={T.opciones.subiendoOhHellDesc}>
+        <input type="checkbox" role="switch" bind:checked={ohHellConfig.subiendo} data-testid="opcion-subiendo" />
+      </Interruptor>
     {:else if juego === 'tarot'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [3, 4, 5] as n (n)}
           <label><input type="radio" bind:group={tarotConfig.jugadores} value={n} /> {T.opciones.jugadoresN(n)}</label>
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'kingsCorner'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [2, 3, 4] as n (n)}
           <label><input type="radio" bind:group={kingsConfig.jugadores} value={n} /> {T.opciones.jugadoresN(n)}</label>
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'pesca'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         {#each [2, 3, 4, 5, 6] as n (n)}
           <label><input type="radio" bind:group={pescaConfig.jugadores} value={n} /> {T.opciones.jugadoresN(n)}</label>
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'bridge'}
-      <fieldset>
-        <legend>{T.opciones.ciclos}</legend>
+      <Eleccion titulo={T.opciones.ciclos}>
         {#each [1, 2, 3] as n (n)}
           <label><input type="radio" bind:group={bridgeConfig.ciclos} value={n} /> {T.opciones.ciclosN(n)}</label>
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'skat'}
-      <fieldset>
-        <legend>{T.opciones.rondas}</legend>
+      <Eleccion titulo={T.opciones.rondas}>
         {#each [1, 2, 3] as n (n)}
           <label><input type="radio" bind:group={skatConfig.rondas} value={n} /> {T.opciones.rondasN(n)}</label>
         {/each}
-      </fieldset>
+      </Eleccion>
     {:else if juego === 'guinote'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         <label><input type="radio" bind:group={guinote.jugadores} value={2} /> {T.opciones.dosJugadores}</label>
         <label><input type="radio" bind:group={guinote.jugadores} value={4} /> {T.opciones.cuatroJugadores}</label>
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.puntosPartida}</legend>
+      </Eleccion>
+      <Eleccion titulo={T.opciones.puntosPartida}>
         {#each [101, 51, 151] as p (p)}
           <label><input type="radio" bind:group={guinote.meta} value={p} /> {T.opciones.puntosN(p)}</label>
         {/each}
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.cambioSieteGuinote}</legend>
+      </Eleccion>
+      <Eleccion titulo={T.opciones.cambioSieteGuinote}>
         <label><input type="radio" bind:group={guinote.cambioSiete} value="trasGanarBaza" /> {T.opciones.cambioSieteTrasBaza}</label>
         <label><input type="radio" bind:group={guinote.cambioSiete} value="libre" /> {T.opciones.cambioSieteLibre}</label>
         <label><input type="radio" bind:group={guinote.cambioSiete} value="no" /> {T.opciones.cambioNo}</label>
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.montar}</legend>
-        <label class="casilla">
-          <input type="checkbox" bind:checked={guinote.montarSobreCompanero} />
-          {T.opciones.montarArrastreDesc}
-        </label>
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.sobrefallo}</legend>
-        <label class="casilla">
-          <input type="checkbox" bind:checked={guinote.sobrefalloLibre} data-testid="opcion-sobrefallo" />
-          {T.opciones.sobrefalloDesc}
-        </label>
-      </fieldset>
+      </Eleccion>
+      <Interruptor titulo={T.opciones.montar} descripcion={T.opciones.montarArrastreDesc}>
+        <input type="checkbox" role="switch" bind:checked={guinote.montarSobreCompanero} />
+      </Interruptor>
+      <Interruptor titulo={T.opciones.sobrefallo} descripcion={T.opciones.sobrefalloDesc}>
+        <input type="checkbox" role="switch" bind:checked={guinote.sobrefalloLibre} data-testid="opcion-sobrefallo" />
+      </Interruptor>
     {:else if juego === 'tute'}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         <label><input type="radio" bind:group={tute.jugadores} value={2} /> {T.opciones.dosJugadores}</label>
         <label
           ><input type="radio" bind:group={tute.jugadores} value={3} data-testid="tute-tres" />
           {T.opciones.tresJugadores}</label
         >
         <label><input type="radio" bind:group={tute.jugadores} value={4} /> {T.opciones.cuatroJugadores}</label>
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.cambioSiete}</legend>
+      </Eleccion>
+      <Eleccion titulo={T.opciones.cambioSiete}>
         <label><input type="radio" bind:group={tute.cambioSiete} value="trasGanarBaza" /> {T.opciones.cambioSieteTrasBaza}</label>
         <label><input type="radio" bind:group={tute.cambioSiete} value="libre" /> {T.opciones.cambioSieteLibre}</label>
         <label><input type="radio" bind:group={tute.cambioSiete} value="no" /> {T.opciones.cambioNo}</label>
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.manos}</legend>
+      </Eleccion>
+      <Eleccion titulo={T.opciones.manos}>
         {#each [1, 3, 5] as m (m)}
           <label><input type="radio" bind:group={tute.manos} value={m} /> {T.opciones.manosJulepeN(m)}</label>
         {/each}
-      </fieldset>
+      </Eleccion>
       {#if tute.jugadores === 4}
-        <fieldset>
-          <legend>{T.opciones.montar}</legend>
-          <label class="casilla">
-            <input type="checkbox" bind:checked={tute.montarSobreCompanero} />
-            {T.opciones.montarDesc}
-          </label>
-        </fieldset>
+        <Interruptor titulo={T.opciones.montar} descripcion={T.opciones.montarDesc}>
+        <input type="checkbox" role="switch" bind:checked={tute.montarSobreCompanero} />
+      </Interruptor>
       {/if}
-      <fieldset>
-        <legend>{T.opciones.sobrefallo}</legend>
-        <label class="casilla">
-          <input type="checkbox" bind:checked={tute.sobrefalloLibre} data-testid="opcion-sobrefallo" />
-          {T.opciones.sobrefalloDesc}
-        </label>
-      </fieldset>
+      <Interruptor titulo={T.opciones.sobrefallo} descripcion={T.opciones.sobrefalloDesc}>
+        <input type="checkbox" role="switch" bind:checked={tute.sobrefalloLibre} data-testid="opcion-sobrefallo" />
+      </Interruptor>
     {:else}
-      <fieldset>
-        <legend>{T.opciones.jugadores}</legend>
+      <Eleccion titulo={T.opciones.jugadores}>
         <label><input type="radio" bind:group={brisca.jugadores} value={2} /> {T.opciones.dosJugadores}</label>
         <label
           ><input type="radio" bind:group={brisca.jugadores} value={3} data-testid="brisca-tres" />
           {T.opciones.tresBrisca}</label
         >
         <label><input type="radio" bind:group={brisca.jugadores} value={4} /> {T.opciones.cuatroJugadores}</label>
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.cambioMuestra}</legend>
+      </Eleccion>
+      <Eleccion titulo={T.opciones.cambioMuestra}>
         <label><input type="radio" bind:group={brisca.cambioMuestra} value="libre" /> {T.opciones.cambioLibre}</label>
         <label><input type="radio" bind:group={brisca.cambioMuestra} value="trasGanarBaza" /> {T.opciones.cambioTrasBaza}</label>
         <label><input type="radio" bind:group={brisca.cambioMuestra} value="no" /> {T.opciones.cambioNo}</label>
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.manos}</legend>
+      </Eleccion>
+      <Eleccion titulo={T.opciones.manos}>
         {#each [1, 3, 5] as m (m)}
           <label><input type="radio" bind:group={brisca.manos} value={m} /> {T.opciones.manosJulepeN(m)}</label>
         {/each}
-      </fieldset>
-      <fieldset>
-        <legend>{T.opciones.arrastre}</legend>
-        <label class="casilla">
-          <input type="checkbox" bind:checked={brisca.arrastreFinal} />
-          {T.opciones.arrastreDesc}
-        </label>
-      </fieldset>
+      </Eleccion>
+      <Interruptor titulo={T.opciones.arrastre} descripcion={T.opciones.arrastreDesc}>
+        <input type="checkbox" role="switch" bind:checked={brisca.arrastreFinal} />
+      </Interruptor>
       {#if brisca.jugadores === 4}
-        <fieldset>
-          <legend>{T.opciones.senasBrisca}</legend>
-          <label class="casilla">
-            <input type="checkbox" bind:checked={brisca.senas} data-testid="opcion-senas" />
-            {T.opciones.senasBriscaDesc}
-          </label>
-        </fieldset>
+        <Interruptor titulo={T.opciones.senasBrisca} descripcion={T.opciones.senasBriscaDesc}>
+        <input type="checkbox" role="switch" bind:checked={brisca.senas} data-testid="opcion-senas" />
+      </Interruptor>
       {/if}
     {/if}
 
@@ -1420,39 +1222,35 @@
   .opciones {
     max-width: 560px;
     margin: 0 auto;
-    padding: 24px 16px 32px;
+    padding: 12px 16px 0;
   }
 
   .titulo {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    gap: 8px;
     margin-bottom: 12px;
   }
 
   h1 {
-    font-size: 1.6rem;
+    flex: 1;
+    min-width: 0;
+    font-size: 1.35rem;
   }
 
   .ayuda {
-    width: 100%;
-    margin-bottom: 16px;
+    flex: none;
+    min-height: 40px;
+    padding: 6px 12px;
     border-color: rgb(242 193 78 / 0.6);
     font-weight: 600;
+    font-size: 0.9rem;
   }
 
-  fieldset {
-    margin: 0 0 14px;
-    padding: 10px 14px 12px;
-    border: 1px solid rgb(255 255 255 / 0.2);
-    border-radius: var(--radio);
-    background: rgb(0 0 0 / 0.15);
-  }
-
-  legend {
-    padding: 0 6px;
-    font-weight: 700;
+  /* Las filas de las opciones, una debajo de otra. */
+  form {
+    display: grid;
+    gap: 8px;
   }
 
   label {
@@ -1469,16 +1267,26 @@
     flex: none;
   }
 
+  /* Los botones quedan siempre a la vista, abajo. */
   .botones {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 12px;
-    margin-top: 18px;
+    gap: 10px;
+    margin: 8px -16px 0;
+    padding: 10px 16px calc(10px + var(--zona-abajo));
+    background: linear-gradient(to top, var(--tapete-oscuro) 70%, transparent);
   }
 
   .botones > :first-child {
     margin-right: auto;
+  }
+
+  .botones .principal {
+    flex: 1 1 160px;
   }
 
   .nombre-red {

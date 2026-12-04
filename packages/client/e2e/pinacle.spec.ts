@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrirJuego } from './menu';
+import { abrirJuego, elegir } from './menu';
 import {
   esComodinPinacle,
   pinacle,
@@ -15,7 +15,7 @@ import {
 async function empezar(page: Page, query: string, cuatro = false) {
   await page.goto(`./?${query}`);
   await abrirJuego(page, 'pinacle');
-  if (cuatro) await page.getByLabel('4 jugadores en parejas').check();
+  if (cuatro) await elegir(page.getByLabel('4 jugadores en parejas'));
   await page.getByTestId('empezar').click();
 }
 

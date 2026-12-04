@@ -6,13 +6,13 @@ import {
   sieteYMedia,
   type EstadoSieteYMedia,
 } from '@juegos/engine';
-import { abrirJuego } from './menu';
+import { abrirJuego, elegir } from './menu';
 
 async function empezar(page: Page, query: string, jugadores = 2) {
   await page.goto(`./?${query}`);
   await abrirJuego(page, 'sieteYMedia');
-  await page.getByLabel(`${jugadores} jugadores`).check();
-  await page.getByLabel('5 manos').check();
+  await elegir(page.getByLabel(`${jugadores} jugadores`));
+  await elegir(page.getByLabel('5 manos'));
   await page.getByTestId('empezar').click();
 }
 
@@ -168,9 +168,9 @@ async function esPuntoConTurno(page: Page) {
 async function empezarConTapadas(page: Page, query: string) {
   await page.goto(`./?${query}`);
   await abrirJuego(page, 'sieteYMedia');
-  await page.getByLabel('2 jugadores').check();
-  await page.getByLabel('5 manos').check();
-  await page.getByTestId('opcion-tapadas').check();
+  await elegir(page.getByLabel('2 jugadores'));
+  await elegir(page.getByLabel('5 manos'));
+  await elegir(page.getByTestId('opcion-tapadas'));
   await page.getByTestId('empezar').click();
 }
 
@@ -260,10 +260,10 @@ test('la casilla del doble con cualquier siete y media depende del pago doble y 
   await expect(cualquiera).toBeEnabled();
   await page.getByTestId('opcion-pago-doble').uncheck();
   await expect(cualquiera).toBeDisabled();
-  await page.getByTestId('opcion-pago-doble').check();
-  await cualquiera.check();
-  await page.getByLabel('2 jugadores').check();
-  await page.getByLabel('5 manos').check();
+  await elegir(page.getByTestId('opcion-pago-doble'));
+  await elegir(cualquiera);
+  await elegir(page.getByLabel('2 jugadores'));
+  await elegir(page.getByLabel('5 manos'));
   await page.getByTestId('empezar').click();
   await jugar(page);
   await expect(page.getByTestId('fin')).toContainText('Fichas finales');

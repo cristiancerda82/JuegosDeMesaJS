@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrirJuego, elegirJuegoDeSala } from './menu';
+import { abrirJuego, elegir, elegirJuegoDeSala } from './menu';
 import type { IdJuego } from '../src/sesion/juegos';
 
 // Modo asistido (spec modo-asistido).
@@ -11,7 +11,7 @@ const resaltadas = (page: Page) => page.locator('.pista-resaltada');
 async function empezarAsistido(page: Page, juego: IdJuego, query = '') {
   await page.goto(`./?rapido${query}`);
   await abrirJuego(page, juego);
-  await page.getByTestId('modo-asistido').check();
+  await elegir(page.getByTestId('modo-asistido'));
   await page.getByTestId('empezar').click();
 }
 

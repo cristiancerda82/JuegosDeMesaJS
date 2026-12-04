@@ -1,7 +1,7 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { T } from '../src/textos';
 import type { IdJuego } from '../src/sesion/juegos';
-import { elegirJuegoDeSala } from './menu';
+import { elegir, elegirJuegoDeSala } from './menu';
 
 /** Un jugador en su propio navegador (contexto aislado, con su almacenamiento). */
 async function jugador(browser: Browser): Promise<Page> {
@@ -239,8 +239,8 @@ test('Julepe con bailarla y la defensa del bote en red: los dos ven lo que decid
   const ana = await jugador(browser);
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'julepe', async (p) => {
-    await p.getByTestId('julepe-bailarla').check();
-    await p.getByTestId('julepe-defensa').check();
+    await elegir(p.getByTestId('julepe-bailarla'));
+    await elegir(p.getByTestId('julepe-defensa'));
   });
   await unirse(luis, codigo, 'Luis');
   await ana.getByTestId('empezar-red').click();
@@ -375,7 +375,7 @@ test('Tute subastado de 3 en red: dos humanos y una IA, con 12 cartas y la subas
   const ana = await jugador(browser);
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'tuteSubastado', async (p) => {
-    await p.getByTestId('subastado-jugadores-3').check();
+    await elegir(p.getByTestId('subastado-jugadores-3'));
   });
   await unirse(luis, codigo, 'Luis');
   await ana.getByTestId('empezar-red').click();
@@ -616,7 +616,7 @@ test('Sevens en red: dos humanos ven las mismas escaleras', async ({ browser }) 
   const ana = await jugador(browser);
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'sevens', (p) =>
-    p.getByLabel('3 jugadores', { exact: true }).check(),
+    elegir(p.getByLabel('3 jugadores', { exact: true })),
   );
   await unirse(luis, codigo, 'Luis');
   await ana.getByTestId('empezar-red').click();
@@ -889,7 +889,7 @@ test('Oh Hell empezando con 1 carta en red: los dos empiezan con 1 carta', async
   test.setTimeout(120_000);
   const ana = await jugador(browser);
   const luis = await jugador(browser);
-  const codigo = await crearSala(ana, 'ohHell', (p) => p.getByTestId('opcion-subiendo').check());
+  const codigo = await crearSala(ana, 'ohHell', (p) => elegir(p.getByTestId('opcion-subiendo')));
   await unirse(luis, codigo, 'Luis');
   await ana.getByTestId('empezar-red').click();
   for (const p of [ana, luis]) {
@@ -980,7 +980,7 @@ test('Barbu con el número del dominó elegido en red: el número que elige uno 
   const ana = await jugador(browser);
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'barbu', (p) =>
-    p.getByTestId('barbu-domino-elegido').check(),
+    elegir(p.getByTestId('barbu-domino-elegido')),
   );
   await unirse(luis, codigo, 'Luis');
   await ana.getByTestId('empezar-red').click();
@@ -1201,7 +1201,7 @@ test('Corazones de 3 en red: los dos ven la mesa de tres', async ({ browser }) =
   const ana = await jugador(browser);
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'corazones', (p) =>
-    p.getByTestId('corazones-jugadores-3').check(),
+    elegir(p.getByTestId('corazones-jugadores-3')),
   );
   await unirse(luis, codigo, 'Luis');
   await ana.getByTestId('empezar-red').click();
@@ -1266,7 +1266,7 @@ test('Polignac con el orden antiguo en red: los dos juegan con la opción', asyn
   const ana = await jugador(browser);
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'polignac', (p) =>
-    p.getByTestId('polignac-orden-antiguo').check(),
+    elegir(p.getByTestId('polignac-orden-antiguo')),
   );
   await unirse(luis, codigo, 'Luis');
   await ana.getByTestId('empezar-red').click();
@@ -1490,7 +1490,7 @@ test('Culo en red: dos humanos y una IA juegan una ronda', async ({ browser }) =
   const ana = await jugador(browser);
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'culo', (p) =>
-    p.getByLabel('3 jugadores', { exact: true }).check(),
+    elegir(p.getByLabel('3 jugadores', { exact: true })),
   );
   await unirse(luis, codigo, 'Luis');
   await ana.getByTestId('empezar-red').click();
@@ -1531,7 +1531,7 @@ test('Texas Hold’em en red: dos humanos igualan y ven el flop', async ({ brows
   const ana = await jugador(browser);
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'holdem', (p) =>
-    p.getByLabel('2 jugadores', { exact: true }).check(),
+    elegir(p.getByLabel('2 jugadores', { exact: true })),
   );
   await unirse(luis, codigo, 'Luis');
   await ana.getByTestId('empezar-red').click();
@@ -1554,7 +1554,7 @@ test('Póker de cinco cartas en red: lo que cambia uno lo ve el otro', async ({ 
   const ana = await jugador(browser);
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'pokerCinco', (p) =>
-    p.getByTestId('poker-cinco-jugadores-2').check(),
+    elegir(p.getByTestId('poker-cinco-jugadores-2')),
   );
   await unirse(luis, codigo, 'Luis');
   await ana.getByTestId('empezar-red').click();
@@ -1764,7 +1764,7 @@ test('Crapette en red: los dos ven la mesa y quien empieza juega', async ({ brow
 test('Remigio de diez cartas en red: la sala empieza con la opción', async ({ browser }) => {
   const ana = await jugador(browser);
   const luis = await jugador(browser);
-  const codigo = await crearSala(ana, 'remigio', (p) => p.getByTestId('remigio-diez').check());
+  const codigo = await crearSala(ana, 'remigio', (p) => elegir(p.getByTestId('remigio-diez')));
   await unirse(luis, codigo, 'Luis');
   await ana.getByTestId('empezar-red').click();
   for (const p of [ana, luis]) {
@@ -1788,8 +1788,8 @@ test('Brisca con señas en red: cada uno ve las de su compañero', async ({ brow
   const jugadores = await Promise.all([0, 1, 2, 3].map(() => jugador(browser)));
   const [ana, ...otros] = jugadores as [Page, ...Page[]];
   const codigo = await crearSala(ana, 'brisca', async (p) => {
-    await p.getByLabel('4 jugadores en parejas').check();
-    await p.getByTestId('opcion-senas').check();
+    await elegir(p.getByLabel('4 jugadores en parejas'));
+    await elegir(p.getByTestId('opcion-senas'));
   });
   for (const [i, p] of otros.entries()) await unirse(p, codigo, ['Luis', 'Eva', 'Juan'][i]!);
   await ana.getByTestId('empezar-red').click();
@@ -1858,7 +1858,7 @@ test('Treinta y uno con viuda en red: el cambio de uno lo ve el otro', async ({ 
   test.setTimeout(120_000);
   const ana = await jugador(browser);
   const luis = await jugador(browser);
-  const codigo = await crearSala(ana, 'treintaYUno', (p) => p.getByTestId('opcion-viuda').check());
+  const codigo = await crearSala(ana, 'treintaYUno', (p) => elegir(p.getByTestId('opcion-viuda')));
   await unirse(luis, codigo, 'Luis');
   await ana.getByTestId('empezar-red').click();
   for (const p of [ana, luis])
@@ -1882,7 +1882,7 @@ test('Siete y media con cartas tapadas en red: la tapada de uno no la ve el otro
   const ana = await jugador(browser);
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'sieteYMedia', (p) =>
-    p.getByTestId('opcion-tapadas').check(),
+    elegir(p.getByTestId('opcion-tapadas')),
   );
   await unirse(luis, codigo, 'Luis');
   await ana.getByTestId('empezar-red').click();
@@ -1908,7 +1908,7 @@ test('Siete y media con el doble para cualquier siete y media en red: la sala em
   const ana = await jugador(browser);
   const luis = await jugador(browser);
   const codigo = await crearSala(ana, 'sieteYMedia', (p) =>
-    p.getByTestId('opcion-doble-cualquiera').check(),
+    elegir(p.getByTestId('opcion-doble-cualquiera')),
   );
   await unirse(luis, codigo, 'Luis');
   await ana.getByTestId('empezar-red').click();

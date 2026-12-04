@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrirJuego } from './menu';
+import { abrirJuego, elegir } from './menu';
 
 /** Toca la esquina superior izquierda, que queda a la vista aunque las cartas se solapen. */
 const ESQUINA = { position: { x: 6, y: 8 } };
@@ -7,9 +7,9 @@ const ESQUINA = { position: { x: 6, y: 8 } };
 async function empezar(page: Page, query: string, baraja = 40, jugadores = 4, manos = 3) {
   await page.goto(`./?${query}`);
   await abrirJuego(page, 'cuatroSeises');
-  await page.getByTestId(`cuatro-seises-baraja-${baraja}`).check();
-  await page.getByTestId(`cuatro-seises-jugadores-${jugadores}`).check();
-  await page.getByTestId(`cuatro-seises-manos-${manos}`).check();
+  await elegir(page.getByTestId(`cuatro-seises-baraja-${baraja}`));
+  await elegir(page.getByTestId(`cuatro-seises-jugadores-${jugadores}`));
+  await elegir(page.getByTestId(`cuatro-seises-manos-${manos}`));
   await page.getByTestId('empezar').click();
 }
 
@@ -108,8 +108,8 @@ test('en las opciones, los jugadores dependen de la baraja', async ({ page }) =>
   await abrirJuego(page, 'cuatroSeises');
   await expect(page.getByTestId('cuatro-seises-jugadores-5')).toBeVisible();
   await expect(page.getByTestId('cuatro-seises-jugadores-6')).toHaveCount(0);
-  await page.getByTestId('cuatro-seises-jugadores-5').check();
-  await page.getByTestId('cuatro-seises-baraja-48').check();
+  await elegir(page.getByTestId('cuatro-seises-jugadores-5'));
+  await elegir(page.getByTestId('cuatro-seises-baraja-48'));
   await expect(page.getByTestId('cuatro-seises-jugadores-5')).toHaveCount(0);
   await expect(page.getByTestId('cuatro-seises-jugadores-6')).toBeVisible();
   await expect(page.getByTestId('cuatro-seises-jugadores-4')).toBeChecked();

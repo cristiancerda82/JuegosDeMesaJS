@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrirJuego } from './menu';
+import { abrirJuego, elegir } from './menu';
 import {
   compararCulo,
   crearAzar,
@@ -14,7 +14,7 @@ import {
 async function empezarCulo(page: Page, query: string, jugadores?: number) {
   await page.goto(`./?${query}`);
   await abrirJuego(page, 'culo');
-  if (jugadores) await page.getByLabel(`${jugadores} jugadores`, { exact: true }).check();
+  if (jugadores) await elegir(page.getByLabel(`${jugadores} jugadores`, { exact: true }));
   await page.getByTestId('empezar').click();
 }
 

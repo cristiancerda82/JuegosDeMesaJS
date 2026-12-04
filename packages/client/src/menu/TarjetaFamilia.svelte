@@ -1,7 +1,7 @@
 <script lang="ts">
   import Carta from '../cartas/Carta.svelte';
   import { T } from '../textos';
-  import { CATALOGO, type Familia } from './catalogo';
+  import { CATALOGO, type Familia, type IdFamilia } from './catalogo';
   import type { IdJuego } from '../sesion/juegos';
 
   interface Props {
@@ -15,9 +15,21 @@
 
   // El abanico de la familia: las cartas de su primer juego.
   const cartas = $derived(juegos[0] ? CATALOGO[juegos[0]].cartas : []);
+
+  /** Un color de acento por familia, para distinguirlas de un vistazo. */
+  const COLORES: Record<IdFamilia, string> = {
+    solitarios: '#7fb3ff',
+    bazasPuntos: '#f2c14e',
+    bazasContrato: '#e5675c',
+    bazasEvitar: '#b48cff',
+    combinaciones: '#5fd3a8',
+    captura: '#ff9f5a',
+    descarte: '#5ec8e5',
+    envite: '#f07fb6',
+  };
 </script>
 
-<button class="familia" onclick={abrir} data-testid="familia-{familia.id}">
+<button class="familia" style:--color-familia={COLORES[familia.id]} onclick={abrir} data-testid="familia-{familia.id}">
   <span class="abanico" aria-hidden="true">
     {#each cartas as id (id)}
       <span class="hueco"><Carta {id} /></span>
@@ -29,29 +41,43 @@
 
 <style>
   .familia {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
-    padding: 16px 12px;
+    justify-content: center;
+    gap: 2px;
+    min-height: 118px;
+    padding: 10px 8px 10px;
+    overflow: hidden;
     text-align: center;
-    background: rgb(0 0 0 / 0.22);
+    background:
+      radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--color-familia) 22%, transparent), transparent 70%),
+      rgb(0 0 0 / 0.25);
+    border: 1px solid color-mix(in srgb, var(--color-familia) 45%, transparent);
+    border-bottom: 3px solid var(--color-familia);
+  }
+
+  .familia:hover:not(:disabled) {
+    background:
+      radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--color-familia) 32%, transparent), transparent 70%),
+      rgb(0 0 0 / 0.3);
   }
 
   .abanico {
     display: flex;
-    height: 74px;
-    margin-bottom: 6px;
+    height: 52px;
+    margin-bottom: 4px;
   }
 
   .hueco {
-    width: 46px;
+    width: 34px;
     aspect-ratio: 100 / 140;
     display: block;
   }
 
   .hueco + .hueco {
-    margin-left: -18px;
+    margin-left: -14px;
   }
 
   .hueco:nth-child(1) {
@@ -63,12 +89,21 @@
   }
 
   .nombre {
-    font-size: 1.15rem;
+    font-size: 0.98rem;
     font-weight: 700;
+    line-height: 1.15;
   }
 
   .cuantos {
-    color: var(--texto-suave);
-    font-size: 0.9rem;
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    min-width: 24px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #1b1b1b;
+    background: var(--color-familia);
   }
 </style>

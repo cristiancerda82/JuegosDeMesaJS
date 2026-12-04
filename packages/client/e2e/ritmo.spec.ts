@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { brisca, CONFIG_BRISCA_POR_DEFECTO } from '@juegos/engine';
-import { abrirJuego } from './menu';
+import { abrirAjustes, abrirJuego } from './menu';
 
 // Velocidad de las jugadas (spec mesa-cliente, «Velocidad de las jugadas»).
 
@@ -18,6 +18,7 @@ const SEMILLA = semillaSaleElJugador();
 const cartasEnMesa = (page: Page) => page.locator('[data-testid="mesa"] .jugada');
 
 async function elegirVelocidad(page: Page, velocidad: string) {
+  await abrirAjustes(page);
   await page.getByTestId('velocidad').selectOption(velocidad);
 }
 
@@ -43,9 +44,11 @@ test('con Normal la IA espera más antes de tirar que con Rápida', async ({ pag
 
 test('por defecto la velocidad es Normal y se recuerda al recargar', async ({ page }) => {
   await page.goto('./?rapido');
+  await abrirAjustes(page);
   await expect(page.getByTestId('velocidad')).toHaveValue('normal');
   await elegirVelocidad(page, 'pausada');
   await page.reload();
+  await abrirAjustes(page);
   await expect(page.getByTestId('velocidad')).toHaveValue('pausada');
 });
 

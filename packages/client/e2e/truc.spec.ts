@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrirJuego } from './menu';
+import { abrirJuego, elegir } from './menu';
 import type { IdCarta } from '@juegos/engine';
 
 /** Toca la esquina superior izquierda, que queda a la vista aunque las cartas se solapen. */
@@ -12,8 +12,8 @@ async function empezarTruc(
 ) {
   await page.goto(`./?${query}`);
   await abrirJuego(page, 'truc');
-  if (opciones.cuatro) await page.getByLabel('4 jugadores en parejas').check();
-  if (opciones.unaCame) await page.getByLabel('Una came de 12').check();
+  if (opciones.cuatro) await elegir(page.getByLabel('4 jugadores en parejas'));
+  if (opciones.unaCame) await elegir(page.getByLabel('Una came de 12'));
   await page.getByTestId('empezar').click();
 }
 

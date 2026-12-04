@@ -1,10 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrirJuego } from './menu';
+import { abrirJuego, elegir } from './menu';
 
 async function empezar(page: Page, query: string, jugadores?: number) {
   await page.goto(`./?${query}`);
   await abrirJuego(page, 'treintaYUno');
-  if (jugadores) await page.getByTestId(`treinta-jugadores-${jugadores}`).check();
+  if (jugadores) await elegir(page.getByTestId(`treinta-jugadores-${jugadores}`));
   await page.getByTestId('empezar').click();
 }
 
@@ -109,8 +109,8 @@ test('el Treinta y uno con 6 entra en 360 × 640 sin scroll horizontal', async (
 async function empezarConViuda(page: Page, query: string, jugadores?: number) {
   await page.goto(`./?${query}`);
   await abrirJuego(page, 'treintaYUno');
-  if (jugadores) await page.getByTestId(`treinta-jugadores-${jugadores}`).check();
-  await page.getByTestId('opcion-viuda').check();
+  if (jugadores) await elegir(page.getByTestId(`treinta-jugadores-${jugadores}`));
+  await elegir(page.getByTestId('opcion-viuda'));
   await page.getByTestId('empezar').click();
 }
 

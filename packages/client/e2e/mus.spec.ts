@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrirJuego } from './menu';
+import { abrirJuego, elegir } from './menu';
 import {
   aplicar,
   CONFIG_MUS_POR_DEFECTO,
@@ -14,8 +14,8 @@ async function empezar(page: Page, query: string, corta = false) {
   await page.goto(`./?${query}`);
   await abrirJuego(page, 'mus');
   if (corta) {
-    await page.getByLabel('A un juego').check();
-    await page.getByLabel('A 30 piedras').check();
+    await elegir(page.getByLabel('A un juego'));
+    await elegir(page.getByLabel('A 30 piedras'));
   }
   await page.getByTestId('empezar').click();
 }

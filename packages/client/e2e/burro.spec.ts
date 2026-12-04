@@ -1,11 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrirJuego } from './menu';
+import { abrirJuego, elegir } from './menu';
 import { burro, sonCuatroIguales, type EstadoBurro } from '@juegos/engine';
 
 async function empezar(page: Page, query: string, jugadores?: 3 | 5) {
   await page.goto(`./?${query}`);
   await abrirJuego(page, 'burro');
-  if (jugadores) await page.getByLabel(`${jugadores} jugadores`).check();
+  if (jugadores) await elegir(page.getByLabel(`${jugadores} jugadores`));
   await page.getByTestId('empezar').click();
 }
 

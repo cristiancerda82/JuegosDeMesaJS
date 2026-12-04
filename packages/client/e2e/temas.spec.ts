@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { T } from '../src/textos';
-import { abrirJuego } from './menu';
+import { abrirAjustes, abrirJuego, elegir } from './menu';
 
 // Spec temas-naipes. Las capturas de «Minimal» se tomaron antes de introducir los temas: si
 // coinciden, Minimal no ha cambiado. Por defecto se usan las barajas clásicas, así que las
@@ -16,14 +16,14 @@ async function conMinimal(page: Page) {
 
 async function abrirMuestrario(page: Page) {
   await page.goto('./?rapido');
-  await page.getByRole('button', { name: T.menu.verCartas }).click();
+  await page.getByTestId('ver-cartas').click();
   await expect(page.getByRole('heading', { name: T.cartas.muestrario })).toBeVisible();
 }
 
 async function empezarSpider(page: Page) {
   await page.goto('./?rapido&semilla=temas');
   await abrirJuego(page, 'spider');
-  await page.getByLabel('4 palos').check();
+  await elegir(page.getByLabel('4 palos'));
   await page.getByTestId('empezar').click();
   await page.waitForFunction(() => document.getAnimations().length === 0);
 }
@@ -55,6 +55,7 @@ test.describe('Minimal, sin cambios', () => {
 const conTema = (page: Page, tema: string) => page.locator(`svg.carta use[href^="#${tema}-"]`);
 
 async function elegirTema(page: Page, baraja: 'espanola' | 'francesa', tema: string) {
+  await abrirAjustes(page);
   await page.getByTestId('diseno-cartas').locator('summary').click();
   await page.getByTestId(`tema-${baraja}-${tema}`).check({ force: true });
 }
@@ -69,6 +70,7 @@ test('elegir Castizo para la española: se recuerda y no cambia la francesa', as
   await page.goto('./?rapido&semilla=temas');
   await elegirTema(page, 'espanola', 'castizo');
   await page.reload();
+  await abrirAjustes(page);
   await page.getByTestId('diseno-cartas').locator('summary').click();
   await expect(page.getByTestId('tema-espanola-castizo')).toBeChecked();
   await page.getByTestId('diseno-cartas').locator('summary').click();
@@ -146,7 +148,7 @@ test('Spider de 4 palos con Victoriano: la mesa aparece en menos del doble que c
   const medir = async () => {
     await page.goto('./?rapido&semilla=rendimiento');
     await abrirJuego(page, 'spider');
-    await page.getByLabel('4 palos').check();
+    await elegir(page.getByLabel('4 palos'));
     const inicio = Date.now();
     await page.getByTestId('empezar').click();
     await expect(page.locator('svg.carta')).not.toHaveCount(0);

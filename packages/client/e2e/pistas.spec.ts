@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { abrirJuego } from './menu';
+import { abrirJuego, elegir } from './menu';
 
 test('una pista resalta un movimiento sin hacerlo, y se cuenta en el fin', async ({ page }) => {
   page.on('dialog', (d) => d.accept());
@@ -28,8 +28,8 @@ test('sin movimientos, el aviso de atasco deja deshacer', async ({ page }) => {
   // ninguna jugada.
   await page.goto('./?rapido&semilla=atasco-18');
   await abrirJuego(page, 'klondike');
-  await page.getByLabel('De 3 en 3').check();
-  await page.getByLabel('Ninguna').check();
+  await elegir(page.getByLabel('De 3 en 3'));
+  await elegir(page.getByLabel('Ninguna'));
   await page.getByTestId('empezar').click();
   const atasco = page.getByTestId('atasco');
   for (let i = 1; i <= 8; i++) {

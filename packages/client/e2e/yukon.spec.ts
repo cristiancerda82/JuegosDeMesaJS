@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrirJuego } from './menu';
+import { abrirJuego, elegir } from './menu';
 import {
   CONFIG_YUKON_POR_DEFECTO,
   yukon,
@@ -127,7 +127,7 @@ test('ganar un Yukon jugando desde la mesa', async ({ page }) => {
 test('el Solitario ruso se elige en las opciones', async ({ page }) => {
   await page.goto('./?rapido&semilla=ruso');
   await abrirJuego(page, 'yukon');
-  await page.getByLabel('Mismo palo (Solitario ruso)').check();
+  await elegir(page.getByLabel('Mismo palo (Solitario ruso)'));
   await page.getByTestId('empezar').click();
   await expect(page.getByTestId('construccion')).toHaveText('Mismo palo');
 });

@@ -288,6 +288,8 @@ export const INTERFAZ = {
     privacidad: 'Privacidade',
     idioma: 'Idioma',
     estadisticas: 'Estatísticas',
+    ajustes: 'Ajustes',
+    cartas: 'Cartas',
     familias: {
       solitarios: 'Paciências',
       bazasPuntos: 'Vazas por pontos',
@@ -438,6 +440,10 @@ export const INTERFAZ = {
       'O 10 muda o sentido, o Ás faz comprar 2, o 6 comprar 1, o 7 pula uma vez e depois de um 9 quem não pode jogar compra e passa.',
     jugadoresN: (n: number) => `${n} jogadores`,
     variantesJulepe: 'Variantes',
+    bailarlaJulepe: 'Jogar às cegas',
+    defensaJulepe: 'Defesa do pote',
+    dobleCualquiera: 'Dobro com qualquer',
+    masInfo: (opcion: string) => `Mais informações: ${opcion}`,
     variantesRemigio: 'Variante',
     diezCartasRemigioDesc:
       'Dez cartas: dois baralhos franceses; ninguém baixa, bate-se com as dez combinadas e as batidas difíceis multiplicam.',

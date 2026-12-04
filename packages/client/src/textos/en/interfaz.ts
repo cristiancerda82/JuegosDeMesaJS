@@ -288,6 +288,8 @@ export const INTERFAZ = {
     privacidad: 'Privacy',
     idioma: 'Language',
     estadisticas: 'Statistics',
+    ajustes: 'Settings',
+    cartas: 'Cards',
     familias: {
       solitarios: 'Solitaire',
       bazasPuntos: 'Point-trick games',
@@ -438,6 +440,10 @@ export const INTERFAZ = {
       'The 10 reverses direction, the Ace makes the next player draw 2, the 6 draw 1, the 7 skips a turn, and after a 9 whoever can’t play draws and passes.',
     jugadoresN: (n: number) => `${n} players`,
     variantesJulepe: 'Variants',
+    bailarlaJulepe: 'Play blind',
+    defensaJulepe: 'Pot defence',
+    dobleCualquiera: 'Double with any',
+    masInfo: (opcion: string) => `More information: ${opcion}`,
     variantesRemigio: 'Variant',
     diezCartasRemigioDesc:
       'Ten cards: two French decks; nobody lays down, you go out with all ten matched and difficult finishes multiply.',

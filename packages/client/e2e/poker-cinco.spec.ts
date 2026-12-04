@@ -1,10 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrirJuego } from './menu';
+import { abrirJuego, elegir } from './menu';
 
 async function empezar(page: Page, query: string, jugadores?: number) {
   await page.goto(`./?${query}`);
   await abrirJuego(page, 'pokerCinco');
-  if (jugadores) await page.getByTestId(`poker-cinco-jugadores-${jugadores}`).check();
+  if (jugadores) await elegir(page.getByTestId(`poker-cinco-jugadores-${jugadores}`));
   await page.getByTestId('empezar').click();
 }
 

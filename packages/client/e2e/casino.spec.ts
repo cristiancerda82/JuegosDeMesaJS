@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrirJuego } from './menu';
+import { abrirJuego, elegir } from './menu';
 import {
   casino,
   CONFIG_CASINO_POR_DEFECTO,
@@ -15,7 +15,7 @@ const ESQUINA = { position: { x: 6, y: 8 } };
 async function empezar(page: Page, query: string, jugadores = 2) {
   await page.goto(`./?${query}`);
   await abrirJuego(page, 'casino');
-  await page.getByLabel(`${jugadores} jugadores`, { exact: true }).check();
+  await elegir(page.getByLabel(`${jugadores} jugadores`, { exact: true }));
   await page.getByTestId('empezar').click();
 }
 
@@ -175,8 +175,8 @@ test('el Casino de 4 entra en 360 × 640 sin scroll horizontal', async ({ page }
   test.skip(page.viewportSize()?.width !== 360, 'solo en el perfil móvil');
   await page.goto('./?rapido&semilla=pequena');
   await abrirJuego(page, 'casino');
-  await page.getByLabel('4 jugadores', { exact: true }).check();
-  await page.getByTestId('parejas').check();
+  await elegir(page.getByLabel('4 jugadores', { exact: true }));
+  await elegir(page.getByTestId('parejas'));
   await page.getByTestId('empezar').click();
   await page.locator('.carta-mano.jugable').first().waitFor({ timeout: 30_000 });
   await page.waitForFunction(() => document.getAnimations().length === 0);

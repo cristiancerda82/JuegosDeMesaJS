@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrirJuego } from './menu';
+import { abrirAjustes, abrirJuego } from './menu';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
@@ -102,6 +102,7 @@ test('sin conexión, con la app instalada, se puede elegir un tema de naipes', a
   await controlada(page);
   await context.setOffline(true);
   await page.goto('./?rapido');
+  await abrirAjustes(page);
   await page.getByTestId('diseno-cartas').locator('summary').click();
   await page.getByTestId('tema-espanola-castizo').check({ force: true });
   await expect(

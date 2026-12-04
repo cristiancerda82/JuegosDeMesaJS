@@ -1,10 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrirJuego } from './menu';
+import { abrirJuego, elegir } from './menu';
 
 async function empezarOchoLoco(page: Page, query: string, jugadores?: number) {
   await page.goto(`./?${query}`);
   await abrirJuego(page, 'ochoLoco');
-  if (jugadores) await page.getByLabel(`${jugadores} jugadores`, { exact: true }).check();
+  if (jugadores) await elegir(page.getByLabel(`${jugadores} jugadores`, { exact: true }));
   await page.getByTestId('empezar').click();
 }
 
@@ -149,8 +149,8 @@ test('con las cartas especiales, la mesa enseña el sentido y la obligación de 
 }) => {
   await page.goto('./?rapido&semilla=especiales-1');
   await abrirJuego(page, 'ochoLoco');
-  await page.getByLabel('2 jugadores', { exact: true }).check();
-  await page.getByTestId('opcion-especiales').check();
+  await elegir(page.getByLabel('2 jugadores', { exact: true }));
+  await elegir(page.getByTestId('opcion-especiales'));
   await page.getByTestId('empezar').click();
   await expect(page.getByTestId('sentido')).toContainText('Sentido');
 

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrirJuego } from './menu';
+import { abrirJuego, elegir } from './menu';
 
 async function empezarBarbu(page: Page, query: string) {
   await page.goto(`./?${query}`);
@@ -165,7 +165,7 @@ test('con la opción, quien reparte elige el número del dominó y solo encaja e
   test.setTimeout(180_000);
   await page.goto('./?rapido&semilla=barbu-elegido');
   await abrirJuego(page, 'barbu');
-  await page.getByTestId('barbu-domino-elegido').check();
+  await elegir(page.getByTestId('barbu-domino-elegido'));
   await page.getByTestId('empezar').click();
   await expect(cartasMano(page)).toHaveCount(13);
 

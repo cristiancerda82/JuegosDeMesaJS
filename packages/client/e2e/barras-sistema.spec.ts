@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { IdJuego } from '../src/sesion/juegos';
-import { abrirJuego } from './menu';
+import { abrirJuego, elegir } from './menu';
 
 /**
  * En la app Android la página se dibuja por debajo de la barra de estado y de la de navegación
@@ -32,7 +32,7 @@ for (const [juego, opcion] of [
   }) => {
     await page.goto('./?rapido&semilla=barras');
     await abrirJuego(page, juego);
-    if (opcion) await page.getByTestId(opcion).check();
+    if (opcion) await elegir(page.getByTestId(opcion));
     await page.getByTestId('empezar').click();
     const ultima = page.locator('.carta-mano').last();
     await expect(ultima).toBeVisible();

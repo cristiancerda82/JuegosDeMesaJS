@@ -214,15 +214,15 @@ test.describe('paneles flotantes', () => {
 test.describe('pantalla de móvil', () => {
   test.use({ viewport: { width: 360, height: 640 } });
 
-  test('los botones flotantes no tapan la última tarjeta y no hay scroll horizontal', async ({
+  test('los botones de la cabecera no tapan las tarjetas y no hay scroll horizontal', async ({
     page,
   }) => {
     await page.getByTestId('familia-solitarios').click();
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    const ultima = page.locator('[data-testid^="juego-"]').last();
-    const tarjeta = (await ultima.boundingBox())!;
-    const botones = (await page.getByTestId('abrir-favoritos').boundingBox())!;
-    expect(tarjeta.y + tarjeta.height).toBeLessThanOrEqual(botones.y);
+    const primera = (await page.locator('[data-testid^="juego-"]').first().boundingBox())!;
+    for (const boton of ['abrir-favoritos', 'abrir-recientes', 'abrir-ajustes']) {
+      const caja = (await page.getByTestId(boton).boundingBox())!;
+      expect(caja.y + caja.height).toBeLessThanOrEqual(primera.y);
+    }
     const ancho = await page.evaluate(() => [
       document.documentElement.scrollWidth,
       document.documentElement.clientWidth,

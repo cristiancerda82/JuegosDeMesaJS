@@ -1,5 +1,5 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
-import { abrirJuego, elegirJuegoDeSala } from './menu';
+import { abrirJuego, elegir, elegirJuegoDeSala } from './menu';
 
 /**
  * Jugar sin pareja (change jugar-sin-pareja): 3 jugadores en la Escoba, la Scopa, la Cirulla, el
@@ -16,8 +16,8 @@ async function empezar(
 ) {
   await page.goto('./?rapido&semilla=sin-pareja');
   await abrirJuego(page, juego);
-  await page.getByTestId(opcion).check();
-  if (juego === 'escoba') await page.getByLabel('A 15 puntos').check();
+  await elegir(page.getByTestId(opcion));
+  if (juego === 'escoba') await elegir(page.getByLabel('A 15 puntos'));
   await page.getByTestId('empezar').click();
 }
 
@@ -120,7 +120,7 @@ test('Brisca de 3: sin señas en las opciones, sin el 2 de oros y una partida en
   test.setTimeout(180_000);
   await page.goto('./?rapido&semilla=sin-pareja');
   await abrirJuego(page, 'brisca');
-  await page.getByTestId('brisca-tres').check();
+  await elegir(page.getByTestId('brisca-tres'));
   await expect(page.getByTestId('opcion-senas')).toHaveCount(0);
   await page.getByTestId('empezar').click();
   await expect(page.locator('.carta-mano')).toHaveCount(3);
@@ -135,7 +135,7 @@ test('Tute de 3: 13 cartas, el pinte a la vista y una partida entera', async ({ 
   test.setTimeout(180_000);
   await page.goto('./?rapido&semilla=sin-pareja');
   await abrirJuego(page, 'tute');
-  await page.getByTestId('tute-tres').check();
+  await elegir(page.getByTestId('tute-tres'));
   await expect(page.getByText('Montar sobre el compañero')).toHaveCount(0);
   await page.getByTestId('empezar').click();
   await expect(page.locator('.carta-mano')).toHaveCount(13);
@@ -165,7 +165,7 @@ test('Escoba de 3 en red: dos humanos y una IA, cada uno por su cuenta', async (
   await abrirRed(ana, 'Ana');
   await ana.getByTestId('crear-sala').click();
   await elegirJuegoDeSala(ana, 'escoba');
-  await ana.getByTestId('escoba-tres').check();
+  await elegir(ana.getByTestId('escoba-tres'));
   await ana.getByTestId('empezar').click();
   const codigo = (await ana.getByTestId('codigo-sala').textContent())!;
   await abrirRed(luis, 'Luis');

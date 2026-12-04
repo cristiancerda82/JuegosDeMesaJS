@@ -1,11 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrirJuego } from './menu';
+import { abrirJuego, elegir } from './menu';
 import { boston, crearAzar, iaBostonBasica, type EstadoBoston } from '@juegos/engine';
 
 async function empezar(page: Page, query: string, manos = 8) {
   await page.goto(`./?${query}`);
   await abrirJuego(page, 'boston');
-  await page.getByTestId(`boston-manos-${manos}`).check();
+  await elegir(page.getByTestId(`boston-manos-${manos}`));
   await page.getByTestId('empezar').click();
 }
 

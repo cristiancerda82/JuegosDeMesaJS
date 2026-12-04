@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrirJuego } from './menu';
+import { abrirJuego, elegir } from './menu';
 import {
   piramide,
   pistaPiramide,
@@ -11,7 +11,7 @@ import {
 async function empezarPiramide(page: Page, query: string, pasadas?: string) {
   await page.goto(`./?${query}`);
   await abrirJuego(page, 'piramide');
-  if (pasadas) await page.getByLabel(pasadas, { exact: true }).check();
+  if (pasadas) await elegir(page.getByLabel(pasadas, { exact: true }));
   await page.getByTestId('empezar').click();
 }
 

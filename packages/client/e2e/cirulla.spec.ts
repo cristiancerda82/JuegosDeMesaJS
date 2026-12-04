@@ -5,7 +5,7 @@ import {
   valorScopa,
   type AccionCirulla,
 } from '@juegos/engine';
-import { abrirJuego } from './menu';
+import { abrirJuego, elegir } from './menu';
 
 /** Toca la esquina superior izquierda, que queda a la vista aunque las cartas se solapen. */
 const ESQUINA = { position: { x: 8, y: 8 } };
@@ -13,7 +13,7 @@ const ESQUINA = { position: { x: 8, y: 8 } };
 async function empezar(page: Page, query: string, cuatro = false) {
   await page.goto(`./?${query}`);
   await abrirJuego(page, 'cirulla');
-  if (cuatro) await page.getByTestId('cirulla-cuatro').check();
+  if (cuatro) await elegir(page.getByTestId('cirulla-cuatro'));
   await page.getByTestId('empezar').click();
 }
 

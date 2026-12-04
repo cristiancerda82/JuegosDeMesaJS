@@ -1,6 +1,6 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { T } from '../src/textos';
-import { abrirJuego } from './menu';
+import { abrirJuego, elegir } from './menu';
 
 // Change red-desde-opciones: «Empezar en red» desde las opciones, la elección del juego de la
 // sala por familias y el modo asistido en red con el permiso del anfitrión.
@@ -91,7 +91,7 @@ test('modo asistido en red: con permiso, cada jugador lo activa por su cuenta', 
   await ana.goto('./?rapido');
   await abrirJuego(ana, 'brisca');
   await ana.getByTestId('nombre-red').fill('Ana');
-  await ana.getByTestId('permitir-asistido').check();
+  await elegir(ana.getByTestId('permitir-asistido'));
   await ana.getByTestId('empezar-en-red').click();
   const codigo = (await ana.getByTestId('codigo-sala').textContent())!;
   await unirse(luis, codigo, 'Luis');
@@ -123,7 +123,7 @@ test('modo asistido en red: sin permiso no aparece el interruptor', async ({ bro
   const ana = await jugador(browser);
   await ana.goto('./?rapido');
   await abrirJuego(ana, 'brisca');
-  await ana.getByTestId('modo-asistido').check();
+  await elegir(ana.getByTestId('modo-asistido'));
   await ana.getByTestId('nombre-red').fill('Ana');
   await ana.getByTestId('empezar-en-red').click();
   await expect(ana.getByTestId('sala-asistido')).toHaveText(T.red.sinAsistido);

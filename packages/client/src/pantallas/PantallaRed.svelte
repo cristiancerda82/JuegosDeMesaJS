@@ -103,10 +103,12 @@
 </script>
 
 <main class="red">
-  <h1>{T.red.titulo}</h1>
-  <button type="button" class="ayuda" onclick={() => (verAyuda = true)} data-testid="ver-ayuda">
-    {T.ayuda.boton}
-  </button>
+  <div class="titulo">
+    <h1>{T.red.titulo}</h1>
+    <button type="button" class="ayuda" onclick={() => (verAyuda = true)} data-testid="ver-ayuda">
+      📖 {T.ayuda.boton}
+    </button>
+  </div>
   {#if verAyuda}
     <ComoSeJuega juego="red" cerrar={() => (verAyuda = false)} />
   {/if}
@@ -234,14 +236,35 @@
   .red {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
     max-width: 520px;
     margin: 0 auto;
-    padding: 24px 16px 32px;
+    padding: 12px 16px 24px;
+  }
+
+  .titulo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
 
   h1 {
+    flex: 1;
+    min-width: 0;
     margin: 0;
+    font-size: 1.5rem;
+  }
+
+  .ayuda {
+    flex: none;
+    min-height: 40px;
+    padding: 6px 12px;
+    font-size: 0.9rem;
+  }
+
+  /* El campo del nombre no crece en la columna: dejaba un hueco vacío. */
+  .red > .campo {
+    flex: none;
   }
 
   h2 {
@@ -359,10 +382,6 @@
   .nota {
     font-size: 0.85rem;
     color: var(--texto-suave);
-  }
-
-  .ayuda {
-    align-self: flex-start;
   }
 
   .enlace {

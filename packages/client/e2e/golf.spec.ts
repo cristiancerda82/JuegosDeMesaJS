@@ -1,11 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrirJuego } from './menu';
+import { abrirJuego, elegir } from './menu';
 import { golf, pistaGolf, type AccionGolf, type EstadoGolf } from '@juegos/engine';
 
 async function empezarGolf(page: Page, query: string, vuelta = false) {
   await page.goto(`./?${query}`);
   await abrirJuego(page, 'golf');
-  if (vuelta) await page.getByTestId('vuelta-golf').check();
+  if (vuelta) await elegir(page.getByTestId('vuelta-golf'));
   await page.getByTestId('empezar').click();
 }
 

@@ -4,7 +4,7 @@ import { T, type Idioma } from '../src/textos';
 import { EN } from '../src/textos/en';
 import { PT } from '../src/textos/pt';
 import { conIdioma } from './idioma';
-import { abrirJuego, elegirJuegoDeSala } from './menu';
+import { abrirAjustes, abrirJuego, elegirJuegoDeSala } from './menu';
 
 // Spec idiomas: el inglés y el portugués en el menú, las opciones, las mesas, la guía, el buscador,
 // el selector y el juego en red.
@@ -90,6 +90,7 @@ test('el selector cambia el idioma, se recuerda y la partida guardada sigue', as
   await abrirJuego(page, 'brisca');
   await page.getByTestId('empezar').click();
   await page.getByTestId('volver-menu').click();
+  await abrirAjustes(page);
   await page.getByTestId('idioma').selectOption('en');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await page.reload();

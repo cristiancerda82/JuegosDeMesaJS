@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrirJuego } from './menu';
+import { abrirJuego, elegir } from './menu';
 import { crearAzar, iaJulepeBasica, julepe, type EstadoJulepe, type IdCarta } from '@juegos/engine';
 
 /** Toca la esquina superior izquierda, que queda a la vista aunque las cartas se solapen. */
@@ -13,8 +13,8 @@ async function empezarJulepe(
   await page.goto(`./?${query}`);
   await abrirJuego(page, 'julepe');
   if (opciones.jugadores)
-    await page.getByLabel(`${opciones.jugadores} jugadores`, { exact: true }).check();
-  if (opciones.manos) await page.getByLabel(`${opciones.manos} manos`, { exact: true }).check();
+    await elegir(page.getByLabel(`${opciones.jugadores} jugadores`, { exact: true }));
+  if (opciones.manos) await elegir(page.getByLabel(`${opciones.manos} manos`, { exact: true }));
   await page.getByTestId('empezar').click();
 }
 
@@ -187,10 +187,10 @@ test('la mesa del Julepe de 6 entra en 360 × 640 sin scroll horizontal', async 
 async function empezarConOpciones(page: Page, query: string, bailarla: boolean, defensa: boolean) {
   await page.goto(`./?${query}`);
   await abrirJuego(page, 'julepe');
-  await page.getByLabel('3 jugadores', { exact: true }).check();
-  await page.getByLabel('6 manos', { exact: true }).check();
-  if (bailarla) await page.getByTestId('julepe-bailarla').check();
-  if (defensa) await page.getByTestId('julepe-defensa').check();
+  await elegir(page.getByLabel('3 jugadores', { exact: true }));
+  await elegir(page.getByLabel('6 manos', { exact: true }));
+  if (bailarla) await elegir(page.getByTestId('julepe-bailarla'));
+  if (defensa) await elegir(page.getByTestId('julepe-defensa'));
   await page.getByTestId('empezar').click();
 }
 

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrirJuego } from './menu';
+import { abrirJuego, elegir } from './menu';
 
 /** Toca la esquina superior izquierda, que queda a la vista aunque las cartas se solapen. */
 const ESQUINA = { position: { x: 6, y: 8 } };
@@ -7,8 +7,8 @@ const ESQUINA = { position: { x: 6, y: 8 } };
 async function empezar(page: Page, query: string, jugadores = 4, manos = 1) {
   await page.goto(`./?${query}`);
   await abrirJuego(page, 'cinquillo');
-  await page.getByLabel(`${jugadores} jugadores`).check();
-  await page.getByLabel(manos === 1 ? '1 mano' : `${manos} manos`).check();
+  await elegir(page.getByLabel(`${jugadores} jugadores`));
+  await elegir(page.getByLabel(manos === 1 ? '1 mano' : `${manos} manos`));
   await page.getByTestId('empezar').click();
 }
 

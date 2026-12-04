@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrirJuego } from './menu';
+import { abrirJuego, elegir } from './menu';
 import { CONFIG_TUTE_POR_DEFECTO, type IdCarta } from '@juegos/engine';
 import { eleccionHumana, simularTute } from './tute-simulacion';
 
@@ -9,7 +9,7 @@ const ESQUINA = { position: { x: 8, y: 8 } };
 async function empezarTute(page: Page, query: string, cuatro = false) {
   await page.goto(`./?${query}`);
   await abrirJuego(page, 'tute');
-  if (cuatro) await page.getByLabel('4 jugadores en parejas').check();
+  if (cuatro) await elegir(page.getByLabel('4 jugadores en parejas'));
   await page.getByTestId('empezar').click();
 }
 

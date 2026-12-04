@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrirJuego } from './menu';
+import { abrirJuego, elegir } from './menu';
 import {
   aplicar,
   cartaDeId,
@@ -20,8 +20,8 @@ const CONFIG: ConfigChinchon = { ...CONFIG_CHINCHON_POR_DEFECTO, limite: 50 };
 async function empezarChinchon(page: Page, query: string, jugadores = 2) {
   await page.goto(`./?${query}`);
   await abrirJuego(page, 'chinchon');
-  await page.getByLabel(`${jugadores} jugadores`).check();
-  await page.getByLabel('Al pasar de 50 puntos').check();
+  await elegir(page.getByLabel(`${jugadores} jugadores`));
+  await elegir(page.getByLabel('Al pasar de 50 puntos'));
   await page.getByTestId('empezar').click();
 }
 
@@ -223,8 +223,8 @@ test('las opciones de colocar las sueltas y reenganche, y su línea en la guía'
   await expect(guia).toContainText('Variante (opción «Colocar las sueltas»)');
   await expect(guia).toContainText('Variante (opción «Reenganche»)');
   await page.getByTestId('cerrar-ayuda').click();
-  await page.getByTestId('opcion-colocar').check();
-  await page.getByTestId('opcion-reenganche').check();
+  await elegir(page.getByTestId('opcion-colocar'));
+  await elegir(page.getByTestId('opcion-reenganche'));
   await page.getByTestId('empezar').click();
   await expect(page.getByTestId('turno')).toBeVisible();
 });

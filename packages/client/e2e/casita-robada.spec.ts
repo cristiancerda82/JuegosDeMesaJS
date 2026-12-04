@@ -7,12 +7,12 @@ import {
   type EstadoCasitaRobada,
   type IdCarta,
 } from '@juegos/engine';
-import { abrirJuego } from './menu';
+import { abrirJuego, elegir } from './menu';
 
 async function empezar(page: Page, query: string, jugadores?: number) {
   await page.goto(`./?${query}`);
   await abrirJuego(page, 'casitaRobada');
-  if (jugadores) await page.getByTestId(`casita-jugadores-${jugadores}`).check();
+  if (jugadores) await elegir(page.getByTestId(`casita-jugadores-${jugadores}`));
   await page.getByTestId('empezar').click();
 }
 

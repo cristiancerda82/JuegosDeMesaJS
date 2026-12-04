@@ -372,6 +372,8 @@ export const ES = {
     privacidad: 'Privacidad',
     idioma: 'Idioma',
     estadisticas: 'Estadísticas',
+    ajustes: 'Ajustes',
+    cartas: 'Cartas',
     familias: {
       solitarios: 'Solitarios',
       bazasPuntos: 'Bazas por puntos',
@@ -523,6 +525,11 @@ export const ES = {
       'El 10 cambia el sentido, el As hace robar 2, el 6 robar 1, el 7 salta un turno y tras un 9 quien no puede echar roba y pasa.',
     jugadoresN: (n: number) => `${n} jugadores`,
     variantesJulepe: 'Variantes',
+    bailarlaJulepe: 'Bailarla',
+    defensaJulepe: 'Defensa del bote',
+    dobleCualquiera: 'Doble con cualquiera',
+    /** Botón «i» de un interruptor de las opciones. */
+    masInfo: (opcion: string) => `Más información: ${opcion}`,
     variantesRemigio: 'Variante',
     diezCartasRemigioDesc:
       'Diez cartas: dos barajas francesas; nadie baja, se cierra con las diez ligadas y los cierres difíciles multiplican.',

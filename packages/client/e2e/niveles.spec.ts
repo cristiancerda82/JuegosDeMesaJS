@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrirJuego } from './menu';
+import { abrirJuego, elegir } from './menu';
 
 /** Juega la Brisca tocando una carta jugable y luego la mesa, hasta el fin de la partida. */
 async function jugarBrisca(page: Page) {
@@ -24,7 +24,7 @@ test('Brisca en Difícil: partida completa, y el nivel se recuerda', async ({ pa
   await abrirJuego(page, 'brisca');
   const nivel = page.getByTestId('nivel-ia');
   await expect(nivel.getByLabel('Normal')).toBeChecked();
-  await nivel.getByLabel('Difícil').check();
+  await elegir(nivel.getByLabel('Difícil'));
   await page.getByTestId('empezar').click();
   expect((await partidaGuardada(page)).nivel).toBe('dificil');
   await jugarBrisca(page);
@@ -45,7 +45,7 @@ test('los solitarios no tienen nivel de la IA', async ({ page }) => {
 test('al retomar una partida en Difícil, la IA sigue en Difícil', async ({ page }) => {
   await page.goto('./?rapido&semilla=nivel-retomar');
   await abrirJuego(page, 'brisca');
-  await page.getByTestId('nivel-ia').getByLabel('Difícil').check();
+  await elegir(page.getByTestId('nivel-ia').getByLabel('Difícil'));
   await page.getByTestId('empezar').click();
   await page.locator('.carta-mano.jugable').first().click();
   await page.getByTestId('mesa').click();

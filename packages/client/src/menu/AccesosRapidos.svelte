@@ -8,8 +8,9 @@
   import { preferencias } from './preferencias.svelte';
 
   /**
-   * Botones flotantes de favoritos y últimos jugados, con su panel (spec menu-juegos; design,
-   * decisiones 5 y 7). Solo lo monta el menú, así que no aparece durante una partida.
+   * Botones de favoritos y últimos jugados de la cabecera del menú, con su panel (spec
+   * menu-juegos; design, decisiones 5 y 7; change opciones-compactas). Solo lo monta el menú,
+   * así que no aparece durante una partida.
    */
   interface Props {
     elegir: (juego: IdJuego) => void;
@@ -133,38 +134,23 @@
 
 <style>
   .accesos {
-    position: fixed;
-    right: calc(16px + env(safe-area-inset-right));
-    bottom: calc(16px + env(safe-area-inset-bottom));
-    z-index: 100;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 10px;
-    pointer-events: none;
-  }
-
-  .accesos > * {
-    pointer-events: auto;
+    position: relative;
+    flex: none;
   }
 
   .botones {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
+    gap: 6px;
   }
 
   .flotante {
-    width: 56px;
-    height: 56px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     border-radius: 50%;
-    font-size: 1.6rem;
+    font-size: 1.3rem;
     line-height: 1;
-    background: var(--tapete-oscuro);
-    border: 1px solid rgb(242 193 78 / 0.6);
     color: var(--acento);
-    box-shadow: var(--sombra-alta);
   }
 
   .flotante.activo,
@@ -173,6 +159,10 @@
   }
 
   .panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 1600;
     width: min(320px, calc(calc(100 * var(--vw)) - 32px));
     max-height: min(60vh, 460px);
     overflow-y: auto;
@@ -237,6 +227,7 @@
   @media (max-width: 560px) {
     .panel {
       position: fixed;
+      top: auto;
       left: 0;
       right: 0;
       bottom: 0;

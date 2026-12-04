@@ -1,7 +1,7 @@
 <script lang="ts">
   import { anuncios } from '../anuncios/anuncios.svelte';
-  import SelectorTemas from '../cartas/SelectorTemas.svelte';
   import AccesosRapidos from '../menu/AccesosRapidos.svelte';
+  import Ajustes from '../menu/Ajustes.svelte';
   import {
     coincideBusqueda,
     FAMILIAS,
@@ -15,12 +15,9 @@
   import TarjetaFamilia from '../menu/TarjetaFamilia.svelte';
   import TarjetaJuego from '../menu/TarjetaJuego.svelte';
   import { pwa } from '../pwa/registro.svelte';
-  import { VELOCIDADES, type Velocidad } from '../ritmo/ritmo';
-  import { ritmo } from '../ritmo/ritmo.svelte';
   import type { Guardado } from '../sesion/guardado';
   import { JUEGOS, type IdJuego } from '../sesion/juegos';
-  import { cambiarIdioma } from '../idioma';
-  import { IDIOMAS_DISPONIBLES, idiomaActivo, T, type Idioma } from '../textos';
+  import { idiomaActivo, T } from '../textos';
   import { ENLACE_PLAY, esNativa } from '../plataforma';
 
   interface Props {
@@ -57,8 +54,6 @@ ull. */
 
   const filtros = ['todas', 'espanola', 'francesa'] as const;
 
-  let verDiseno = $state(false);
-
   /** Juegos de cada familia que pasan el filtro; las familias vacías no se muestran. */
   const familias = $derived(
     FAMILIAS.map((f) => ({
@@ -83,8 +78,12 @@ ull. */
 
 <main class="menu">
   <header>
-    <h1>{T.app.titulo}</h1>
-    <p>{T.app.subtitulo}</p>
+    <div class="marca">
+      <h1>{T.app.titulo}</h1>
+      <p>{T.app.subtitulo}</p>
+    </div>
+    <AccesosRapidos {elegir} />
+    <Ajustes {dorso} {cambiarDorso} />
   </header>
 
   {#if aviso}
@@ -116,15 +115,11 @@ ull. */
     </section>
   {/if}
 
-  <section class="retomar">
-    <div>
-      <h2>{T.menu.enRed}</h2>
-      <p>{T.menu.enRedDesc}</p>
-    </div>
-    <div class="botones">
-      <button class="principal" onclick={jugarEnRed} data-testid="jugar-en-red">{T.menu.enRed}</button>
-    </div>
-  </section>
+  <button class="en-red" onclick={jugarEnRed} title={T.menu.enRedDesc} data-testid="jugar-en-red">
+    <span class="icono-red" aria-hidden="true">👥</span>
+    <span>{T.menu.enRed}</span>
+    <span class="flecha" aria-hidden="true">›</span>
+  </button>
 
   <div class="buscador">
     <label class="buscar">
@@ -183,47 +178,22 @@ ull. */
   {/if}
 
   <footer>
-    <label>
-      {T.menu.dorso}
-      <select value={dorso} onchange={(e) => cambiarDorso(e.currentTarget.value)}>
-        {#each Object.entries(T.dorsos) as [valor, texto] (valor)}
-          <option value={valor}>{texto}</option>
-        {/each}
-      </select>
-    </label>
-    <label>
-      {T.menu.velocidad}
-      <select
-        data-testid="velocidad"
-        value={ritmo.velocidad}
-        onchange={(e) => ritmo.elegir(e.currentTarget.value as Velocidad)}
+    <nav class="pie">
+      <button class="enlace" onclick={verEstadisticas} data-testid="ver-estadisticas"
+        ><span aria-hidden="true">📊</span> {T.menu.estadisticas}</button
       >
-        {#each VELOCIDADES as v (v)}
-          <option value={v}>{T.velocidades[v]}</option>
-        {/each}
-      </select>
-    </label>
-    {#if IDIOMAS_DISPONIBLES.length > 1}
-      <label>
-        {T.menu.idioma}
-        <select
-          data-testid="idioma"
-          value={idiomaActivo}
-          onchange={(e) => cambiarIdioma(e.currentTarget.value as Idioma)}
+      <button class="enlace" onclick={verCartas} title={T.menu.verCartas} data-testid="ver-cartas"
+        ><span aria-hidden="true">🃏</span> {T.menu.cartas}</button
+      >
+      <a class="enlace" href="./privacidad.html#{idiomaActivo}" data-testid="privacidad"
+        ><span aria-hidden="true">🔒</span> {T.menu.privacidad}</a
+      >
+      {#if !esNativa()}
+        <a class="enlace play" href={ENLACE_PLAY} target="_blank" rel="noopener" data-testid="enlace-play"
+          ><span aria-hidden="true">▶</span> {T.red.descargarApp}</a
         >
-          <!-- Cada idioma con su nombre en su propio idioma (design, decisión 4). -->
-          {#each IDIOMAS_DISPONIBLES as i (i.id)}
-            <option value={i.id} lang={i.id}>{i.nombre}</option>
-          {/each}
-        </select>
-      </label>
-    {/if}
-    <button class="enlace" onclick={verEstadisticas} data-testid="ver-estadisticas">{T.menu.estadisticas}</button>
-    <button class="enlace" onclick={verCartas}>{T.menu.verCartas}</button>
-    <a class="enlace" href="./privacidad.html#{idiomaActivo}" data-testid="privacidad">{T.menu.privacidad}</a>
-    {#if !esNativa()}
-      <a class="enlace" href={ENLACE_PLAY} target="_blank" rel="noopener" data-testid="enlace-play">{T.red.descargarApp}</a>
-    {/if}
+      {/if}
+    </nav>
     {#if anuncios.opcionesPrivacidad}
       <button class="enlace" onclick={() => anuncios.abrirOpcionesPrivacidad()} data-testid="privacidad-anuncios"
         >{T.anuncios.privacidad}</button
@@ -252,11 +222,6 @@ ull. */
     {/if}
   </footer>
 
-  <!-- Las vistas previas solo se montan al abrir: así no se descargan todos los temas. -->
-  <details class="diseno" data-testid="diseno-cartas" bind:open={verDiseno}>
-    <summary>{T.cartas.diseno}</summary>
-    {#if verDiseno}<SelectorTemas />{/if}
-  </details>
 
   {#if !pwa.instalada}
     {#if pwa.puedeInstalar}
@@ -271,30 +236,71 @@ ull. */
     {/if}
   {/if}
 
-  <AccesosRapidos {elegir} />
 </main>
 
 <style>
   .menu {
     max-width: 720px;
     margin: 0 auto;
-    /* Hueco para los botones flotantes: la última tarjeta nunca queda tapada. */
-    padding: 24px 16px 150px;
+    padding: 12px 16px 24px;
   }
 
+  /* Cabecera compacta: el título y, a la derecha, favoritos, últimos jugados y ajustes. */
   header {
-    text-align: center;
-    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .marca {
+    flex: 1;
+    min-width: 0;
   }
 
   h1 {
-    font-size: clamp(1.8rem, calc(7 * var(--vw)), 2.6rem);
+    font-size: clamp(1.35rem, calc(5.6 * var(--vw)), 2rem);
     letter-spacing: 0.02em;
+    line-height: 1.1;
   }
 
   header p {
-    margin: 6px 0 0;
+    margin: 2px 0 0;
+    font-size: 0.85rem;
     color: var(--texto-suave);
+  }
+
+  /* «Jugar en red», un botón destacado de una línea. */
+  .en-red {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 54px;
+    margin-bottom: 12px;
+    padding: 8px 16px;
+    border-radius: 14px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: left;
+    color: #2b2005;
+    background: linear-gradient(135deg, #f7d27a, var(--acento));
+    border: 0;
+    box-shadow: var(--sombra-alta);
+  }
+
+  .en-red:hover:not(:disabled) {
+    background: linear-gradient(135deg, #fadf9a, #f5c95e);
+  }
+
+  .icono-red {
+    font-size: 1.4rem;
+  }
+
+  .en-red .flecha {
+    margin-left: auto;
+    font-size: 1.6rem;
+    line-height: 1;
   }
 
   .aviso {
@@ -309,9 +315,9 @@ ull. */
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 14px 16px;
-    margin-bottom: 16px;
+    gap: 8px 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
     border-radius: var(--radio);
     background: rgb(0 0 0 / 0.25);
     border: 1px solid rgb(242 193 78 / 0.6);
@@ -392,41 +398,49 @@ ull. */
 
   .familias {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
   }
 
   .juegos {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 8px;
   }
 
   footer {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
-    gap: 12px;
-    margin-top: 28px;
+    gap: 8px 12px;
+    margin-top: 20px;
     color: var(--texto-suave);
   }
 
-  .diseno {
-    margin-top: 14px;
-    padding: 10px 14px;
-    border-radius: var(--radio);
-    background: rgb(0 0 0 / 0.2);
+  /* El pie, una fila de accesos con icono. */
+  .pie {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
   }
 
-  .diseno summary {
-    min-height: 32px;
-    cursor: pointer;
-    font-weight: 600;
+  .pie .enlace {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.22);
+    text-decoration: none;
+    font-size: 0.9rem;
   }
 
-  .diseno[open] summary {
-    margin-bottom: 10px;
+  .pie .play {
+    color: var(--acento);
   }
 
   .instalar {
@@ -435,7 +449,7 @@ ull. */
     align-items: center;
     justify-content: space-between;
     gap: 10px 16px;
-    margin-top: 18px;
+    margin-top: 14px;
     padding: 12px 14px;
     border-radius: 12px;
     background: rgb(0 0 0 / 0.2);
@@ -445,15 +459,6 @@ ull. */
     margin: 0;
     flex: 1 1 220px;
     color: var(--texto-suave);
-  }
-
-  select {
-    margin-left: 8px;
-    min-height: 40px;
-    padding: 4px 8px;
-    border-radius: 8px;
-    background: rgb(0 0 0 / 0.3);
-    border: 1px solid rgb(255 255 255 / 0.25);
   }
 
   .enlace {

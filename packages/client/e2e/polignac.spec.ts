@@ -1,10 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrirJuego } from './menu';
+import { abrirJuego, elegir } from './menu';
 
 async function empezar(page: Page, query: string, jugadores = 4) {
   await page.goto(`./?${query}`);
   await abrirJuego(page, 'polignac');
-  if (jugadores !== 4) await page.getByTestId(`polignac-jugadores-${jugadores}`).check();
+  if (jugadores !== 4) await elegir(page.getByTestId(`polignac-jugadores-${jugadores}`));
   await page.getByTestId('empezar').click();
 }
 
@@ -143,7 +143,7 @@ test('con el orden antiguo: la mano va K, Q, J, A y sin el palo hay que soltar l
   test.setTimeout(600_000);
   await page.goto('./?rapido&semilla=polignac-antiguo');
   await abrirJuego(page, 'polignac');
-  await page.getByTestId('polignac-orden-antiguo').check();
+  await elegir(page.getByTestId('polignac-orden-antiguo'));
   await page.getByTestId('empezar').click();
   await expect(mano(page)).toHaveCount(8);
   // Dentro de cada palo, de mayor a menor con el orden antiguo.

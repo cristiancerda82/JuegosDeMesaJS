@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrirJuego } from './menu';
+import { abrirAjustes, abrirJuego, elegir } from './menu';
 
 // Vuelta visible (spec mesa-cliente, «Información visible en la mesa»): todas las cartas de la
 // vuelta en curso se ven a la vez, sin que unas tapen el índice ni el palo de otras.
@@ -33,7 +33,7 @@ async function empezar(
 ) {
   await page.goto(`./?rapido&${query}`);
   await abrirJuego(page, juego);
-  if (jugadores) await page.getByLabel(`${jugadores} jugadores`, { exact: true }).check();
+  if (jugadores) await elegir(page.getByLabel(`${jugadores} jugadores`, { exact: true }));
   await page.getByTestId('empezar').click();
 }
 
@@ -67,7 +67,9 @@ async function hastaBazaRetenida(page: Page, minimo: number) {
 for (const jugadores of [5, 6]) {
   test(`Julepe de ${jugadores}: se leen todas las cartas de la baza`, async ({ page }) => {
     await page.goto('./?rapido');
+    await abrirAjustes(page);
     await page.getByTestId('velocidad').selectOption('pausada');
+    await page.keyboard.press('Escape');
     await empezar(page, 'julepe', `semilla=vuelta-${jugadores}`, jugadores);
     await hastaBazaRetenida(page, 3);
     await page.screenshot({
