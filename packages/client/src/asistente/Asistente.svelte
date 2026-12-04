@@ -5,6 +5,8 @@
   import type { IdJuego } from '../sesion/juegos';
   import type { Lectura, SesionMesa } from '../sesion/sesion-mesa';
   import { T } from '../textos';
+  import { seccionDe } from '../ayuda/temas';
+  import ComoSeJuega from '../pantallas/ComoSeJuega.svelte';
   import { porParejas } from './contexto';
   import {
     consejoDe,
@@ -96,6 +98,23 @@
     };
   });
 
+  // ── La regla de la guía de cada mensaje (change asistido-reglas) ──
+  const reglaSugerencia = $derived(asistencia ? seccionDe(juego, asistencia.motivo.codigo) : null);
+  const reglaComentario = $derived(
+    sesion.asistido && sesion.comentario ? seccionDe(juego, sesion.comentario.codigo) : null,
+  );
+  const reglaConsejo = $derived(sesion.asistido && sesion.consejo ? seccionDe(juego, sesion.consejo) : null);
+  /** La sección abierta en el panel flotante, o `null`. La partida espera mientras se lee. */
+  let regla: number | null = $state(null);
+  function abrirRegla(seccion: number) {
+    regla = seccion;
+    sesion.pausar();
+  }
+  function cerrarRegla() {
+    regla = null;
+    sesion.reanudar();
+  }
+
   // El comentario se va solo al cabo de unos segundos.
   $effect(() => {
     if (!comentario) return;
@@ -124,6 +143,7 @@
         {#if consejo}
           <div class="aviso consejo" data-testid="consejo">
             <b>{TA.consejo}</b>
+            {#if reglaConsejo !== null}{@render botonRegla(reglaConsejo, consejo)}{/if}
             <span>{consejo}</span>
             <button class="cerrar" aria-label={TA.cerrar} onclick={() => sesion.cerrarConsejo()} data-testid="cerrar-consejo"
               >×</button
@@ -131,10 +151,13 @@
           </div>
         {/if}
         {#if comentario}
-          <button class="aviso comentario" onclick={() => sesion.cerrarComentario()} data-testid="comentario">
-            <b>{TA.comentario}</b>
-            <span>{comentario}</span>
-          </button>
+          <div class="aviso comentario" data-testid="comentario">
+            {#if reglaComentario !== null}{@render botonRegla(reglaComentario, comentario)}{/if}
+            <button class="texto-comentario" onclick={() => sesion.cerrarComentario()}>
+              <b>{TA.comentario}</b>
+              <span>{comentario}</span>
+            </button>
+          </div>
         {/if}
         </div>
         {#if lecturas.length > 0}
@@ -150,6 +173,7 @@
         {#if frase}
           <div class="aviso sugerencia" data-testid="sugerencia">
             <b>{TA.sugerencia}</b>
+            {#if reglaSugerencia !== null}{@render botonRegla(reglaSugerencia, frase)}{/if}
             <span>{frase}</span>
           </div>
         {:else if sesion.pensandoSugerencia}
@@ -158,6 +182,19 @@
           </div>
         {/if}
       </div>
+{/if}
+
+{#snippet botonRegla(seccion: number, mensaje: string)}
+  <button
+    class="regla"
+    aria-label={TA.verReglaDe(mensaje)}
+    onclick={() => abrirRegla(seccion)}
+    data-testid="ver-regla"><span aria-hidden="true">📖</span><span class="texto-regla"> {TA.verRegla}</span></button
+  >
+{/snippet}
+
+{#if regla !== null}
+  <ComoSeJuega {juego} seccion={regla} cerrar={cerrarRegla} />
 {/if}
 
 <style>
@@ -273,6 +310,44 @@
 
   .comentario b {
     color: #ff9f80;
+  }
+
+  /* El texto del comentario se toca para cerrarlo; el botón de la regla va aparte. */
+  .texto-comentario {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 8px;
+    align-items: baseline;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+  }
+
+  /* «📖 Regla»: abre la sección de la guía que explica el mensaje. Va al final del texto, en
+     línea, para no añadir otra línea al aviso. */
+  .regla {
+    display: inline-flex;
+    align-items: center;
+    min-height: 0;
+    padding: 1px 8px;
+    border-radius: 999px;
+    vertical-align: baseline;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--acento);
+    border-color: rgb(242 193 78 / 0.6);
+  }
+
+  @media (max-width: 600px) {
+    .texto-regla {
+      display: none;
+    }
   }
 
   .lecturas {

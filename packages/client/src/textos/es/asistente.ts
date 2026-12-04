@@ -721,6 +721,10 @@ export const ASISTENTE = {
   desactivar: 'Desactivar el modo asistido',
   pensando: 'Pensando una sugerencia…',
   sugerencia: 'Sugerencia',
+  /** Botón que abre la regla de la guía relacionada con el mensaje (change asistido-reglas). */
+  verRegla: 'Regla',
+  verReglaDe: (mensaje: string) => `Ver la regla: ${mensaje}`,
+  guiaCompleta: 'Ver la guía completa',
   comentario: 'Tu jugada',
   lecturas: 'Los rivales',
   consejo: 'Consejo',

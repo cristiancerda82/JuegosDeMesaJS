@@ -160,3 +160,27 @@ test('sin modo asistido por defecto, en los solitarios ni en red', async ({ page
   await expect(page.getByTestId('fila-nivel-ia')).toBeVisible();
   await expect(page.getByTestId('modo-asistido')).toHaveCount(0);
 });
+
+// ── La regla de cada mensaje (change asistido-reglas) ────────────────────────
+
+test('Brisca: «Regla» abre la sección de la guía, pausa la partida y deja ver la guía entera', async ({
+  page,
+}) => {
+  await empezarAsistido(page, 'brisca', '&semilla=asistida');
+  const sugerencia = page.getByTestId('sugerencia');
+  await expect(sugerencia).toContainText(/Juega .+: /);
+  // El consejo de la fase flota encima: se cierra antes.
+  if (await page.getByTestId('cerrar-consejo').isVisible())
+    await page.getByTestId('cerrar-consejo').click();
+  await sugerencia.getByTestId('ver-regla').click();
+  const guia = page.getByTestId('como-se-juega');
+  await expect(guia).toBeVisible();
+  // Solo la sección de la regla, con su título.
+  await expect(guia.locator('h3')).toHaveCount(1);
+  await expect(guia.locator('h3')).toHaveText(/baza|vale cada carta|triunfo/i);
+  await page.getByTestId('guia-completa').click();
+  await expect(guia.locator('h3').nth(3)).toBeVisible();
+  await page.getByTestId('cerrar-ayuda').click();
+  await expect(guia).toBeHidden();
+  await expect(sugerencia).toBeVisible();
+});

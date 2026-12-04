@@ -9,9 +9,14 @@
     /** Un juego, o 'red' para la ayuda de jugar en red. */
     juego: IdJuego | 'red';
     cerrar: () => void;
+    /** Solo esta sección (la regla de un mensaje del modo asistido), con «Ver la guía completa». */
+    seccion?: number | null;
   }
 
-  let { juego, cerrar }: Props = $props();
+  let { juego, cerrar, seccion = null }: Props = $props();
+
+  // svelte-ignore state_referenced_locally
+  let completa = $state(seccion === null);
 
   interface Seccion {
     readonly titulo: string;
@@ -22,7 +27,10 @@
     readonly plegada?: true;
   }
 
-  const secciones = $derived(T.ayuda[juego] as readonly Seccion[]);
+  const todas = $derived(T.ayuda[juego] as readonly Seccion[]);
+  const secciones = $derived(
+    completa || seccion === null ? todas : todas.slice(seccion, seccion + 1).map(({ plegada: _, ...s }): Seccion => s),
+  );
   const ejemplos = $derived(juego === 'red' ? {} : (EJEMPLOS[juego] ?? {}));
   /** Las claves de los ejemplos de una sección, en orden. */
   const claves = (s: Seccion) => s.ejemplos ?? (s.ejemplo ? [s.ejemplo] : []);
@@ -71,6 +79,9 @@
   </div>
 
   <form method="dialog" class="pie">
+    {#if !completa}
+      <button type="button" onclick={() => (completa = true)} data-testid="guia-completa">{T.asistente.guiaCompleta}</button>
+    {/if}
     <button class="principal" data-testid="cerrar-ayuda">{T.ayuda.cerrar}</button>
   </form>
 </dialog>
@@ -139,7 +150,9 @@
 
   .pie {
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-end;
+    gap: 8px;
     padding: 12px 20px 16px;
     border-top: 1px solid rgb(255 255 255 / 0.12);
   }
