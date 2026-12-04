@@ -22,6 +22,7 @@ test('«Empezar en red» crea la sala con las opciones elegidas', async ({ page 
   await page.goto('./?rapido');
   await abrirJuego(page, 'escoba');
   await page.getByTestId('nombre-red').fill('Ana');
+  await page.getByTestId('fila-nivel-ia').click();
   await page.getByTestId('nivel-ia').getByText(T.opciones.nivel.dificil).click();
   await page.getByTestId('empezar-en-red').click();
 
@@ -45,7 +46,7 @@ test('«Empezar en red» sin nombre lo pide y no crea la sala', async ({ page })
   await expect(page.getByTestId('nombre-red')).toHaveValue('');
   await page.getByTestId('empezar-en-red').click();
   await expect(page.getByTestId('aviso-nombre')).toHaveText(T.red.faltaNombre);
-  await expect(page.getByTestId('nivel-ia')).toBeVisible();
+  await expect(page.getByTestId('fila-nivel-ia')).toBeVisible();
   await expect(page.getByTestId('sala-espera')).toHaveCount(0);
 });
 

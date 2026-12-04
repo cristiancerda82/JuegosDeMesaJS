@@ -1013,21 +1013,22 @@
       <Eleccion titulo={T.opciones.partidaFreeCell}>
         <label><input type="radio" bind:group={freecellModo} value="azar" /> {T.opciones.partidaAzar}</label>
         <label><input type="radio" bind:group={freecellModo} value="numero" /> {T.opciones.partidaNumero}</label>
-        {#if freecellModo === 'numero'}
-          <label class="numero">
-            {T.opciones.numeroPartida}
-            <input
-              type="number"
-              min="1"
-              max="32000"
-              step="1"
-              required
-              bind:value={freecellNumero}
-              data-testid="numero-partida"
-            />
-          </label>
-        {/if}
       </Eleccion>
+      <!-- Fuera de la fila: plegada no se vería. -->
+      {#if freecellModo === 'numero'}
+        <label class="numero">
+          {T.opciones.numeroPartida}
+          <input
+            type="number"
+            min="1"
+            max="32000"
+            step="1"
+            required
+            bind:value={freecellNumero}
+            data-testid="numero-partida"
+          />
+        </label>
+      {/if}
       <Eleccion titulo={T.opciones.celdas}>
         {#each [4, 3, 2, 1] as c (c)}
           <label><input type="radio" bind:group={freecell.celdas} value={c} /> {T.opciones.celdasN(c)}</label>

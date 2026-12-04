@@ -157,6 +157,6 @@ test('sin modo asistido por defecto, en los solitarios ni en red', async ({ page
   await page.getByTestId('nombre').fill('Ana');
   await page.getByTestId('crear-sala').click();
   await elegirJuegoDeSala(page, 'brisca');
-  await expect(page.getByTestId('nivel-ia')).toBeVisible();
+  await expect(page.getByTestId('fila-nivel-ia')).toBeVisible();
   await expect(page.getByTestId('modo-asistido')).toHaveCount(0);
 });

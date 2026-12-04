@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrirJuego, elegir } from './menu';
+import { abrirJuego, elegir as elegirOpcion } from './menu';
 import {
   bajadasCuarenta,
   cartasCombinacionCuarenta,
@@ -16,7 +16,7 @@ import {
 async function empezar(page: Page, query: string, jugadores = 2) {
   await page.goto(`./?${query}`);
   await abrirJuego(page, 'escaleraCuarenta');
-  await elegir(page.getByTestId(`escalera-jugadores-${jugadores}`));
+  await elegirOpcion(page.getByTestId(`escalera-jugadores-${jugadores}`));
   await page.getByTestId('empezar').click();
 }
 

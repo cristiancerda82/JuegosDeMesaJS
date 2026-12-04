@@ -106,12 +106,12 @@ test('partida de Cuatro seises completa con 6 y la baraja de 48', async ({ page 
 test('en las opciones, los jugadores dependen de la baraja', async ({ page }) => {
   await page.goto('./?rapido');
   await abrirJuego(page, 'cuatroSeises');
-  await expect(page.getByTestId('cuatro-seises-jugadores-5')).toBeVisible();
+  await expect(page.getByTestId('cuatro-seises-jugadores-5')).toHaveCount(1);
   await expect(page.getByTestId('cuatro-seises-jugadores-6')).toHaveCount(0);
   await elegir(page.getByTestId('cuatro-seises-jugadores-5'));
   await elegir(page.getByTestId('cuatro-seises-baraja-48'));
   await expect(page.getByTestId('cuatro-seises-jugadores-5')).toHaveCount(0);
-  await expect(page.getByTestId('cuatro-seises-jugadores-6')).toBeVisible();
+  await expect(page.getByTestId('cuatro-seises-jugadores-6')).toHaveCount(1);
   await expect(page.getByTestId('cuatro-seises-jugadores-4')).toBeChecked();
 });
 

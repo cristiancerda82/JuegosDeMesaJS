@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrirJuego, elegir } from './menu';
+import { abrirJuego, elegir as elegirOpcion } from './menu';
 import {
   bajadasRemigio,
   cartasDeCierreRemigioDiez,
@@ -10,7 +10,7 @@ import {
 async function empezarRemigio(page: Page, query: string, jugadores?: number) {
   await page.goto(`./?${query}`);
   await abrirJuego(page, 'remigio');
-  if (jugadores) await elegir(page.getByLabel(`${jugadores} jugadores`, { exact: true }));
+  if (jugadores) await elegirOpcion(page.getByLabel(`${jugadores} jugadores`, { exact: true }));
   await page.getByTestId('empezar').click();
 }
 
@@ -149,7 +149,7 @@ test('con diez cartas: baraja francesa, sin bajar, y cerrar con todo ligado hast
   test.setTimeout(180_000);
   await page.goto('./?rapido&semilla=remigio-diez');
   await abrirJuego(page, 'remigio');
-  await elegir(page.getByTestId('remigio-diez'));
+  await elegirOpcion(page.getByTestId('remigio-diez'));
   await page.getByTestId('empezar').click();
   await expect(page.locator('[data-testid="mano"] .carta-mano')).toHaveCount(10);
   expect((await manoActual(page)).every((c) => !/^(oros|copas|espadas|bastos)/.test(c))).toBe(true);
