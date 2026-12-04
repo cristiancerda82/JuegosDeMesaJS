@@ -17,19 +17,24 @@
   import ComoSeJuega from './ComoSeJuega.svelte';
   import DescargarApp from './DescargarApp.svelte';
   import { puedeCrearSalas } from '../plataforma';
+  import type { Presente } from '@juegos/server/protocolo';
+  import type { VestibuloRed } from '../sesion/vestibulo.svelte';
+  import ListaConectados from './ListaConectados.svelte';
 
   interface Props {
     /** Aviso de conexión o del servidor, o `null`. */
     aviso: string | null;
-    /** Elegido el juego, se pasa a sus opciones. */
-    crear: (juego: IdJuegoRed) => void;
+    /** Elegido el juego, se pasa a sus opciones; con `invitado`, para invitarle al crear la sala. */
+    crear: (juego: IdJuegoRed, invitado?: string) => void;
+    /** La lista de jugadores conectados (change jugadores-conectados). */
+    vestibulo?: VestibuloRed | null;
     unirse: (codigo: string) => void;
     volver: () => void;
     /** Código de una invitación por enlace: ya escrito, solo falta el nombre. */
     codigoInicial?: string;
   }
 
-  let { aviso, crear, unirse, volver, codigoInicial = '' }: Props = $props();
+  let { aviso, crear, unirse, volver, codigoInicial = '', vestibulo = null }: Props = $props();
 
   let nombre = $state(nombreGuardado());
   let servidor = $state(servidorGuardado());
@@ -69,10 +74,49 @@
   function volverAtras() {
     if (!eligiendo) volver();
     else if (familia !== null) familia = null;
-    else eligiendo = false;
+    else {
+      eligiendo = false;
+      para = null;
+    }
   }
 
   const nombreValido = $derived(nombre.trim().length >= 1 && nombre.trim().length <= NOMBRE_MAXIMO);
+
+  // Con un nombre válido se aparece en la lista de jugadores; se espera a que deje de escribir.
+  $effect(() => {
+    if (!vestibulo || !nombreValido) return;
+    const v = vestibulo;
+    const n = nombre;
+    const t = setTimeout(() => {
+      // El nombre de la lista es el de la sala: se guarda para entrar al aceptar un aviso.
+      guardarNombre(n);
+      v.presencia(n);
+    }, 400);
+    return () => clearTimeout(t);
+  });
+
+  /** Para quién se elige el juego: para invitarle (app) o para pedirle partida (web). */
+  let para: { readonly tipo: 'invitar' | 'pedir'; readonly presente: Presente } | null = $state(null);
+
+  function elegirPara(tipo: 'invitar' | 'pedir', presente: Presente) {
+    if (!preparar()) return;
+    para = { tipo, presente };
+    familia = null;
+    buscar = '';
+    eligiendo = true;
+  }
+
+  function alElegirJuego(id: IdJuegoRed) {
+    if (para?.tipo === 'pedir') {
+      vestibulo?.pedir(para.presente, id);
+      para = null;
+      eligiendo = false;
+      return;
+    }
+    const invitado = para?.presente.id;
+    para = null;
+    crear(id, invitado);
+  }
 
   /** Guarda el nombre y el servidor; devuelve si se puede seguir. */
   function preparar(): boolean {
@@ -140,6 +184,7 @@
         data-testid="crear-sala"
         onclick={() => {
           if (!preparar()) return;
+          para = null;
           familia = null;
           buscar = '';
           eligiendo = true;
@@ -168,6 +213,10 @@
       </form>
     </section>
 
+    {#if vestibulo}
+      <ListaConectados {vestibulo} conNombre={nombreValido} {elegirPara} />
+    {/if}
+
     <details>
       <summary>{T.red.servidor}</summary>
       <label class="campo">
@@ -177,7 +226,7 @@
     </details>
   {:else}
     <section>
-      <h2>{T.red.elegirJuego}</h2>
+      <h2>{para ? T.red.conectados.elegirInvitar(para.presente.nombre) : T.red.elegirJuego}</h2>
       <label class="campo buscar">
         <span class="oculto-visual">{T.menu.buscar}</span>
         <input
@@ -215,7 +264,7 @@
   {#snippet juegos(ids: readonly IdJuegoRed[])}
     <div class="juegos">
       {#each ids as id (id)}
-        <button class="juego" onclick={() => crear(id)} data-testid="red-juego-{id}">
+        <button class="juego" onclick={() => alElegirJuego(id)} data-testid="red-juego-{id}">
           <span class="abanico" aria-hidden="true">
             {#each CATALOGO[id].cartas as carta (carta)}
               <span class="hueco"><Carta id={carta} /></span>

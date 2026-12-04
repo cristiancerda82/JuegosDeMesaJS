@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { esJuegoEnRed, type IdJuegoRed, type NivelIA } from '@juegos/engine';
+  import { esJuegoEnRed, JUEGOS_EN_RED, type IdJuegoRed, type NivelIA } from '@juegos/engine';
   import type { MensajeCliente } from '@juegos/server/protocolo';
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import { anuncios } from './anuncios/anuncios.svelte';
   import { cerrarUltimaCapa } from './interfaz/capas';
   import { navegacion } from './menu/navegacion.svelte';
@@ -36,6 +36,9 @@
   } from './sesion/partida';
   import { T } from './textos';
   import AvisoApp from './pantallas/AvisoApp.svelte';
+  import AvisoVestibulo from './pantallas/AvisoVestibulo.svelte';
+  import { leerNivel } from './pantallas/nivel';
+  import { VestibuloRed, type Aviso } from './sesion/vestibulo.svelte';
 
   // Tres pantallas controladas por un estado simple, sin router (design, decisión 9).
   type Pantalla =
@@ -145,7 +148,13 @@
     pantalla = { tipo: 'espera', cliente };
   }
 
-  function crearSala(juego: IdJuegoRed, config: ConfigJuego, nivel: NivelIA, asistido: boolean) {
+  function crearSala(
+    juego: IdJuegoRed,
+    config: ConfigJuego,
+    nivel: NivelIA,
+    asistido: boolean,
+    peticion?: string,
+  ) {
     const nombre = nombreGuardado();
     void entrarEnRed(new ClienteRed(servidorGuardado()), {
       tipo: 'crear',
@@ -154,7 +163,50 @@
       nivel,
       nombre,
       asistido,
+      ...(peticion ? { peticion } : {}),
     });
+  }
+
+  // ── Jugadores conectados (change jugadores-conectados) ─────────────────────
+
+  /** La lista de «Jugar en red»: solo mientras se está en esa pantalla o eligiendo el juego. */
+  let vestibulo: VestibuloRed | null = $state(null);
+  $effect(() => {
+    const enRed = pantalla.tipo === 'red' || pantalla.tipo === 'opcionesRed';
+    untrack(() => {
+      if (enRed && vestibulo === null) {
+        // Quien puede crear salas cuenta como de la app (en las pruebas, la web con ?rapido).
+        vestibulo = new VestibuloRed(servidorGuardado(), puedeCrearSalas() ? 'app' : 'web');
+        if (nombreGuardado() !== '') vestibulo.presencia(nombreGuardado());
+      } else if (!enRed && vestibulo !== null) {
+        vestibulo.cerrar();
+        vestibulo = null;
+      }
+    });
+  });
+
+  /** A quién hay que invitar en cuanto la sala que se está creando dé la entrada. */
+  let invitarA: string | null = null;
+  $effect(() => {
+    if (pantalla.tipo !== 'espera' || invitarA === null) return;
+    const { cliente } = pantalla;
+    if (cliente.entrada === null) return;
+    cliente.enviar({ tipo: 'invitar', a: invitarA, silenciados: [...(vestibulo?.silenciados ?? [])] });
+    invitarA = null;
+  });
+
+  // Una petición de partida aceptada: la sala está creada y hay que unirse.
+  $effect(() => {
+    const codigo = vestibulo?.entra;
+    if (codigo) untrack(() => unirseSala(codigo));
+  });
+
+  /** Aceptar una invitación entra en su sala; aceptar una petición crea la sala de ese juego. */
+  function aceptarAviso(a: Aviso) {
+    if (a.aviso === 'invitacion' && a.codigo) unirseSala(a.codigo);
+    else if (a.aviso === 'peticion') {
+      crearSala(a.juego, structuredClone(JUEGOS_EN_RED[a.juego].configPorDefecto) as ConfigJuego, leerNivel(a.juego), false, a.id);
+    }
   }
 
   function unirseSala(codigo: string) {
@@ -416,7 +468,11 @@
   <PantallaRed
     aviso={avisoRed}
     codigoInicial={invitacion?.codigo ?? ''}
-    crear={(juego) => (pantalla = { tipo: 'opcionesRed', juego })}
+    {vestibulo}
+    crear={(juego, invitado) => {
+      invitarA = invitado ?? null;
+      pantalla = { tipo: 'opcionesRed', juego };
+    }}
     unirse={unirseSala}
     volver={irAlMenu}
   />
@@ -449,6 +505,10 @@
   <Estadisticas volver={irAlMenu} />
 {:else}
   <Muestrario volver={irAlMenu} />
+{/if}
+
+{#if vestibulo && pantalla.tipo !== 'partida'}
+  <AvisoVestibulo {vestibulo} aceptar={aceptarAviso} />
 {/if}
 
 {#if pwa.hayActualizacion}

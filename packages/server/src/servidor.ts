@@ -11,7 +11,9 @@ import {
   type CodigoError,
   type MensajeServidor,
 } from './protocolo';
+import { nombrePermitido } from './nombres';
 import { Sala, type IdConexion } from './sala';
+import { Vestibulo } from './vestibulo';
 
 /**
  * Servidor de salas (spec partidas-en-red; design, decisiones 1 y 8): la capa de WebSockets
@@ -42,6 +44,7 @@ export interface OpcionesServidor {
 export interface Servidor {
   readonly puerto: number;
   readonly salas: ReadonlyMap<string, Sala>;
+  readonly vestibulo: Vestibulo;
   cerrar(): Promise<void>;
 }
 
@@ -100,6 +103,21 @@ export function crearServidor(opciones: OpcionesServidor): Promise<Servidor> {
     semilla: () => randomBytes(8).toString('hex'),
   };
 
+  // Los jugadores de «Jugar en red» y sus avisos (change jugadores-conectados).
+  const vestibulo = new Vestibulo({ enviar, id: () => randomBytes(8).toString('hex') });
+  let temporizadorVestibulo: ReturnType<typeof setTimeout> | undefined;
+
+  /** Programa la caducidad del próximo aviso del vestíbulo. */
+  function reprogramarVestibulo() {
+    clearTimeout(temporizadorVestibulo);
+    const espera = vestibulo.proximoDespertar(ahora());
+    if (espera === null) return;
+    temporizadorVestibulo = setTimeout(() => {
+      vestibulo.despertar(ahora());
+      reprogramarVestibulo();
+    }, espera);
+  }
+
   /** Programa el próximo despertar de la sala (la IA, los relevos y las pausas). */
   function reprogramar(sala: Sala) {
     clearTimeout(temporizadores.get(sala.codigo));
@@ -143,6 +161,25 @@ export function crearServidor(opciones: OpcionesServidor): Promise<Servidor> {
     const t = ahora();
     if (m.tipo === 'ping') return enviar(c.id, { tipo: 'pong' });
 
+    // Vestíbulo: no hace falta estar en una sala.
+    if (
+      m.tipo === 'presencia' ||
+      m.tipo === 'ausencia' ||
+      m.tipo === 'pedir' ||
+      m.tipo === 'responder'
+    ) {
+      let rv: { ok: boolean; codigo?: CodigoError } = { ok: true };
+      if (m.tipo === 'presencia') {
+        if (c.sala !== null) rv = { ok: false, codigo: 'ya-en-sala' };
+        else if (!nombrePermitido(m.nombre)) rv = { ok: false, codigo: 'nombre-no-permitido' };
+        else rv = vestibulo.entrar(c.id, m, t);
+      } else if (m.tipo === 'ausencia') vestibulo.salir(c.id, t);
+      else if (m.tipo === 'pedir') rv = vestibulo.pedir(c.id, m.a, m.juego, t);
+      else rv = vestibulo.responder(c.id, m.aviso, m.acepta, t);
+      if (!rv.ok && rv.codigo) error(c.id, rv.codigo);
+      return reprogramarVestibulo();
+    }
+
     if (m.tipo === 'crear' || m.tipo === 'unirse' || m.tipo === 'volver') {
       if (c.sala !== null) return error(c.id, 'ya-en-sala');
       if (m.tipo === 'crear') {
@@ -153,7 +190,9 @@ export function crearServidor(opciones: OpcionesServidor): Promise<Servidor> {
         salas.set(r.valor.codigo, r.valor);
         ipDeSala.set(r.valor.codigo, c.ip);
         c.sala = r.valor;
-        return;
+        vestibulo.salir(c.id, t);
+        if (m.peticion) vestibulo.salaParaPeticion(m.peticion, r.valor.codigo, t);
+        return reprogramarVestibulo();
       }
       const sala = salas.get(m.codigo);
       if (!sala) return error(c.id, 'sin-sala');
@@ -161,6 +200,8 @@ export function crearServidor(opciones: OpcionesServidor): Promise<Servidor> {
         m.tipo === 'unirse' ? sala.unirse(m.nombre, c.id, t) : sala.volver(m.testigo, c.id, t);
       if (!r.ok) return error(c.id, r.codigo);
       c.sala = sala;
+      vestibulo.salir(c.id, t);
+      reprogramarVestibulo();
       return reprogramar(sala);
     }
 
@@ -189,6 +230,23 @@ export function crearServidor(opciones: OpcionesServidor): Promise<Servidor> {
         break;
       case 'votar-fin':
         r = sala.votarFin(asiento, m.acepta, t);
+        break;
+      case 'invitar':
+        // Solo antes de empezar, con un nombre que se pueda mostrar.
+        if (sala.empezada) r = { ok: false, codigo: 'empezada' };
+        else {
+          const nombre = sala.nombreDe(asiento) ?? '';
+          r = nombrePermitido(nombre)
+            ? vestibulo.invitar(
+                { conexion: c.id, nombre, silenciados: m.silenciados },
+                m.a,
+                sala.juego,
+                sala.codigo,
+                t,
+              )
+            : { ok: false, codigo: 'nombre-no-permitido' };
+          reprogramarVestibulo();
+        }
         break;
       case 'salir':
         sala.desconectar(asiento, t, true);
@@ -255,6 +313,8 @@ export function crearServidor(opciones: OpcionesServidor): Promise<Servidor> {
     });
     socket.on('close', () => {
       conexiones.delete(c.id);
+      vestibulo.salir(c.id, ahora());
+      reprogramarVestibulo();
       const sala = c.sala;
       const asiento = sala?.asientoDe(c.id) ?? null;
       if (sala && asiento !== null) {
@@ -287,8 +347,10 @@ export function crearServidor(opciones: OpcionesServidor): Promise<Servidor> {
       resolver({
         puerto: (http.address() as AddressInfo).port,
         salas,
+        vestibulo,
         cerrar: () =>
           new Promise<void>((hecho) => {
+            clearTimeout(temporizadorVestibulo);
             clearInterval(limpieza);
             clearInterval(latido);
             for (const codigo of [...salas.keys()]) borrarSala(codigo);

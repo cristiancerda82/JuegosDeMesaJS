@@ -126,6 +126,8 @@ export class ClienteRed {
   error = $state<{ codigo: string; mensaje: string } | null>(null);
   /** Lo llama la `SesionRed` para recibir cada vista de la partida. */
   alRecibirPartida: ((m: MensajePartida) => void) | null = null;
+  /** Respuesta a la última invitación que se mandó desde la sala (change jugadores-conectados). */
+  respuestaInvitacion = $state.raw<Extract<MensajeServidor, { tipo: 'respuesta' }> | null>(null);
   /** Último mensaje de partida (para la sesión que se cree después de recibirlo). */
   ultimaPartida = $state.raw<MensajePartida | null>(null);
 
@@ -270,6 +272,9 @@ export class ClienteRed {
           olvidarSala();
           this.entrada = null;
         }
+        break;
+      case 'respuesta':
+        this.respuestaInvitacion = m;
         break;
       case 'pong':
         if (this.#esperaPong !== null) clearTimeout(this.#esperaPong);

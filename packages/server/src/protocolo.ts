@@ -23,6 +23,8 @@ export type MensajeCliente =
       readonly nombre: string;
       /** El anfitrión permite el modo asistido; si falta (clientes anteriores), no. */
       readonly asistido?: boolean;
+      /** La sala responde a esta petición de partida aceptada (change jugadores-conectados). */
+      readonly peticion?: string;
     }
   | { readonly tipo: 'unirse'; readonly codigo: string; readonly nombre: string }
   | { readonly tipo: 'volver'; readonly codigo: string; readonly testigo: string }
@@ -37,7 +39,35 @@ export type MensajeCliente =
   /** Acepta o rechaza la propuesta abierta de terminar antes. */
   | { readonly tipo: 'votar-fin'; readonly acepta: boolean }
   | { readonly tipo: 'salir' }
-  | { readonly tipo: 'ping' };
+  | { readonly tipo: 'ping' }
+  // Vestíbulo (change jugadores-conectados).
+  /** Entra o actualiza sus datos en la lista de «Jugar en red». */
+  | {
+      readonly tipo: 'presencia';
+      readonly nombre: string;
+      readonly plataforma: Plataforma;
+      readonly visible: boolean;
+      /** Nombres que ha silenciado: ni los ve ni recibe sus avisos. */
+      readonly silenciados: readonly string[];
+    }
+  | { readonly tipo: 'ausencia' }
+  /** Desde la web, pide partida a un jugador de la app. */
+  | { readonly tipo: 'pedir'; readonly a: string; readonly juego: IdJuegoRed }
+  /** Desde la sala, invita a un jugador de la lista. */
+  | { readonly tipo: 'invitar'; readonly a: string; readonly silenciados?: readonly string[] }
+  | { readonly tipo: 'responder'; readonly aviso: string; readonly acepta: boolean };
+
+export type Plataforma = 'app' | 'web';
+
+/** Un jugador de la lista de «Jugar en red». */
+export interface Presente {
+  /** Identificador efímero, solo para avisarle. */
+  readonly id: string;
+  readonly nombre: string;
+  readonly plataforma: Plataforma;
+  /** `avisando`: tiene un aviso sin responder. */
+  readonly estado: 'libre' | 'avisando';
+}
 
 // ── Del servidor al cliente ──────────────────────────────────────────────────
 
@@ -81,7 +111,14 @@ export type CodigoError =
   | 'sin-fin-anticipado'
   | 'votacion-abierta'
   | 'espera-para-proponer'
-  | 'sin-votacion';
+  | 'sin-votacion'
+  | 'vestibulo-lleno'
+  | 'no-en-vestibulo'
+  | 'jugador-no-disponible'
+  | 'demasiados-avisos'
+  | 'aviso-pendiente'
+  | 'sin-aviso'
+  | 'nombre-no-permitido';
 
 export type MensajeServidor =
   | {
@@ -122,6 +159,30 @@ export type MensajeServidor =
       /** Asiento de la IA que va a jugar, o `null`. */
       readonly piensa: Asiento | null;
     }
+  // Vestíbulo (change jugadores-conectados).
+  | { readonly tipo: 'presentes'; readonly yo: string; readonly lista: readonly Presente[] }
+  | {
+      readonly tipo: 'aviso';
+      readonly id: string;
+      /** Nombre de quien invita o pide partida. */
+      readonly de: string;
+      readonly aviso: 'invitacion' | 'peticion';
+      readonly juego: IdJuegoRed;
+      /** Código de la sala, en las invitaciones. */
+      readonly codigo: string | null;
+      readonly quedanMs: number;
+    }
+  /** El aviso recibido ya no vale: caducó o quien lo mandó se fue. */
+  | { readonly tipo: 'aviso-cerrado'; readonly id: string }
+  /** Respuesta al aviso que se mandó. */
+  | {
+      readonly tipo: 'respuesta';
+      readonly aviso: string;
+      readonly acepta: boolean;
+      readonly nombre: string;
+    }
+  /** La petición de partida se aceptó y la sala está creada: hay que unirse a ella. */
+  | { readonly tipo: 'entra'; readonly codigo: string }
   | { readonly tipo: 'error'; readonly codigo: CodigoError; readonly mensaje: string }
   | { readonly tipo: 'pong' };
 
@@ -147,6 +208,13 @@ export const MENSAJES_ERROR: Readonly<Record<CodigoError, string>> = {
   'votacion-abierta': 'Ya hay una votación abierta para terminar',
   'espera-para-proponer': 'Espera un poco antes de volver a proponer terminar',
   'sin-votacion': 'No hay ninguna votación abierta',
+  'vestibulo-lleno': 'Hay demasiados jugadores en la lista: inténtalo más tarde',
+  'no-en-vestibulo': 'No estás en la lista de jugadores',
+  'jugador-no-disponible': 'Ese jugador ya no está disponible',
+  'demasiados-avisos': 'Has mandado demasiadas invitaciones: espera un minuto',
+  'aviso-pendiente': 'Ya le has mandado una invitación: espera su respuesta',
+  'sin-aviso': 'Esa invitación ya no vale',
+  'nombre-no-permitido': 'Ese nombre no está permitido',
 };
 
 // ── Validación ───────────────────────────────────────────────────────────────
@@ -167,6 +235,15 @@ const esCodigo = (x: unknown): x is string =>
   typeof x === 'string' &&
   x.length === LARGO_CODIGO &&
   [...x].every((l) => LETRAS_CODIGO.includes(l));
+
+/** Identificador efímero del vestíbulo (de un jugador o de un aviso). */
+const esId = (x: unknown): x is string => typeof x === 'string' && /^[0-9a-f]{8,32}$/.test(x);
+
+/** Lista de nombres silenciados: como mucho 100. */
+const esNombres = (x: unknown): x is string[] =>
+  Array.isArray(x) &&
+  x.length <= 100 &&
+  x.every((n) => typeof n === 'string' && n.length <= NOMBRE_MAXIMO);
 
 const esEntero = (x: unknown): x is number =>
   typeof x === 'number' && Number.isInteger(x) && x >= 0;
@@ -189,6 +266,7 @@ export function leerMensajeCliente(texto: string): MensajeCliente | null {
       if (!esJuegoEnRed(m.juego) || !esObjeto(m.config) || !esNombre(m.nombre)) return null;
       if (!NIVELES_IA.includes(m.nivel as NivelIA)) return null;
       if (m.asistido !== undefined && typeof m.asistido !== 'boolean') return null;
+      if (m.peticion !== undefined && !esId(m.peticion)) return null;
       return {
         tipo: 'crear',
         juego: m.juego,
@@ -196,7 +274,28 @@ export function leerMensajeCliente(texto: string): MensajeCliente | null {
         nivel: m.nivel as NivelIA,
         nombre: m.nombre.trim(),
         asistido: m.asistido === true,
+        ...(m.peticion !== undefined ? { peticion: m.peticion } : {}),
       };
+    case 'presencia':
+      if (!esNombre(m.nombre) || (m.plataforma !== 'app' && m.plataforma !== 'web')) return null;
+      if (typeof m.visible !== 'boolean' || !esNombres(m.silenciados)) return null;
+      return {
+        tipo: 'presencia',
+        nombre: m.nombre.trim(),
+        plataforma: m.plataforma,
+        visible: m.visible,
+        silenciados: m.silenciados,
+      };
+    case 'pedir':
+      return esId(m.a) && esJuegoEnRed(m.juego) ? { tipo: 'pedir', a: m.a, juego: m.juego } : null;
+    case 'invitar':
+      if (!esId(m.a) || (m.silenciados !== undefined && !esNombres(m.silenciados))) return null;
+      return { tipo: 'invitar', a: m.a, ...(m.silenciados ? { silenciados: m.silenciados } : {}) };
+    case 'responder':
+      if (!esId(m.aviso) || typeof m.acepta !== 'boolean') return null;
+      return { tipo: 'responder', aviso: m.aviso, acepta: m.acepta };
+    case 'ausencia':
+      return { tipo: 'ausencia' };
     case 'unirse':
       if (!esCodigo(m.codigo) || !esNombre(m.nombre)) return null;
       return { tipo: 'unirse', codigo: m.codigo, nombre: m.nombre.trim() };

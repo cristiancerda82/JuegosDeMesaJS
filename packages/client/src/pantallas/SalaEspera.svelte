@@ -161,6 +161,12 @@
       {/each}
     </ol>
 
+    {#if cliente.respuestaInvitacion}
+      {@const r = cliente.respuestaInvitacion}
+      <p class="aviso" role="status" data-testid="respuesta-invitacion">
+        {r.acepta ? T.red.conectados.acepto(r.nombre) : T.red.conectados.rechazo(r.nombre)}
+      </p>
+    {/if}
     {#if cliente.error}
       <p class="aviso" role="alert">{cliente.error.mensaje}</p>
     {/if}

@@ -176,6 +176,11 @@ export class Sala {
     return a < 0 ? null : a;
   }
 
+  /** Nombre del jugador de un asiento, o `null` si es de la IA. */
+  nombreDe(asiento: Asiento): string | null {
+    return this.#jugadores[asiento]?.nombre ?? null;
+  }
+
   /** Lleva vacía (sin nadie conectado) desde esta hora, o `null`. */
   get vaciaDesde(): number | null {
     return this.#vaciaDesde;
