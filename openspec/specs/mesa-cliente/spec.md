@@ -3484,3 +3484,56 @@ En estos seis juegos, cuando la partida es sin parejas, los marcadores de la mes
 #### Scenario: Resumen de la mano de 3
 - **WHEN** termina una mano de una Escoba de 3
 - **THEN** el resumen muestra una columna de puntos para cada uno de los tres jugadores
+
+### Requirement: Opciones compactas
+La pantalla de opciones de un juego MUST mostrar cada opción con varios valores como una sola fila, con su nombre y el valor elegido. Al tocar la fila MUST abrirse la lista de los valores disponibles, con su descripción si la tienen. Al elegir un valor, la lista MUST cerrarse y la fila MUST mostrar el valor nuevo. El modo asistido, «Permitir el modo asistido» y las variantes de reglas de sí o no MUST mostrarse como interruptores de una línea, con su explicación disponible bajo un botón de información. «Empezar partida» MUST estar siempre a la vista. El nivel de la IA MUST ser Normal la primera vez y recordar el último elegido en cada juego. La pantalla MUST verse entera sin desplazarse en 360 × 640 px en los juegos con hasta cuatro opciones y tres variantes.
+
+#### Scenario: Cambiar el nivel
+- **WHEN** el jugador abre las opciones de la Brisca por primera vez, toca la fila «Nivel de la IA · Normal» y elige Difícil
+- **THEN** la lista se cierra, la fila dice «Nivel de la IA · Difícil» y la partida empieza con la IA en Difícil
+
+#### Scenario: Pantalla simple
+- **WHEN** el jugador abre las opciones de la Escoba en una pantalla de 360 × 640 px
+- **THEN** ve en una pantalla, sin desplazarse, las filas de las opciones, los interruptores y «Empezar partida»
+
+### Requirement: Menú principal compacto
+El menú principal MUST tener:
+- una cabecera compacta con la búsqueda y los botones de favoritos, últimos jugados y ajustes en una barra, sin botones flotantes sobre las tarjetas;
+- «Jugar en red» como un botón destacado de una línea;
+- las familias en una cuadrícula compacta que se ve entera en una pantalla de 390 × 844 px.
+
+El dorso, la velocidad, el idioma y el diseño de las cartas MUST estar en una hoja de ajustes. El pie MUST ser una fila compacta con Estadísticas, Cartas, Privacidad y, en la web, Google Play. La lista de juegos de una familia MUST mostrar cada juego como una fila compacta con su abanico, su nombre, su descripción corta, la estrella y «Jugar».
+
+#### Scenario: Menú en el móvil
+- **WHEN** se abre el menú en una pantalla de 390 × 844 px
+- **THEN** se ven sin desplazarse la búsqueda, «Jugar en red» y las ocho familias, y ningún botón tapa las tarjetas
+
+#### Scenario: Ajustes
+- **WHEN** el jugador pulsa ⚙ y cambia el idioma
+- **THEN** la hoja de ajustes muestra el dorso, la velocidad, el idioma y el diseño de las cartas, y el cambio se aplica como antes
+
+#### Scenario: Lista de una familia
+- **WHEN** el jugador abre los solitarios en una pantalla de 390 × 844 px
+- **THEN** ve al menos seis juegos sin desplazarse, cada uno en una fila con «Jugar»
+
+### Requirement: Mesas con el móvil de lado
+Con el móvil de lado (orientación horizontal y hasta 520 px de alto), el tamaño de las cartas MUST calcularse con una referencia común para todas las mesas, no con el alto real de la pantalla ni con su ancho entero. La mesa MUST poder desplazarse arriba y abajo cuando no cabe, sin scroll horizontal. Las cartas MUST quedar legibles: ni las mesas que se miden por el alto pueden quedar con cartas diminutas, ni las que se miden por el ancho con cartas tan grandes que se vean menos columnas de las que caben.
+
+#### Scenario: Spider de lado
+- **WHEN** se juega un Spider en una pantalla de 800 × 360 px
+- **THEN** las 10 columnas se ven enteras a lo ancho, con cartas más pequeñas que en el modo vertical de ese ancho, y la mesa se desplaza arriba y abajo para ver las columnas largas
+
+#### Scenario: Escoba de lado
+- **WHEN** se juega una Escoba en una pantalla de 800 × 360 px
+- **THEN** las cartas de la mano y de la mesa miden al menos 48 px de ancho y la página se puede desplazar para verlas todas
+
+### Requirement: Prioridad de la mesa central en el móvil
+En el móvil (hasta 600 px de ancho, o de lado), las cartas de la zona central de la mesa, donde se juegan las cartas (la baza, la mesa de la Escoba y zonas parecidas), MUST verse más grandes que en el diseño anterior. Los reversos de las manos de los rivales y sus montones boca abajo MUST verse más pequeños. En pantallas mayores el tamaño MUST NOT cambiar.
+
+#### Scenario: Baza de la Brisca en vertical
+- **WHEN** se juega una Brisca en una pantalla de 390 × 800 px
+- **THEN** las cartas de la baza son más grandes que los reversos de la mano del rival, y más grandes que antes del cambio
+
+#### Scenario: Escritorio
+- **WHEN** se juega la misma Brisca en una pantalla de 1280 × 800 px
+- **THEN** los tamaños son los mismos que antes del cambio
