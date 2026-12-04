@@ -15,6 +15,8 @@
   } from '../sesion/red.svelte';
   import { T } from '../textos';
   import ComoSeJuega from './ComoSeJuega.svelte';
+  import DescargarApp from './DescargarApp.svelte';
+  import { puedeCrearSalas } from '../plataforma';
 
   interface Props {
     /** Aviso de conexión o del servidor, o `null`. */
@@ -127,6 +129,9 @@
   {#if !eligiendo}
     <section>
       <h2>{T.red.crear}</h2>
+      {#if !puedeCrearSalas()}
+        <DescargarApp />
+      {:else}
       <p>{T.red.crearDesc}</p>
       <button
         class="principal"
@@ -140,6 +145,7 @@
       >
         {T.red.crear}
       </button>
+      {/if}
     </section>
 
     <section>

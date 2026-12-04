@@ -21,6 +21,7 @@
   import { JUEGOS, type IdJuego } from '../sesion/juegos';
   import { cambiarIdioma } from '../idioma';
   import { IDIOMAS_DISPONIBLES, idiomaActivo, T, type Idioma } from '../textos';
+  import { ENLACE_PLAY, esNativa } from '../plataforma';
 
   interface Props {
     guardado: Guardado | null;
@@ -220,6 +221,9 @@ ull. */
     <button class="enlace" onclick={verEstadisticas} data-testid="ver-estadisticas">{T.menu.estadisticas}</button>
     <button class="enlace" onclick={verCartas}>{T.menu.verCartas}</button>
     <a class="enlace" href="./privacidad.html#{idiomaActivo}" data-testid="privacidad">{T.menu.privacidad}</a>
+    {#if !esNativa()}
+      <a class="enlace" href={ENLACE_PLAY} target="_blank" rel="noopener" data-testid="enlace-play">{T.red.descargarApp}</a>
+    {/if}
     {#if anuncios.opcionesPrivacidad}
       <button class="enlace" onclick={() => anuncios.abrirOpcionesPrivacidad()} data-testid="privacidad-anuncios"
         >{T.anuncios.privacidad}</button

@@ -107,6 +107,7 @@
   import BotonFavorito from '../menu/BotonFavorito.svelte';
   import ComoSeJuega from './ComoSeJuega.svelte';
   import { guardarAsistido, guardarNivel, leerAsistido, leerNivel } from './nivel';
+  import DescargarApp from './DescargarApp.svelte';
 
   interface Props {
     juego: IdJuego;
@@ -122,9 +123,11 @@
      * del juego»): solo en las opciones locales de los juegos en red.
      */
     empezarEnRed?: ((config: ConfigJuego, nivel: NivelIA, asistido: boolean) => void) | undefined;
+    /** Juego en red abierto en la web, donde no se crean salas: se ofrece la app. */
+    descargarApp?: boolean;
   }
 
-  let { juego, empezar, volver, red = false, empezarEnRed }: Props = $props();
+  let { juego, empezar, volver, red = false, empezarEnRed, descargarApp = false }: Props = $props();
 
   type Editable<T> = { -readonly [K in keyof T]: T[K] };
 
@@ -1407,6 +1410,9 @@
         <button type="submit" onclick={() => (enRed = true)} data-testid="empezar-en-red">{T.red.empezarEnRed}</button>
       {/if}
     </div>
+    {#if descargarApp}
+      <DescargarApp />
+    {/if}
   </form>
 </main>
 

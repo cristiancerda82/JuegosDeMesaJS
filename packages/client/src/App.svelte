@@ -5,7 +5,7 @@
   import { anuncios } from './anuncios/anuncios.svelte';
   import { cerrarUltimaCapa } from './interfaz/capas';
   import { navegacion } from './menu/navegacion.svelte';
-  import { esNativa } from './plataforma';
+  import { esNativa, puedeCrearSalas } from './plataforma';
   import { SIMULAR_ATRAS } from './ajustes';
   import Muestrario from './cartas/Muestrario.svelte';
   import Estadisticas from './pantallas/Estadisticas.svelte';
@@ -435,7 +435,8 @@
   <Opciones
     {juego}
     empezar={(config, nivel, asistido) => empezar(juego, config, nivel, asistido)}
-    empezarEnRed={esJuegoEnRed(juego)
+    descargarApp={esJuegoEnRed(juego) && !puedeCrearSalas()}
+    empezarEnRed={esJuegoEnRed(juego) && puedeCrearSalas()
       ? (config, nivel, asistido) => crearSala(juego, config, nivel, asistido)
       : undefined}
     volver={irAlMenu}

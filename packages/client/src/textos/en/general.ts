@@ -41,6 +41,8 @@ export const GENERAL = {
       'The app can only use secure servers, starting with wss://. To play with a server on your local network (ws://), open the game in your browser.',
     crear: 'Create room',
     crearDesc: 'Choose the game and its options; the others will join with the code.',
+    crearEnApp: 'To create a room, get the app.',
+    descargarApp: 'Get the app on Google Play',
     unirse: 'Join',
     codigo: 'Room code',
     entrar: 'Enter',

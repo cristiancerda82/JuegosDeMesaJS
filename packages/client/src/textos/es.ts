@@ -3479,6 +3479,9 @@ export const ES = {
       'En la app solo se pueden usar servidores seguros, que empiezan por wss://. Para jugar con un servidor de tu red local (ws://), abre el juego en el navegador.',
     crear: 'Crear sala',
     crearDesc: 'Elige el juego y sus opciones; los demás entrarán con el código.',
+    /** En la web no se crean salas: se ofrece la app. */
+    crearEnApp: 'Para crear una sala, descarga la app.',
+    descargarApp: 'Descarga la app en Google Play',
     unirse: 'Unirse',
     codigo: 'Código de la sala',
     entrar: 'Entrar',
