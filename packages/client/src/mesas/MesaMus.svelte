@@ -315,9 +315,9 @@
 
 <style>
   .mus {
-    --ancho-carta: min(calc(19 * var(--vw)), 13dvh, 100px);
+    --ancho-carta: min(calc(19 * var(--vw)), calc(13 * var(--vh)), 100px);
     --alto-carta: calc(var(--ancho-carta) * 1.4);
-    --ancho-rival: min(calc(9 * var(--vw)), 6dvh, 46px);
+    --ancho-rival: calc(min(calc(9 * var(--vw)), calc(6 * var(--vh)), 46px) * var(--escala-rival));
     display: grid;
     grid-template-columns: auto 1fr auto;
     grid-template-rows: auto auto 1fr auto;

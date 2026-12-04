@@ -208,7 +208,7 @@
 
 <style>
   .spite {
-    --ancho: min(calc(16 * var(--vw)), 10dvh, 74px);
+    --ancho: min(calc(16 * var(--vw)), calc(10 * var(--vh)), 74px);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -336,7 +336,7 @@
   }
 
   .carta-mano {
-    width: min(calc(18 * var(--vw)), 12dvh, 84px);
+    width: min(calc(18 * var(--vw)), calc(12 * var(--vh)), 84px);
     aspect-ratio: 100 / 140;
     padding: 0;
     border: none;

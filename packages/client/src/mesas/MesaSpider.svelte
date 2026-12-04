@@ -310,6 +310,7 @@
 
   .columnas {
     display: flex;
+    justify-content: center;
     gap: var(--hueco);
     touch-action: none;
     user-select: none;

@@ -113,9 +113,9 @@
   .tapete {
     position: relative;
     flex: 1;
-    min-width: calc(var(--ancho-carta) * 2.2);
-    max-width: calc(var(--ancho-carta) * 3.4);
-    height: calc(var(--alto-carta) * 2.1);
+    min-width: calc(var(--ancho-carta) * 2.2 * var(--escala-mesa));
+    max-width: calc(var(--ancho-carta) * 3.4 * var(--escala-mesa));
+    height: calc(var(--alto-carta) * 2.1 * var(--escala-mesa));
     border-radius: 18px;
     background: rgb(0 0 0 / 0.12);
     outline: 2px dashed rgb(255 255 255 / 0.15);
@@ -138,16 +138,16 @@
    * pequeñas para caber. Los desplazamientos son en % del tamaño de la propia carta.
    */
   .tapete {
-    --carta-mesa: var(--ancho-carta);
+    --carta-mesa: calc(var(--ancho-carta) * var(--escala-mesa));
   }
 
   .tapete.cuatro {
-    --carta-mesa: calc(var(--ancho-carta) * 0.75);
+    --carta-mesa: calc(var(--ancho-carta) * 0.75 * var(--escala-mesa));
   }
 
   /* Con 7, en tres filas: algo más pequeñas para que quepan a lo alto. */
   .tapete.siete {
-    --carta-mesa: calc(var(--ancho-carta) * 0.66);
+    --carta-mesa: calc(var(--ancho-carta) * 0.66 * var(--escala-mesa));
   }
 
   .jugada {

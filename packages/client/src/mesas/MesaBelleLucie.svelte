@@ -210,7 +210,7 @@
 
 <style>
   .lucie {
-    --ancho-carta: min(calc((calc(100 * var(--vw)) - 40px) / 4 / 1.9), 7dvh, 64px);
+    --ancho-carta: min(calc((calc(100 * var(--vw)) - 40px) / 4 / 1.9), calc(7 * var(--vh)), 64px);
     --alto-carta: calc(var(--ancho-carta) * 1.4);
     --paso: calc(var(--ancho-carta) * 0.45);
     width: min(100%, 880px);

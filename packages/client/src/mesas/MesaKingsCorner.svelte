@@ -176,8 +176,8 @@
 
 <style>
   .mesa-kings {
-    --ancho-carta: min(calc(15 * var(--vw)), 10dvh, 80px);
-    --ancho-rival: min(calc(5 * var(--vw)), 4dvh, 28px);
+    --ancho-carta: min(calc(15 * var(--vw)), calc(10 * var(--vh)), 80px);
+    --ancho-rival: calc(min(calc(5 * var(--vw)), calc(4 * var(--vh)), 28px) * var(--escala-rival));
     display: flex;
     flex-direction: column;
     align-items: center;

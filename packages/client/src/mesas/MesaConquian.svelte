@@ -267,10 +267,10 @@
 
 <style>
   .conquian {
-    --ancho-carta: min(calc(17 * var(--vw)), 9dvh, 72px);
+    --ancho-carta: min(calc(17 * var(--vw)), calc(9 * var(--vh)), 72px);
     --alto-carta: calc(var(--ancho-carta) * 1.4);
-    --ancho-rival: min(calc(8 * var(--vw)), 5dvh, 40px);
-    --ancho-mini: min(calc(8 * var(--vw)), 5dvh, 38px);
+    --ancho-rival: calc(min(calc(8 * var(--vw)), calc(5 * var(--vh)), 40px) * var(--escala-rival));
+    --ancho-mini: min(calc(8 * var(--vw)), calc(5 * var(--vh)), 38px);
     display: grid;
     grid-template-columns: 1fr;
     grid-template-areas:

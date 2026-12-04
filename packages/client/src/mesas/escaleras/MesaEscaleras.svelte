@@ -375,7 +375,7 @@
 
   .propio {
     /* La mano entera cabe: cada carta deja a la vista al menos un 30 % de su ancho. */
-    --ancho-carta: min(calc(19 * var(--vw)), 13dvh, 96px, calc((calc(100 * var(--vw)) - 24px) / (0.3 * (var(--en-mano) - 1) + 1)));
+    --ancho-carta: min(calc(19 * var(--vw)), calc(13 * var(--vh)), 96px, calc((calc(100 * var(--vw)) - 24px) / (0.3 * (var(--en-mano) - 1) + 1)));
     --alto-carta: calc(var(--ancho-carta) * 1.4);
     display: flex;
     flex-direction: column;

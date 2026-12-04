@@ -150,8 +150,8 @@
 
 <style>
   .mesa-pesca {
-    --ancho-carta: min(calc(15 * var(--vw)), 11dvh, 84px);
-    --ancho-rival: min(calc(6 * var(--vw)), 4.5dvh, 30px);
+    --ancho-carta: min(calc(15 * var(--vw)), calc(11 * var(--vh)), 84px);
+    --ancho-rival: calc(min(calc(6 * var(--vw)), calc(4.5 * var(--vh)), 30px) * var(--escala-rival));
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -219,7 +219,7 @@
   }
 
   .dorso.grande {
-    width: min(calc(12 * var(--vw)), 8dvh, 64px);
+    width: min(calc(12 * var(--vw)), calc(8 * var(--vh)), 64px);
   }
 
   .cuartetos {

@@ -76,3 +76,68 @@ test.describe('de lado', () => {
     });
   }
 });
+
+/** Change mesas-movil: tamaños de las cartas con el móvil de lado y en vertical. */
+test.describe('mesas en el móvil', () => {
+  test.use({ viewport: { width: 800, height: 360 } });
+
+  test('de lado, el Spider tiene cartas más pequeñas que en vertical y sus 10 columnas dentro', async ({
+    page,
+  }) => {
+    await page.goto('./?rapido&semilla=lado');
+    await abrirJuego(page, 'spider');
+    await page.getByTestId('empezar').click();
+    const columnas = page.locator('[data-testid^="c"][data-destino]');
+    await expect(columnas).toHaveCount(10);
+    const ultima = (await columnas.last().boundingBox())!;
+    expect(ultima.x + ultima.width).toBeLessThanOrEqual(800);
+    const ancho = (await page.locator('.carta').first().boundingBox())!.width;
+    // En vertical con 800 px de ancho las cartas medirían 76 px.
+    expect(ancho).toBeLessThan(64);
+  });
+
+  test('de lado, las cartas de la Escoba miden al menos 48 px y la página se desplaza', async ({
+    page,
+  }) => {
+    await page.goto('./?rapido&semilla=lado');
+    await abrirJuego(page, 'escoba');
+    await page.getByTestId('empezar').click();
+    const mano = (await page.locator('.carta-mano').first().boundingBox())!;
+    expect(mano.width).toBeGreaterThanOrEqual(48);
+    const ancho = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+    expect(ancho[0]).toBeLessThanOrEqual(ancho[1]!);
+  });
+});
+
+test.describe('mesa central en vertical', () => {
+  test.use({ viewport: { width: 390, height: 800 } });
+
+  test('en la Brisca, la carta jugada es más grande que un reverso del rival', async ({ page }) => {
+    await page.goto('./?rapido&semilla=lado');
+    await abrirJuego(page, 'brisca');
+    await page.getByTestId('empezar').click();
+    await page.locator('.carta-mano.jugable').first().click();
+    await page.getByTestId('mesa').click();
+    const jugada = page.getByTestId('mesa').locator('[data-carta]').first();
+    await expect(jugada).toBeVisible();
+    const carta = (await jugada.boundingBox())!.width;
+    const reverso = (await page.locator('.mano-rival .dorso').first().boundingBox())!.width;
+    expect(carta).toBeGreaterThan(reverso * 1.5);
+  });
+});
+
+test.describe('escritorio', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  test('las escalas del móvil no se aplican', async ({ page }) => {
+    await page.goto('./?rapido');
+    const escalas = await page.evaluate(() => {
+      const s = getComputedStyle(document.documentElement);
+      return [
+        s.getPropertyValue('--escala-mesa').trim(),
+        s.getPropertyValue('--escala-rival').trim(),
+      ];
+    });
+    expect(escalas).toEqual(['1', '1']);
+  });
+});

@@ -222,8 +222,8 @@
 
 <style>
   .holdem {
-    --ancho-carta: min(calc(14 * var(--vw)), 8dvh, 64px);
-    --ancho-mini: min(calc(6 * var(--vw)), 3.6dvh, 26px);
+    --ancho-carta: min(calc(14 * var(--vw)), calc(8 * var(--vh)), 64px);
+    --ancho-mini: min(calc(6 * var(--vw)), calc(3.6 * var(--vh)), 26px);
     display: flex;
     flex-direction: column;
     gap: 8px;

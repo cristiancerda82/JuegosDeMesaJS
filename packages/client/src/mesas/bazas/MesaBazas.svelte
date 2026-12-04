@@ -259,9 +259,9 @@
 
 <style>
   .mesa-bazas {
-    --ancho-carta: min(calc(19 * var(--vw)), 13dvh, 104px);
+    --ancho-carta: min(calc(19 * var(--vw)), calc(13 * var(--vh)), 104px);
     --alto-carta: calc(var(--ancho-carta) * 1.4);
-    --ancho-rival: min(calc(10 * var(--vw)), 7dvh, 54px);
+    --ancho-rival: calc(min(calc(10 * var(--vw)), calc(7 * var(--vh)), 54px) * var(--escala-rival));
     display: grid;
     grid-template-columns: auto 1fr auto;
     grid-template-rows: auto auto 1fr auto;
@@ -282,20 +282,20 @@
 
   /* Con 3 y 4 jugadores la mesa central comparte el ancho con dos rivales laterales. */
   .mesa-bazas.cuatro {
-    --ancho-carta: min(calc(16 * var(--vw)), 11dvh, 96px);
-    --ancho-rival: min(calc(9 * var(--vw)), 6dvh, 48px);
+    --ancho-carta: min(calc(16 * var(--vw)), calc(11 * var(--vh)), 96px);
+    --ancho-rival: calc(min(calc(9 * var(--vw)), calc(6 * var(--vh)), 48px) * var(--escala-rival));
     --escala-mazo: 0.7;
   }
 
   /* Con 5 y 6 jugadores, tres rivales comparten la fila de arriba. */
   .mesa-bazas.muchos {
-    --ancho-carta: min(calc(15 * var(--vw)), 10dvh, 90px);
-    --ancho-rival: min(calc(6 * var(--vw)), 5dvh, 40px);
+    --ancho-carta: min(calc(15 * var(--vw)), calc(10 * var(--vh)), 90px);
+    --ancho-rival: calc(min(calc(6 * var(--vw)), calc(5 * var(--vh)), 40px) * var(--escala-rival));
   }
 
   /* Con 7, cuatro: sus cartas, más pequeñas, para que no se pisen. */
   .mesa-bazas.siete {
-    --ancho-rival: min(calc(4.5 * var(--vw)), 4dvh, 34px);
+    --ancho-rival: calc(min(calc(4.5 * var(--vw)), calc(4 * var(--vh)), 34px) * var(--escala-rival));
   }
 
   .fila-arriba {

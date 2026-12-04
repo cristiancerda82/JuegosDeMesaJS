@@ -192,8 +192,8 @@
 
 <style>
   .blackjack {
-    --ancho-carta: min(calc(13 * var(--vw)), 7dvh, 56px);
-    --ancho-mini: min(calc(10 * var(--vw)), 5.5dvh, 44px);
+    --ancho-carta: min(calc(13 * var(--vw)), calc(7 * var(--vh)), 56px);
+    --ancho-mini: min(calc(10 * var(--vw)), calc(5.5 * var(--vh)), 44px);
     display: flex;
     flex-direction: column;
     gap: 8px;

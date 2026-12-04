@@ -11,6 +11,11 @@
   --alto-pantalla: calc(100dvh - var(--zona-arriba) - var(--zona-abajo));
   /* Un 1 % del ancho que dejan las zonas del sistema. */
   --vw: calc((100vw - var(--zona-izquierda) - var(--zona-derecha)) / 100);
+  /* Un 1 % del alto de referencia de las mesas: el de la pantalla, salvo con el móvil de lado. */
+  --vh: 1dvh;
+  /* En el móvil, la mesa central crece y los reversos de los rivales se achican. */
+  --escala-mesa: 1;
+  --escala-rival: 1;
   --tapete: #0f5132;
   --tapete-claro: #177245;
   --tapete-oscuro: #0a3a24;
@@ -46,6 +51,25 @@
   color: var(--texto);
   background: var(--tapete);
   -webkit-text-size-adjust: 100%;
+}
+
+/* Móvil (change mesas-movil): la mesa central, más grande; los reversos de los rivales, más
+   pequeños. */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 520px) {
+  :root {
+    --escala-mesa: 1.2;
+    --escala-rival: 0.7;
+  }
+}
+
+/* Móvil de lado: el alto real es tan poco que las cartas medidas por el alto quedaban
+   diminutas, y las medidas por el ancho, enormes. Las dos se miden con un alto de referencia
+   mayor (la página se desplaza para el resto), y el ancho de referencia no pasa de él. */
+@media (orientation: landscape) and (max-height: 520px) {
+  :root {
+    --vh: calc(1dvh * 1.6);
+    --vw: min(calc((100vw - var(--zona-izquierda) - var(--zona-derecha)) / 100), var(--vh));
+  }
 }
 
 :root[data-dorso='rojo'] {

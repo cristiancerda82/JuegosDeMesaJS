@@ -195,7 +195,7 @@
   }
 
   .arriba .abierta {
-    --ancho-rival: var(--ancho-abierta, min(calc(11 * var(--vw)), 8dvh, 60px));
+    --ancho-rival: var(--ancho-abierta, min(calc(11 * var(--vw)), calc(8 * var(--vh)), 60px));
   }
 
   .izquierda .abierta .dorso + .dorso,

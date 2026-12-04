@@ -265,7 +265,7 @@
 
 <style>
   .cribbage {
-    --ancho-mesa: min(calc(14 * var(--vw)), 9dvh, 72px);
+    --ancho-mesa: calc(min(calc(14 * var(--vw)), calc(9 * var(--vh)), 72px) * var(--escala-mesa));
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -453,7 +453,7 @@
   }
 
   .propio {
-    --ancho-carta: min(calc(19 * var(--vw)), 13dvh, 96px);
+    --ancho-carta: min(calc(19 * var(--vw)), calc(13 * var(--vh)), 96px);
     --alto-carta: calc(var(--ancho-carta) * 1.4);
     display: flex;
     flex-direction: column;

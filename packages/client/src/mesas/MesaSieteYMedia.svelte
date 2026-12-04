@@ -236,8 +236,8 @@
 
 <style>
   .siete {
-    --ancho-carta: min(calc(19 * var(--vw)), 13dvh, 104px);
-    --ancho-rival: min(calc(10 * var(--vw)), 7dvh, 50px);
+    --ancho-carta: min(calc(19 * var(--vw)), calc(13 * var(--vh)), 104px);
+    --ancho-rival: calc(min(calc(10 * var(--vw)), calc(7 * var(--vh)), 50px) * var(--escala-rival));
     display: grid;
     grid-template-columns: auto 1fr auto;
     grid-template-rows: auto auto 1fr auto;
@@ -256,7 +256,7 @@
   }
 
   .siete.cuatro {
-    --ancho-rival: min(calc(9 * var(--vw)), 6dvh, 44px);
+    --ancho-rival: calc(min(calc(9 * var(--vw)), calc(6 * var(--vh)), 44px) * var(--escala-rival));
   }
 
   .info {

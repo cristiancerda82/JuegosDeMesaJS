@@ -306,9 +306,9 @@
 
 <style>
   .gin {
-    --ancho-carta: min(calc(19 * var(--vw)), 13dvh, 104px);
+    --ancho-carta: min(calc(19 * var(--vw)), calc(13 * var(--vh)), 104px);
     --alto-carta: calc(var(--ancho-carta) * 1.4);
-    --ancho-rival: min(calc(8 * var(--vw)), 6dvh, 48px);
+    --ancho-rival: calc(min(calc(8 * var(--vw)), calc(6 * var(--vh)), 48px) * var(--escala-rival));
     display: grid;
     grid-template-columns: auto 1fr auto;
     grid-template-rows: auto auto 1fr auto;

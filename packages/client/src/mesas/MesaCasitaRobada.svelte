@@ -162,8 +162,8 @@
 
 <style>
   .casita-robada {
-    --ancho-carta: min(calc(15 * var(--vw)), 9dvh, 70px);
-    --ancho-mini: min(calc(9 * var(--vw)), 5dvh, 40px);
+    --ancho-carta: min(calc(15 * var(--vw)), calc(9 * var(--vh)), 70px);
+    --ancho-mini: min(calc(9 * var(--vw)), calc(5 * var(--vh)), 40px);
     display: flex;
     flex-direction: column;
     gap: 8px;

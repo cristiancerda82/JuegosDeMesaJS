@@ -218,7 +218,7 @@
 
 <style>
   .big-two {
-    --ancho-mesa: min(calc(15 * var(--vw)), 10dvh, 80px);
+    --ancho-mesa: calc(min(calc(15 * var(--vw)), calc(10 * var(--vh)), 80px) * var(--escala-mesa));
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -318,7 +318,7 @@
 
   .propio {
     /* Las 13 cartas caben en dos filas como mucho: cada una deja a la vista un 45 %. */
-    --ancho-carta: min(calc(19 * var(--vw)), 12dvh, 92px);
+    --ancho-carta: min(calc(19 * var(--vw)), calc(12 * var(--vh)), 92px);
     --alto-carta: calc(var(--ancho-carta) * 1.4);
     display: flex;
     flex-direction: column;

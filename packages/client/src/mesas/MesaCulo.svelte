@@ -269,9 +269,9 @@
 
 <style>
   .culo {
-    --ancho-carta: min(calc(15 * var(--vw)), 9dvh, 70px);
+    --ancho-carta: min(calc(15 * var(--vw)), calc(9 * var(--vh)), 70px);
     --alto-carta: calc(var(--ancho-carta) * 1.4);
-    --ancho-mini: min(calc(7 * var(--vw)), 4.5dvh, 30px);
+    --ancho-mini: min(calc(7 * var(--vw)), calc(4.5 * var(--vh)), 30px);
     display: flex;
     flex-direction: column;
     gap: 8px;

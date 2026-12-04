@@ -326,10 +326,10 @@
 
 <style>
   .rummy {
-    --ancho-carta: min(calc(15 * var(--vw)), 9dvh, 70px);
+    --ancho-carta: min(calc(15 * var(--vw)), calc(9 * var(--vh)), 70px);
     --alto-carta: calc(var(--ancho-carta) * 1.4);
-    --ancho-rival: min(calc(8 * var(--vw)), 5dvh, 40px);
-    --ancho-mini: min(calc(8 * var(--vw)), 5dvh, 38px);
+    --ancho-rival: calc(min(calc(8 * var(--vw)), calc(5 * var(--vh)), 40px) * var(--escala-rival));
+    --ancho-mini: min(calc(8 * var(--vw)), calc(5 * var(--vh)), 38px);
     display: grid;
     grid-template-columns: auto 1fr auto;
     grid-template-rows: auto auto auto auto auto;
@@ -350,7 +350,7 @@
 
   /* Con 4 jugadores, los rivales de arriba comparten la fila. */
   .rummy.muchos {
-    --ancho-rival: min(calc(6 * var(--vw)), 4dvh, 32px);
+    --ancho-rival: calc(min(calc(6 * var(--vw)), calc(4 * var(--vh)), 32px) * var(--escala-rival));
   }
 
   .rummy :global(.asiento.arriba-izquierda),

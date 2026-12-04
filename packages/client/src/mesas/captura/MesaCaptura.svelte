@@ -364,10 +364,10 @@
 
 <style>
   .escoba {
-    --ancho-carta: min(calc(19 * var(--vw)), 13dvh, 104px);
+    --ancho-carta: min(calc(19 * var(--vw)), calc(13 * var(--vh)), 104px);
     --alto-carta: calc(var(--ancho-carta) * 1.4);
-    --ancho-rival: min(calc(10 * var(--vw)), 7dvh, 54px);
-    --ancho-mesa: min(calc(15 * var(--vw)), 11dvh, 86px);
+    --ancho-rival: calc(min(calc(10 * var(--vw)), calc(7 * var(--vh)), 54px) * var(--escala-rival));
+    --ancho-mesa: calc(min(calc(15 * var(--vw)), calc(11 * var(--vh)), 86px) * var(--escala-mesa));
     display: grid;
     grid-template-columns: auto 1fr auto;
     grid-template-rows: auto auto 1fr auto;
@@ -387,9 +387,9 @@
   }
 
   .escoba.cuatro {
-    --ancho-carta: min(calc(16 * var(--vw)), 11dvh, 96px);
-    --ancho-rival: min(calc(9 * var(--vw)), 6dvh, 48px);
-    --ancho-mesa: min(calc(12 * var(--vw)), 9dvh, 76px);
+    --ancho-carta: min(calc(16 * var(--vw)), calc(11 * var(--vh)), 96px);
+    --ancho-rival: calc(min(calc(9 * var(--vw)), calc(6 * var(--vh)), 48px) * var(--escala-rival));
+    --ancho-mesa: calc(min(calc(12 * var(--vw)), calc(9 * var(--vh)), 76px) * var(--escala-mesa));
   }
 
   .info {
