@@ -82,6 +82,7 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Acciones que significan otra cosa en un juego concreto. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  cuatroEnRaya: { soltar: 'suelta tu ficha en la columna resaltada' },
   euchre: { pedir: 'pide que el repartidor recoja la carta de arriba' },
   pesca: { pedir: 'pide cartas a otro jugador' },
 };
@@ -159,6 +160,7 @@ const RAZONES: Readonly<Record<string, string>> = {
 
 /** Razones que cambian en un juego concreto. */
 const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  cuatroEnRaya: { soltar: 'es la que mejor te deja mirando varias jugadas por delante' },
   euchre: { pedir: 'ese triunfo te deja con buenas bazas', pasar: 'ese triunfo no te conviene' },
   pesca: { pedir: 'es probable que tenga cartas de ese número y completes un grupo' },
   corazones: { pasar: 'te quitas una carta peligrosa o difícil de jugar' },
@@ -400,6 +402,7 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  cuatroEnRaya: { soltar: ['suelta una ficha', 'busca su línea o te cierra el paso'] },
   euchre: {
     pedir: ['pide que el repartidor recoja la carta de arriba', 'le conviene ese triunfo'],
   },
@@ -656,6 +659,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Boston: pide con unas 5 bazas seguras (el boston, triunfos altos, Ases) y sostén un pido si llevas 3 o 4. La independencia, solo con 8 casi hechas: fallarla cuesta el plato y 10 fichas a cada uno.',
   crapette:
     'Crapette: sube a las bases todo lo que puedas, juega primero tu crapette y carga al rival en su crapette y su pozo. Vacía casillas para tener sitio y vuelve el mazo solo cuando no quede nada mejor.',
+  cuatroEnRaya:
+    '4 en raya: juega por el centro, tapa las tres en línea del rival y fíjate en la casilla que dejas encima de la tuya. La mejor jugada crea dos amenazas a la vez.',
   bourre:
     'Bourré: gana bazas para quedarte con el bote. Si no tienes cartas buenas, es mejor no entrar en la mano.',
   tresillo:

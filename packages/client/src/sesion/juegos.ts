@@ -189,6 +189,12 @@ import {
   type ConfigCrapette,
   type EstadoCrapette,
   type VistaCrapette,
+  cuatroEnRaya,
+  CONFIG_CUATRO_EN_RAYA_POR_DEFECTO,
+  type AccionCuatroEnRaya,
+  type ConfigCuatroEnRaya,
+  type EstadoCuatroEnRaya,
+  type VistaCuatroEnRaya,
   type AccionManilla,
   type ConfigManilla,
   type EstadoManilla,
@@ -704,7 +710,8 @@ export type IdJuego =
   | 'rams'
   | 'escaleraCuarenta'
   | 'boston'
-  | 'crapette';
+  | 'crapette'
+  | 'cuatroEnRaya';
 
 export const ID_JUEGOS: readonly IdJuego[] = [
   'klondike',
@@ -801,6 +808,7 @@ export const ID_JUEGOS: readonly IdJuego[] = [
   'escaleraCuarenta',
   'boston',
   'crapette',
+  'cuatroEnRaya',
 ];
 
 export type DefKlondike = DefJuego<ConfigKlondike, EstadoKlondike, AccionKlondike, VistaKlondike>;
@@ -2631,6 +2639,30 @@ export const DEF_CRAPETTE: DefCrapette = {
   },
 };
 
+export type DefCuatroEnRaya = DefJuego<
+  ConfigCuatroEnRaya,
+  EstadoCuatroEnRaya,
+  AccionCuatroEnRaya,
+  VistaCuatroEnRaya
+>;
+
+/** Tiempo para ver caer la ficha del rival antes de poder jugar. */
+const PAUSA_CUATRO_MS = 350;
+
+export const DEF_CUATRO_EN_RAYA: DefCuatroEnRaya = {
+  id: 'cuatroEnRaya',
+  nombre: T.menu.cuatroEnRaya,
+  juego: cuatroEnRaya,
+  configPorDefecto: CONFIG_CUATRO_EN_RAYA_POR_DEFECTO,
+  ia: IAS.cuatroEnRaya,
+  // La ficha del rival, para verla caer; el fin de la ronda lo detiene la propia mesa.
+  pausaTras(antes, despues) {
+    if (despues.rondas.length > antes.rondas.length) return 0;
+    const jugo = despues.ultima !== null && despues.ultima !== antes.ultima;
+    return jugo && despues.turno === despues.asiento ? PAUSA_CUATRO_MS : 0;
+  },
+};
+
 export const JUEGOS = {
   klondike: DEF_KLONDIKE,
   brisca: DEF_BRISCA,
@@ -2726,6 +2758,7 @@ export const JUEGOS = {
   escaleraCuarenta: DEF_ESCALERA_CUARENTA,
   boston: DEF_BOSTON,
   crapette: DEF_CRAPETTE,
+  cuatroEnRaya: DEF_CUATRO_EN_RAYA,
 } as const;
 
 /** Semilla nueva para una partida; el cliente sí puede usar azar del sistema. */

@@ -158,6 +158,7 @@ import { iaRamsBasica } from './rams-basica';
 import { iaEscaleraCuarentaBasica } from './escalera-cuarenta-basica';
 import { iaBostonBasica } from './boston-basica';
 import { iaCrapetteBasica } from './crapette-basica';
+import { iaCuatroEnRayaBasica, iaCuatroEnRayaDificil } from './cuatro-en-raya-basica';
 import { iaPokerCincoBasica, iaPokerCincoExperta } from './poker-cinco-basica';
 import { iaHoldemBasica, iaHoldemExperta } from './holdem-basica';
 import { iaTrucBasica } from './truc-basica';
@@ -324,4 +325,10 @@ export const IAS = {
   escaleraCuarenta: niveles(iaEscaleraCuarentaBasica, SIMULABLE_ESCALERA_CUARENTA),
   boston: niveles(iaBostonBasica, SIMULABLE_BOSTON),
   crapette: niveles(iaCrapetteBasica, SIMULABLE_CRAPETTE),
+  // Sin cartas ocultas: el difícil no simula, busca más hondo (spec niveles-ia).
+  cuatroEnRaya: {
+    facil: conErrores(iaCuatroEnRayaBasica, ERRORES_FACIL),
+    normal: iaCuatroEnRayaBasica,
+    dificil: iaCuatroEnRayaDificil,
+  },
 } as const;

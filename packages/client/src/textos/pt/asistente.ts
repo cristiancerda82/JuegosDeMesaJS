@@ -82,6 +82,7 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Ações que significam outra coisa num jogo concreto. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  cuatroEnRaya: { soltar: 'solte sua peça na coluna destacada' },
   euchre: { pedir: 'peça que quem dá pegue a carta de cima' },
   pesca: { pedir: 'peça cartas a outro jogador' },
 };
@@ -159,6 +160,7 @@ const RAZONES: Readonly<Record<string, string>> = {
 
 /** Razões que mudam num jogo concreto. */
 const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  cuatroEnRaya: { soltar: 'é a que melhor o deixa olhando várias jogadas à frente' },
   euchre: { pedir: 'esse trunfo deixa você com boas vazas', pasar: 'esse trunfo não convém' },
   pesca: { pedir: 'é provável que tenha cartas desse número e você complete um grupo' },
   corazones: { pasar: 'você se livra de uma carta perigosa ou difícil de jogar' },
@@ -401,6 +403,7 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  cuatroEnRaya: { soltar: ['solta uma peça', 'procura a linha dele ou fecha a sua'] },
   euchre: {
     pedir: ['pede que quem dá pegue a carta de cima', 'esse trunfo lhe convém'],
   },
@@ -657,6 +660,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Boston: peça com umas 5 vazas garantidas (o boston, trunfos altos, Ases) e apoie um pedido se tiver 3 ou 4. A independência, só com 8 quase feitas: falhar custa o prato e 10 fichas a cada um.',
   crapette:
     'Crapette: suba às bases tudo o que puder, jogue primeiro a sua crapette e carregue o adversário na crapette e no lixo dele. Esvazie casas para ter espaço e vire o monte só quando não houver nada melhor.',
+  cuatroEnRaya:
+    'Quatro em Linha: jogue pelo centro, tape as três em linha do adversário e repare na casa que deixa em cima da sua. A melhor jogada cria duas ameaças ao mesmo tempo.',
   bourre:
     'Bourré: ganhe vazas para ficar com o pote. Se não tiver cartas boas, é melhor não entrar na mão.',
   tresillo:

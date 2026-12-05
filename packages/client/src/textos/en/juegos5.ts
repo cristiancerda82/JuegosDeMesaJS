@@ -401,6 +401,27 @@ export const JUEGOS5 = {
     siguienteMano: 'Next hand',
     clasificacion: 'Points',
   },
+  cuatroEnRaya: {
+    tablero: 'Four in a Row board',
+    colores: ['red', 'yellow'],
+    fichaColor: (asiento: number) => `${asiento === 0 ? 'red' : 'yellow'} disc`,
+    casilla: (columna: number, fila: number, contenido: string) =>
+      `Column ${columna}, row ${fila}: ${contenido}`,
+    vacia: 'empty',
+    tuTurno: 'Your turn: tap a column to drop your disc',
+    turnoDe: (quien: string) => `${quien}’s turn`,
+    juega: (quien: string, columna: number) =>
+      `${verbo(quien, 'drop', 'drops')} a disc in column ${columna}`,
+    rondas: 'Rounds',
+    aRondas: (n: number) => (n === 1 ? 'One round' : `First to ${n} rounds`),
+    finRonda: (n: number) => `End of round ${n}`,
+    ganaRonda: (quien: string, yo: boolean) =>
+      yo ? 'You win the round' : `${quien} wins the round`,
+    tablas: 'Draw: the board filled up without any line.',
+    siguienteRonda: 'Next round',
+    clasificacion: 'Rounds won',
+    rondasN: (n: number) => plural(n, 'round', 'rounds'),
+  },
 } satisfies Pick<
   Textos,
   | 'preference'
@@ -411,6 +432,7 @@ export const JUEGOS5 = {
   | 'cirulla'
   | 'rams'
   | 'crapette'
+  | 'cuatroEnRaya'
   | 'boston'
   | 'escaleraCuarenta'
   | 'fiveHundred'

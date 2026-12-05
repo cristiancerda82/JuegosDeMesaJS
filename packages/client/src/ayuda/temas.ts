@@ -351,6 +351,11 @@ const TEMAS: Partial<Record<IdJuego, Readonly<Record<string, number>>>> = {
     triunfo: 3,
     'triunfo-gastado': 3,
   },
+  // La jugada sugerida es soltar en una columna: la regla es cómo se hace la línea.
+  cuatroEnRaya: {
+    accion: 2,
+    jugada: 2,
+  },
   cuatrola: {
     apuesta: 1,
     'arriesga-poco': 4,

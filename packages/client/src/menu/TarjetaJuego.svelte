@@ -1,5 +1,6 @@
 <script lang="ts">
   import Carta from '../cartas/Carta.svelte';
+  import MiniaturaTablero from '../tablero/MiniaturaTablero.svelte';
   import { JUEGOS, type IdJuego } from '../sesion/juegos';
   import { T } from '../textos';
   import BotonFavorito from './BotonFavorito.svelte';
@@ -19,9 +20,13 @@
 <div class="tarjeta">
   <button class="juego" onclick={() => elegir(juego)} data-testid="juego-{juego}">
     <span class="abanico" aria-hidden="true">
-      {#each entrada.cartas as id (id)}
-        <span class="hueco"><Carta {id} /></span>
-      {/each}
+      {#if entrada.muestra.tipo === 'cartas'}
+        {#each entrada.muestra.cartas as id (id)}
+          <span class="hueco"><Carta {id} /></span>
+        {/each}
+      {:else}
+        <span class="mini"><MiniaturaTablero juego={entrada.muestra.juego} /></span>
+      {/if}
     </span>
     <span class="titulo">{JUEGOS[juego].nombre}</span>
     <span class="desc">{entrada.desc}</span>
@@ -68,6 +73,12 @@
     width: 32px;
     aspect-ratio: 100 / 140;
     display: block;
+  }
+
+  .mini {
+    display: block;
+    width: 60px;
+    align-self: center;
   }
 
   .hueco + .hueco {

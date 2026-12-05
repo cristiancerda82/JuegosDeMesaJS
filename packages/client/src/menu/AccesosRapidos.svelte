@@ -1,6 +1,7 @@
 <script lang="ts">
   import { tick } from 'svelte';
   import Carta from '../cartas/Carta.svelte';
+  import MiniaturaTablero from '../tablero/MiniaturaTablero.svelte';
   import { abrirCapa } from '../interfaz/capas';
   import { JUEGOS, type IdJuego } from '../sesion/juegos';
   import { T } from '../textos';
@@ -94,9 +95,14 @@
       {:else}
         <ul>
           {#each lista as juego (juego)}
+            {@const muestra = CATALOGO[juego].muestra}
             <li>
               <button type="button" class="fila" onclick={() => alElegir(juego)} data-testid="acceso-{juego}">
-                <span class="hueco" aria-hidden="true"><Carta id={CATALOGO[juego].cartas[0]} /></span>
+                {#if muestra.tipo === 'cartas'}
+                  <span class="hueco" aria-hidden="true"><Carta id={muestra.cartas[0]} /></span>
+                {:else}
+                  <span class="hueco mini" aria-hidden="true"><MiniaturaTablero juego={muestra.juego} /></span>
+                {/if}
                 <span class="nombre">{JUEGOS[juego].nombre}</span>
               </button>
             </li>
@@ -221,6 +227,12 @@
     width: 30px;
     aspect-ratio: 100 / 140;
     flex: none;
+  }
+
+  /* La miniatura de un tablero es más ancha que alta. */
+  .mini {
+    width: 40px;
+    aspect-ratio: auto;
   }
 
   /* En móvil, el panel se abre como hoja inferior a todo el ancho. */

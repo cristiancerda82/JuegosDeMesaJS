@@ -1,12 +1,14 @@
 import type { IdCarta } from '@juegos/engine';
 import type { IdJuego } from '../sesion/juegos';
+import type { IdJuegoTablero } from '../tablero/miniaturas';
 import { T } from '../textos';
 import { ES } from '../textos/es';
 
 /**
  * Lo que el menú sabe de cada juego (spec menu-juegos; design, decisión 1): su familia, la
- * baraja con la que se juega, la descripción y las tres cartas del abanico. Al ser un
- * `Record<IdJuego, …>`, un juego nuevo sin clasificar no compila.
+ * baraja con la que se juega, la descripción y su muestra (las tres cartas del abanico o la
+ * miniatura de su tablero). Al ser un `Record<IdJuego, …>`, un juego nuevo sin clasificar no
+ * compila.
  */
 
 export type IdFamilia =
@@ -17,7 +19,8 @@ export type IdFamilia =
   | 'combinaciones'
   | 'captura'
   | 'descarte'
-  | 'envite';
+  | 'envite'
+  | 'tablero';
 
 export type Baraja = 'espanola' | 'francesa';
 
@@ -26,12 +29,20 @@ export interface Familia {
   readonly nombre: string;
 }
 
+/** Lo que enseña la tarjeta de un juego: tres cartas o, en los de tablero, una miniatura. */
+export type Muestra =
+  | { readonly tipo: 'cartas'; readonly cartas: readonly [IdCarta, IdCarta, IdCarta] }
+  | { readonly tipo: 'tablero'; readonly juego: IdJuegoTablero };
+
 export interface EntradaCatalogo {
   readonly familia: IdFamilia;
-  /** Barajas con las que se juega; el Tarot cuenta como francesa. */
+  /**
+   * Barajas con las que se juega; el Tarot cuenta como francesa. Vacía en los juegos sin
+   * baraja, que solo pasan el filtro «Todas» (spec menu-juegos, «Filtro por baraja»).
+   */
   readonly barajas: readonly Baraja[];
   readonly desc: string;
-  readonly cartas: readonly [IdCarta, IdCarta, IdCarta];
+  readonly muestra: Muestra;
 }
 
 export const FAMILIAS: readonly Familia[] = (
@@ -44,6 +55,7 @@ export const FAMILIAS: readonly Familia[] = (
     'captura',
     'descarte',
     'envite',
+    'tablero',
   ] as const
 ).map((id) => ({ id, nombre: T.menu.familias[id] }));
 
@@ -57,7 +69,19 @@ const entrada = (
   barajas: readonly Baraja[],
   desc: string,
   cartas: readonly [IdCarta, IdCarta, IdCarta],
-): EntradaCatalogo => ({ familia, barajas, desc, cartas });
+): EntradaCatalogo => ({ familia, barajas, desc, muestra: { tipo: 'cartas', cartas } });
+
+/** Un juego de tablero: sin baraja y con la miniatura de su tablero. */
+const entradaTablero = (
+  familia: IdFamilia,
+  desc: string,
+  juego: IdJuegoTablero,
+): EntradaCatalogo => ({
+  familia,
+  barajas: [],
+  desc,
+  muestra: { tipo: 'tablero', juego },
+});
 
 // El orden de las claves es el orden de los juegos dentro de cada familia.
 export const CATALOGO: Readonly<Record<IdJuego, EntradaCatalogo>> = {
@@ -326,6 +350,9 @@ export const CATALOGO: Readonly<Record<IdJuego, EntradaCatalogo>> = {
     'treboles-10',
   ]),
   rams: entrada('envite', F, T.menu.ramsDesc, ['picas-1', 'picas-13', 'corazones-7']),
+
+  // ── Tablero ──
+  cuatroEnRaya: entradaTablero('tablero', T.menu.cuatroEnRayaDesc, 'cuatroEnRaya'),
 };
 
 /** Juegos de una familia, en el orden del catálogo. */

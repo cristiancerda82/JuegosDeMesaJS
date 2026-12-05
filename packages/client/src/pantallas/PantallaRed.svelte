@@ -2,6 +2,7 @@
   import { esJuegoEnRed, type IdJuegoRed } from '@juegos/engine';
   import { LARGO_CODIGO, NOMBRE_MAXIMO, normalizarCodigo } from '@juegos/server/protocolo';
   import Carta from '../cartas/Carta.svelte';
+  import MiniaturaTablero from '../tablero/MiniaturaTablero.svelte';
   import { abrirCapa } from '../interfaz/capas';
   import { CATALOGO, coincideBusqueda, FAMILIAS, juegosDeFamilia, normalizar, type IdFamilia } from '../menu/catalogo';
   import TarjetaFamilia from '../menu/TarjetaFamilia.svelte';
@@ -303,11 +304,16 @@
   {#snippet juegos(ids: readonly IdJuegoRed[])}
     <div class="juegos">
       {#each ids as id (id)}
+        {@const muestra = CATALOGO[id].muestra}
         <button class="juego" onclick={() => alElegirJuego(id)} data-testid="red-juego-{id}">
           <span class="abanico" aria-hidden="true">
-            {#each CATALOGO[id].cartas as carta (carta)}
-              <span class="hueco"><Carta id={carta} /></span>
-            {/each}
+            {#if muestra.tipo === 'cartas'}
+              {#each muestra.cartas as carta (carta)}
+                <span class="hueco"><Carta id={carta} /></span>
+              {/each}
+            {:else}
+              <span class="mini"><MiniaturaTablero juego={muestra.juego} /></span>
+            {/if}
           </span>
           <span>{JUEGOS[id].nombre}</span>
         </button>
@@ -428,6 +434,12 @@
 
   .hueco + .hueco {
     margin-left: -14px;
+  }
+
+  .mini {
+    display: block;
+    width: 64px;
+    align-self: center;
   }
 
   .hueco:nth-child(1) {

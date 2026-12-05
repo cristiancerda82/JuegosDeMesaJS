@@ -85,6 +85,9 @@ export const INTERFAZ = {
     crapette: 'Crapette',
     crapetteDesc:
       'Solitaire for two: get your cards onto the foundations before your opponent and load yours onto their crapette.',
+    cuatroEnRaya: 'Four in a Row',
+    cuatroEnRayaDesc:
+      'Drop your discs in turn on an upright board and line up four horizontally, vertically or diagonally before your opponent.',
     bostonDesc:
       'The whist of the American War of Independence: bid 5 tricks, support a proposal or go alone for 8, with the boston above all.',
     escaleraCuarentaDesc:
@@ -299,6 +302,7 @@ export const INTERFAZ = {
       captura: 'Capture',
       descarte: 'Shedding',
       envite: 'Betting',
+      tablero: 'Board games',
     },
     juegosN: (n: number) => (n === 1 ? '1 game' : `${n} games`),
     volverFamilias: 'Families',
@@ -390,6 +394,13 @@ export const INTERFAZ = {
     autoFundacionDesc: 'Move cards that are no longer needed to the foundations automatically.',
     manosPartida: 'Length',
     manosPartidaN: (n: number) => (n === 1 ? '1 hand' : `${n} hands`),
+    rondasGanar: 'Rounds to win',
+    rondasGanarN: (n: number) => (n === 1 ? 'One round' : `${n} rounds won`),
+    empieza: 'Who starts',
+    empiezaYo: 'Me',
+    empiezaIA: 'The AI',
+    empiezaAzar: 'Random',
+    empiezaAsiento: (n: number) => `Seat ${n}`,
     fichasIniciales: 'Chips per player',
     fichasN: (n: number) => `${n} chips`,
     apuestaMaxima: 'Maximum bet',

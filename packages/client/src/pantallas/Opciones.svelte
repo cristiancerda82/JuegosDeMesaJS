@@ -75,6 +75,7 @@
     ConfigEscaleraCuarenta,
     ConfigBoston,
     ConfigCrapette,
+    ConfigCuatroEnRaya,
     ConfigOhHell,
     ConfigSpiteMalice,
     ConfigPiramide,
@@ -226,6 +227,7 @@
   let cirullaConfig: Editable<ConfigCirulla> = $state({ ...JUEGOS.cirulla.configPorDefecto });
   let ramsConfig: Editable<ConfigRams> = $state({ ...JUEGOS.rams.configPorDefecto });
   let crapetteConfig: Editable<ConfigCrapette> = $state({ ...JUEGOS.crapette.configPorDefecto });
+  let cuatroConfig: Editable<ConfigCuatroEnRaya> = $state({ ...JUEGOS.cuatroEnRaya.configPorDefecto });
   let bostonConfig: Editable<ConfigBoston> = $state({ ...JUEGOS.boston.configPorDefecto });
   let escaleraCuarentaConfig: Editable<ConfigEscaleraCuarenta> = $state({
     ...JUEGOS.escaleraCuarenta.configPorDefecto,
@@ -367,6 +369,7 @@
       escaleraCuarenta: escaleraCuarentaConfig,
       boston: bostonConfig,
       crapette: crapetteConfig,
+      cuatroEnRaya: cuatroConfig,
       ecarte: ecarteConfig,
       tysiacha: tysiachaConfig,
       sheepshead: sheepsheadConfig,
@@ -619,6 +622,30 @@
           <label
             ><input type="radio" bind:group={bostonConfig.manos} value={m} data-testid="boston-manos-{m}" />
             {T.opciones.manosPartidaN(m)}</label
+          >
+        {/each}
+      </Eleccion>
+    {:else if juego === 'cuatroEnRaya'}
+      <Eleccion titulo={T.opciones.rondasGanar} testid="cuatro-rondas">
+        {#each [1, 3, 5] as const as r (r)}
+          <label
+            ><input type="radio" bind:group={cuatroConfig.rondasParaGanar} value={r} data-testid="cuatro-rondas-{r}" />
+            {T.opciones.rondasGanarN(r)}</label
+          >
+        {/each}
+      </Eleccion>
+      <!-- En red no hay «yo» ni «la IA»: se elige el asiento. -->
+      <Eleccion titulo={T.opciones.empieza} testid="cuatro-empieza">
+        {#each [0, 1, 'azar'] as const as e (e)}
+          <label
+            ><input type="radio" bind:group={cuatroConfig.empieza} value={e} data-testid="cuatro-empieza-{e}" />
+            {e === 'azar'
+              ? T.opciones.empiezaAzar
+              : red || empezarEnRed
+                ? T.opciones.empiezaAsiento(e + 1)
+                : e === 0
+                  ? T.opciones.empiezaYo
+                  : T.opciones.empiezaIA}</label
           >
         {/each}
       </Eleccion>

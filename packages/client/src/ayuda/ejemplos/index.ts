@@ -8,6 +8,7 @@ import { COMBINACIONES } from './combinaciones';
 import { DESCARTE } from './descarte';
 import { ENVITE } from './envite';
 import { SOLITARIOS } from './solitarios';
+import { TABLERO } from './tablero';
 
 /** Los ejemplos de las guías de todos los juegos, un archivo por familia del catálogo. */
 export const EJEMPLOS: Partial<Record<IdJuego, EjemplosJuego>> = {
@@ -19,4 +20,5 @@ export const EJEMPLOS: Partial<Record<IdJuego, EjemplosJuego>> = {
   ...CAPTURA,
   ...DESCARTE,
   ...ENVITE,
+  ...TABLERO,
 };

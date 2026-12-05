@@ -82,6 +82,7 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Actions that mean something else in a particular game. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  cuatroEnRaya: { soltar: 'drop your disc in the highlighted column' },
   euchre: { pedir: 'order the dealer to pick up the top card' },
   pesca: { pedir: 'ask another player for cards' },
 };
@@ -159,6 +160,7 @@ const RAZONES: Readonly<Record<string, string>> = {
 
 /** Reasons that change in a particular game. */
 const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  cuatroEnRaya: { soltar: 'it leaves you best placed, looking several moves ahead' },
   euchre: { pedir: 'that trump leaves you with good tricks', pasar: 'that trump doesn’t suit you' },
   pesca: { pedir: 'they probably have cards of that rank and you complete a book' },
   corazones: { pasar: 'you get rid of a dangerous or awkward card' },
@@ -407,6 +409,7 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  cuatroEnRaya: { soltar: ['drops a disc', 'they are building their line or blocking yours'] },
   euchre: {
     pedir: ['orders the dealer to pick up the top card', 'that trump suits them'],
   },
@@ -664,6 +667,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Boston: propose with about 5 sure tricks (the boston, high trumps, Aces) and support a proposal if you hold 3 or 4. Independence only with 8 almost made: failing it costs the pool and 10 chips to each player.',
   crapette:
     'Crapette: move everything you can to the foundations, play your crapette first and load your opponent’s crapette and waste pile. Clear spaces to make room and turn from the stock only when nothing better is left.',
+  cuatroEnRaya:
+    'Four in a Row: play in the centre, block your opponent’s three in a row and watch the space you leave above yours. The best move creates two threats at once.',
   bourre:
     'Bourré: win tricks to take the pot. If you don’t have good cards, it’s better not to enter the hand.',
   tresillo:

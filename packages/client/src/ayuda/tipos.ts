@@ -6,7 +6,12 @@ import type { IdCarta, Palo } from '@juegos/engine';
  * `descripcion` es el texto que leen los lectores de pantalla.
  */
 export type Ejemplo =
-  EjemploCartas | EjemploJugadas | EjemploBaza | EjemploAntesDespues | EjemploTabla;
+  | EjemploCartas
+  | EjemploJugadas
+  | EjemploBaza
+  | EjemploAntesDespues
+  | EjemploTabla
+  | EjemploTablero;
 
 /** Una fila de cartas con una etiqueta por carta y, si procede, un resultado. */
 export interface EjemploCartas {
@@ -63,6 +68,24 @@ export interface EjemploTabla {
   readonly descripcion: string;
   readonly titulo: string;
   readonly filas: readonly (readonly [string, string])[];
+}
+
+/**
+ * Un tablero en miniatura (spec base-tablero, «Ejemplos de tablero en la guía»): la posición
+ * sale de jugar `jugadas` desde el tablero vacío con las reglas del motor, empezando las rojas,
+ * y `marcada` es la jugada que se enseña. El test comprueba que hace lo que dice `efecto`.
+ */
+export interface EjemploTablero {
+  readonly tipo: 'tablero';
+  readonly descripcion: string;
+  readonly juego: 'cuatroEnRaya';
+  /** Columnas jugadas, por orden, desde el tablero vacío. */
+  readonly jugadas: readonly number[];
+  /** Columna de la jugada marcada. */
+  readonly marcada: number;
+  /** Lo que consigue la jugada marcada: ganar la ronda o tapar la línea del rival. */
+  readonly efecto: 'gana' | 'bloquea';
+  readonly explicacion: string;
 }
 
 /** Los ejemplos de un juego, por clave; las secciones de la guía los nombran por esa clave. */

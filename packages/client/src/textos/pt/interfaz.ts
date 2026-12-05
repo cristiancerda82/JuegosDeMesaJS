@@ -85,6 +85,9 @@ export const INTERFAZ = {
     crapette: 'Crapette',
     crapetteDesc:
       'A paciência para dois: suba suas cartas às bases antes do adversário e carregue as suas na crapette dele.',
+    cuatroEnRaya: 'Quatro em Linha',
+    cuatroEnRayaDesc:
+      'Solte suas peças por turnos num tabuleiro em pé e alinhe quatro na horizontal, vertical ou diagonal antes do adversário.',
     bostonDesc:
       'O whist da Guerra de Independência dos EUA: peça 5 vazas, apoie um pedido ou vá sozinho atrás de 8, com o boston acima de tudo.',
     escaleraCuarentaDesc:
@@ -299,6 +302,7 @@ export const INTERFAZ = {
       captura: 'Captura',
       descarte: 'Descarte',
       envite: 'Apostas',
+      tablero: 'Tabuleiro',
     },
     juegosN: (n: number) => (n === 1 ? '1 jogo' : `${n} jogos`),
     volverFamilias: 'Famílias',
@@ -391,6 +395,13 @@ export const INTERFAZ = {
     autoFundacionDesc: 'Levar sozinhas às fundações as cartas que já não fazem falta.',
     manosPartida: 'Duração',
     manosPartidaN: (n: number) => (n === 1 ? '1 mão' : `${n} mãos`),
+    rondasGanar: 'Rodadas para ganhar',
+    rondasGanarN: (n: number) => (n === 1 ? 'Uma rodada' : `${n} rodadas ganhas`),
+    empieza: 'Quem começa',
+    empiezaYo: 'Eu',
+    empiezaIA: 'A IA',
+    empiezaAzar: 'Ao acaso',
+    empiezaAsiento: (n: number) => `O assento ${n}`,
     fichasIniciales: 'Fichas de cada jogador',
     fichasN: (n: number) => `${n} fichas`,
     apuestaMaxima: 'Aposta máxima',

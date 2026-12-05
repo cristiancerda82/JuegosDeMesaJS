@@ -167,6 +167,9 @@ export const ES = {
     crapette: 'Crapette',
     crapetteDesc:
       'El solitario para dos: sube tus cartas a las bases antes que el rival y cárgale las tuyas en su crapette.',
+    cuatroEnRaya: '4 en raya',
+    cuatroEnRayaDesc:
+      'Suelta tus fichas por turnos en un tablero de pie y alinea cuatro en horizontal, vertical o diagonal antes que tu rival.',
     bostonDesc:
       'El whist de la Guerra de la Independencia: pide 5 bazas, sostén un pido o vete solo a por 8, con el boston por encima de todo.',
     escaleraCuarentaDesc:
@@ -383,6 +386,7 @@ export const ES = {
       captura: 'Captura',
       descarte: 'Descarte',
       envite: 'Envite y apuestas',
+      tablero: 'Tablero',
     },
     juegosN: (n: number) => (n === 1 ? '1 juego' : `${n} juegos`),
     volverFamilias: 'Familias',
@@ -475,6 +479,13 @@ export const ES = {
     autoFundacionDesc: 'Llevar solas a las fundaciones las cartas que ya no hacen falta.',
     manosPartida: 'Duración',
     manosPartidaN: (n: number) => (n === 1 ? '1 mano' : `${n} manos`),
+    rondasGanar: 'Rondas para ganar',
+    rondasGanarN: (n: number) => (n === 1 ? 'Una ronda' : `${n} rondas ganadas`),
+    empieza: 'Empieza',
+    empiezaYo: 'Yo',
+    empiezaIA: 'La IA',
+    empiezaAzar: 'Al azar',
+    empiezaAsiento: (n: number) => `El asiento ${n}`,
     fichasIniciales: 'Fichas de cada jugador',
     fichasN: (n: number) => `${n} fichas`,
     apuestaMaxima: 'Apuesta máxima',
@@ -2477,6 +2488,27 @@ export const ES = {
     quedan: (n: number) => (n === 1 ? '1 carta' : `${n} cartas`),
     bloqueada: 'La partida se ha bloqueado: gana quien tiene menos cartas.',
     clasificacion: 'Cartas que quedan',
+  },
+
+  cuatroEnRaya: {
+    tablero: 'Tablero del 4 en raya',
+    /** El color de las fichas de cada asiento. */
+    colores: ['rojas', 'amarillas'],
+    fichaColor: (asiento: number) => `ficha ${asiento === 0 ? 'roja' : 'amarilla'}`,
+    casilla: (columna: number, fila: number, contenido: string) =>
+      `Columna ${columna}, fila ${fila}: ${contenido}`,
+    vacia: 'vacía',
+    tuTurno: 'Tu turno: toca una columna para soltar tu ficha',
+    turnoDe: (quien: string) => `Turno de ${quien}`,
+    juega: (quien: string, columna: number) => `${quien} suelta su ficha en la columna ${columna}`,
+    rondas: 'Rondas',
+    aRondas: (n: number) => (n === 1 ? 'A una ronda' : `A ${n} rondas ganadas`),
+    finRonda: (n: number) => `Fin de la ronda ${n}`,
+    ganaRonda: (quien: string, yo: boolean) => (yo ? 'Ganas la ronda' : `${quien} gana la ronda`),
+    tablas: 'Tablas: el tablero se ha llenado sin ninguna línea.',
+    siguienteRonda: 'Siguiente ronda',
+    clasificacion: 'Rondas ganadas',
+    rondasN: (n: number) => (n === 1 ? '1 ronda' : `${n} rondas`),
   },
 
   boston: {

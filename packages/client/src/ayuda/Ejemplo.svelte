@@ -4,6 +4,7 @@
   import EjemploCartas from './EjemploCartas.svelte';
   import EjemploJugadas from './EjemploJugadas.svelte';
   import EjemploTabla from './EjemploTabla.svelte';
+  import EjemploTablero from './EjemploTablero.svelte';
   import type { Ejemplo } from './tipos';
 
   interface Props {
@@ -23,6 +24,8 @@
     <EjemploBaza {ejemplo} />
   {:else if ejemplo.tipo === 'antesDespues'}
     <EjemploAntesDespues {ejemplo} />
+  {:else if ejemplo.tipo === 'tablero'}
+    <EjemploTablero {ejemplo} />
   {:else}
     <EjemploTabla {ejemplo} />
   {/if}

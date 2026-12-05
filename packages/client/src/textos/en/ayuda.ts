@@ -16,6 +16,7 @@ import { CAPTURA } from './ejemplos/captura';
 import { COMBINACIONES } from './ejemplos/combinaciones';
 import { DESCARTE } from './ejemplos/descarte';
 import { ENVITE } from './ejemplos/envite';
+import { TABLERO } from './ejemplos/tablero';
 import { SOLITARIOS } from './ejemplos/solitarios';
 
 /** The guide for people who have never played (`T.ayuda`), in English. */
@@ -41,5 +42,6 @@ export const AYUDA = {
     ...CAPTURA,
     ...DESCARTE,
     ...ENVITE,
+    ...TABLERO,
   },
 };

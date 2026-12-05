@@ -33,6 +33,12 @@
   --sombra: 0 1px 3px rgb(0 0 0 / 0.35);
   --sombra-alta: 0 10px 24px rgb(0 0 0 / 0.45);
   --duracion: 280ms;
+  /* Juegos de tablero: el color de las fichas de cada jugador y la madera del tablero. */
+  --ficha-0: #d64933;
+  --ficha-1: #f2c14e;
+  --madera: #8a5a2b;
+  --madera-clara: #b07a42;
+  --madera-oscura: #5a3818;
 
   /* Tamaño de carta: lo ajusta cada mesa según su espacio. Quien cambie el ancho debe
      redefinir también el alto, porque una variable se calcula donde se declara. */

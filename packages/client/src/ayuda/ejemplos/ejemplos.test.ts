@@ -49,6 +49,7 @@ function cartasDe(e: Ejemplo): IdCarta[] {
     case 'antesDespues':
       return [...e.antes, ...e.despues].flatMap((z) => z.cartas.filter((c) => c !== null));
     case 'tabla':
+    case 'tablero':
       return [];
   }
 }

@@ -1,5 +1,6 @@
 <script lang="ts">
   import Carta from '../cartas/Carta.svelte';
+  import MiniaturaTablero from '../tablero/MiniaturaTablero.svelte';
   import { T } from '../textos';
   import { CATALOGO, type Familia, type IdFamilia } from './catalogo';
   import type { IdJuego } from '../sesion/juegos';
@@ -13,8 +14,8 @@
 
   let { familia, juegos, abrir }: Props = $props();
 
-  // El abanico de la familia: las cartas de su primer juego.
-  const cartas = $derived(juegos[0] ? CATALOGO[juegos[0]].cartas : []);
+  // El abanico de la familia: la muestra de su primer juego.
+  const muestra = $derived(juegos[0] ? CATALOGO[juegos[0]].muestra : null);
 
   /** Un color de acento por familia, para distinguirlas de un vistazo. */
   const COLORES: Record<IdFamilia, string> = {
@@ -26,14 +27,19 @@
     captura: '#ff9f5a',
     descarte: '#5ec8e5',
     envite: '#f07fb6',
+    tablero: '#c98b4f',
   };
 </script>
 
 <button class="familia" style:--color-familia={COLORES[familia.id]} onclick={abrir} data-testid="familia-{familia.id}">
   <span class="abanico" aria-hidden="true">
-    {#each cartas as id (id)}
-      <span class="hueco"><Carta {id} /></span>
-    {/each}
+    {#if muestra?.tipo === 'cartas'}
+      {#each muestra.cartas as id (id)}
+        <span class="hueco"><Carta {id} /></span>
+      {/each}
+    {:else if muestra?.tipo === 'tablero'}
+      <span class="mini"><MiniaturaTablero juego={muestra.juego} /></span>
+    {/if}
   </span>
   <span class="nombre">{familia.nombre}</span>
   <span class="cuantos">{T.menu.juegosN(juegos.length)}</span>
@@ -76,6 +82,12 @@
     display: block;
   }
 
+  .mini {
+    display: block;
+    width: 62px;
+    align-self: center;
+  }
+
   .hueco + .hueco {
     margin-left: -14px;
   }
@@ -105,5 +117,27 @@
     font-weight: 700;
     color: #1b1b1b;
     background: var(--color-familia);
+  }
+
+  /* En el móvil, con nueve familias en cinco filas, las tarjetas son algo más bajas para que se
+     vean todas sin desplazarse (spec mesa-cliente, «Menú principal compacto»). */
+  @media (max-width: 560px) {
+    .familia {
+      min-height: 98px;
+      padding: 8px 6px;
+    }
+
+    .abanico {
+      height: 42px;
+      margin-bottom: 2px;
+    }
+
+    .hueco {
+      width: 28px;
+    }
+
+    .mini {
+      width: 52px;
+    }
   }
 </style>

@@ -539,4 +539,54 @@ export const PARTE11 = {
       ],
     },
   ],
+  cuatroEnRaya: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'Two players, each with discs of one colour, play on an upright board of 7 columns and 6 rows. Whoever gets four of their discs in a row, horizontally, vertically or diagonally, wins the round.',
+      ],
+    },
+    {
+      titulo: 'Dropping a disc',
+      texto: [
+        'In turn, each player drops a disc into a column that has room. The disc falls to the lowest free space in that column: it can’t be left in mid-air. A full column takes no more discs.',
+      ],
+    },
+    {
+      titulo: 'Four in a row',
+      texto: [
+        'As soon as someone lines up four of their discs, they win the round. The line can be horizontal, vertical or diagonal, in either direction.',
+      ],
+      ejemplo: 'linea',
+    },
+    {
+      titulo: 'Draws and rounds',
+      texto: [
+        'If the board fills up without anyone making a line, the round is a draw and counts for nobody.',
+        'Before starting you choose how many rounds you need to win: one, three or five. Each round is started by whoever didn’t start the previous one. In games to 3 or 5 rounds you can finish early, with the score of the rounds played.',
+      ],
+    },
+    {
+      titulo: 'At the table',
+      texto: [
+        'When it’s your turn, the spaces of the columns with room light up: tap any of them and your disc falls into place. With the keyboard, move with the arrow keys and drop with Enter. When a round ends, the winning line is highlighted; press “Next round” to carry on.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'Play in the centre: the middle column is part of more lines than any other.',
+        'Before dropping, check whether your opponent has three in a row with the fourth space ready, and block it. Watch the space left free above yours too: sometimes it hands your opponent exactly the one they need.',
+        'The best move creates two threats at once: your opponent can only block one.',
+      ],
+      ejemplo: 'bloquear',
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'Games of lining up pieces are very old, and the one where you drop them into an upright board so they fall by their own weight became popular in the 1970s. In 1988 computers proved that the first player always wins by playing the first disc in the centre and playing perfectly. The AI in this app doesn’t play perfectly: it looks several moves ahead, more on the hard level.',
+      ],
+    },
+  ],
 } as const;

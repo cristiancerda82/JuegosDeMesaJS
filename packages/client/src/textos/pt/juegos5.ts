@@ -386,6 +386,26 @@ export const JUEGOS5 = {
     siguienteMano: 'Próxima mão',
     clasificacion: 'Pontos',
   },
+  cuatroEnRaya: {
+    tablero: 'Tabuleiro do Quatro em Linha',
+    colores: ['vermelhas', 'amarelas'],
+    fichaColor: (asiento: number) => `peça ${asiento === 0 ? 'vermelha' : 'amarela'}`,
+    casilla: (columna: number, fila: number, contenido: string) =>
+      `Coluna ${columna}, linha ${fila}: ${contenido}`,
+    vacia: 'vazia',
+    tuTurno: 'Sua vez: toque numa coluna para soltar sua peça',
+    turnoDe: (quien: string) => `Vez de ${quien}`,
+    juega: (quien: string, columna: number) => `${quien} solta uma peça na coluna ${columna}`,
+    rondas: 'Rodadas',
+    aRondas: (n: number) => (n === 1 ? 'Uma rodada' : `Quem ganhar ${n} rodadas`),
+    finRonda: (n: number) => `Fim da rodada ${n}`,
+    ganaRonda: (quien: string, yo: boolean) =>
+      yo ? 'Você ganha a rodada' : `${quien} ganha a rodada`,
+    tablas: 'Empate: o tabuleiro encheu sem nenhuma linha.',
+    siguienteRonda: 'Próxima rodada',
+    clasificacion: 'Rodadas ganhas',
+    rondasN: (n: number) => (n === 1 ? '1 rodada' : `${n} rodadas`),
+  },
 } satisfies Pick<
   Textos,
   | 'preference'
@@ -396,6 +416,7 @@ export const JUEGOS5 = {
   | 'cirulla'
   | 'rams'
   | 'crapette'
+  | 'cuatroEnRaya'
   | 'boston'
   | 'escaleraCuarenta'
   | 'fiveHundred'

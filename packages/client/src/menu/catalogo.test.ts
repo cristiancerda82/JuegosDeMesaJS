@@ -40,14 +40,28 @@ describe('catálogo del menú', () => {
     expect(juegosDeFamilia('captura')).toHaveLength(8);
     expect(juegosDeFamilia('descarte')).toHaveLength(13);
     expect(juegosDeFamilia('envite')).toHaveLength(9);
+    expect(juegosDeFamilia('tablero')).toEqual(['cuatroEnRaya']);
   });
 
-  it('cada juego tiene al menos una baraja, descripción y tres cartas', () => {
+  it('cada juego de cartas tiene al menos una baraja, descripción y tres cartas', () => {
     for (const id of ID_JUEGOS) {
-      expect(CATALOGO[id].barajas.length).toBeGreaterThan(0);
-      expect(CATALOGO[id].desc.length).toBeGreaterThan(0);
-      expect(CATALOGO[id].cartas).toHaveLength(3);
+      const { barajas, desc, muestra } = CATALOGO[id];
+      expect(desc.length).toBeGreaterThan(0);
+      if (muestra.tipo === 'cartas') {
+        expect(barajas.length).toBeGreaterThan(0);
+        expect(muestra.cartas).toHaveLength(3);
+      } else {
+        // Los juegos de tablero no usan baraja.
+        expect(barajas).toEqual([]);
+        expect(CATALOGO[id].familia).toBe('tablero');
+      }
     }
+  });
+
+  it('los juegos sin baraja solo pasan el filtro «Todas»', () => {
+    expect(pasaFiltro('cuatroEnRaya', 'todas')).toBe(true);
+    expect(pasaFiltro('cuatroEnRaya', 'espanola')).toBe(false);
+    expect(pasaFiltro('cuatroEnRaya', 'francesa')).toBe(false);
   });
 
   it('filtra por baraja como los ejemplos del spec', () => {

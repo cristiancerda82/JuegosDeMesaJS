@@ -539,4 +539,54 @@ export const PARTE11 = {
       ],
     },
   ],
+  cuatroEnRaya: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Joga-se entre dois, cada um com peças de uma cor, num tabuleiro em pé de 7 colunas e 6 linhas. Ganha a rodada quem consegue quatro peças suas seguidas na horizontal, na vertical ou na diagonal.',
+      ],
+    },
+    {
+      titulo: 'Soltar uma peça',
+      texto: [
+        'Por turnos, cada um solta uma peça numa coluna que tenha espaço. A peça cai até a casa livre mais baixa dessa coluna: não pode ficar no ar. Uma coluna cheia não aceita mais peças.',
+      ],
+    },
+    {
+      titulo: 'Quatro em linha',
+      texto: [
+        'Assim que alguém junta quatro peças suas em linha, ganha a rodada. A linha pode ser horizontal, vertical ou diagonal, para qualquer um dos dois lados.',
+      ],
+      ejemplo: 'linea',
+    },
+    {
+      titulo: 'Empates e rodadas',
+      texto: [
+        'Se o tabuleiro encher sem que ninguém faça linha, a rodada empata e não conta para ninguém.',
+        'Antes de começar você escolhe quantas rodadas ganhas são necessárias: uma, três ou cinco. Cada rodada começa com quem não começou a anterior. Nas partidas a 3 ou 5 rodadas você pode terminar antes, com o placar das rodadas jogadas.',
+      ],
+    },
+    {
+      titulo: 'Na mesa',
+      texto: [
+        'Na sua vez, as casas das colunas com espaço se iluminam: toque em qualquer uma e sua peça cai até o lugar. Com o teclado, mova-se com as setas e solte com Enter. Ao terminar uma rodada, a linha vencedora fica destacada; toque em «Próxima rodada» para continuar.',
+      ],
+    },
+    {
+      titulo: 'Dicas',
+      texto: [
+        'Jogue pelo centro: a coluna do meio faz parte de mais linhas que qualquer outra.',
+        'Antes de soltar, veja se o adversário tem três em linha com a quarta casa pronta, e tape-a. Repare também na casa que fica livre em cima da sua: às vezes dá ao adversário justamente a que ele precisa.',
+        'A melhor jogada cria duas ameaças ao mesmo tempo: o adversário só consegue tapar uma.',
+      ],
+      ejemplo: 'bloquear',
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'Os jogos de alinhar peças são muito antigos, e o de soltá-las num tabuleiro em pé para que caiam pelo próprio peso ficou popular nos anos setenta do século XX. Em 1988 provou-se com computadores que quem começa ganha sempre se puser a primeira peça no centro e jogar perfeito. A IA deste app não joga perfeito: olha várias jogadas à frente, mais no nível difícil.',
+      ],
+    },
+  ],
 } as const;

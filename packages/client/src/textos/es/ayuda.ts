@@ -6,6 +6,7 @@ import { COMBINACIONES } from './ejemplos/combinaciones';
 import { CAPTURA } from './ejemplos/captura';
 import { DESCARTE } from './ejemplos/descarte';
 import { ENVITE } from './ejemplos/envite';
+import { TABLERO } from './ejemplos/tablero';
 
 /** Guía para quien no ha jugado nunca (`T.ayuda`). */
 export const AYUDA = {
@@ -33,6 +34,7 @@ export const AYUDA = {
     escaleraCuarenta: 'Cómo se juega a la Escalera a cuarenta',
     boston: 'Cómo se juega al Boston',
     crapette: 'Cómo se juega al Crapette',
+    cuatroEnRaya: 'Cómo se juega al 4 en raya',
     spider: 'Cómo se juega al Spider',
     piramide: 'Cómo se juega a la Pirámide',
     golf: 'Cómo se juega al Golf',
@@ -136,6 +138,7 @@ export const AYUDA = {
     ...CAPTURA,
     ...DESCARTE,
     ...ENVITE,
+    ...TABLERO,
   },
 
   klondike: [
@@ -4474,6 +4477,57 @@ export const AYUDA = {
       plegada: true,
       texto: [
         'El Crapette es la versión francesa de la «banca rusa», un solitario a dos que se juega desde el siglo XIX. «Juegos de cartas» lo cuenta con un castigo, el «stop»: quien se salta el orden pierde el turno si el rival lo ve. Aquí el orden se cumple solo, porque la mesa no deja hacer las jugadas que se lo saltan.',
+      ],
+    },
+  ],
+
+  cuatroEnRaya: [
+    {
+      titulo: 'El objetivo',
+      texto: [
+        'Se juega entre dos, cada uno con fichas de un color, en un tablero de pie de 7 columnas y 6 filas. Gana la ronda quien consigue cuatro fichas suyas seguidas en horizontal, en vertical o en diagonal.',
+      ],
+    },
+    {
+      titulo: 'Soltar una ficha',
+      texto: [
+        'Por turnos, cada uno suelta una ficha en una columna que tenga hueco. La ficha cae hasta la casilla libre más baja de esa columna: no se puede dejar en el aire. Una columna llena ya no admite más fichas.',
+      ],
+    },
+    {
+      titulo: 'Cuatro en línea',
+      texto: [
+        'En cuanto alguien junta cuatro fichas suyas en línea, gana la ronda. La línea puede ser horizontal, vertical o diagonal, hacia cualquiera de los dos lados.',
+      ],
+      ejemplo: 'linea',
+    },
+    {
+      titulo: 'Tablas y rondas',
+      texto: [
+        'Si se llena el tablero sin que nadie haga línea, la ronda es tablas y no cuenta para nadie.',
+        'Antes de empezar eliges a cuántas rondas ganadas se juega: una, tres o cinco. En cada ronda empieza quien no empezó la anterior. En las partidas a 3 o 5 rondas puedes terminar antes, con el marcador de las rondas jugadas.',
+      ],
+    },
+    {
+      titulo: 'En la mesa',
+      texto: [
+        'Cuando te toca, las casillas de las columnas con hueco se iluminan: toca cualquiera de ellas y tu ficha cae hasta su sitio. Con el teclado, muévete con las flechas y suelta con Intro. Al terminar una ronda se resalta la línea ganadora; pulsa «Siguiente ronda» para seguir.',
+      ],
+    },
+    {
+      titulo: 'Consejos',
+      texto: [
+        'Juega por el centro: la columna del medio forma parte de más líneas que ninguna otra.',
+        'Antes de soltar, mira si el rival tiene tres en línea con la cuarta casilla a punto, y tápasela. Fíjate también en la casilla que queda libre encima de la tuya: a veces le regala al rival justo la que necesita.',
+        'La mejor jugada crea dos amenazas a la vez: el rival solo puede tapar una.',
+      ],
+      ejemplo: 'bloquear',
+    },
+    {
+      titulo: 'Un poco de historia',
+      plegada: true,
+      texto: [
+        'Los juegos de alinear fichas son muy antiguos, y el de soltarlas en un tablero de pie para que caigan por su peso se hizo popular en los años setenta del siglo XX. En 1988 se demostró con ordenadores que quien empieza gana siempre si pone su primera ficha en el centro y juega perfecto. La IA de esta app no juega perfecto: mira varias jugadas por delante, más en el nivel difícil.',
       ],
     },
   ],
