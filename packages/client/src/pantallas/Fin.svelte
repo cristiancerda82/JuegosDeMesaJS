@@ -195,6 +195,7 @@
       partida.id !== 'casitaRobada' &&
       partida.id !== 'culo' &&
       partida.id !== 'cuatroEnRaya' &&
+      partida.id !== 'domino' &&
       partida.sesion.vista.config.jugadores === 4),
   );
 
@@ -516,6 +517,26 @@
             <tr>
               <th scope="row">{nombreAsiento(a, 2, yo, partida.sesion.red)}</th>
               <td data-testid="quedan-{i}">{T.crapette.quedan(vista.crapettes[a]!.cartas + vista.mazos[a]! + vista.pozos[a]!.length)}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    {:else if partida.id === 'domino'}
+      {@const vista = partida.sesion.vista}
+      {@const n = vista.config.jugadores}
+      <table data-testid="clasificacion-domino">
+        <caption>{T.domino.clasificacion}</caption>
+        <tbody>
+          {#each vista.marcador as puntos, b (b)}
+            <tr>
+              <th scope="row"
+                >{vista.config.parejas
+                  ? b === yo % 2
+                    ? T.brisca.nosotros
+                    : T.brisca.ellos
+                  : nombreNumerado(b, n, yo, partida.sesion.red, T.brisca.rivalN, T.brisca.rival)}</th
+              >
+              <td data-testid="puntos-bando-{b}">{T.domino.puntos(puntos)}</td>
             </tr>
           {/each}
         </tbody>

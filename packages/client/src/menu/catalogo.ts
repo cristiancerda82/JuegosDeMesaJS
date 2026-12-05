@@ -353,6 +353,7 @@ export const CATALOGO: Readonly<Record<IdJuego, EntradaCatalogo>> = {
 
   // ── Tablero ──
   cuatroEnRaya: entradaTablero('tablero', T.menu.cuatroEnRayaDesc, 'cuatroEnRaya'),
+  domino: entradaTablero('tablero', T.menu.dominoDesc, 'domino'),
 };
 
 /** Juegos de una familia, en el orden del catálogo. */

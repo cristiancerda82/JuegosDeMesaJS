@@ -195,6 +195,12 @@ import {
   type ConfigCuatroEnRaya,
   type EstadoCuatroEnRaya,
   type VistaCuatroEnRaya,
+  domino,
+  CONFIG_DOMINO_POR_DEFECTO,
+  type AccionDomino,
+  type ConfigDomino,
+  type EstadoDomino,
+  type VistaDomino,
   type AccionManilla,
   type ConfigManilla,
   type EstadoManilla,
@@ -711,7 +717,8 @@ export type IdJuego =
   | 'escaleraCuarenta'
   | 'boston'
   | 'crapette'
-  | 'cuatroEnRaya';
+  | 'cuatroEnRaya'
+  | 'domino';
 
 export const ID_JUEGOS: readonly IdJuego[] = [
   'klondike',
@@ -809,6 +816,7 @@ export const ID_JUEGOS: readonly IdJuego[] = [
   'boston',
   'crapette',
   'cuatroEnRaya',
+  'domino',
 ];
 
 export type DefKlondike = DefJuego<ConfigKlondike, EstadoKlondike, AccionKlondike, VistaKlondike>;
@@ -2663,6 +2671,26 @@ export const DEF_CUATRO_EN_RAYA: DefCuatroEnRaya = {
   },
 };
 
+export type DefDomino = DefJuego<ConfigDomino, EstadoDomino, AccionDomino, VistaDomino>;
+
+/** Tiempo para ver cada ficha que ponen los rivales. */
+const PAUSA_DOMINO_MS = 600;
+
+export const DEF_DOMINO: DefDomino = {
+  id: 'domino',
+  nombre: T.menu.domino,
+  juego: domino,
+  configPorDefecto: CONFIG_DOMINO_POR_DEFECTO,
+  ia: IAS.domino,
+  // Cada jugada de los rivales, para verla; el cierre de la mano lo detiene la mesa con el resumen.
+  pausaTras(antes, despues) {
+    if (despues.resultadosManos.length > antes.resultadosManos.length) return 0;
+    const accion = despues.ultimaAccion;
+    if (accion === null || accion === antes.ultimaAccion) return 0;
+    return accion.asiento !== despues.asiento ? PAUSA_DOMINO_MS : 0;
+  },
+};
+
 export const JUEGOS = {
   klondike: DEF_KLONDIKE,
   brisca: DEF_BRISCA,
@@ -2759,6 +2787,7 @@ export const JUEGOS = {
   boston: DEF_BOSTON,
   crapette: DEF_CRAPETTE,
   cuatroEnRaya: DEF_CUATRO_EN_RAYA,
+  domino: DEF_DOMINO,
 } as const;
 
 /** Semilla nueva para una partida; el cliente sí puede usar azar del sistema. */

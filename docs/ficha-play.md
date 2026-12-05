@@ -20,7 +20,7 @@ Si cambia el número de juegos, hay que actualizarlo en las tres descripciones.
 
 **Descripción completa:**
 
-> 94 juegos de naipes y el 4 en raya en una sola app, con la baraja española y la francesa:
+> 94 juegos de naipes, el 4 en raya y el Dominó en una sola app, con la baraja española y la francesa:
 > juega contra la IA sin conexión o con tus amigos en red.
 >
 > **Juegos de bazas:** Brisca, Tute, Guiñote, Mus, Butifarra, Bridge, Picas, Corazones, Euchre,
@@ -29,7 +29,7 @@ Si cambia el número de juegos, hay que actualizarlo en las tres descripciones.
 > **De captura:** Escoba, Scopa, Casino, Cuarenta, Pishti…
 > **Solitarios:** Klondike, FreeCell, Spider, Pirámide, Golf y otros, con pistas.
 > **Y además:** Ocho loco, Culo, Durak, Blackjack, póker y Texas Hold'em, siempre sin dinero.
-> **De tablero:** el 4 en raya, el primero de los juegos de tablero.
+> **De mesa:** el 4 en raya y el Dominó, en parejas o cada uno por su cuenta.
 >
 > **Qué incluye:**
 >
@@ -52,7 +52,7 @@ Si cambia el número de juegos, hay que actualizarlo en las tres descripciones.
 
 **Descripción completa:**
 
-> 94 card games and Four in a Row in one app, with French and Spanish decks: play against
+> 94 card games, Four in a Row and Dominoes in one app, with French and Spanish decks: play against
 > the AI offline or with your friends online.
 >
 > **Trick-taking games:** Hearts, Spades, Euchre, Bridge, Whist, Oh Hell, Brisca, Tute
@@ -62,7 +62,7 @@ Si cambia el número de juegos, hay que actualizarlo en las tres descripciones.
 > **Solitaire:** Klondike, FreeCell, Spider, Pyramid, Golf, TriPeaks and more, with hints.
 > **And also:** Crazy Eights, Go Fish, President, Durak, Blackjack, five-card draw and Texas
 > Hold'em, always without real money.
-> **Board games:** Four in a Row, the first of the board games.
+> **Board games:** Four in a Row and Dominoes, in pairs or each for themselves.
 >
 > **What's included:**
 >
@@ -85,7 +85,7 @@ Si cambia el número de juegos, hay que actualizarlo en las tres descripciones.
 
 **Descripción completa:**
 
-> 94 jogos de cartas e o Quatro em Linha em um só app, com baralho francês e espanhol:
+> 94 jogos de cartas, o Quatro em Linha e o Dominó em um só app, com baralho francês e espanhol:
 > jogue contra a IA sem internet ou com seus amigos online.
 >
 > **Jogos de vazas:** Truco, Copas, Spades, Sueca, Brisca, Tute, Bridge, Whist e muitos mais.
@@ -94,7 +94,7 @@ Si cambia el número de juegos, hay que actualizarlo en las tres descripciones.
 > **Paciências:** Klondike, FreeCell, Spider, Pirâmide, Golf e outras, com dicas.
 > **E também:** Oito Maluco, Presidente, Durak, Blackjack, pôquer e Texas Hold'em, sempre sem
 > dinheiro.
-> **De tabuleiro:** o Quatro em Linha, o primeiro dos jogos de tabuleiro.
+> **De tabuleiro:** o Quatro em Linha e o Dominó, em duplas ou cada um por si.
 >
 > **O que inclui:**
 >

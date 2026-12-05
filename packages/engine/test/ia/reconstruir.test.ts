@@ -188,6 +188,9 @@ import { rams } from '../../src/juegos/rams';
 import { iaCrapetteBasica } from '../../src/ia/crapette-basica';
 import { reconstruirCrapette } from '../../src/ia/reconstruir/crapette';
 import { crapette } from '../../src/juegos/crapette';
+import { iaDominoBasica } from '../../src/ia/domino-basica';
+import { reconstruirDomino } from '../../src/ia/reconstruir/domino';
+import { CONFIG_DOMINO_POR_DEFECTO, domino } from '../../src/juegos/domino';
 import { iaBostonBasica } from '../../src/ia/boston-basica';
 import { reconstruirBoston } from '../../src/ia/reconstruir/boston';
 import { boston } from '../../src/juegos/boston';
@@ -2381,4 +2384,10 @@ describe('Reconstrucción del Crapette', () => {
       expect(crapette.vistaDe(rec, 0)).toEqual(vista);
     }
   });
+});
+
+describirReconstruccion(domino, reconstruirDomino, {
+  configs: [CONFIG_DOMINO_POR_DEFECTO, { jugadores: 2, parejas: false, puntosPartida: 50 }],
+  base: iaDominoBasica,
+  partidas: 3,
 });

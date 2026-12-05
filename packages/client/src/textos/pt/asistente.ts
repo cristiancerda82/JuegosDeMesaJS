@@ -82,6 +82,7 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Ações que significam outra coisa num jogo concreto. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  domino: { poner: 'jogue a peça destacada', robar: 'compre do monte' },
   cuatroEnRaya: { soltar: 'solte sua peça na coluna destacada' },
   euchre: { pedir: 'peça que quem dá pegue a carta de cima' },
   pesca: { pedir: 'peça cartas a outro jogador' },
@@ -160,6 +161,7 @@ const RAZONES: Readonly<Record<string, string>> = {
 
 /** Razões que mudam num jogo concreto. */
 const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  domino: { poner: 'você se livra de pontos e fica com números para responder' },
   cuatroEnRaya: { soltar: 'é a que melhor o deixa olhando várias jogadas à frente' },
   euchre: { pedir: 'esse trunfo deixa você com boas vazas', pasar: 'esse trunfo não convém' },
   pesca: { pedir: 'é provável que tenha cartas desse número e você complete um grupo' },
@@ -403,6 +405,7 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  domino: { poner: ['joga uma peça', 'livra-se de pontos ou fecha-lhe um número'] },
   cuatroEnRaya: { soltar: ['solta uma peça', 'procura a linha dele ou fecha a sua'] },
   euchre: {
     pedir: ['pede que quem dá pegue a carta de cima', 'esse trunfo lhe convém'],
@@ -662,6 +665,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Crapette: suba às bases tudo o que puder, jogue primeiro a sua crapette e carregue o adversário na crapette e no lixo dele. Esvazie casas para ter espaço e vire o monte só quando não houver nada melhor.',
   cuatroEnRaya:
     'Quatro em Linha: jogue pelo centro, tape as três em linha do adversário e repare na casa que deixa em cima da sua. A melhor jogada cria duas ameaças ao mesmo tempo.',
+  domino:
+    'Dominó: livre-se cedo das duplas e das peças pesadas, fique com números variados e repare no que cada um passa para travar o adversário e não o seu parceiro.',
   bourre:
     'Bourré: ganhe vazas para ficar com o pote. Se não tiver cartas boas, é melhor não entrar na mão.',
   tresillo:

@@ -589,4 +589,54 @@ export const PARTE11 = {
       ],
     },
   ],
+  domino: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'It is played with the 28 tiles of a double-six set: each has two numbers from 0 to 6, and its points are their sum. The usual game is 4 players in pairs, partners facing each other; you can also play with 2 to 4, each for themselves. The first side to reach 100 points wins.',
+      ],
+    },
+    {
+      titulo: 'Dealing and leading',
+      texto: [
+        'Each player gets 7 tiles. With fewer than 4 players there are tiles left over: they form the boneyard, face down.',
+        'In the first hand, whoever has the highest double (with 4 players, the double six) leads with it. In the following hands, whoever won the previous hand leads with any tile.',
+      ],
+    },
+    {
+      titulo: 'Playing, drawing and passing',
+      texto: [
+        'In turn, each player plays a tile that matches one of the two ends of the line: the touching numbers must be the same. Doubles are placed crosswise.',
+        'If you have no tile that matches, you draw from the boneyard until you can; if the boneyard is empty you pass, and everyone knows you don’t have those numbers.',
+      ],
+    },
+    {
+      titulo: 'Going out and blocked games',
+      texto: [
+        'The hand ends when someone plays their last tile (they go out): their side scores the points of the tiles left in the opponents’ hands.',
+        'If nobody can play and the boneyard is empty, the game is blocked: the side with fewer points in hand wins and scores the opponents’ points. If they tie, nobody scores.',
+      ],
+      ejemplos: ['puntos', 'cierre'],
+    },
+    {
+      titulo: 'At the table',
+      texto: [
+        'On your turn, your tiles that match are highlighted: tap one to play it. If it matches both ends, choose which one to play it next to. If you have none, press “Draw” or “Pass”. The line bends into rows when it doesn’t fit.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'Get rid of doubles and heavy tiles early: they cost the most if you are left holding them.',
+        'Keep a variety of numbers so you can always answer. Watch what each player passes on: if the opponent on your right passed on a 4, give them a 4; and don’t block the numbers your partner is missing.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'Domino tiles come from China, where they were played with centuries ago, and the game reached Italy in the 18th century; from there it spread across Europe and, with emigrants, to the Americas. The name is often linked to the “domino”, a black hood with a white lining, after the colour of old tiles. Today it is the classic bar game in Spain, Cuba, Puerto Rico and Venezuela, almost always in pairs.',
+      ],
+    },
+  ],
 } as const;

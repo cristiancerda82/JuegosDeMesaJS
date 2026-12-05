@@ -89,6 +89,7 @@ import { SIMULABLE_RAMS } from './reconstruir/rams';
 import { SIMULABLE_ESCALERA_CUARENTA } from './reconstruir/escalera-cuarenta';
 import { SIMULABLE_BOSTON } from './reconstruir/boston';
 import { SIMULABLE_CRAPETTE } from './reconstruir/crapette';
+import { SIMULABLE_DOMINO } from './reconstruir/domino';
 import { SIMULABLE_TRUC } from './reconstruir/truc';
 import { SIMULABLE_TUTE } from './reconstruir/tute';
 import { iaSieteYMediaBasica } from './siete-y-media-basica';
@@ -159,6 +160,7 @@ import { iaEscaleraCuarentaBasica } from './escalera-cuarenta-basica';
 import { iaBostonBasica } from './boston-basica';
 import { iaCrapetteBasica } from './crapette-basica';
 import { iaCuatroEnRayaBasica, iaCuatroEnRayaDificil } from './cuatro-en-raya-basica';
+import { iaDominoBasica } from './domino-basica';
 import { iaPokerCincoBasica, iaPokerCincoExperta } from './poker-cinco-basica';
 import { iaHoldemBasica, iaHoldemExperta } from './holdem-basica';
 import { iaTrucBasica } from './truc-basica';
@@ -331,4 +333,5 @@ export const IAS = {
     normal: iaCuatroEnRayaBasica,
     dificil: iaCuatroEnRayaDificil,
   },
+  domino: niveles(iaDominoBasica, SIMULABLE_DOMINO),
 } as const;

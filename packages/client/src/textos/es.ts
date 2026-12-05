@@ -170,6 +170,9 @@ export const ES = {
     cuatroEnRaya: '4 en raya',
     cuatroEnRayaDesc:
       'Suelta tus fichas por turnos en un tablero de pie y alinea cuatro en horizontal, vertical o diagonal antes que tu rival.',
+    domino: 'Dominó',
+    dominoDesc:
+      'El de doble seis, en parejas o cada uno por su cuenta: pon tus fichas casando los números, domina o cierra y llega a 100.',
     bostonDesc:
       'El whist de la Guerra de la Independencia: pide 5 bazas, sostén un pido o vete solo a por 8, con el boston por encima de todo.',
     escaleraCuarentaDesc:
@@ -2488,6 +2491,40 @@ export const ES = {
     quedan: (n: number) => (n === 1 ? '1 carta' : `${n} cartas`),
     bloqueada: 'La partida se ha bloqueado: gana quien tiene menos cartas.',
     clasificacion: 'Cartas que quedan',
+  },
+
+  domino: {
+    fichas: (n: number) => (n === 1 ? '1 ficha' : `${n} fichas`),
+    puntos: (n: number) => (n === 1 ? '1 punto' : `${n} puntos`),
+    aPuntos: (n: number) => `A ${n}`,
+    pozo: (n: number) => `Pozo: ${n}`,
+    linea: (extremos: readonly number[] | null) =>
+      extremos
+        ? `Línea de fichas, extremos ${extremos[0]} y ${extremos[1]}`
+        : 'Línea de fichas, vacía',
+    lineaVacia: 'Aún no hay fichas en la mesa',
+    ficha: (f: string) => `Ficha ${f.replace('-', ' y ')}`,
+    turnoDe: (quien: string) => `Turno de ${quien}`,
+    tuTurno: 'Tu turno: toca una ficha marcada',
+    sales: 'Sales tú: toca la ficha con la que sales',
+    eligeExtremo: 'Elige en qué extremo la pones',
+    debesRobar: 'No tienes ficha que case: roba del pozo',
+    debesPasar: 'No tienes ficha que case: pasa',
+    junto: (lado: string, n: number) => (lado === 'izq' ? `◀ Junto al ${n}` : `Junto al ${n} ▶`),
+    robar: 'Robar',
+    pasar: 'Pasar',
+    pone: (quien: string, f: string) => `${quien} pone el ${f}`,
+    roba: (quien: string) => `${quien} roba del pozo`,
+    pasa: (quien: string) => `${quien} pasa`,
+    finMano: (n: number) => `Fin de la mano ${n}`,
+    ganaDomino: (quien: string, puntos: number) =>
+      `Dominó de ${quien}: ${puntos === 1 ? '1 punto' : `${puntos} puntos`}`,
+    ganaCierre: (quien: string, puntos: number) =>
+      `Cierre: gana ${quien}, con ${puntos === 1 ? '1 punto' : `${puntos} puntos`}`,
+    cierreEmpatado: 'Cierre empatado: nadie suma',
+    sinFichas: 'Ninguna',
+    siguienteMano: 'Siguiente mano',
+    clasificacion: 'Puntos',
   },
 
   cuatroEnRaya: {

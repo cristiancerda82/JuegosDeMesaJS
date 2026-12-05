@@ -88,6 +88,9 @@ export const INTERFAZ = {
     cuatroEnRaya: 'Four in a Row',
     cuatroEnRayaDesc:
       'Drop your discs in turn on an upright board and line up four horizontally, vertically or diagonally before your opponent.',
+    domino: 'Dominoes',
+    dominoDesc:
+      'Double-six dominoes, in pairs or each for themselves: match the numbers, go out or block the game and reach 100.',
     bostonDesc:
       'The whist of the American War of Independence: bid 5 tricks, support a proposal or go alone for 8, with the boston above all.',
     escaleraCuarentaDesc:

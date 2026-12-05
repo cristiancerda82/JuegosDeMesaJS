@@ -35,6 +35,7 @@ export const AYUDA = {
     boston: 'Cómo se juega al Boston',
     crapette: 'Cómo se juega al Crapette',
     cuatroEnRaya: 'Cómo se juega al 4 en raya',
+    domino: 'Cómo se juega al Dominó',
     spider: 'Cómo se juega al Spider',
     piramide: 'Cómo se juega a la Pirámide',
     golf: 'Cómo se juega al Golf',
@@ -4528,6 +4529,57 @@ export const AYUDA = {
       plegada: true,
       texto: [
         'Los juegos de alinear fichas son muy antiguos, y el de soltarlas en un tablero de pie para que caigan por su peso se hizo popular en los años setenta del siglo XX. En 1988 se demostró con ordenadores que quien empieza gana siempre si pone su primera ficha en el centro y juega perfecto. La IA de esta app no juega perfecto: mira varias jugadas por delante, más en el nivel difícil.',
+      ],
+    },
+  ],
+
+  domino: [
+    {
+      titulo: 'El objetivo',
+      texto: [
+        'Se juega con las 28 fichas del doble seis: cada una tiene dos números del 0 al 6, y sus puntos son la suma. Lo normal es jugar 4 en parejas, el compañero enfrente; también se puede jugar de 2 a 4, cada uno por su cuenta. Gana la partida el primer bando que llega a 100 puntos.',
+      ],
+    },
+    {
+      titulo: 'El reparto y la salida',
+      texto: [
+        'Cada uno recibe 7 fichas. Con menos de 4 jugadores sobran fichas: forman el pozo, boca abajo.',
+        'En la primera mano sale quien tiene el doble más alto (con 4, el doble seis), y sale con él. En las siguientes sale quien ganó la mano anterior, con la ficha que quiera.',
+      ],
+    },
+    {
+      titulo: 'Poner, robar y pasar',
+      texto: [
+        'Por turnos, cada uno pone una ficha que case con uno de los dos extremos de la línea: el número que toca tiene que ser igual. Los dobles se ponen atravesados.',
+        'Si no tienes ninguna ficha que case, robas del pozo hasta poder; si no queda pozo, pasas, y todos saben que no tienes esos números.',
+      ],
+    },
+    {
+      titulo: 'Dominó y cierre',
+      texto: [
+        'La mano termina cuando alguien pone su última ficha (dominó): su bando suma los puntos de las fichas que les quedan a los rivales.',
+        'Si nadie puede poner y no queda pozo, la mano está cerrada: gana el bando con menos puntos en la mano y suma los de los rivales. Si empatan, nadie suma.',
+      ],
+      ejemplos: ['puntos', 'cierre'],
+    },
+    {
+      titulo: 'En la mesa',
+      texto: [
+        'Cuando te toca, tus fichas que casan se marcan: toca una para ponerla. Si casa con los dos extremos, elige junto a cuál la pones. Si no tienes ninguna, pulsa «Robar» o «Pasar». La línea se dobla en filas cuando no cabe.',
+      ],
+    },
+    {
+      titulo: 'Consejos',
+      texto: [
+        'Suelta pronto los dobles y las fichas de muchos puntos: son las que más pesan si te quedas con ellas.',
+        'Quédate con números variados para tener respuesta. Fíjate en lo que pasa cada uno: si el rival de tu derecha pasó con un 4, ponle un 4; y no le cierres a tu compañero los números que no tiene.',
+      ],
+    },
+    {
+      titulo: 'Un poco de historia',
+      plegada: true,
+      texto: [
+        'Las fichas de dominó vienen de China, donde ya se jugaba con ellas hace siglos, y el juego llegó a Italia en el siglo XVIII; desde allí se extendió por Europa y, con los emigrantes, por América. El nombre se suele relacionar con el «domino», una capucha negra con forro blanco, por el color de las fichas antiguas. Hoy es el juego de bar por excelencia en España, Cuba, Puerto Rico o Venezuela, casi siempre en parejas.',
       ],
     },
   ],

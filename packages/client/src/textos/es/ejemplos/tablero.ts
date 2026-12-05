@@ -1,5 +1,20 @@
 /** Textos de los ejemplos de las guías (`ayuda/ejemplos/tablero.ts`), por juego y ejemplo. */
 export const TABLERO = {
+  domino: {
+    puntos: {
+      descripcion: 'Los puntos de una ficha son la suma de sus dos números.',
+      titulo: 'Puntos de cada ficha',
+    },
+    cierre: {
+      descripcion:
+        'Una mano cerrada en parejas: gana el bando con menos puntos en la mano y se lleva los del otro.',
+      titulo: 'Cierre: puntos en la mano',
+      nosotros: 'Nosotros: 1-1 y 0-2',
+      ellos: 'Ellos: 5-5, 4-4, 2-2 y 3-3',
+      ganan: 'Ganan',
+      nosotrosSuman: (n: number) => `Nosotros, que suman ${n}`,
+    },
+  },
   cuatroEnRaya: {
     linea: {
       descripcion:

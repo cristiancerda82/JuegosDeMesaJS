@@ -386,6 +386,11 @@ const TEMAS: Partial<Record<IdJuego, Readonly<Record<string, number>>>> = {
     'opciones-baza': 2,
     pase: 3,
   },
+  // Poner, robar y pasar.
+  domino: {
+    accion: 2,
+    jugada: 2,
+  },
   doppelkopf: {
     'captura-siete-oros': 5,
     'castigo-evitable': 5,

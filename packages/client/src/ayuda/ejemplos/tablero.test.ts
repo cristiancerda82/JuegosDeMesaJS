@@ -1,4 +1,10 @@
 import {
+  CONFIG_DOMINO_POR_DEFECTO,
+  domino,
+  ponerFicha,
+  puntosFicha,
+  type EnLinea,
+  type EstadoDomino,
   columnasLibres,
   filaLibre,
   lineaDesde,
@@ -9,7 +15,7 @@ import {
 import { expect, test } from 'vitest';
 import { posicionEjemplo } from '../posicion-tablero';
 import { verificador } from './comprobar';
-import { TABLERO } from './tablero';
+import { CIERRE_ELLOS, CIERRE_NOSOTROS, FICHAS_PUNTOS, TABLERO } from './tablero';
 
 const tablero = verificador(TABLERO);
 
@@ -48,6 +54,38 @@ test('las posiciones de los ejemplos son de partida: sin líneas y con la ficha 
     expect(filaLibre(t, ejemplo.marcada)).not.toBeNull();
     for (let i = 0; i < t.length; i++) if (t[i] !== null) expect(lineaDesde(t, i)).toEqual([]);
   }
+});
+
+test('Dominó: los puntos de las fichas y el cierre se calculan como en el motor', () => {
+  const puntos = tablero.ejemplo('domino', 'puntos', 'tabla');
+  expect(puntos.filas.map(([f]) => f)).toEqual(FICHAS_PUNTOS);
+  FICHAS_PUNTOS.forEach((f, i) => expect(puntos.filas[i]![1]).toContain(String(puntosFicha(f))));
+
+  // El mismo cierre en el motor: el 0 pone el 0-6 y nadie puede seguir.
+  const tablero0 = tablero.ejemplo('domino', 'cierre', 'tabla');
+  const r = domino.crear(CONFIG_DOMINO_POR_DEFECTO, 'ejemplo-cierre');
+  if (!r.ok) throw new Error(r.error);
+  const linea = (['6-5', '5-4', '4-6', '6-3', '3-2', '2-6', '6-6', '6-1', '1-0'] as const).reduce(
+    (l, f) => ponerFicha(l, f, 'der'),
+    [] as EnLinea[],
+  );
+  const e: EstadoDomino = {
+    ...r.valor,
+    manos: [
+      ['0-6', CIERRE_NOSOTROS[0]!],
+      CIERRE_ELLOS.slice(0, 2),
+      [CIERRE_NOSOTROS[1]!],
+      CIERRE_ELLOS.slice(2),
+    ],
+    linea,
+    turno: 0,
+    salidaObligada: null,
+  };
+  const tras = domino.transicion(e, 0, { tipo: 'poner', ficha: '0-6', lado: 'der' });
+  const res = tras.resultadosManos[0]!;
+  expect(res.motivo).toBe('cierre');
+  expect(res.ganador).toBe(0);
+  expect(tablero0.filas[2]![1]).toContain(String(res.puntos));
 });
 
 test('todos los ejemplos de tablero están comprobados', () => {

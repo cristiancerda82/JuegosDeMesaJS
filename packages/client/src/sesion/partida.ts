@@ -179,6 +179,10 @@ import {
   type ConfigCuatroEnRaya,
   type EstadoCuatroEnRaya,
   type VistaCuatroEnRaya,
+  type AccionDomino,
+  type ConfigDomino,
+  type EstadoDomino,
+  type VistaDomino,
   type ConfigBurroBazas,
   type EstadoBurroBazas,
   type VistaBurroBazas,
@@ -462,6 +466,7 @@ import {
   DEF_BOSTON,
   DEF_CRAPETTE,
   DEF_CUATRO_EN_RAYA,
+  DEF_DOMINO,
   DEF_KINGS_CORNER,
   DEF_OH_HELL,
   DEF_SPITE_MALICE,
@@ -656,6 +661,7 @@ export type SesionCuatroEnRaya = SesionMesa<
   AccionCuatroEnRaya,
   VistaCuatroEnRaya
 >;
+export type SesionDomino = SesionMesa<ConfigDomino, EstadoDomino, AccionDomino, VistaDomino>;
 export type SesionEscaleraCuarenta = SesionMesa<
   ConfigEscaleraCuarenta,
   EstadoEscaleraCuarenta,
@@ -922,7 +928,8 @@ export type Partida =
   | { readonly id: 'escaleraCuarenta'; readonly sesion: SesionEscaleraCuarenta }
   | { readonly id: 'boston'; readonly sesion: SesionBoston }
   | { readonly id: 'crapette'; readonly sesion: SesionCrapette }
-  | { readonly id: 'cuatroEnRaya'; readonly sesion: SesionCuatroEnRaya };
+  | { readonly id: 'cuatroEnRaya'; readonly sesion: SesionCuatroEnRaya }
+  | { readonly id: 'domino'; readonly sesion: SesionDomino };
 
 export type ConfigJuego =
   | ConfigKlondike
@@ -1018,7 +1025,8 @@ export type ConfigJuego =
   | ConfigEscaleraCuarenta
   | ConfigBoston
   | ConfigCrapette
-  | ConfigCuatroEnRaya;
+  | ConfigCuatroEnRaya
+  | ConfigDomino;
 
 function etiquetar<T>(id: IdJuego, r: Resultado<T>): Resultado<Partida> {
   return r.ok ? { ok: true, valor: { id, sesion: r.valor } as Partida } : r;
@@ -1213,6 +1221,8 @@ function conDef<R>(id: IdJuego, hacer: <C, E, A, V>(def: DefJuego<C, E, A, V>) =
       return hacer(DEF_CRAPETTE);
     case 'cuatroEnRaya':
       return hacer(DEF_CUATRO_EN_RAYA);
+    case 'domino':
+      return hacer(DEF_DOMINO);
     case 'ohHell':
       return hacer(DEF_OH_HELL);
     case 'spiteMalice':

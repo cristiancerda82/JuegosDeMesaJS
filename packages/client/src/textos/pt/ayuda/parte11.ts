@@ -589,4 +589,54 @@ export const PARTE11 = {
       ],
     },
   ],
+  domino: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Joga-se com as 28 peças do duplo seis: cada uma tem dois números de 0 a 6, e os seus pontos são a soma. O normal é jogar 4 em duplas, com o parceiro à frente; também se pode jogar de 2 a 4, cada um por si. Ganha a partida a primeira dupla (ou jogador) que chegar a 100 pontos.',
+      ],
+    },
+    {
+      titulo: 'A distribuição e a saída',
+      texto: [
+        'Cada um recebe 7 peças. Com menos de 4 jogadores sobram peças: formam o monte, viradas para baixo.',
+        'Na primeira mão sai quem tem a maior peça dupla (com 4, o duplo seis), e sai com ela. Nas seguintes sai quem ganhou a mão anterior, com a peça que quiser.',
+      ],
+    },
+    {
+      titulo: 'Jogar, comprar e passar',
+      texto: [
+        'Por turnos, cada um joga uma peça que encaixe numa das duas pontas da linha: o número que encosta tem de ser igual. As duplas vão atravessadas.',
+        'Se não tiver nenhuma peça que encaixe, compra do monte até poder; se não houver monte, passa, e todos sabem que você não tem esses números.',
+      ],
+    },
+    {
+      titulo: 'Bater e fechar',
+      texto: [
+        'A mão termina quando alguém joga a última peça (bate): o seu lado marca os pontos das peças que restam aos adversários.',
+        'Se ninguém puder jogar e não houver monte, o jogo fecha: ganha o lado com menos pontos na mão e marca os dos adversários. Se empatarem, ninguém marca.',
+      ],
+      ejemplos: ['puntos', 'cierre'],
+    },
+    {
+      titulo: 'Na mesa',
+      texto: [
+        'Na sua vez, as suas peças que encaixam ficam destacadas: toque numa para jogá-la. Se encaixar nas duas pontas, escolha junto a qual a coloca. Se não tiver nenhuma, toque em «Comprar» ou «Passar». A linha dobra em filas quando não cabe.',
+      ],
+    },
+    {
+      titulo: 'Dicas',
+      texto: [
+        'Livre-se cedo das duplas e das peças de muitos pontos: são as que mais pesam se ficar com elas.',
+        'Fique com números variados para ter resposta. Repare no que cada um passa: se o adversário à sua direita passou com um 4, jogue-lhe um 4; e não feche ao seu parceiro os números que ele não tem.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'As peças de dominó vêm da China, onde já se jogava com elas há séculos, e o jogo chegou à Itália no século XVIII; dali espalhou-se pela Europa e, com os emigrantes, pela América. O nome costuma ser relacionado com o «dominó», um capuz preto forrado de branco, pela cor das peças antigas. Hoje é o jogo de bar por excelência em Espanha, Cuba, Porto Rico ou Venezuela, quase sempre em duplas.',
+      ],
+    },
+  ],
 } as const;

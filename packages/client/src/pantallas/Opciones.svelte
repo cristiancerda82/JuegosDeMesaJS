@@ -76,6 +76,7 @@
     ConfigBoston,
     ConfigCrapette,
     ConfigCuatroEnRaya,
+    ConfigDomino,
     ConfigOhHell,
     ConfigSpiteMalice,
     ConfigPiramide,
@@ -228,6 +229,9 @@
   let ramsConfig: Editable<ConfigRams> = $state({ ...JUEGOS.rams.configPorDefecto });
   let crapetteConfig: Editable<ConfigCrapette> = $state({ ...JUEGOS.crapette.configPorDefecto });
   let cuatroConfig: Editable<ConfigCuatroEnRaya> = $state({ ...JUEGOS.cuatroEnRaya.configPorDefecto });
+  let dominoConfig: Editable<ConfigDomino> = $state({ ...JUEGOS.domino.configPorDefecto });
+  /** Jugadores del Dominó: «4p» en parejas, «4i» cada uno por su cuenta. */
+  let dominoModo: '2' | '3' | '4p' | '4i' = $state('4p');
   let bostonConfig: Editable<ConfigBoston> = $state({ ...JUEGOS.boston.configPorDefecto });
   let escaleraCuarentaConfig: Editable<ConfigEscaleraCuarenta> = $state({
     ...JUEGOS.escaleraCuarenta.configPorDefecto,
@@ -370,6 +374,11 @@
       boston: bostonConfig,
       crapette: crapetteConfig,
       cuatroEnRaya: cuatroConfig,
+      domino: {
+        ...dominoConfig,
+        jugadores: dominoModo === '2' ? 2 : dominoModo === '3' ? 3 : 4,
+        parejas: dominoModo === '4p',
+      },
       ecarte: ecarteConfig,
       tysiacha: tysiachaConfig,
       sheepshead: sheepsheadConfig,
@@ -647,6 +656,18 @@
                   ? T.opciones.empiezaYo
                   : T.opciones.empiezaIA}</label
           >
+        {/each}
+      </Eleccion>
+    {:else if juego === 'domino'}
+      <Eleccion titulo={T.opciones.jugadores} testid="domino-jugadores">
+        <label><input type="radio" bind:group={dominoModo} value="4p" data-testid="domino-4p" /> {T.opciones.cuatroJugadores}</label>
+        <label><input type="radio" bind:group={dominoModo} value="2" data-testid="domino-2" /> {T.opciones.dosJugadores}</label>
+        <label><input type="radio" bind:group={dominoModo} value="3" data-testid="domino-3" /> {T.opciones.tresJugadores}</label>
+        <label><input type="radio" bind:group={dominoModo} value="4i" data-testid="domino-4i" /> {T.opciones.cuatroSinParejas}</label>
+      </Eleccion>
+      <Eleccion titulo={T.opciones.puntosPartida}>
+        {#each [50, 100, 200] as const as p (p)}
+          <label><input type="radio" bind:group={dominoConfig.puntosPartida} value={p} data-testid="domino-puntos-{p}" /> {T.opciones.puntosN(p)}</label>
         {/each}
       </Eleccion>
     {:else if juego === 'escaleraCuarenta'}

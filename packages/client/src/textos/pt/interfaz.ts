@@ -88,6 +88,9 @@ export const INTERFAZ = {
     cuatroEnRaya: 'Quatro em Linha',
     cuatroEnRayaDesc:
       'Solte suas peças por turnos num tabuleiro em pé e alinhe quatro na horizontal, vertical ou diagonal antes do adversário.',
+    domino: 'Dominó',
+    dominoDesc:
+      'O de duplo seis, em duplas ou cada um por si: case os números, bata ou feche o jogo e chegue a 100.',
     bostonDesc:
       'O whist da Guerra de Independência dos EUA: peça 5 vazas, apoie um pedido ou vá sozinho atrás de 8, com o boston acima de tudo.',
     escaleraCuarentaDesc:

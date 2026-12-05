@@ -422,6 +422,38 @@ export const JUEGOS5 = {
     clasificacion: 'Rounds won',
     rondasN: (n: number) => plural(n, 'round', 'rounds'),
   },
+  domino: {
+    fichas: (n: number) => plural(n, 'tile', 'tiles'),
+    puntos: (n: number) => plural(n, 'point', 'points'),
+    aPuntos: (n: number) => `To ${n}`,
+    pozo: (n: number) => `Boneyard: ${n}`,
+    linea: (extremos: readonly number[] | null) =>
+      extremos ? `Line of tiles, ends ${extremos[0]} and ${extremos[1]}` : 'Line of tiles, empty',
+    lineaVacia: 'No tiles on the table yet',
+    ficha: (f: string) => `Tile ${f.replace('-', ' and ')}`,
+    turnoDe: (quien: string) => `${quien}’s turn`,
+    tuTurno: 'Your turn: tap a highlighted tile',
+    sales: 'You lead: tap the tile to start with',
+    eligeExtremo: 'Choose which end to play it on',
+    debesRobar: 'No tile matches: draw from the boneyard',
+    debesPasar: 'No tile matches: pass',
+    junto: (lado: string, n: number) =>
+      lado === 'izq' ? `◀ Next to the ${n}` : `Next to the ${n} ▶`,
+    robar: 'Draw',
+    pasar: 'Pass',
+    pone: (quien: string, f: string) => `${verbo(quien, 'play', 'plays')} the ${f}`,
+    roba: (quien: string) => `${verbo(quien, 'draw', 'draws')} from the boneyard`,
+    pasa: (quien: string) => verbo(quien, 'pass', 'passes'),
+    finMano: (n: number) => `End of hand ${n}`,
+    ganaDomino: (quien: string, puntos: number) =>
+      `${quien} went out: ${plural(puntos, 'point', 'points')}`,
+    ganaCierre: (quien: string, puntos: number) =>
+      `Blocked: ${quien} wins, with ${plural(puntos, 'point', 'points')}`,
+    cierreEmpatado: 'Blocked and tied: nobody scores',
+    sinFichas: 'None',
+    siguienteMano: 'Next hand',
+    clasificacion: 'Points',
+  },
 } satisfies Pick<
   Textos,
   | 'preference'
@@ -433,6 +465,7 @@ export const JUEGOS5 = {
   | 'rams'
   | 'crapette'
   | 'cuatroEnRaya'
+  | 'domino'
   | 'boston'
   | 'escaleraCuarenta'
   | 'fiveHundred'

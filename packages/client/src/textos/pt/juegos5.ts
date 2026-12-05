@@ -406,6 +406,37 @@ export const JUEGOS5 = {
     clasificacion: 'Rodadas ganhas',
     rondasN: (n: number) => (n === 1 ? '1 rodada' : `${n} rodadas`),
   },
+  domino: {
+    fichas: (n: number) => (n === 1 ? '1 peça' : `${n} peças`),
+    puntos: (n: number) => (n === 1 ? '1 ponto' : `${n} pontos`),
+    aPuntos: (n: number) => `A ${n}`,
+    pozo: (n: number) => `Monte: ${n}`,
+    linea: (extremos: readonly number[] | null) =>
+      extremos ? `Linha de peças, pontas ${extremos[0]} e ${extremos[1]}` : 'Linha de peças, vazia',
+    lineaVacia: 'Ainda não há peças na mesa',
+    ficha: (f: string) => `Peça ${f.replace('-', ' e ')}`,
+    turnoDe: (quien: string) => `Vez de ${quien}`,
+    tuTurno: 'Sua vez: toque numa peça destacada',
+    sales: 'Você sai: toque a peça com que vai sair',
+    eligeExtremo: 'Escolha em que ponta a coloca',
+    debesRobar: 'Nenhuma peça encaixa: compre do monte',
+    debesPasar: 'Nenhuma peça encaixa: passe',
+    junto: (lado: string, n: number) => (lado === 'izq' ? `◀ Junto ao ${n}` : `Junto ao ${n} ▶`),
+    robar: 'Comprar',
+    pasar: 'Passar',
+    pone: (quien: string, f: string) => `${quien} joga a ${f}`,
+    roba: (quien: string) => `${quien} compra do monte`,
+    pasa: (quien: string) => `${quien} passa`,
+    finMano: (n: number) => `Fim da mão ${n}`,
+    ganaDomino: (quien: string, puntos: number) =>
+      `${quien} bateu: ${puntos === 1 ? '1 ponto' : `${puntos} pontos`}`,
+    ganaCierre: (quien: string, puntos: number) =>
+      `Jogo fechado: ganha ${quien}, com ${puntos === 1 ? '1 ponto' : `${puntos} pontos`}`,
+    cierreEmpatado: 'Jogo fechado e empatado: ninguém marca',
+    sinFichas: 'Nenhuma',
+    siguienteMano: 'Próxima mão',
+    clasificacion: 'Pontos',
+  },
 } satisfies Pick<
   Textos,
   | 'preference'
@@ -417,6 +448,7 @@ export const JUEGOS5 = {
   | 'rams'
   | 'crapette'
   | 'cuatroEnRaya'
+  | 'domino'
   | 'boston'
   | 'escaleraCuarenta'
   | 'fiveHundred'

@@ -40,7 +40,7 @@ describe('catálogo del menú', () => {
     expect(juegosDeFamilia('captura')).toHaveLength(8);
     expect(juegosDeFamilia('descarte')).toHaveLength(13);
     expect(juegosDeFamilia('envite')).toHaveLength(9);
-    expect(juegosDeFamilia('tablero')).toEqual(['cuatroEnRaya']);
+    expect(juegosDeFamilia('tablero')).toEqual(['cuatroEnRaya', 'domino']);
   });
 
   it('cada juego de cartas tiene al menos una baraja, descripción y tres cartas', () => {
