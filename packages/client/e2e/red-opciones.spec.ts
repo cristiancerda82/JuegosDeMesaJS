@@ -64,13 +64,13 @@ test('el juego de la sala se elige por familias o con el buscador', async ({ pag
   await page.getByTestId('nombre').fill('Ana');
   await page.getByTestId('crear-sala').click();
 
-  await expect(page.locator('[data-testid^="familia-"]')).toHaveCount(8);
+  await expect(page.locator('[data-testid^="familia-"]')).toHaveCount(9);
   await expect(page.getByTestId('familia-solitarios')).toHaveCount(0);
 
   await page.getByTestId('familia-captura').click();
   await expect(page.locator('[data-testid^="red-juego-"]')).toHaveCount(8);
   await page.getByTestId('volver-familias').click();
-  await expect(page.locator('[data-testid^="familia-"]')).toHaveCount(8);
+  await expect(page.locator('[data-testid^="familia-"]')).toHaveCount(9);
 
   await page.getByTestId('red-buscar').fill('guinote');
   await expect(page.locator('[data-testid^="red-juego-"]')).toHaveCount(1);

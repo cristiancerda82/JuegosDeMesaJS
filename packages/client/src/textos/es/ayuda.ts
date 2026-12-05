@@ -36,6 +36,7 @@ export const AYUDA = {
     crapette: 'Cómo se juega al Crapette',
     cuatroEnRaya: 'Cómo se juega al 4 en raya',
     domino: 'Cómo se juega al Dominó',
+    generala: 'Cómo se juega a la Generala',
     spider: 'Cómo se juega al Spider',
     piramide: 'Cómo se juega a la Pirámide',
     golf: 'Cómo se juega al Golf',
@@ -4580,6 +4581,56 @@ export const AYUDA = {
       plegada: true,
       texto: [
         'Las fichas de dominó vienen de China, donde ya se jugaba con ellas hace siglos, y el juego llegó a Italia en el siglo XVIII; desde allí se extendió por Europa y, con los emigrantes, por América. El nombre se suele relacionar con el «domino», una capucha negra con forro blanco, por el color de las fichas antiguas. Hoy es el juego de bar por excelencia en España, Cuba, Puerto Rico o Venezuela, casi siempre en parejas.',
+      ],
+    },
+  ],
+
+  generala: [
+    {
+      titulo: 'El objetivo',
+      texto: [
+        'Se juega con 5 dados, de 2 a 4 jugadores. Cada uno tiene una hoja con 11 casillas, y en cada turno llena una. Cuando todos tienen la hoja llena, gana quien suma más puntos.',
+      ],
+    },
+    {
+      titulo: 'El turno',
+      texto: [
+        'Tiras los 5 dados. Si quieres, guardas los que te sirven y vuelves a tirar los demás, hasta 3 tiradas en total. Después de cualquier tirada, y siempre tras la tercera, apuntas el resultado en una casilla libre de tu hoja.',
+      ],
+    },
+    {
+      titulo: 'Las casillas',
+      texto: [
+        'Del 1 al 6 apuntas la suma de los dados de ese número: con tres cuatros, 12 en los cuatros. Las jugadas valen fijo: escalera (1 a 5 o 2 a 6) 20, full (tres iguales y dos iguales) 30, póker (cuatro iguales) 40 y generala (cinco iguales) 50. La doble generala, 100, solo si ya tienes la generala apuntada.',
+        'Si los dados no te sirven para ninguna casilla libre, tienes que tachar una: apuntas 0 en la que menos pierdas.',
+      ],
+      ejemplo: 'jugadas',
+    },
+    {
+      titulo: 'Servida',
+      texto: [
+        'Si la escalera, el full o el póker salen en la primera tirada del turno, son «servidos» y valen 5 más. Una generala servida gana la partida en el acto (se puede quitar en las opciones).',
+      ],
+      ejemplo: 'servida',
+    },
+    {
+      titulo: 'En la mesa',
+      texto: [
+        'Pulsa «Tirar los dados». Toca los dados que quieras guardar (suben y se marcan) y vuelve a tirar. En tu columna de la hoja, cada casilla libre muestra los puntos que te daría; tócala para apuntar.',
+      ],
+    },
+    {
+      titulo: 'Consejos',
+      texto: [
+        'Guarda los dados del número que más se repite: abren el camino al póker y a la generala y, si no sale, sirven para su número.',
+        'No taches pronto la generala ni el póker: son las casillas que más valen. Si tienes que tachar, empieza por los unos.',
+      ],
+    },
+    {
+      titulo: 'Un poco de historia',
+      plegada: true,
+      texto: [
+        'La Generala desciende de los juegos de dados y cubilete que llegaron de España, emparentados con el póker de dados, y se juega en Argentina, Uruguay y Chile, donde es costumbre en reuniones familiares. Juegos parecidos, con hojas de casillas y tres tiradas, se hicieron populares en todo el mundo en el siglo XX.',
       ],
     },
   ],

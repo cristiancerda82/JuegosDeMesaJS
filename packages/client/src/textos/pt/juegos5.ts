@@ -437,6 +437,38 @@ export const JUEGOS5 = {
     siguienteMano: 'Próxima mão',
     clasificacion: 'Pontos',
   },
+  generala: {
+    categorias: {
+      n1: 'Uns',
+      n2: 'Dois',
+      n3: 'Três',
+      n4: 'Quatros',
+      n5: 'Cincos',
+      n6: 'Seis',
+      escalera: 'Sequência',
+      full: 'Full',
+      poker: 'Quadra',
+      generala: 'General',
+      dobleGenerala: 'General dupla',
+    } as Record<string, string>,
+    tirarPrimera: 'Lançar os dados',
+    quedan: (n: number) => `Lançar (faltam ${n})`,
+    turnoDe: (quien: string) => `Vez de ${quien}`,
+    tuTurno: 'Sua vez: lance os dados',
+    guarda: 'Toque nos dados que guarda e lance de novo, ou marque numa casa',
+    apuntaYa: 'Não há mais lançamentos: marque numa casa',
+    dado: (valor: number, guardado: boolean) =>
+      valor === 0 ? 'Dado sem lançar' : `Dado: ${valor}${guardado ? ', guardado' : ''}`,
+    casilla: (categoria: string, puntos: number) => `Marcar ${puntos} em ${categoria}`,
+    gana: 'Ganha!',
+    total: 'Total',
+    tira: (quien: string) => `${quien} lança os dados`,
+    apunta: (quien: string, puntos: number, categoria: string) =>
+      puntos === 0 ? `${quien} risca ${categoria}` : `${quien} marca ${puntos} em ${categoria}`,
+    ganoServida: (quien: string) => `${quien} tirou uma general servida`,
+    puntos: (n: number) => (n === 1 ? '1 ponto' : `${n} pontos`),
+    clasificacion: 'Pontos',
+  },
 } satisfies Pick<
   Textos,
   | 'preference'
@@ -449,6 +481,7 @@ export const JUEGOS5 = {
   | 'crapette'
   | 'cuatroEnRaya'
   | 'domino'
+  | 'generala'
   | 'boston'
   | 'escaleraCuarenta'
   | 'fiveHundred'

@@ -91,6 +91,7 @@ import { boston } from '../../src/juegos/boston';
 import { CONFIG_CRAPETTE_POR_DEFECTO, crapette } from '../../src/juegos/crapette';
 import { CONFIG_CUATRO_EN_RAYA_POR_DEFECTO, cuatroEnRaya } from '../../src/juegos/cuatro-en-raya';
 import { CONFIG_DOMINO_POR_DEFECTO, domino } from '../../src/juegos/domino';
+import { CONFIG_GENERALA_POR_DEFECTO, generala } from '../../src/juegos/generala';
 import {
   CONFIG_ESCALERA_CUARENTA_POR_DEFECTO,
   escaleraACuarenta,
@@ -313,6 +314,7 @@ export const JUEGOS_CON_NIVELES: readonly JuegoConNiveles[] = [
   // Sin cartas ocultas: el difícil busca más hondo, y también tiene que ganar a la normal.
   entrada('4 en raya', cuatroEnRaya, CONFIG_CUATRO_EN_RAYA_POR_DEFECTO, IAS.cuatroEnRaya, 2),
   entrada('Dominó', domino, CONFIG_DOMINO_POR_DEFECTO, IAS.domino, 'bandos'),
+  entrada('Generala', generala, CONFIG_GENERALA_POR_DEFECTO, IAS.generala, 2),
   entrada(
     'Dominó a 2',
     domino,

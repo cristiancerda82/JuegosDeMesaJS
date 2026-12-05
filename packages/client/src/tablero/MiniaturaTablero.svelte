@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Dado from './Dado.svelte';
   import FichaDomino from './FichaDomino.svelte';
   import { MINIATURAS, type IdJuegoTablero } from './miniaturas';
   import Tablero from './Tablero.svelte';
@@ -24,6 +25,12 @@
         nombreDe={() => ''}
         soloVer
       />
+    </span>
+  {:else if m.tipo === 'dados'}
+    <span class="dados">
+      {#each m.valores as valor, i (i)}
+        <span class="dado" style:--giro="{(i - 1) * 9}deg"><Dado {valor} /></span>
+      {/each}
     </span>
   {:else}
     <span class="domino">
@@ -59,6 +66,21 @@
     align-items: center;
     justify-content: center;
     height: calc(var(--u) * 2);
+  }
+
+  .dados {
+    --u: calc(100cqw / 3.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--u) * 0.1);
+  }
+
+  .dado {
+    display: block;
+    width: var(--u);
+    height: var(--u);
+    rotate: var(--giro);
   }
 
   .ficha {

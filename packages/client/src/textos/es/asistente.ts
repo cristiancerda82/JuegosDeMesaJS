@@ -82,6 +82,7 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Acciones que significan otra cosa en un juego concreto. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  generala: { tirar: 'vuelve a tirar', anotar: 'apunta en la casilla resaltada' },
   domino: { poner: 'pon la ficha resaltada', robar: 'roba del pozo' },
   cuatroEnRaya: { soltar: 'suelta tu ficha en la columna resaltada' },
   euchre: { pedir: 'pide que el repartidor recoja la carta de arriba' },
@@ -161,6 +162,10 @@ const RAZONES: Readonly<Record<string, string>> = {
 
 /** Razones que cambian en un juego concreto. */
 const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  generala: {
+    tirar: 'aún puedes mejorar la jugada',
+    anotar: 'es la casilla que más te rinde ahora',
+  },
   domino: { poner: 'te quitas puntos y te quedas con números para responder' },
   cuatroEnRaya: { soltar: 'es la que mejor te deja mirando varias jugadas por delante' },
   euchre: { pedir: 'ese triunfo te deja con buenas bazas', pasar: 'ese triunfo no te conviene' },
@@ -404,6 +409,10 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  generala: {
+    tirar: ['vuelve a tirar', 'busca una jugada mejor'],
+    anotar: ['apunta en su hoja', 'es lo que más le rinde'],
+  },
   domino: { poner: ['pone una ficha', 'se quita puntos o te cierra un número'] },
   cuatroEnRaya: { soltar: ['suelta una ficha', 'busca su línea o te cierra el paso'] },
   euchre: {
@@ -666,6 +675,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     '4 en raya: juega por el centro, tapa las tres en línea del rival y fíjate en la casilla que dejas encima de la tuya. La mejor jugada crea dos amenazas a la vez.',
   domino:
     'Dominó: suelta pronto los dobles y las fichas pesadas, quédate con números variados y fíjate en lo que pasa cada uno para ahogar al rival y no cerrarle a tu compañero.',
+  generala:
+    'Generala: guarda los dados del número que más se repite y no taches pronto la generala ni el póker. Si tienes que tachar, empieza por los unos.',
   bourre:
     'Bourré: gana bazas para quedarte con el bote. Si no tienes cartas buenas, es mejor no entrar en la mano.',
   tresillo:

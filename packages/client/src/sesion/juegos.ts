@@ -201,6 +201,12 @@ import {
   type ConfigDomino,
   type EstadoDomino,
   type VistaDomino,
+  generala,
+  CONFIG_GENERALA_POR_DEFECTO,
+  type AccionGenerala,
+  type ConfigGenerala,
+  type EstadoGenerala,
+  type VistaGenerala,
   type AccionManilla,
   type ConfigManilla,
   type EstadoManilla,
@@ -718,7 +724,8 @@ export type IdJuego =
   | 'boston'
   | 'crapette'
   | 'cuatroEnRaya'
-  | 'domino';
+  | 'domino'
+  | 'generala';
 
 export const ID_JUEGOS: readonly IdJuego[] = [
   'klondike',
@@ -817,6 +824,7 @@ export const ID_JUEGOS: readonly IdJuego[] = [
   'crapette',
   'cuatroEnRaya',
   'domino',
+  'generala',
 ];
 
 export type DefKlondike = DefJuego<ConfigKlondike, EstadoKlondike, AccionKlondike, VistaKlondike>;
@@ -2691,6 +2699,25 @@ export const DEF_DOMINO: DefDomino = {
   },
 };
 
+export type DefGenerala = DefJuego<ConfigGenerala, EstadoGenerala, AccionGenerala, VistaGenerala>;
+
+/** Tiempo para ver cada tirada de los rivales y lo que apuntan. */
+const PAUSA_GENERALA_MS = 700;
+
+export const DEF_GENERALA: DefGenerala = {
+  id: 'generala',
+  nombre: T.menu.generala,
+  juego: generala,
+  configPorDefecto: CONFIG_GENERALA_POR_DEFECTO,
+  ia: IAS.generala,
+  // Cada tirada y cada casilla de los rivales, para verlas.
+  pausaTras(antes, despues) {
+    const accion = despues.ultimaAccion;
+    if (accion === null || accion === antes.ultimaAccion) return 0;
+    return accion.asiento !== despues.asiento ? PAUSA_GENERALA_MS : 0;
+  },
+};
+
 export const JUEGOS = {
   klondike: DEF_KLONDIKE,
   brisca: DEF_BRISCA,
@@ -2788,6 +2815,7 @@ export const JUEGOS = {
   crapette: DEF_CRAPETTE,
   cuatroEnRaya: DEF_CUATRO_EN_RAYA,
   domino: DEF_DOMINO,
+  generala: DEF_GENERALA,
 } as const;
 
 /** Semilla nueva para una partida; el cliente sí puede usar azar del sistema. */

@@ -1,10 +1,15 @@
 import { casillaCuatro, COLUMNAS_CUATRO, FILAS_CUATRO } from '@juegos/engine';
 
 /** Juegos de tablero del catálogo: los que se muestran con una miniatura en lugar de cartas. */
-export type IdJuegoTablero = 'cuatroEnRaya' | 'domino';
+export type IdJuegoTablero = 'cuatroEnRaya' | 'domino' | 'generala';
 
-/** Una miniatura: una rejilla con fichas o una línea de fichas de dominó. */
-export type Miniatura = MiniaturaRejilla | MiniaturaDomino;
+/** Una miniatura: una rejilla con fichas, una línea de fichas de dominó o unos dados. */
+export type Miniatura = MiniaturaRejilla | MiniaturaDomino | MiniaturaDados;
+
+export interface MiniaturaDados {
+  readonly tipo: 'dados';
+  readonly valores: readonly number[];
+}
 
 export interface MiniaturaDomino {
   readonly tipo: 'domino';
@@ -55,4 +60,6 @@ export const MINIATURAS: Readonly<Record<IdJuegoTablero, Miniatura>> = {
       [3, 6],
     ],
   },
+  // Tres cincos: camino de la generala.
+  generala: { tipo: 'dados', valores: [5, 5, 5] },
 };

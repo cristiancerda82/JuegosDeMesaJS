@@ -454,6 +454,40 @@ export const JUEGOS5 = {
     siguienteMano: 'Next hand',
     clasificacion: 'Points',
   },
+  generala: {
+    categorias: {
+      n1: 'Ones',
+      n2: 'Twos',
+      n3: 'Threes',
+      n4: 'Fours',
+      n5: 'Fives',
+      n6: 'Sixes',
+      escalera: 'Straight',
+      full: 'Full house',
+      poker: 'Four of a kind',
+      generala: 'Generala',
+      dobleGenerala: 'Double generala',
+    } as Record<string, string>,
+    tirarPrimera: 'Roll the dice',
+    quedan: (n: number) => `Roll (${n} left)`,
+    turnoDe: (quien: string) => `${quien}’s turn`,
+    tuTurno: 'Your turn: roll the dice',
+    guarda: 'Tap the dice to keep and roll again, or score in a box',
+    apuntaYa: 'No rolls left: score in a box',
+    dado: (valor: number, guardado: boolean) =>
+      valor === 0 ? 'Die not rolled' : `Die: ${valor}${guardado ? ', kept' : ''}`,
+    casilla: (categoria: string, puntos: number) => `Score ${puntos} in ${categoria}`,
+    gana: 'Wins!',
+    total: 'Total',
+    tira: (quien: string) => `${verbo(quien, 'roll', 'rolls')} the dice`,
+    apunta: (quien: string, puntos: number, categoria: string) =>
+      puntos === 0
+        ? `${verbo(quien, 'cross', 'crosses')} out ${categoria}`
+        : `${verbo(quien, 'score', 'scores')} ${puntos} in ${categoria}`,
+    ganoServida: (quien: string) => `${quien} rolled a natural generala`,
+    puntos: (n: number) => plural(n, 'point', 'points'),
+    clasificacion: 'Points',
+  },
 } satisfies Pick<
   Textos,
   | 'preference'
@@ -466,6 +500,7 @@ export const JUEGOS5 = {
   | 'crapette'
   | 'cuatroEnRaya'
   | 'domino'
+  | 'generala'
   | 'boston'
   | 'escaleraCuarenta'
   | 'fiveHundred'

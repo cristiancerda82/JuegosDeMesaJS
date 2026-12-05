@@ -20,7 +20,8 @@ export type IdFamilia =
   | 'captura'
   | 'descarte'
   | 'envite'
-  | 'tablero';
+  | 'tablero'
+  | 'dados';
 
 export type Baraja = 'espanola' | 'francesa';
 
@@ -56,6 +57,7 @@ export const FAMILIAS: readonly Familia[] = (
     'descarte',
     'envite',
     'tablero',
+    'dados',
   ] as const
 ).map((id) => ({ id, nombre: T.menu.familias[id] }));
 
@@ -354,6 +356,9 @@ export const CATALOGO: Readonly<Record<IdJuego, EntradaCatalogo>> = {
   // ── Tablero ──
   cuatroEnRaya: entradaTablero('tablero', T.menu.cuatroEnRayaDesc, 'cuatroEnRaya'),
   domino: entradaTablero('tablero', T.menu.dominoDesc, 'domino'),
+
+  // ── Dados ──
+  generala: entradaTablero('dados', T.menu.generalaDesc, 'generala'),
 };
 
 /** Juegos de una familia, en el orden del catálogo. */

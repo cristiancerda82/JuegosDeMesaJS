@@ -28,6 +28,7 @@
     descarte: '#5ec8e5',
     envite: '#f07fb6',
     tablero: '#c98b4f',
+    dados: '#a3d977',
   };
 </script>
 

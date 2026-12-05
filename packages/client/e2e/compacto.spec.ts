@@ -57,15 +57,15 @@ test.describe('en el móvil', () => {
 test.describe('menú en un móvil de 390 × 844', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test('se ven sin desplazarse la búsqueda, «Jugar en red» y las nueve familias', async ({
+  test('se ven sin desplazarse la búsqueda, «Jugar en red» y las diez familias', async ({
     page,
   }) => {
     await page.goto('./?rapido');
     await expect(page.getByTestId('buscar')).toBeInViewport();
     await expect(page.getByTestId('jugar-en-red')).toBeInViewport();
     const familias = page.locator('[data-testid^="familia-"]');
-    await expect(familias).toHaveCount(9);
-    for (let i = 0; i < 9; i++) await expect(familias.nth(i)).toBeInViewport({ ratio: 1 });
+    await expect(familias).toHaveCount(10);
+    for (let i = 0; i < 10; i++) await expect(familias.nth(i)).toBeInViewport({ ratio: 1 });
   });
 
   test('en los solitarios se ven al menos seis juegos en filas', async ({ page }) => {

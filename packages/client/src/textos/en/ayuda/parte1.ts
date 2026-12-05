@@ -26,6 +26,7 @@ export const PARTE1 = {
     crapette: 'How to play Crapette',
     cuatroEnRaya: 'How to play Four in a Row',
     domino: 'How to play Dominoes',
+    generala: 'How to play Generala',
     spider: 'How to play Spider',
     piramide: 'How to play Pyramid',
     golf: 'How to play Golf',

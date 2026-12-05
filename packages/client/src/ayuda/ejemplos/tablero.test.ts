@@ -1,4 +1,6 @@
 import {
+  CONFIG_GENERALA_POR_DEFECTO,
+  generala,
   CONFIG_DOMINO_POR_DEFECTO,
   domino,
   ponerFicha,
@@ -13,9 +15,10 @@ import {
   type TableroCuatro,
 } from '@juegos/engine';
 import { expect, test } from 'vitest';
+import { T } from '../../textos';
 import { posicionEjemplo } from '../posicion-tablero';
 import { verificador } from './comprobar';
-import { CIERRE_ELLOS, CIERRE_NOSOTROS, FICHAS_PUNTOS, TABLERO } from './tablero';
+import { CIERRE_ELLOS, CIERRE_NOSOTROS, FICHAS_PUNTOS, JUGADAS_GENERALA, TABLERO } from './tablero';
 
 const tablero = verificador(TABLERO);
 
@@ -86,6 +89,31 @@ test('Dominó: los puntos de las fichas y el cierre se calculan como en el motor
   expect(res.motivo).toBe('cierre');
   expect(res.ganador).toBe(0);
   expect(tablero0.filas[2]![1]).toContain(String(res.puntos));
+});
+
+test('Generala: lo que vale cada jugada y el full servido, como en el motor', () => {
+  const jugadas = tablero.ejemplo('generala', 'jugadas', 'tabla');
+  const r = generala.crear(CONFIG_GENERALA_POR_DEFECTO, 'ejemplo-generala');
+  if (!r.ok) throw new Error(r.error);
+  JUGADAS_GENERALA.forEach(([dados, categoria], i) => {
+    // Apuntando esos dados en la segunda tirada, el motor apunta lo mismo que dice la tabla.
+    const tras = generala.transicion({ ...r.valor, dados, tiradas: 2 }, 0, {
+      tipo: 'anotar',
+      categoria,
+    });
+    expect(jugadas.filas[i]![1]).toBe(T.ayuda.puntos(tras.hojas[0]![categoria]!));
+  });
+  const servida = tablero.ejemplo('generala', 'servida', 'tabla');
+  const full = (tiradas: number) =>
+    generala.transicion({ ...r.valor, dados: [3, 3, 5, 5, 5], tiradas }, 0, {
+      tipo: 'anotar',
+      categoria: 'full',
+    }).hojas[0]!.full!;
+  expect(servida.filas.map((f) => f[1])).toEqual([
+    T.ayuda.puntos(full(2)),
+    T.ayuda.puntos(full(1)),
+  ]);
+  expect(full(1) - full(2)).toBe(5);
 });
 
 test('todos los ejemplos de tablero están comprobados', () => {

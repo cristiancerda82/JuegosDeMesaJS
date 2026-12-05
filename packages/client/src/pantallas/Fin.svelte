@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { valorPartidaPiquet, clasificacionCulo, marcadorFinal, OBJETIVO_GIN_RUMMY } from '@juegos/engine';
+  import { valorPartidaPiquet, clasificacionCulo, marcadorFinal, OBJETIVO_GIN_RUMMY, totalGenerala } from '@juegos/engine';
   import { columnasBandos, nombresBandos } from '../mesas/bandos';
   import { nombreAsiento, nombreNumerado } from '../mesas/bazas/asientos';
   import { bandoDe, porBando } from '../sesion/sesion-mesa';
@@ -196,6 +196,7 @@
       partida.id !== 'culo' &&
       partida.id !== 'cuatroEnRaya' &&
       partida.id !== 'domino' &&
+      partida.id !== 'generala' &&
       partida.sesion.vista.config.jugadores === 4),
   );
 
@@ -517,6 +518,23 @@
             <tr>
               <th scope="row">{nombreAsiento(a, 2, yo, partida.sesion.red)}</th>
               <td data-testid="quedan-{i}">{T.crapette.quedan(vista.crapettes[a]!.cartas + vista.mazos[a]! + vista.pozos[a]!.length)}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    {:else if partida.id === 'generala'}
+      {@const vista = partida.sesion.vista}
+      {@const n = vista.config.jugadores}
+      {#if vista.servida !== null}
+        <p class="nota" data-testid="generala-servida">{T.generala.ganoServida(nombreNumerado(vista.servida, n, yo, partida.sesion.red, T.brisca.rivalN, T.brisca.rival))}</p>
+      {/if}
+      <table data-testid="clasificacion-generala">
+        <caption>{T.generala.clasificacion}</caption>
+        <tbody>
+          {#each vista.hojas as hoja, a (a)}
+            <tr>
+              <th scope="row">{nombreNumerado(a, n, yo, partida.sesion.red, T.brisca.rivalN, T.brisca.rival)}</th>
+              <td data-testid="total-{a}">{T.generala.puntos(totalGenerala(hoja))}</td>
             </tr>
           {/each}
         </tbody>

@@ -82,6 +82,7 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Ações que significam outra coisa num jogo concreto. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  generala: { tirar: 'lance de novo', anotar: 'marque na casa destacada' },
   domino: { poner: 'jogue a peça destacada', robar: 'compre do monte' },
   cuatroEnRaya: { soltar: 'solte sua peça na coluna destacada' },
   euchre: { pedir: 'peça que quem dá pegue a carta de cima' },
@@ -161,6 +162,7 @@ const RAZONES: Readonly<Record<string, string>> = {
 
 /** Razões que mudam num jogo concreto. */
 const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  generala: { tirar: 'ainda dá para melhorar a jogada', anotar: 'é a casa que mais rende agora' },
   domino: { poner: 'você se livra de pontos e fica com números para responder' },
   cuatroEnRaya: { soltar: 'é a que melhor o deixa olhando várias jogadas à frente' },
   euchre: { pedir: 'esse trunfo deixa você com boas vazas', pasar: 'esse trunfo não convém' },
@@ -405,6 +407,10 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  generala: {
+    tirar: ['lança de novo', 'procura uma jogada melhor'],
+    anotar: ['marca na sua folha', 'é o que mais lhe rende'],
+  },
   domino: { poner: ['joga uma peça', 'livra-se de pontos ou fecha-lhe um número'] },
   cuatroEnRaya: { soltar: ['solta uma peça', 'procura a linha dele ou fecha a sua'] },
   euchre: {
@@ -667,6 +673,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Quatro em Linha: jogue pelo centro, tape as três em linha do adversário e repare na casa que deixa em cima da sua. A melhor jogada cria duas ameaças ao mesmo tempo.',
   domino:
     'Dominó: livre-se cedo das duplas e das peças pesadas, fique com números variados e repare no que cada um passa para travar o adversário e não o seu parceiro.',
+  generala:
+    'General: guarde os dados do número que mais se repete e não risque cedo a general nem a quadra. Se tiver de riscar, comece pelos uns.',
   bourre:
     'Bourré: ganhe vazas para ficar com o pote. Se não tiver cartas boas, é melhor não entrar na mão.',
   tresillo:

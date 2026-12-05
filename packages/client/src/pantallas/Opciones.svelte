@@ -77,6 +77,7 @@
     ConfigCrapette,
     ConfigCuatroEnRaya,
     ConfigDomino,
+    ConfigGenerala,
     ConfigOhHell,
     ConfigSpiteMalice,
     ConfigPiramide,
@@ -230,6 +231,7 @@
   let crapetteConfig: Editable<ConfigCrapette> = $state({ ...JUEGOS.crapette.configPorDefecto });
   let cuatroConfig: Editable<ConfigCuatroEnRaya> = $state({ ...JUEGOS.cuatroEnRaya.configPorDefecto });
   let dominoConfig: Editable<ConfigDomino> = $state({ ...JUEGOS.domino.configPorDefecto });
+  let generalaConfig: Editable<ConfigGenerala> = $state({ ...JUEGOS.generala.configPorDefecto });
   /** Jugadores del Dominó: «4p» en parejas, «4i» cada uno por su cuenta. */
   let dominoModo: '2' | '3' | '4p' | '4i' = $state('4p');
   let bostonConfig: Editable<ConfigBoston> = $state({ ...JUEGOS.boston.configPorDefecto });
@@ -374,6 +376,7 @@
       boston: bostonConfig,
       crapette: crapetteConfig,
       cuatroEnRaya: cuatroConfig,
+      generala: generalaConfig,
       domino: {
         ...dominoConfig,
         jugadores: dominoModo === '2' ? 2 : dominoModo === '3' ? 3 : 4,
@@ -658,6 +661,15 @@
           >
         {/each}
       </Eleccion>
+    {:else if juego === 'generala'}
+      <Eleccion titulo={T.opciones.jugadores} testid="generala-jugadores">
+        {#each [2, 3, 4] as const as j (j)}
+          <label><input type="radio" bind:group={generalaConfig.jugadores} value={j} data-testid="generala-jugadores-{j}" /> {T.opciones.jugadoresN(j)}</label>
+        {/each}
+      </Eleccion>
+      <Interruptor titulo={T.opciones.servidaGana} descripcion={T.opciones.servidaGanaDesc}>
+        <input type="checkbox" role="switch" bind:checked={generalaConfig.servidaGana} data-testid="opcion-servida" />
+      </Interruptor>
     {:else if juego === 'domino'}
       <Eleccion titulo={T.opciones.jugadores} testid="domino-jugadores">
         <label><input type="radio" bind:group={dominoModo} value="4p" data-testid="domino-4p" /> {T.opciones.cuatroJugadores}</label>

@@ -173,6 +173,9 @@ export const ES = {
     domino: 'Dominó',
     dominoDesc:
       'El de doble seis, en parejas o cada uno por su cuenta: pon tus fichas casando los números, domina o cierra y llega a 100.',
+    generala: 'Generala',
+    generalaDesc:
+      'Cinco dados y tres tiradas: guarda los que te sirven y llena tu hoja con escaleras, fulls, póker y generalas.',
     bostonDesc:
       'El whist de la Guerra de la Independencia: pide 5 bazas, sostén un pido o vete solo a por 8, con el boston por encima de todo.',
     escaleraCuarentaDesc:
@@ -390,6 +393,7 @@ export const ES = {
       descarte: 'Descarte',
       envite: 'Envite y apuestas',
       tablero: 'Tablero',
+      dados: 'Dados',
     },
     juegosN: (n: number) => (n === 1 ? '1 juego' : `${n} juegos`),
     volverFamilias: 'Familias',
@@ -489,6 +493,8 @@ export const ES = {
     empiezaIA: 'La IA',
     empiezaAzar: 'Al azar',
     empiezaAsiento: (n: number) => `El asiento ${n}`,
+    servidaGana: 'La generala servida gana',
+    servidaGanaDesc: 'Cinco iguales en la primera tirada del turno ganan la partida en el acto.',
     fichasIniciales: 'Fichas de cada jugador',
     fichasN: (n: number) => `${n} fichas`,
     apuestaMaxima: 'Apuesta máxima',
@@ -2491,6 +2497,39 @@ export const ES = {
     quedan: (n: number) => (n === 1 ? '1 carta' : `${n} cartas`),
     bloqueada: 'La partida se ha bloqueado: gana quien tiene menos cartas.',
     clasificacion: 'Cartas que quedan',
+  },
+
+  generala: {
+    categorias: {
+      n1: 'Unos',
+      n2: 'Doses',
+      n3: 'Treses',
+      n4: 'Cuatros',
+      n5: 'Cincos',
+      n6: 'Seises',
+      escalera: 'Escalera',
+      full: 'Full',
+      poker: 'Póker',
+      generala: 'Generala',
+      dobleGenerala: 'Doble generala',
+    } as Record<string, string>,
+    tirarPrimera: 'Tirar los dados',
+    quedan: (n: number) => `Tirar (quedan ${n})`,
+    turnoDe: (quien: string) => `Turno de ${quien}`,
+    tuTurno: 'Tu turno: tira los dados',
+    guarda: 'Toca los dados que guardas y vuelve a tirar, o apunta en una casilla',
+    apuntaYa: 'Ya no quedan tiradas: apunta en una casilla',
+    dado: (valor: number, guardado: boolean) =>
+      valor === 0 ? 'Dado sin tirar' : `Dado: ${valor}${guardado ? ', guardado' : ''}`,
+    casilla: (categoria: string, puntos: number) => `Apuntar ${puntos} en ${categoria}`,
+    gana: '¡Gana!',
+    total: 'Total',
+    tira: (quien: string) => `${quien} tira los dados`,
+    apunta: (quien: string, puntos: number, categoria: string) =>
+      puntos === 0 ? `${quien} tacha ${categoria}` : `${quien} apunta ${puntos} en ${categoria}`,
+    ganoServida: (quien: string) => `${quien} sacó una generala servida`,
+    puntos: (n: number) => (n === 1 ? '1 punto' : `${n} puntos`),
+    clasificacion: 'Puntos',
   },
 
   domino: {

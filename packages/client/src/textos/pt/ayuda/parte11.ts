@@ -639,4 +639,53 @@ export const PARTE11 = {
       ],
     },
   ],
+  generala: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Joga-se com 5 dados, de 2 a 4 jogadores. Cada um tem uma folha com 11 casas e, em cada turno, preenche uma. Quando todos têm a folha cheia, ganha quem somar mais pontos.',
+      ],
+    },
+    {
+      titulo: 'O turno',
+      texto: [
+        'Você lança os 5 dados. Se quiser, guarda os que servem e lança os outros de novo, até 3 lançamentos no total. Depois de qualquer lançamento, e sempre depois do terceiro, marca o resultado numa casa livre da sua folha.',
+      ],
+    },
+    {
+      titulo: 'As casas',
+      texto: [
+        'Do 1 ao 6 marca a soma dos dados desse número: com três quatros, 12 nos quatros. As jogadas valem fixo: sequência (1 a 5 ou 2 a 6) 20, full (três iguais e dois iguais) 30, quadra (quatro iguais) 40 e general (cinco iguais) 50. A general dupla, 100, só se já tiver a general marcada.',
+        'Se os dados não servirem para nenhuma casa livre, tem de riscar uma: marca 0 naquela em que perde menos.',
+      ],
+      ejemplo: 'jugadas',
+    },
+    {
+      titulo: 'Servida',
+      texto: [
+        'Se a sequência, o full ou a quadra saírem no primeiro lançamento do turno, são «servidos» e valem 5 a mais. Uma general servida ganha a partida na hora (dá para desligar nas opções).',
+      ],
+      ejemplo: 'servida',
+    },
+    {
+      titulo: 'Na mesa',
+      texto: [
+        'Toque em «Lançar os dados». Toque nos dados que quer guardar (sobem e ficam marcados) e lance de novo. Na sua coluna da folha, cada casa livre mostra os pontos que lhe daria; toque nela para marcar.',
+      ],
+    },
+    {
+      titulo: 'Dicas',
+      texto: [
+        'Guarde os dados do número que mais se repete: abrem caminho à quadra e à general e, se não saírem, servem para o seu número.',
+        'Não risque cedo a general nem a quadra: são as casas que mais valem. Se tiver de riscar, comece pelos uns.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'A General (Generala) descende dos jogos de dados e copo que chegaram de Espanha, parentes do pôquer de dados, e joga-se na Argentina, no Uruguai e no Chile, onde é costume em reuniões de família. Jogos parecidos, com folhas de casas e três lançamentos, ficaram populares no mundo todo no século XX.',
+      ],
+    },
+  ],
 } as const;

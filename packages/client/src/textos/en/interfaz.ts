@@ -91,6 +91,9 @@ export const INTERFAZ = {
     domino: 'Dominoes',
     dominoDesc:
       'Double-six dominoes, in pairs or each for themselves: match the numbers, go out or block the game and reach 100.',
+    generala: 'Generala',
+    generalaDesc:
+      'Five dice and three rolls: keep the ones you need and fill your sheet with straights, full houses, four of a kind and generalas.',
     bostonDesc:
       'The whist of the American War of Independence: bid 5 tricks, support a proposal or go alone for 8, with the boston above all.',
     escaleraCuarentaDesc:
@@ -306,6 +309,7 @@ export const INTERFAZ = {
       descarte: 'Shedding',
       envite: 'Betting',
       tablero: 'Board games',
+      dados: 'Dice',
     },
     juegosN: (n: number) => (n === 1 ? '1 game' : `${n} games`),
     volverFamilias: 'Families',
@@ -404,6 +408,8 @@ export const INTERFAZ = {
     empiezaIA: 'The AI',
     empiezaAzar: 'Random',
     empiezaAsiento: (n: number) => `Seat ${n}`,
+    servidaGana: 'A natural generala wins',
+    servidaGanaDesc: 'Five of a kind on the first roll of a turn wins the game outright.',
     fichasIniciales: 'Chips per player',
     fichasN: (n: number) => `${n} chips`,
     apuestaMaxima: 'Maximum bet',

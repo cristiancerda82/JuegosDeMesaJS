@@ -579,6 +579,11 @@ const TEMAS: Partial<Record<IdJuego, Readonly<Record<string, number>>>> = {
     triunfo: 3,
     'triunfo-gastado': 3,
   },
+  // Tirar y apuntar: las casillas.
+  generala: {
+    accion: 2,
+    jugada: 2,
+  },
   julepe: {
     'arriesga-poco': 4,
     'baza-perdida': 4,

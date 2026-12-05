@@ -82,6 +82,7 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Actions that mean something else in a particular game. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  generala: { tirar: 'roll again', anotar: 'score in the highlighted box' },
   domino: { poner: 'play the highlighted tile', robar: 'draw from the boneyard' },
   cuatroEnRaya: { soltar: 'drop your disc in the highlighted column' },
   euchre: { pedir: 'order the dealer to pick up the top card' },
@@ -161,6 +162,10 @@ const RAZONES: Readonly<Record<string, string>> = {
 
 /** Reasons that change in a particular game. */
 const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  generala: {
+    tirar: 'you can still improve the roll',
+    anotar: 'it is the box that pays most right now',
+  },
   domino: { poner: 'you shed points and keep numbers to answer with' },
   cuatroEnRaya: { soltar: 'it leaves you best placed, looking several moves ahead' },
   euchre: { pedir: 'that trump leaves you with good tricks', pasar: 'that trump doesn’t suit you' },
@@ -411,6 +416,10 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  generala: {
+    tirar: ['rolls again', 'they are after a better combination'],
+    anotar: ['scores on their sheet', 'it pays them most'],
+  },
   domino: { poner: ['plays a tile', 'they shed points or block one of your numbers'] },
   cuatroEnRaya: { soltar: ['drops a disc', 'they are building their line or blocking yours'] },
   euchre: {
@@ -674,6 +683,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Four in a Row: play in the centre, block your opponent’s three in a row and watch the space you leave above yours. The best move creates two threats at once.',
   domino:
     'Dominoes: get rid of doubles and heavy tiles early, keep a variety of numbers and watch what each player passes on to block your opponents and not your partner.',
+  generala:
+    'Generala: keep the dice of the number that repeats most and don’t cross out the generala or four of a kind too early. If you must cross out, start with the ones.',
   bourre:
     'Bourré: win tricks to take the pot. If you don’t have good cards, it’s better not to enter the hand.',
   tresillo:

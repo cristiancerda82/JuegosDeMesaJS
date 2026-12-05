@@ -60,6 +60,7 @@
   import MesaCrapette from '../mesas/MesaCrapette.svelte';
   import MesaCuatroEnRaya from '../mesas/MesaCuatroEnRaya.svelte';
   import MesaDomino from '../mesas/MesaDomino.svelte';
+  import MesaGenerala from '../mesas/MesaGenerala.svelte';
   import MesaBourre from '../mesas/MesaBourre.svelte';
   import MesaTresillo from '../mesas/MesaTresillo.svelte';
   import MesaConquian from '../mesas/MesaConquian.svelte';
@@ -281,6 +282,8 @@
     <MesaCuatroEnRaya sesion={partida.sesion} />
   {:else if partida.id === 'domino'}
     <MesaDomino sesion={partida.sesion} />
+  {:else if partida.id === 'generala'}
+    <MesaGenerala sesion={partida.sesion} />
   {:else if partida.id === 'bourre'}
     <MesaBourre sesion={partida.sesion} />
   {:else if partida.id === 'tresillo'}

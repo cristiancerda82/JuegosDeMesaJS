@@ -41,6 +41,7 @@ describe('catálogo del menú', () => {
     expect(juegosDeFamilia('descarte')).toHaveLength(13);
     expect(juegosDeFamilia('envite')).toHaveLength(9);
     expect(juegosDeFamilia('tablero')).toEqual(['cuatroEnRaya', 'domino']);
+    expect(juegosDeFamilia('dados')).toEqual(['generala']);
   });
 
   it('cada juego de cartas tiene al menos una baraja, descripción y tres cartas', () => {
@@ -53,7 +54,7 @@ describe('catálogo del menú', () => {
       } else {
         // Los juegos de tablero no usan baraja.
         expect(barajas).toEqual([]);
-        expect(CATALOGO[id].familia).toBe('tablero');
+        expect(['tablero', 'dados']).toContain(CATALOGO[id].familia);
       }
     }
   });

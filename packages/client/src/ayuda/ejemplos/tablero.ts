@@ -1,4 +1,11 @@
-import { puntosFicha, puntosMano, type FichaDomino } from '@juegos/engine';
+import {
+  hojaVaciaGenerala,
+  puntosFicha,
+  puntosGenerala,
+  puntosMano,
+  type CategoriaGenerala,
+  type FichaDomino,
+} from '@juegos/engine';
 import type { IdJuego } from '../../sesion/juegos';
 import { T } from '../../textos';
 import type { EjemplosJuego } from '../tipos';
@@ -11,8 +18,40 @@ export const FICHAS_PUNTOS: readonly FichaDomino[] = ['6-6', '3-5', '0-4', '0-0'
 export const CIERRE_NOSOTROS: readonly FichaDomino[] = ['1-1', '0-2'];
 export const CIERRE_ELLOS: readonly FichaDomino[] = ['5-5', '4-4', '2-2', '3-3'];
 
+/** Los dados de cada jugada del ejemplo de la Generala y la casilla en la que se apuntan. */
+export const JUGADAS_GENERALA: readonly (readonly [readonly number[], CategoriaGenerala])[] = [
+  [[4, 4, 4, 2, 6], 'n4'],
+  [[1, 2, 3, 4, 5], 'escalera'],
+  [[3, 3, 5, 5, 5], 'full'],
+  [[2, 2, 2, 2, 6], 'poker'],
+  [[6, 6, 6, 6, 6], 'generala'],
+];
+const FULL = [3, 3, 5, 5, 5];
+const puntosJugada = (dados: readonly number[], c: CategoriaGenerala, servida = false) =>
+  T.ayuda.puntos(puntosGenerala(dados, c, servida, hojaVaciaGenerala()));
+
 /** Ejemplos de las guías de los juegos de tablero. */
 export const TABLERO: Partial<Record<IdJuego, EjemplosJuego>> = {
+  generala: {
+    jugadas: {
+      tipo: 'tabla',
+      descripcion: E.generala.jugadas.descripcion,
+      titulo: E.generala.jugadas.titulo,
+      filas: JUGADAS_GENERALA.map(([dados, c], i) => [
+        `${E.generala.jugadas.etiquetas[i]!} (${dados.join(' ')})`,
+        puntosJugada(dados, c),
+      ]),
+    },
+    servida: {
+      tipo: 'tabla',
+      descripcion: E.generala.servida.descripcion,
+      titulo: E.generala.servida.titulo,
+      filas: [
+        [E.generala.servida.etiquetas[0]!, puntosJugada(FULL, 'full')],
+        [E.generala.servida.etiquetas[1]!, puntosJugada(FULL, 'full', true)],
+      ],
+    },
+  },
   domino: {
     puntos: {
       tipo: 'tabla',

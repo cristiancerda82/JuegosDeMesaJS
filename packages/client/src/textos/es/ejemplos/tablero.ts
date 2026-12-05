@@ -1,5 +1,17 @@
 /** Textos de los ejemplos de las guías (`ayuda/ejemplos/tablero.ts`), por juego y ejemplo. */
 export const TABLERO = {
+  generala: {
+    jugadas: {
+      descripcion: 'Lo que vale cada jugada en su casilla.',
+      titulo: 'Jugadas y puntos',
+      etiquetas: ['Tres cuatros en los cuatros', 'Escalera', 'Full', 'Póker', 'Generala'],
+    },
+    servida: {
+      descripcion: 'Un full sacado en la primera tirada vale 5 más que en la segunda o la tercera.',
+      titulo: 'El full, servido o no',
+      etiquetas: ['Full en la segunda tirada', 'Full servido'],
+    },
+  },
   domino: {
     puntos: {
       descripcion: 'Los puntos de una ficha son la suma de sus dos números.',

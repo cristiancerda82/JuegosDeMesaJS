@@ -1,5 +1,23 @@
 /** Texts of the guide examples (`ayuda/ejemplos/tablero.ts`), by game and example. */
 export const TABLERO = {
+  generala: {
+    jugadas: {
+      descripcion: 'What each combination is worth in its box.',
+      titulo: 'Combinations and points',
+      etiquetas: [
+        'Three fours in the fours',
+        'Straight',
+        'Full house',
+        'Four of a kind',
+        'Generala',
+      ],
+    },
+    servida: {
+      descripcion: 'A full house on the first roll is worth 5 more than on the second or third.',
+      titulo: 'The full house, natural or not',
+      etiquetas: ['Full house on the second roll', 'Natural full house'],
+    },
+  },
   domino: {
     puntos: {
       descripcion: 'A tile is worth the sum of its two numbers.',

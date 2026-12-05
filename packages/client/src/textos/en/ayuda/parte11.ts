@@ -639,4 +639,53 @@ export const PARTE11 = {
       ],
     },
   ],
+  generala: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'It is played with 5 dice, by 2 to 4 players. Each player has a sheet with 11 boxes, and fills one each turn. When everyone’s sheet is full, the highest total wins.',
+      ],
+    },
+    {
+      titulo: 'The turn',
+      texto: [
+        'You roll the 5 dice. If you like, you keep the ones you need and roll the rest again, up to 3 rolls in total. After any roll, and always after the third, you score the result in a free box of your sheet.',
+      ],
+    },
+    {
+      titulo: 'The boxes',
+      texto: [
+        'From 1 to 6 you score the sum of the dice showing that number: with three fours, 12 in the fours. The combinations are worth a fixed amount: straight (1 to 5 or 2 to 6) 20, full house (three of a kind and a pair) 30, four of a kind 40 and generala (five of a kind) 50. The double generala, 100, only if you have already scored the generala.',
+        'If the dice are no good for any free box, you must cross one out: score 0 in the one where you lose least.',
+      ],
+      ejemplo: 'jugadas',
+    },
+    {
+      titulo: 'Natural rolls',
+      texto: [
+        'If the straight, full house or four of a kind come out on the first roll of the turn, they are “natural” and are worth 5 more. A natural generala wins the game outright (you can turn this off in the options).',
+      ],
+      ejemplo: 'servida',
+    },
+    {
+      titulo: 'At the table',
+      texto: [
+        'Press “Roll the dice”. Tap the dice you want to keep (they rise and are marked) and roll again. In your column of the sheet, each free box shows the points it would give you; tap it to score.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'Keep the dice of the number that repeats most: they lead to four of a kind and the generala and, if those don’t come, they still score in their number.',
+        'Don’t cross out the generala or four of a kind too early: they are the boxes worth most. If you must cross something out, start with the ones.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'Generala comes from the dice-cup games brought over from Spain, related to poker dice, and is played in Argentina, Uruguay and Chile, where it is a family-gathering tradition. Similar games, with score sheets and three rolls, became popular all over the world in the 20th century.',
+      ],
+    },
+  ],
 } as const;
