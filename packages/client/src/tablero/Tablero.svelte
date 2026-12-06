@@ -26,6 +26,12 @@
     soloVer?: boolean;
     /** Nombre accesible del tablero entero. */
     nombre?: string;
+    /** Huecos redondos en madera (4 en raya) o casillas cuadradas sobre tapete (Reversi…). */
+    estilo?: 'huecos' | 'cuadros';
+    /** El color de la ficha de cada dueño: un sufijo de `--ficha-…`. Por defecto, el dueño. */
+    colorDe?: (duenio: number) => string | number;
+    /** Fichas que acaban de cambiar de color: giran al mostrarse. */
+    girando?: readonly number[];
     testid?: string;
   }
 
@@ -41,6 +47,9 @@
     caida = false,
     soloVer = false,
     nombre,
+    estilo = 'huecos',
+    colorDe = (d) => d,
+    girando = [],
     testid = 'tablero',
   }: Props = $props();
 
@@ -52,6 +61,7 @@
     }),
   );
   const ganadorasSet = $derived(new Set(ganadoras));
+  const girandoSet = $derived(new Set(girando));
 
   // ── Teclado: una sola casilla en el orden de tabulación (roving tabindex) ──
   let foco = $state<number | null>(null);
@@ -96,6 +106,7 @@
 <div
   class="tablero"
   class:solo-ver={soloVer}
+  class:cuadros={estilo === 'cuadros'}
   style:--filas={filas}
   style:--columnas={columnas}
   style:--duracion-caida={duracion}
@@ -109,7 +120,7 @@
     {#if soloVer}
       <span class="casilla">
         {#if duenio !== null}
-          <span class="pieza"><Ficha color={duenio} ganadora={ganadorasSet.has(casilla)} ultima={casilla === ultima} /></span>
+          <span class="pieza"><Ficha color={colorDe(duenio)} ganadora={ganadorasSet.has(casilla)} ultima={casilla === ultima} /></span>
         {/if}
       </span>
     {:else}
@@ -128,14 +139,19 @@
         onkeydown={(e) => teclear(e, casilla)}
       >
         {#if duenio !== null}
-          <span
-            class="pieza"
-            class:cae={caida && casilla === ultima}
-            style:--caida={filas - fila}
-            data-testid="ficha-{casilla}"
-          >
-            <Ficha color={duenio} ganadora={ganadorasSet.has(casilla)} ultima={casilla === ultima} />
-          </span>
+          <!-- Al cambiar de color la ficha se vuelve a montar, y así gira si acaba de voltearse. -->
+          {#key colorDe(duenio)}
+            <span
+              class="pieza"
+              class:cae={caida && casilla === ultima}
+              class:gira={girandoSet.has(casilla)}
+              style:--caida={filas - fila}
+              data-testid="ficha-{casilla}"
+              data-color={colorDe(duenio)}
+            >
+              <Ficha color={colorDe(duenio)} ganadora={ganadorasSet.has(casilla)} ultima={casilla === ultima} />
+            </span>
+          {/key}
         {/if}
       </button>
     {/if}
@@ -233,6 +249,67 @@
 
   .cae {
     animation: caer var(--duracion-caida) cubic-bezier(0.5, 0, 1, 0.6) both;
+  }
+
+  .gira {
+    animation: girar var(--duracion-caida) ease-out both;
+  }
+
+  @keyframes girar {
+    from {
+      transform: rotateY(90deg);
+    }
+  }
+
+  /* Casillas cuadradas sobre tapete, con líneas finas entre ellas (Reversi, Damas…). */
+  .cuadros {
+    padding: calc(var(--lado-casilla) * 0.08);
+    border-radius: 8px;
+    background: #1d6b45;
+    gap: 1px;
+    grid-template-columns: repeat(var(--columnas), calc(var(--lado-casilla) - 1px));
+    grid-template-rows: repeat(var(--filas), calc(var(--lado-casilla) - 1px));
+    box-shadow:
+      inset 0 0 0 2px #0e3d27,
+      var(--sombra-alta);
+  }
+
+  .cuadros .casilla {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    padding: 9%;
+    background: #23804f;
+  }
+
+  .cuadros button.casilla:hover,
+  .cuadros button.casilla:active {
+    background: #23804f;
+  }
+
+  .cuadros .casilla::before {
+    inset: 50%;
+    width: 0;
+    height: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  /* Las jugables, con el punto clásico en el centro. */
+  .cuadros .jugable::before {
+    inset: auto;
+    left: 50%;
+    top: 50%;
+    width: 22%;
+    height: 22%;
+    translate: -50% -50%;
+    background: rgb(0 0 0 / 0.35);
+    box-shadow: none;
+  }
+
+  .cuadros .jugable:hover::before,
+  .cuadros .jugable:focus-visible::before {
+    background: rgb(255 255 255 / 0.55);
   }
 
   @keyframes caer {

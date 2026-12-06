@@ -23,6 +23,8 @@
         fichas={m.fichas}
         ganadoras={m.ganadoras}
         nombreDe={() => ''}
+        estilo={m.estilo ?? 'huecos'}
+        colorDe={(d) => m.colores?.[d] ?? d}
         soloVer
       />
     </span>

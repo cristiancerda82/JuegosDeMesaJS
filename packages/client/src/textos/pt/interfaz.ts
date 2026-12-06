@@ -94,6 +94,9 @@ export const INTERFAZ = {
     generala: 'General',
     generalaDesc:
       'Cinco dados e três lançamentos: guarde os que servem e preencha a sua folha com sequências, fulls, quadras e generais.',
+    reversi: 'Reversi',
+    reversiDesc:
+      'Prenda as peças do adversário entre duas suas para virá-las: ganha quem terminar com mais peças da sua cor.',
     bostonDesc:
       'O whist da Guerra de Independência dos EUA: peça 5 vazas, apoie um pedido ou vá sozinho atrás de 8, com o boston acima de tudo.',
     escaleraCuarentaDesc:
@@ -409,6 +412,7 @@ export const INTERFAZ = {
     empiezaIA: 'A IA',
     empiezaAzar: 'Ao acaso',
     empiezaAsiento: (n: number) => `O assento ${n}`,
+    negras: 'Quem joga com as pretas',
     servidaGana: 'A general servida ganha',
     servidaGanaDesc: 'Cinco iguais no primeiro lançamento do turno ganham a partida na hora.',
     fichasIniciales: 'Fichas de cada jogador',

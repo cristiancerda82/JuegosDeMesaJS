@@ -37,6 +37,7 @@ export const AYUDA = {
     cuatroEnRaya: 'Cómo se juega al 4 en raya',
     domino: 'Cómo se juega al Dominó',
     generala: 'Cómo se juega a la Generala',
+    reversi: 'Cómo se juega al Reversi',
     spider: 'Cómo se juega al Spider',
     piramide: 'Cómo se juega a la Pirámide',
     golf: 'Cómo se juega al Golf',
@@ -4631,6 +4632,48 @@ export const AYUDA = {
       plegada: true,
       texto: [
         'La Generala desciende de los juegos de dados y cubilete que llegaron de España, emparentados con el póker de dados, y se juega en Argentina, Uruguay y Chile, donde es costumbre en reuniones familiares. Juegos parecidos, con hojas de casillas y tres tiradas, se hicieron populares en todo el mundo en el siglo XX.',
+      ],
+    },
+  ],
+
+  reversi: [
+    {
+      titulo: 'El objetivo',
+      texto: [
+        'Se juega entre dos, uno con fichas negras y otro con blancas, en un tablero de 8 × 8. Empieza con cuatro fichas en el centro y empiezan las negras. Gana quien tiene más fichas de su color cuando ya nadie puede jugar.',
+      ],
+    },
+    {
+      titulo: 'Poner y voltear',
+      texto: [
+        'En tu turno pones una ficha de tu color de modo que encierre, en línea recta (horizontal, vertical o diagonal), una o más fichas del rival entre la nueva y otra tuya. Todas las fichas encerradas, en todas las direcciones a la vez, se voltean y pasan a ser tuyas.',
+      ],
+      ejemplo: 'voltear',
+    },
+    {
+      titulo: 'Pasar y fin',
+      texto: [
+        'Si no puedes poner en ninguna casilla, pasas y vuelve a jugar el rival. La partida termina cuando ninguno de los dos puede poner, casi siempre con el tablero lleno: se cuentan las fichas.',
+      ],
+    },
+    {
+      titulo: 'En la mesa',
+      texto: [
+        'Cuando te toca, las casillas donde puedes poner llevan un punto: toca una y las fichas que encierras giran a tu color. El número junto a cada nombre son sus fichas. Si no tienes jugada, pulsa «Pasar».',
+      ],
+    },
+    {
+      titulo: 'Consejos',
+      texto: [
+        'Las esquinas valen oro: una ficha en una esquina ya no se puede voltear. Evita las casillas pegadas a una esquina libre, que se la regalan al rival.',
+        'Al principio no importa tener muchas fichas: importa tener muchas jugadas y dejar pocas al rival.',
+      ],
+    },
+    {
+      titulo: 'Un poco de historia',
+      plegada: true,
+      texto: [
+        'El Reversi se inventó en Inglaterra a finales del siglo XIX y fue muy popular en su época. En los años setenta del siglo XX se volvió a hacer famoso con otro nombre comercial, con la misma posición inicial que se usa aquí. Hoy hay torneos y campeonatos del mundo, y es uno de los primeros juegos de tablero en los que los ordenadores superaron a las personas.',
       ],
     },
   ],

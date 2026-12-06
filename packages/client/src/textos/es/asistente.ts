@@ -82,6 +82,7 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Acciones que significan otra cosa en un juego concreto. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  reversi: { poner: 'pon en la casilla resaltada' },
   generala: { tirar: 'vuelve a tirar', anotar: 'apunta en la casilla resaltada' },
   domino: { poner: 'pon la ficha resaltada', robar: 'roba del pozo' },
   cuatroEnRaya: { soltar: 'suelta tu ficha en la columna resaltada' },
@@ -162,6 +163,7 @@ const RAZONES: Readonly<Record<string, string>> = {
 
 /** Razones que cambian en un juego concreto. */
 const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  reversi: { poner: 'es la que mejor te deja mirando varias jugadas por delante' },
   generala: {
     tirar: 'aún puedes mejorar la jugada',
     anotar: 'es la casilla que más te rinde ahora',
@@ -409,6 +411,7 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  reversi: { poner: ['pone una ficha', 'busca esquinas y dejarte pocas jugadas'] },
   generala: {
     tirar: ['vuelve a tirar', 'busca una jugada mejor'],
     anotar: ['apunta en su hoja', 'es lo que más le rinde'],
@@ -677,6 +680,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Dominó: suelta pronto los dobles y las fichas pesadas, quédate con números variados y fíjate en lo que pasa cada uno para ahogar al rival y no cerrarle a tu compañero.',
   generala:
     'Generala: guarda los dados del número que más se repite y no taches pronto la generala ni el póker. Si tienes que tachar, empieza por los unos.',
+  reversi:
+    'Reversi: busca las esquinas, evita las casillas pegadas a una esquina libre y, al principio, más que fichas busca tener muchas jugadas.',
   bourre:
     'Bourré: gana bazas para quedarte con el bote. Si no tienes cartas buenas, es mejor no entrar en la mano.',
   tresillo:

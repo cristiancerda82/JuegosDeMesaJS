@@ -94,6 +94,9 @@ export const INTERFAZ = {
     generala: 'Generala',
     generalaDesc:
       'Five dice and three rolls: keep the ones you need and fill your sheet with straights, full houses, four of a kind and generalas.',
+    reversi: 'Reversi',
+    reversiDesc:
+      'Trap your opponent’s discs between two of yours to flip them: whoever ends with more discs of their colour wins.',
     bostonDesc:
       'The whist of the American War of Independence: bid 5 tricks, support a proposal or go alone for 8, with the boston above all.',
     escaleraCuarentaDesc:
@@ -408,6 +411,7 @@ export const INTERFAZ = {
     empiezaIA: 'The AI',
     empiezaAzar: 'Random',
     empiezaAsiento: (n: number) => `Seat ${n}`,
+    negras: 'Who plays black',
     servidaGana: 'A natural generala wins',
     servidaGanaDesc: 'Five of a kind on the first roll of a turn wins the game outright.',
     fichasIniciales: 'Chips per player',

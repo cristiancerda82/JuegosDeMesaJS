@@ -36,6 +36,8 @@
   /* Juegos de tablero: el color de las fichas de cada jugador y la madera del tablero. */
   --ficha-0: #d64933;
   --ficha-1: #f2c14e;
+  --ficha-negra: #1e2124;
+  --ficha-blanca: #f3efe4;
   --madera: #8a5a2b;
   --madera-clara: #b07a42;
   --madera-oscura: #5a3818;

@@ -688,4 +688,45 @@ export const PARTE11 = {
       ],
     },
   ],
+  reversi: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'Two players, one with black discs and one with white, play on an 8 × 8 board. It starts with four discs in the centre and black moves first. Whoever has more discs of their colour when nobody can move wins.',
+      ],
+    },
+    {
+      titulo: 'Placing and flipping',
+      texto: [
+        'On your turn you place a disc of your colour so that it traps, in a straight line (horizontal, vertical or diagonal), one or more of your opponent’s discs between the new disc and another of yours. All the trapped discs, in every direction at once, flip and become yours.',
+      ],
+      ejemplo: 'voltear',
+    },
+    {
+      titulo: 'Passing and the end',
+      texto: [
+        'If you can’t place a disc anywhere, you pass and your opponent plays again. The game ends when neither player can move, almost always with the board full: the discs are counted.',
+      ],
+    },
+    {
+      titulo: 'At the table',
+      texto: [
+        'On your turn, the squares where you can play show a dot: tap one and the discs you trap turn to your colour. The number next to each name is their disc count. If you have no move, press “Pass”.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'Corners are gold: a disc in a corner can never be flipped. Avoid the squares next to an empty corner, which hand it to your opponent.',
+        'Early on, having many discs doesn’t matter: having many moves and leaving few to your opponent does.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'Reversi was invented in England in the late 19th century and was very popular in its day. In the 1970s it became famous again under another trade name, with the same starting position used here. Today there are tournaments and world championships, and it was one of the first board games in which computers surpassed people.',
+      ],
+    },
+  ],
 } as const;

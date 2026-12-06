@@ -1,5 +1,12 @@
 /** Textos de los ejemplos de las guías (`ayuda/ejemplos/tablero.ts`), por juego y ejemplo. */
 export const TABLERO = {
+  reversi: {
+    voltear: {
+      descripcion:
+        'Las negras ponen en f3 y encierran dos fichas blancas: e3 en horizontal y e4 en diagonal.',
+      explicacion: 'Las dos blancas encerradas se voltean a la vez.',
+    },
+  },
   generala: {
     jugadas: {
       descripcion: 'Lo que vale cada jugada en su casilla.',

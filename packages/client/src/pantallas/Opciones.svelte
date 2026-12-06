@@ -78,6 +78,7 @@
     ConfigCuatroEnRaya,
     ConfigDomino,
     ConfigGenerala,
+    ConfigReversi,
     ConfigOhHell,
     ConfigSpiteMalice,
     ConfigPiramide,
@@ -232,6 +233,7 @@
   let cuatroConfig: Editable<ConfigCuatroEnRaya> = $state({ ...JUEGOS.cuatroEnRaya.configPorDefecto });
   let dominoConfig: Editable<ConfigDomino> = $state({ ...JUEGOS.domino.configPorDefecto });
   let generalaConfig: Editable<ConfigGenerala> = $state({ ...JUEGOS.generala.configPorDefecto });
+  let reversiConfig: Editable<ConfigReversi> = $state({ ...JUEGOS.reversi.configPorDefecto });
   /** Jugadores del Dominó: «4p» en parejas, «4i» cada uno por su cuenta. */
   let dominoModo: '2' | '3' | '4p' | '4i' = $state('4p');
   let bostonConfig: Editable<ConfigBoston> = $state({ ...JUEGOS.boston.configPorDefecto });
@@ -377,6 +379,7 @@
       crapette: crapetteConfig,
       cuatroEnRaya: cuatroConfig,
       generala: generalaConfig,
+      reversi: reversiConfig,
       domino: {
         ...dominoConfig,
         jugadores: dominoModo === '2' ? 2 : dominoModo === '3' ? 3 : 4,
@@ -651,6 +654,22 @@
         {#each [0, 1, 'azar'] as const as e (e)}
           <label
             ><input type="radio" bind:group={cuatroConfig.empieza} value={e} data-testid="cuatro-empieza-{e}" />
+            {e === 'azar'
+              ? T.opciones.empiezaAzar
+              : red || empezarEnRed
+                ? T.opciones.empiezaAsiento(e + 1)
+                : e === 0
+                  ? T.opciones.empiezaYo
+                  : T.opciones.empiezaIA}</label
+          >
+        {/each}
+      </Eleccion>
+    {:else if juego === 'reversi'}
+      <!-- En red no hay «yo» ni «la IA»: se elige el asiento. -->
+      <Eleccion titulo={T.opciones.negras} testid="reversi-negras">
+        {#each [0, 1, 'azar'] as const as e (e)}
+          <label
+            ><input type="radio" bind:group={reversiConfig.negras} value={e} data-testid="reversi-negras-{e}" />
             {e === 'azar'
               ? T.opciones.empiezaAzar
               : red || empezarEnRed

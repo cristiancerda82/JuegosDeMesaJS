@@ -1,4 +1,6 @@
 import {
+  reversi,
+  volteadasReversi,
   CONFIG_GENERALA_POR_DEFECTO,
   generala,
   CONFIG_DOMINO_POR_DEFECTO,
@@ -45,6 +47,21 @@ test('4 en raya: la jugada que gana y la que tapa la línea del rival', () => {
   // Tras taparla, las amarillas ya no ganan en el acto.
   const tapada = soltarFicha(p2.tablero, bloquear.marcada, p2.turno).tablero;
   expect(ganaEnElActo(tapada, 1 - p2.turno)).toBe(false);
+});
+
+test('Reversi: la jugada marcada voltea en dos direcciones', () => {
+  const e = tablero.ejemplo('reversi', 'voltear', 'tablero');
+  const p = posicionEjemplo(e);
+  expect(p.turno).toBe(0);
+  const inicial = reversi.crear({ negras: 0 }, 'x');
+  if (!inicial.ok) throw new Error(inicial.error);
+  const legales = reversi.accionesLegales({ ...inicial.valor, tablero: p.tablero, turno: 0 }, 0);
+  expect(legales).toContainEqual({ tipo: 'poner', casilla: e.marcada });
+  const volteadas = volteadasReversi(p.tablero, e.marcada, 0);
+  expect(volteadas).toHaveLength(2);
+  // Una en la misma fila y otra en otra fila: dos direcciones.
+  const filas = new Set(volteadas.map((i) => Math.floor(i / 8)));
+  expect(filas.size).toBe(2);
 });
 
 test('las posiciones de los ejemplos son de partida: sin líneas y con la ficha en su sitio', () => {

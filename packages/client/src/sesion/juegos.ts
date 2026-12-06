@@ -207,6 +207,12 @@ import {
   type ConfigGenerala,
   type EstadoGenerala,
   type VistaGenerala,
+  reversi,
+  CONFIG_REVERSI_POR_DEFECTO,
+  type AccionReversi,
+  type ConfigReversi,
+  type EstadoReversi,
+  type VistaReversi,
   type AccionManilla,
   type ConfigManilla,
   type EstadoManilla,
@@ -725,7 +731,8 @@ export type IdJuego =
   | 'crapette'
   | 'cuatroEnRaya'
   | 'domino'
-  | 'generala';
+  | 'generala'
+  | 'reversi';
 
 export const ID_JUEGOS: readonly IdJuego[] = [
   'klondike',
@@ -825,6 +832,7 @@ export const ID_JUEGOS: readonly IdJuego[] = [
   'cuatroEnRaya',
   'domino',
   'generala',
+  'reversi',
 ];
 
 export type DefKlondike = DefJuego<ConfigKlondike, EstadoKlondike, AccionKlondike, VistaKlondike>;
@@ -2718,6 +2726,25 @@ export const DEF_GENERALA: DefGenerala = {
   },
 };
 
+export type DefReversi = DefJuego<ConfigReversi, EstadoReversi, AccionReversi, VistaReversi>;
+
+/** Tiempo para ver la ficha del rival y las que voltea. */
+const PAUSA_REVERSI_MS = 500;
+
+export const DEF_REVERSI: DefReversi = {
+  id: 'reversi',
+  nombre: T.menu.reversi,
+  juego: reversi,
+  configPorDefecto: CONFIG_REVERSI_POR_DEFECTO,
+  ia: IAS.reversi,
+  // La jugada del rival, para ver lo que voltea.
+  pausaTras(antes, despues) {
+    const jugada = despues.ultima;
+    if (jugada === null || jugada === antes.ultima) return 0;
+    return jugada.asiento !== despues.asiento ? PAUSA_REVERSI_MS : 0;
+  },
+};
+
 export const JUEGOS = {
   klondike: DEF_KLONDIKE,
   brisca: DEF_BRISCA,
@@ -2816,6 +2843,7 @@ export const JUEGOS = {
   cuatroEnRaya: DEF_CUATRO_EN_RAYA,
   domino: DEF_DOMINO,
   generala: DEF_GENERALA,
+  reversi: DEF_REVERSI,
 } as const;
 
 /** Semilla nueva para una partida; el cliente sí puede usar azar del sistema. */

@@ -1,7 +1,13 @@
-import { casillaCuatro, COLUMNAS_CUATRO, FILAS_CUATRO } from '@juegos/engine';
+import {
+  casillaCuatro,
+  casillaReversi,
+  COLUMNAS_CUATRO,
+  FILAS_CUATRO,
+  LADO_REVERSI,
+} from '@juegos/engine';
 
 /** Juegos de tablero del catálogo: los que se muestran con una miniatura en lugar de cartas. */
-export type IdJuegoTablero = 'cuatroEnRaya' | 'domino' | 'generala';
+export type IdJuegoTablero = 'cuatroEnRaya' | 'domino' | 'generala' | 'reversi';
 
 /** Una miniatura: una rejilla con fichas, una línea de fichas de dominó o unos dados. */
 export type Miniatura = MiniaturaRejilla | MiniaturaDomino | MiniaturaDados;
@@ -23,6 +29,9 @@ export interface MiniaturaRejilla {
   readonly columnas: number;
   readonly fichas: readonly (number | null)[];
   readonly ganadoras: readonly number[];
+  /** Estilo del tablero y color de las fichas de cada dueño, si no son los de por defecto. */
+  readonly estilo?: 'cuadros';
+  readonly colores?: readonly string[];
 }
 
 function cuatroEnRaya(): MiniaturaRejilla {
@@ -48,6 +57,25 @@ function cuatroEnRaya(): MiniaturaRejilla {
   return { tipo: 'rejilla', filas: FILAS_CUATRO, columnas: COLUMNAS_CUATRO, fichas, ganadoras };
 }
 
+function reversi(): MiniaturaRejilla {
+  const fichas = new Array<number | null>(LADO_REVERSI * LADO_REVERSI).fill(null);
+  // Un medio juego: las negras han tomado una esquina.
+  const negras = ['a1', 'b1', 'c1', 'b2', 'c3', 'd4', 'e4', 'd5', 'f5'];
+  const blancas = ['c2', 'd3', 'e3', 'c4', 'e5', 'd6', 'e6'];
+  const casilla = (n: string) => casillaReversi(Number(n[1]) - 1, n.charCodeAt(0) - 97);
+  for (const n of negras) fichas[casilla(n)] = 0;
+  for (const n of blancas) fichas[casilla(n)] = 1;
+  return {
+    tipo: 'rejilla',
+    filas: LADO_REVERSI,
+    columnas: LADO_REVERSI,
+    fichas,
+    ganadoras: [],
+    estilo: 'cuadros',
+    colores: ['negra', 'blanca'],
+  };
+}
+
 /** La posición fija que enseña cada juego de tablero en el menú. */
 export const MINIATURAS: Readonly<Record<IdJuegoTablero, Miniatura>> = {
   cuatroEnRaya: cuatroEnRaya(),
@@ -60,6 +88,7 @@ export const MINIATURAS: Readonly<Record<IdJuegoTablero, Miniatura>> = {
       [3, 6],
     ],
   },
+  reversi: reversi(),
   // Tres cincos: camino de la generala.
   generala: { tipo: 'dados', valores: [5, 5, 5] },
 };

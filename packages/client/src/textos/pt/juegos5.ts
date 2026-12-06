@@ -469,6 +469,21 @@ export const JUEGOS5 = {
     puntos: (n: number) => (n === 1 ? '1 ponto' : `${n} pontos`),
     clasificacion: 'Pontos',
   },
+  reversi: {
+    tablero: 'Tabuleiro do Reversi',
+    fichaColor: (color: string) => (color === 'negra' ? 'peça preta' : 'peça branca'),
+    casilla: (coordenada: string, contenido: string) => `${coordenada}: ${contenido}`,
+    vacia: 'vazia',
+    tuTurno: 'Sua vez: toque numa casa marcada',
+    debesPasar: 'Não pode jogar em nenhuma casa: passe',
+    turnoDe: (quien: string) => `Vez de ${quien}`,
+    pasar: 'Passar',
+    pasa: (quien: string) => `${quien} passa: não tem jogada`,
+    juega: (quien: string, casilla: string, volteadas: number) =>
+      `${quien} joga em ${casilla} e vira ${volteadas === 1 ? '1 peça' : `${volteadas} peças`}`,
+    fichas: (n: number) => (n === 1 ? '1 peça' : `${n} peças`),
+    clasificacion: 'Peças',
+  },
 } satisfies Pick<
   Textos,
   | 'preference'
@@ -482,6 +497,7 @@ export const JUEGOS5 = {
   | 'cuatroEnRaya'
   | 'domino'
   | 'generala'
+  | 'reversi'
   | 'boston'
   | 'escaleraCuarenta'
   | 'fiveHundred'

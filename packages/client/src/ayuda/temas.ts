@@ -861,6 +861,11 @@ const TEMAS: Partial<Record<IdJuego, Readonly<Record<string, number>>>> = {
     'opciones-baza': 2,
     robar: 2,
   },
+  // Poner y voltear.
+  reversi: {
+    accion: 1,
+    jugada: 1,
+  },
   rentz: {
     apuesta: 2,
     'arriesga-poco': 1,

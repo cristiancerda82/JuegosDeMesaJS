@@ -197,6 +197,7 @@
       partida.id !== 'cuatroEnRaya' &&
       partida.id !== 'domino' &&
       partida.id !== 'generala' &&
+      partida.id !== 'reversi' &&
       partida.sesion.vista.config.jugadores === 4),
   );
 
@@ -518,6 +519,19 @@
             <tr>
               <th scope="row">{nombreAsiento(a, 2, yo, partida.sesion.red)}</th>
               <td data-testid="quedan-{i}">{T.crapette.quedan(vista.crapettes[a]!.cartas + vista.mazos[a]! + vista.pozos[a]!.length)}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    {:else if partida.id === 'reversi'}
+      {@const vista = partida.sesion.vista}
+      <table data-testid="clasificacion-reversi">
+        <caption>{T.reversi.clasificacion}</caption>
+        <tbody>
+          {#each [yo, yo === 0 ? 1 : 0] as a, i (a)}
+            <tr>
+              <th scope="row">{nombreAsiento(a, 2, yo, partida.sesion.red)}</th>
+              <td data-testid="fichas-final-{i}">{T.reversi.fichas(vista.fichas[a]!)}</td>
             </tr>
           {/each}
         </tbody>

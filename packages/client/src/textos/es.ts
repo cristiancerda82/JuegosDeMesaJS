@@ -176,6 +176,9 @@ export const ES = {
     generala: 'Generala',
     generalaDesc:
       'Cinco dados y tres tiradas: guarda los que te sirven y llena tu hoja con escaleras, fulls, póker y generalas.',
+    reversi: 'Reversi',
+    reversiDesc:
+      'Encierra las fichas del rival entre dos tuyas para voltearlas: gana quien acaba con más fichas de su color.',
     bostonDesc:
       'El whist de la Guerra de la Independencia: pide 5 bazas, sostén un pido o vete solo a por 8, con el boston por encima de todo.',
     escaleraCuarentaDesc:
@@ -493,6 +496,7 @@ export const ES = {
     empiezaIA: 'La IA',
     empiezaAzar: 'Al azar',
     empiezaAsiento: (n: number) => `El asiento ${n}`,
+    negras: 'Llevan las negras',
     servidaGana: 'La generala servida gana',
     servidaGanaDesc: 'Cinco iguales en la primera tirada del turno ganan la partida en el acto.',
     fichasIniciales: 'Fichas de cada jugador',
@@ -2497,6 +2501,22 @@ export const ES = {
     quedan: (n: number) => (n === 1 ? '1 carta' : `${n} cartas`),
     bloqueada: 'La partida se ha bloqueado: gana quien tiene menos cartas.',
     clasificacion: 'Cartas que quedan',
+  },
+
+  reversi: {
+    tablero: 'Tablero del Reversi',
+    fichaColor: (color: string) => (color === 'negra' ? 'ficha negra' : 'ficha blanca'),
+    casilla: (coordenada: string, contenido: string) => `${coordenada}: ${contenido}`,
+    vacia: 'vacía',
+    tuTurno: 'Tu turno: toca una casilla marcada',
+    debesPasar: 'No puedes poner en ninguna casilla: pasa',
+    turnoDe: (quien: string) => `Turno de ${quien}`,
+    pasar: 'Pasar',
+    pasa: (quien: string) => `${quien} pasa: no tiene jugada`,
+    juega: (quien: string, casilla: string, volteadas: number) =>
+      `${quien} pone en ${casilla} y voltea ${volteadas === 1 ? '1 ficha' : `${volteadas} fichas`}`,
+    fichas: (n: number) => (n === 1 ? '1 ficha' : `${n} fichas`),
+    clasificacion: 'Fichas',
   },
 
   generala: {

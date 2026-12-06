@@ -72,19 +72,23 @@ export interface EjemploTabla {
 
 /**
  * Un tablero en miniatura (spec base-tablero, «Ejemplos de tablero en la guía»): la posición
- * sale de jugar `jugadas` desde el tablero vacío con las reglas del motor, empezando las rojas,
- * y `marcada` es la jugada que se enseña. El test comprueba que hace lo que dice `efecto`.
+ * sale de jugar `jugadas` desde la posición inicial con las reglas del motor, empezando las
+ * rojas (o las negras), y `marcada` es la jugada que se enseña. El test comprueba que hace lo
+ * que dice `efecto`.
  */
 export interface EjemploTablero {
   readonly tipo: 'tablero';
   readonly descripcion: string;
-  readonly juego: 'cuatroEnRaya';
-  /** Columnas jugadas, por orden, desde el tablero vacío. */
+  readonly juego: 'cuatroEnRaya' | 'reversi';
+  /**
+   * Las jugadas, por orden, desde la posición inicial: columnas en el 4 en raya y casillas en
+   * el Reversi.
+   */
   readonly jugadas: readonly number[];
-  /** Columna de la jugada marcada. */
+  /** La jugada marcada: su columna o su casilla. */
   readonly marcada: number;
-  /** Lo que consigue la jugada marcada: ganar la ronda o tapar la línea del rival. */
-  readonly efecto: 'gana' | 'bloquea';
+  /** Lo que consigue: ganar la ronda, tapar la línea del rival o voltear en varias direcciones. */
+  readonly efecto: 'gana' | 'bloquea' | 'voltea';
   readonly explicacion: string;
 }
 

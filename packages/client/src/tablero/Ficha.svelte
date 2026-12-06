@@ -1,7 +1,7 @@
 <script lang="ts">
   interface Props {
-    /** Jugador dueño de la ficha: da su color. */
-    color: number;
+    /** El color de la ficha: el sufijo de `--ficha-…` (el asiento, o «negra» y «blanca»). */
+    color: number | string;
     /** Ficha de una línea o jugada ganadora. */
     ganadora?: boolean;
     /** Última ficha jugada: lleva una marca. */

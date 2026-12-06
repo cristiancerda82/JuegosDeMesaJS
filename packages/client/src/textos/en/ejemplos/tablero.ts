@@ -1,5 +1,11 @@
 /** Texts of the guide examples (`ayuda/ejemplos/tablero.ts`), by game and example. */
 export const TABLERO = {
+  reversi: {
+    voltear: {
+      descripcion: 'Black plays f3 and traps two white discs: e3 horizontally and e4 diagonally.',
+      explicacion: 'Both trapped white discs flip at once.',
+    },
+  },
   generala: {
     jugadas: {
       descripcion: 'What each combination is worth in its box.',

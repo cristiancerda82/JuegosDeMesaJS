@@ -1,4 +1,5 @@
 import {
+  casillaReversi,
   hojaVaciaGenerala,
   puntosFicha,
   puntosGenerala,
@@ -31,7 +32,22 @@ const puntosJugada = (dados: readonly number[], c: CategoriaGenerala, servida = 
   T.ayuda.puntos(puntosGenerala(dados, c, servida, hojaVaciaGenerala()));
 
 /** Ejemplos de las guías de los juegos de tablero. */
+/** Casilla del Reversi por su nombre: «d3». */
+const rev = (n: string) => casillaReversi(Number(n[1]) - 1, n.charCodeAt(0) - 97);
+
 export const TABLERO: Partial<Record<IdJuego, EjemplosJuego>> = {
+  reversi: {
+    // Tras d3 y e3, las negras ponen en f3: voltean e3 (en horizontal) y e4 (en diagonal).
+    voltear: {
+      tipo: 'tablero',
+      descripcion: E.reversi.voltear.descripcion,
+      juego: 'reversi',
+      jugadas: [rev('d3'), rev('e3')],
+      marcada: rev('f3'),
+      efecto: 'voltea',
+      explicacion: E.reversi.voltear.explicacion,
+    },
+  },
   generala: {
     jugadas: {
       tipo: 'tabla',

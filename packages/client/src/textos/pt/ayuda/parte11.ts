@@ -688,4 +688,45 @@ export const PARTE11 = {
       ],
     },
   ],
+  reversi: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Joga-se entre dois, um com peças pretas e outro com brancas, num tabuleiro de 8 × 8. Começa com quatro peças no centro e as pretas jogam primeiro. Ganha quem tiver mais peças da sua cor quando ninguém puder jogar.',
+      ],
+    },
+    {
+      titulo: 'Colocar e virar',
+      texto: [
+        'Na sua vez, coloca uma peça da sua cor de modo que prenda, em linha reta (horizontal, vertical ou diagonal), uma ou mais peças do adversário entre a nova e outra sua. Todas as peças presas, em todas as direções ao mesmo tempo, viram e passam a ser suas.',
+      ],
+      ejemplo: 'voltear',
+    },
+    {
+      titulo: 'Passar e fim',
+      texto: [
+        'Se não puder colocar em nenhuma casa, passa e o adversário joga de novo. A partida termina quando nenhum dos dois pode jogar, quase sempre com o tabuleiro cheio: contam-se as peças.',
+      ],
+    },
+    {
+      titulo: 'Na mesa',
+      texto: [
+        'Na sua vez, as casas onde pode jogar têm um ponto: toque numa e as peças que prende viram para a sua cor. O número ao lado de cada nome são as suas peças. Se não tiver jogada, toque em «Passar».',
+      ],
+    },
+    {
+      titulo: 'Dicas',
+      texto: [
+        'Os cantos valem ouro: uma peça num canto já não pode ser virada. Evite as casas coladas a um canto livre, que o oferecem ao adversário.',
+        'No começo não importa ter muitas peças: importa ter muitas jogadas e deixar poucas ao adversário.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'O Reversi foi inventado na Inglaterra no final do século XIX e foi muito popular na época. Nos anos setenta do século XX voltou a ficar famoso com outro nome comercial, com a mesma posição inicial usada aqui. Hoje há torneios e campeonatos do mundo, e foi um dos primeiros jogos de tabuleiro em que os computadores superaram as pessoas.',
+      ],
+    },
+  ],
 } as const;

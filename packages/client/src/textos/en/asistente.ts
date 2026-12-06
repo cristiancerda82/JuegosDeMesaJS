@@ -82,6 +82,7 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Actions that mean something else in a particular game. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  reversi: { poner: 'play the highlighted square' },
   generala: { tirar: 'roll again', anotar: 'score in the highlighted box' },
   domino: { poner: 'play the highlighted tile', robar: 'draw from the boneyard' },
   cuatroEnRaya: { soltar: 'drop your disc in the highlighted column' },
@@ -162,6 +163,7 @@ const RAZONES: Readonly<Record<string, string>> = {
 
 /** Reasons that change in a particular game. */
 const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  reversi: { poner: 'it leaves you best placed, looking several moves ahead' },
   generala: {
     tirar: 'you can still improve the roll',
     anotar: 'it is the box that pays most right now',
@@ -416,6 +418,7 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  reversi: { poner: ['places a disc', 'they are after corners and leaving you few moves'] },
   generala: {
     tirar: ['rolls again', 'they are after a better combination'],
     anotar: ['scores on their sheet', 'it pays them most'],
@@ -685,6 +688,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Dominoes: get rid of doubles and heavy tiles early, keep a variety of numbers and watch what each player passes on to block your opponents and not your partner.',
   generala:
     'Generala: keep the dice of the number that repeats most and don’t cross out the generala or four of a kind too early. If you must cross out, start with the ones.',
+  reversi:
+    'Reversi: go for the corners, avoid the squares next to an empty corner and, early on, aim for many moves rather than many discs.',
   bourre:
     'Bourré: win tricks to take the pot. If you don’t have good cards, it’s better not to enter the hand.',
   tresillo:

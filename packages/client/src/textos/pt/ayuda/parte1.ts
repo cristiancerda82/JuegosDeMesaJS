@@ -27,6 +27,7 @@ export const PARTE1 = {
     cuatroEnRaya: 'Como jogar Quatro em Linha',
     domino: 'Como jogar Dominó',
     generala: 'Como jogar General',
+    reversi: 'Como jogar Reversi',
     spider: 'Como jogar Spider',
     piramide: 'Como jogar Pirâmide',
     golf: 'Como jogar Golf',

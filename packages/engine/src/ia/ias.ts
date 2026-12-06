@@ -163,6 +163,7 @@ import { iaCrapetteBasica } from './crapette-basica';
 import { iaCuatroEnRayaBasica, iaCuatroEnRayaDificil } from './cuatro-en-raya-basica';
 import { iaDominoBasica } from './domino-basica';
 import { iaGeneralaBasica } from './generala-basica';
+import { iaReversiBasica, iaReversiDificil } from './reversi-basica';
 import { iaPokerCincoBasica, iaPokerCincoExperta } from './poker-cinco-basica';
 import { iaHoldemBasica, iaHoldemExperta } from './holdem-basica';
 import { iaTrucBasica } from './truc-basica';
@@ -338,4 +339,9 @@ export const IAS = {
   domino: niveles(iaDominoBasica, SIMULABLE_DOMINO),
   // Sin nada oculto: el difícil simula las tiradas que faltan con dados al azar.
   generala: niveles(iaGeneralaBasica, SIMULABLE_GENERALA),
+  reversi: {
+    facil: conErrores(iaReversiBasica, ERRORES_FACIL),
+    normal: iaReversiBasica,
+    dificil: iaReversiDificil,
+  },
 } as const;

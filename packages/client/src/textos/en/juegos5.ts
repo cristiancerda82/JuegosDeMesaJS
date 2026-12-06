@@ -488,6 +488,21 @@ export const JUEGOS5 = {
     puntos: (n: number) => plural(n, 'point', 'points'),
     clasificacion: 'Points',
   },
+  reversi: {
+    tablero: 'Reversi board',
+    fichaColor: (color: string) => (color === 'negra' ? 'black disc' : 'white disc'),
+    casilla: (coordenada: string, contenido: string) => `${coordenada}: ${contenido}`,
+    vacia: 'empty',
+    tuTurno: 'Your turn: tap a marked square',
+    debesPasar: 'You can’t play anywhere: pass',
+    turnoDe: (quien: string) => `${quien}’s turn`,
+    pasar: 'Pass',
+    pasa: (quien: string) => `${verbo(quien, 'pass', 'passes')}: no move`,
+    juega: (quien: string, casilla: string, volteadas: number) =>
+      `${verbo(quien, 'play', 'plays')} ${casilla}, flipping ${plural(volteadas, 'disc', 'discs')}`,
+    fichas: (n: number) => plural(n, 'disc', 'discs'),
+    clasificacion: 'Discs',
+  },
 } satisfies Pick<
   Textos,
   | 'preference'
@@ -501,6 +516,7 @@ export const JUEGOS5 = {
   | 'cuatroEnRaya'
   | 'domino'
   | 'generala'
+  | 'reversi'
   | 'boston'
   | 'escaleraCuarenta'
   | 'fiveHundred'
