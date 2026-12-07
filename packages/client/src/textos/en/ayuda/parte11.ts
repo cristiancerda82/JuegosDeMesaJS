@@ -825,4 +825,60 @@ export const PARTE11 = {
       ],
     },
   ],
+  backgammon: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'Two players, with 15 checkers each, play on a board of 24 points. Each player moves in the opposite direction to the other, from their 24 point towards their home board (points 1 to 6). The first to bear all their checkers off the board wins.',
+        'To start, each player rolls one die: whoever rolls higher starts and plays those two dice as the first roll. After that, two dice are rolled each turn.',
+      ],
+    },
+    {
+      titulo: 'Moving',
+      texto: [
+        'For each die you move a checker that many points; it can be the same checker twice. With doubles, the number is played four times. You can’t land on a point with two or more of your opponent’s checkers.',
+        'You must use as many dice as you can; if you can only use one, the higher one. If you can’t move at all, you lose your turn.',
+      ],
+    },
+    {
+      titulo: 'Hitting and the bar',
+      texto: [
+        'If a checker lands on a point with a single opposing checker, it hits it: that checker goes to the bar. A player with checkers on the bar must enter them in the opponent’s home board before moving any other: with a 4 it enters on the 21 point, with a 1 on the 24.',
+      ],
+    },
+    {
+      titulo: 'Bearing off',
+      texto: [
+        'Once all 15 of your checkers are in your home board, you can start bearing them off: with a 4 you bear off a checker from the 4 point. With a die higher than your highest point, you bear off one from that point. If one of your checkers is hit while bearing off, you must bring them all home again before carrying on.',
+      ],
+    },
+    {
+      titulo: 'Game value, the cube and the match',
+      texto: [
+        'A game is worth 1 point; 2 (gammon) if the loser hasn’t borne off any checker, and 3 (backgammon) if they also still have one on the bar or in your home board. That value is multiplied by the cube.',
+        'Before rolling, you can double if the cube is in the middle or yours. Your opponent accepts, keeping the cube at twice the value, or declines and loses the game at its current value. Games are played until someone reaches the match length; in the game after someone gets within one point (the Crawford game) there is no doubling.',
+      ],
+      ejemplo: 'valor',
+    },
+    {
+      titulo: 'At the table',
+      texto: [
+        'Tap a marked checker and then one of its destinations: each move uses a die, and used dice are dimmed. “Undo” takes back the last move. Once all the dice are used, the turn is played. If you can’t double, the dice are rolled for you. Your opponent’s moves stay highlighted.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'Make points (two checkers together) in and in front of your home board, especially in a row: they block your opponent. Avoid leaving single checkers where your opponent can hit them with many rolls.',
+        'When you are ahead in the race, run and stop taking risks. Double when you have a clear advantage, and accept as long as you still have one chance in four of winning.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'Race games with dice are among the oldest known: almost 5,000 years ago they were already played in Mesopotamia. The Romans played tabula, and in the Middle Ages “tables” was described in the book of games of Alfonso X of Castile. The doubling cube was invented in New York in the 1920s, and with it came matches and tournaments.',
+      ],
+    },
+  ],
 } as const;

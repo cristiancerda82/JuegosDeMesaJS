@@ -103,6 +103,9 @@ export const INTERFAZ = {
     damas: 'Draughts',
     damasDesc:
       'Spanish or international: capture in chains, which is compulsory, and crown your men into flying kings.',
+    backgammon: 'Backgammon',
+    backgammonDesc:
+      'The classic of dice and checkers: bring your 15 checkers home and bear them off before your opponent, with the cube to double the stakes.',
     bostonDesc:
       'The whist of the American War of Independence: bid 5 tricks, support a proposal or go alone for 8, with the boston above all.',
     escaleraCuarentaDesc:
@@ -426,6 +429,11 @@ export const INTERFAZ = {
     damasEspanolas: 'Spanish (8 × 8)',
     damasInternacionales: 'International (10 × 10)',
     blancas: 'Who plays white',
+    puntosMatch: 'Match length',
+    puntosMatchN: (n: number) => (n === 1 ? '1 point (single game)' : `${n} points`),
+    cubo: 'Doubling cube',
+    cuboDesc:
+      'Before rolling you can double the stakes; your opponent accepts or gives up the game.',
     fichasIniciales: 'Chips per player',
     fichasN: (n: number) => `${n} chips`,
     apuestaMaxima: 'Maximum bet',

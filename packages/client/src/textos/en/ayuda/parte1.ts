@@ -30,6 +30,7 @@ export const PARTE1 = {
     reversi: 'How to play Reversi',
     molino: 'How to play Nine Men’s Morris',
     damas: 'How to play Draughts',
+    backgammon: 'How to play Backgammon',
     spider: 'How to play Spider',
     piramide: 'How to play Pyramid',
     golf: 'How to play Golf',

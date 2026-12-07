@@ -225,6 +225,12 @@ import {
   type ConfigDamas,
   type EstadoDamas,
   type VistaDamas,
+  backgammon,
+  CONFIG_BACKGAMMON_POR_DEFECTO,
+  type AccionBackgammon,
+  type ConfigBackgammon,
+  type EstadoBackgammon,
+  type VistaBackgammon,
   type AccionManilla,
   type ConfigManilla,
   type EstadoManilla,
@@ -746,7 +752,8 @@ export type IdJuego =
   | 'generala'
   | 'reversi'
   | 'molino'
-  | 'damas';
+  | 'damas'
+  | 'backgammon';
 
 export const ID_JUEGOS: readonly IdJuego[] = [
   'klondike',
@@ -849,6 +856,7 @@ export const ID_JUEGOS: readonly IdJuego[] = [
   'reversi',
   'molino',
   'damas',
+  'backgammon',
 ];
 
 export type DefKlondike = DefJuego<ConfigKlondike, EstadoKlondike, AccionKlondike, VistaKlondike>;
@@ -2799,6 +2807,32 @@ export const DEF_DAMAS: DefDamas = {
   },
 };
 
+export type DefBackgammon = DefJuego<
+  ConfigBackgammon,
+  EstadoBackgammon,
+  AccionBackgammon,
+  VistaBackgammon
+>;
+
+/** Tiempo para ver los movimientos del rival, o los dados con los que no se pudo mover. */
+const PAUSA_BACKGAMMON_MS = 900;
+
+export const DEF_BACKGAMMON: DefBackgammon = {
+  id: 'backgammon',
+  nombre: T.menu.backgammon,
+  juego: backgammon,
+  configPorDefecto: CONFIG_BACKGAMMON_POR_DEFECTO,
+  ia: IAS.backgammon,
+  // El fin de cada partida lo detiene la propia mesa; aquí, la jugada del rival y el turno perdido.
+  pausaTras(antes, despues) {
+    if (despues.partidas.length > antes.partidas.length) return 0;
+    const jugada = despues.ultima;
+    if (jugada === null || jugada === antes.ultima) return 0;
+    if (jugada.asiento !== despues.asiento) return PAUSA_BACKGAMMON_MS;
+    return jugada.tipo === 'mover' && jugada.pasos.length === 0 ? PAUSA_BACKGAMMON_MS : 0;
+  },
+};
+
 export const JUEGOS = {
   klondike: DEF_KLONDIKE,
   brisca: DEF_BRISCA,
@@ -2900,6 +2934,7 @@ export const JUEGOS = {
   reversi: DEF_REVERSI,
   molino: DEF_MOLINO,
   damas: DEF_DAMAS,
+  backgammon: DEF_BACKGAMMON,
 } as const;
 
 /** Semilla nueva para una partida; el cliente sí puede usar azar del sistema. */

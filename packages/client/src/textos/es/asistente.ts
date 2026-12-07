@@ -82,6 +82,13 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Acciones que significan otra cosa en un juego concreto. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  backgammon: {
+    tirar: 'tira los dados',
+    doblar: 'dobla el valor de la partida',
+    aceptar: 'acepta el doble',
+    rechazar: 'rechaza el doble',
+    mover: 'mueve las fichas resaltadas',
+  },
   damas: { mover: 'juega la pieza resaltada' },
   molino: {
     poner: 'pon en el punto resaltado',
@@ -169,6 +176,13 @@ const RAZONES: Readonly<Record<string, string>> = {
 
 /** Razones que cambian en un juego concreto. */
 const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  backgammon: {
+    tirar: 'aún no tienes ventaja para doblar',
+    doblar: 'vas lo bastante por delante para doblar',
+    aceptar: 'todavía tienes opciones de ganar',
+    rechazar: 'perderías más jugándola doblada',
+    mover: 'es la posición que mejor te deja frente a las tiradas del rival',
+  },
   damas: { mover: 'es la que mejor te deja mirando varias jugadas por delante' },
   molino: {
     poner: 'es la que mejor te deja mirando varias jugadas por delante',
@@ -423,6 +437,13 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  backgammon: {
+    tirar: ['tira los dados'],
+    doblar: ['dobla', 'cree que va por delante'],
+    aceptar: ['acepta el doble', 'cree que aún puede ganar'],
+    rechazar: ['rechaza el doble', 'se ve perdido'],
+    mover: ['mueve sus fichas', 'busca hacer puntos y no dejar fichas solas'],
+  },
   damas: { mover: ['mueve una pieza', 'busca capturar o coronar'] },
   molino: {
     poner: ['pone una ficha', 'busca un molino o te cierra uno'],
@@ -704,6 +725,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Molino: al poner, ocupa los cruces y deja sitio para mover; busca dos molinos que compartan fichas y tapa los que el rival tiene a medio hacer.',
   damas:
     'Damas: no dejes piezas sueltas, recuerda que capturar es obligatorio y que se elige la captura que más piezas se lleva; guarda los peones de tu última fila para que el rival no corone.',
+  backgammon:
+    'Backgammon: haz puntos seguidos en tu casa, no dejes fichas solas al alcance del rival y corre cuando vayas por delante en la carrera. Dobla con ventaja clara y acepta si te queda una de cada cuatro.',
   bourre:
     'Bourré: gana bazas para quedarte con el bote. Si no tienes cartas buenas, es mejor no entrar en la mano.',
   tresillo:

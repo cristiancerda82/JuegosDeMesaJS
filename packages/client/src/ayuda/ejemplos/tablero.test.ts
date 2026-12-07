@@ -1,4 +1,6 @@
 import {
+  backgammon,
+  CONFIG_BACKGAMMON_POR_DEFECTO,
   damas,
   molino,
   reversi,
@@ -91,6 +93,41 @@ test('Damas: con una captura de una pieza y otra de dos, solo vale la de dos', (
   const legales = damas.accionesLegales({ ...inicial.valor, tablero: piezas, turno: 0 }, 0);
   expect(legales).toHaveLength(1);
   expect(legales[0]!.capturadas).toHaveLength(2);
+});
+
+test('Backgammon: un gammon con el cubo en 2 vale 4 y rechazar un doble a 4 cuesta 2', () => {
+  const e = tablero.ejemplo('backgammon', 'valor', 'tabla');
+  expect(e.filas.map((f) => f[1])).toEqual([1, 4, 12, 2].map((n) => T.ayuda.puntos(n)));
+  const r = backgammon.crear(CONFIG_BACKGAMMON_POR_DEFECTO, 'x');
+  if (!r.ok) throw new Error(r.error);
+  // El asiento 0 saca su última ficha y el rival no ha sacado ninguna: gammon.
+  const puntos = new Array<number>(24).fill(0);
+  puntos[0] = 1;
+  puntos[18] = -15;
+  const fin = {
+    ...r.valor,
+    puntos,
+    barra: [0, 0],
+    fuera: [14, 0],
+    turno: 0,
+    fase: 'mover' as const,
+    dados: [2, 1],
+    cubo: { valor: 2, duenio: 1 },
+  };
+  expect(
+    backgammon.transicion(fin, 0, { tipo: 'mover', pasos: [{ desde: 1, hasta: 0 }] }).marcador,
+  ).toEqual([4, 0]);
+  const doble = {
+    ...r.valor,
+    fase: 'tirar' as const,
+    dados: [],
+    turno: 0,
+    cubo: { valor: 2, duenio: 0 },
+  };
+  const rechazo = backgammon.transicion(backgammon.transicion(doble, 0, { tipo: 'doblar' }), 1, {
+    tipo: 'rechazar',
+  });
+  expect(rechazo.marcador).toEqual([2, 0]);
 });
 
 test('las posiciones de los ejemplos son de partida: sin líneas y con la ficha en su sitio', () => {

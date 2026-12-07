@@ -103,6 +103,9 @@ export const INTERFAZ = {
     damas: 'Damas',
     damasDesc:
       'As espanholas ou as internacionais: capture em cadeia, que é obrigatório, e coroe os seus peões em damas que voam.',
+    backgammon: 'Gamão',
+    backgammonDesc:
+      'O clássico de dados e peças: leve as suas 15 peças para casa e tire-as antes do adversário, com o cubo para dobrar a aposta.',
     bostonDesc:
       'O whist da Guerra de Independência dos EUA: peça 5 vazas, apoie um pedido ou vá sozinho atrás de 8, com o boston acima de tudo.',
     escaleraCuarentaDesc:
@@ -427,6 +430,11 @@ export const INTERFAZ = {
     damasEspanolas: 'Espanholas (8 × 8)',
     damasInternacionales: 'Internacionais (10 × 10)',
     blancas: 'Quem joga com as brancas',
+    puntosMatch: 'Pontos do match',
+    puntosMatchN: (n: number) => (n === 1 ? '1 ponto (partida avulsa)' : `${n} pontos`),
+    cubo: 'Cubo de dobrar',
+    cuboDesc:
+      'Antes de lançar pode dobrar o valor da partida; o adversário aceita ou dá-a por perdida.',
     fichasIniciales: 'Fichas de cada jogador',
     fichasN: (n: number) => `${n} fichas`,
     apuestaMaxima: 'Aposta máxima',

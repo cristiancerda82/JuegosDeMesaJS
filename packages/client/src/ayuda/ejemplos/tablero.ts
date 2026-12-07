@@ -4,6 +4,7 @@ import {
   puntosFicha,
   puntosGenerala,
   puntosMano,
+  puntosVictoria,
   type CategoriaGenerala,
   type FichaDomino,
 } from '@juegos/engine';
@@ -36,6 +37,19 @@ const puntosJugada = (dados: readonly number[], c: CategoriaGenerala, servida = 
 const rev = (n: string) => casillaReversi(Number(n[1]) - 1, n.charCodeAt(0) - 97);
 
 export const TABLERO: Partial<Record<IdJuego, EjemplosJuego>> = {
+  backgammon: {
+    valor: {
+      tipo: 'tabla',
+      descripcion: E.backgammon.valor.descripcion,
+      titulo: E.backgammon.valor.titulo,
+      filas: [
+        [E.backgammon.valor.simple, T.ayuda.puntos(puntosVictoria('simple', 1))],
+        [E.backgammon.valor.gammon, T.ayuda.puntos(puntosVictoria('gammon', 2))],
+        [E.backgammon.valor.backgammon, T.ayuda.puntos(puntosVictoria('backgammon', 4))],
+        [E.backgammon.valor.rechazo, T.ayuda.puntos(puntosVictoria('rechazo', 2))],
+      ],
+    },
+  },
   damas: {
     mayoria: {
       tipo: 'tabla',

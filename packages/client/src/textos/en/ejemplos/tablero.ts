@@ -1,5 +1,16 @@
 /** Texts of the guide examples (`ayuda/ejemplos/tablero.ts`), by game and example. */
 export const TABLERO = {
+  backgammon: {
+    valor: {
+      descripcion:
+        'What a game is worth depending on how it is won and the value of the cube; if a double is declined, the game is lost at its value before the double.',
+      titulo: 'Game value',
+      simple: 'Single game, cube at 1',
+      gammon: 'Gammon, cube at 2',
+      backgammon: 'Backgammon, cube at 4',
+      rechazo: 'Declining a double with the cube at 2',
+    },
+  },
   damas: {
     mayoria: {
       descripcion:

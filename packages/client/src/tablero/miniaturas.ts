@@ -8,10 +8,18 @@ import {
 
 /** Juegos de tablero del catálogo: los que se muestran con una miniatura en lugar de cartas. */
 export type IdJuegoTablero =
-  'cuatroEnRaya' | 'domino' | 'generala' | 'reversi' | 'molino' | 'damas';
+  'cuatroEnRaya' | 'domino' | 'generala' | 'reversi' | 'molino' | 'damas' | 'backgammon';
 
 /** Una miniatura: una rejilla con fichas, una línea de fichas de dominó o unos dados. */
-export type Miniatura = MiniaturaRejilla | MiniaturaDomino | MiniaturaDados | MiniaturaMolino;
+export type Miniatura =
+  MiniaturaRejilla | MiniaturaDomino | MiniaturaDados | MiniaturaMolino | MiniaturaBackgammon;
+
+export interface MiniaturaBackgammon {
+  readonly tipo: 'backgammon';
+  /** Fichas por punto (índices 1 a 24) desde el lado de las blancas: positivas las blancas. */
+  readonly puntos: readonly number[];
+  readonly dados: readonly number[];
+}
 
 export interface MiniaturaMolino {
   readonly tipo: 'molino';
@@ -111,6 +119,28 @@ function damas(): MiniaturaRejilla {
   };
 }
 
+function backgammon(): MiniaturaBackgammon {
+  // La posición inicial tras un 6-5 de salida: 24/13.
+  const puntos = new Array<number>(25).fill(0);
+  for (const [p, n] of [
+    [24, 1],
+    [13, 6],
+    [8, 3],
+    [6, 5],
+  ] as const) {
+    puntos[p] = n;
+  }
+  for (const [p, n] of [
+    [24, 2],
+    [13, 5],
+    [8, 3],
+    [6, 5],
+  ] as const) {
+    puntos[25 - p] = -n;
+  }
+  return { tipo: 'backgammon', puntos, dados: [6, 5] };
+}
+
 /** La posición fija que enseña cada juego de tablero en el menú. */
 export const MINIATURAS: Readonly<Record<IdJuegoTablero, Miniatura>> = {
   cuatroEnRaya: cuatroEnRaya(),
@@ -126,6 +156,7 @@ export const MINIATURAS: Readonly<Record<IdJuegoTablero, Miniatura>> = {
   reversi: reversi(),
   molino: molino(),
   damas: damas(),
+  backgammon: backgammon(),
   // Tres cincos: camino de la generala.
   generala: { tipo: 'dados', valores: [5, 5, 5] },
 };

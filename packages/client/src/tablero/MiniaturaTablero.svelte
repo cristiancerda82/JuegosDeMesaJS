@@ -4,6 +4,7 @@
   import { MINIATURAS, type IdJuegoTablero } from './miniaturas';
   import Tablero from './Tablero.svelte';
   import TableroMolino from './TableroMolino.svelte';
+  import TableroBackgammon from './TableroBackgammon.svelte';
 
   interface Props {
     juego: IdJuegoTablero;
@@ -33,6 +34,18 @@
   {:else if m.tipo === 'molino'}
     <span class="molino">
       <TableroMolino puntos={m.puntos} resaltados={m.molino} nombreDe={() => ''} soloVer />
+    </span>
+  {:else if m.tipo === 'backgammon'}
+    <span class="backgammon">
+      <TableroBackgammon
+        puntos={m.puntos}
+        barra={[0, 0]}
+        fuera={[0, 0]}
+        colores={['blanca', 'negra']}
+        dados={m.dados}
+        nombreDe={() => ''}
+        soloVer
+      />
     </span>
   {:else if m.tipo === 'dados'}
     <span class="dados">
@@ -83,6 +96,11 @@
   .molino :global(.ganadora) {
     animation: none;
     outline-width: 1.5px;
+  }
+
+  /* El tablero mide 14,4 puntos de ancho. */
+  .backgammon :global(.bg) {
+    --lado-bg: calc(100cqw / 14.4);
   }
 
   .dados {

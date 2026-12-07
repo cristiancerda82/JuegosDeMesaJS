@@ -825,4 +825,60 @@ export const PARTE11 = {
       ],
     },
   ],
+  backgammon: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Joga-se entre dois, com 15 peças cada um, num tabuleiro de 24 pontos. Cada jogador move no sentido contrário ao outro, desde o seu ponto 24 até a sua casa (os pontos 1 a 6). Ganha quem tirar primeiro todas as suas peças do tabuleiro.',
+        'Para começar, cada um lança um dado: começa quem tirar mais e joga como primeiro lance esses dois dados. Depois, em cada vez lançam-se dois dados.',
+      ],
+    },
+    {
+      titulo: 'Mover',
+      texto: [
+        'Por cada dado move-se uma peça tantos pontos quantos marca; pode ser a mesma peça duas vezes. Com duplos, o número joga-se quatro vezes. Não se pode cair num ponto com duas ou mais peças do adversário.',
+        'É preciso usar todos os dados que se puder; se só se puder usar um, o maior. Se não puder mover nada, perde a vez.',
+      ],
+    },
+    {
+      titulo: 'Comer e a barra',
+      texto: [
+        'Se uma peça cair num ponto com uma só peça do adversário, come-a: essa peça vai para a barra. Quem tem peças na barra tem de as entrar na casa do adversário antes de mover qualquer outra: com um 4 entra no ponto 21, com um 1 no 24.',
+      ],
+    },
+    {
+      titulo: 'Tirar peças',
+      texto: [
+        'Quando tiver as 15 peças na sua casa, pode começar a tirá-las: com um 4 tira uma peça do ponto 4. Com um dado maior do que o seu ponto mais alto, tira uma desse ponto. Se lhe comerem uma peça enquanto tira, tem de voltar a ter todas em casa antes de continuar.',
+      ],
+    },
+    {
+      titulo: 'Valor da partida, o cubo e o match',
+      texto: [
+        'A partida vale 1 ponto; 2 (gammon) se o adversário não tiver tirado nenhuma peça, e 3 (backgammon) se além disso ainda tiver alguma na barra ou na sua casa. Esse valor multiplica-se pelo cubo.',
+        'Antes de lançar, pode dobrar se o cubo estiver no centro ou for seu. O adversário aceita, e fica com o cubo com o dobro do valor, ou recusa e perde a partida pelo que valia. Jogam-se partidas até alguém chegar aos pontos do match; na partida seguinte a alguém ficar a um ponto (a partida Crawford) não se pode dobrar.',
+      ],
+      ejemplo: 'valor',
+    },
+    {
+      titulo: 'Na mesa',
+      texto: [
+        'Toque numa peça marcada e depois num dos seus destinos: cada movimento usa um dado, e os dados usados ficam esbatidos. «Desfazer» devolve o último movimento. Ao usar todos os dados, a vez joga-se sozinha. Se não puder dobrar, os dados lançam-se sozinhos. Os movimentos do adversário ficam destacados.',
+      ],
+    },
+    {
+      titulo: 'Dicas',
+      texto: [
+        'Faça pontos (duas peças juntas) na sua casa e à frente dela, sobretudo seguidos: fecham o caminho ao adversário. Evite deixar peças sozinhas onde o adversário as alcance com muitos lances.',
+        'Quando for à frente na corrida, corra e deixe de arriscar. Dobre quando tiver uma vantagem clara, e aceite enquanto lhe restar uma em cada quatro hipóteses de ganhar.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'Os jogos de corrida com dados estão entre os mais antigos que se conhecem: há quase 5.000 anos já se jogavam na Mesopotâmia. Os romanos jogavam à tabula, e na Idade Média o jogo das tábulas é descrito no livro de jogos de Afonso X. O cubo de dobrar inventou-se em Nova Iorque nos anos vinte do século XX, e com ele chegaram os matches e os torneios.',
+      ],
+    },
+  ],
 } as const;

@@ -536,6 +536,49 @@ export const JUEGOS5 = {
     piezas: (n: number) => plural(n, 'piece', 'pieces'),
     clasificacion: 'Pieces',
   },
+  backgammon: {
+    tablero: 'Backgammon board',
+    punto: (p: number, n: number, de: 'tuyas' | 'rival' | null) =>
+      `point ${p}: ${de === null ? 'empty' : `${plural(n, 'checker', 'checkers')} ${de === 'tuyas' ? 'of yours' : 'of your opponent’s'}`}`,
+    barra: (n: number) => `your bar: ${plural(n, 'checker', 'checkers')}`,
+    fuera: (n: number) => `checkers borne off: ${n}`,
+    tuTurnoTirar: 'Your turn: roll the dice or double',
+    tuTurno: 'Your turn: tap a marked checker and then its destination',
+    destino: 'Choose the destination',
+    turnoDe: (quien: string) => `${quien}’s turn`,
+    decideDoble: (quien: string, valor: number) =>
+      `${verbo(quien, 'double', 'doubles')} to ${valor}: do you accept?`,
+    esperaDoble: 'You doubled: waiting for the answer',
+    tirar: 'Roll',
+    doblar: (valor: number) => `Double to ${valor}`,
+    aceptar: 'Accept',
+    rechazar: 'Decline',
+    deshacer: 'Undo',
+    mueve: (quien: string, jugada: string) => `${verbo(quien, 'move', 'moves')} ${jugada}`,
+    sinJugada: (quien: string, propio: boolean, a: number, b: number) =>
+      `${propio ? 'You can’t' : `${quien} can’t`} move with ${a} and ${b}`,
+    acepta: (quien: string, propio: boolean, valor: number) =>
+      `${propio ? 'You accept' : `${quien} accepts`}: the cube is worth ${valor}`,
+    notaBarra: 'bar',
+    notaFuera: 'off',
+    ganaPartida: (quien: string, propio: boolean, tipo: string, puntos: number) => {
+      const p = plural(puntos, 'point', 'points');
+      if (tipo === 'rechazo') {
+        return propio
+          ? `You win the game: your opponent declines the double (${p})`
+          : `${quien} wins the game: you decline the double (${p})`;
+      }
+      const como =
+        tipo === 'gammon' ? 'a gammon' : tipo === 'backgammon' ? 'a backgammon' : 'the game';
+      return `${propio ? 'You win' : `${quien} wins`} ${como}: ${p}`;
+    },
+    siguientePartida: 'Next game',
+    aPuntos: (n: number) => (n === 1 ? 'Single game' : `${n}-point match`),
+    crawford: 'Crawford game: no doubling',
+    pips: (n: number) => `${n} pips`,
+    puntos: (n: number) => plural(n, 'point', 'points'),
+    clasificacion: 'Match points',
+  },
 } satisfies Pick<
   Textos,
   | 'preference'
@@ -552,6 +595,7 @@ export const JUEGOS5 = {
   | 'reversi'
   | 'molino'
   | 'damas'
+  | 'backgammon'
   | 'boston'
   | 'escaleraCuarenta'
   | 'fiveHundred'

@@ -185,6 +185,9 @@ export const ES = {
     damas: 'Damas',
     damasDesc:
       'Las españolas o las internacionales: captura en cadena, que es obligatorio, y corona tus peones en damas que vuelan.',
+    backgammon: 'Backgammon',
+    backgammonDesc:
+      'El clásico de dados y fichas: lleva tus 15 fichas a casa y sácalas antes que el rival, con el cubo para doblar la apuesta.',
     bostonDesc:
       'El whist de la Guerra de la Independencia: pide 5 bazas, sostén un pido o vete solo a por 8, con el boston por encima de todo.',
     escaleraCuarentaDesc:
@@ -511,6 +514,11 @@ export const ES = {
     damasEspanolas: 'Españolas (8 × 8)',
     damasInternacionales: 'Internacionales (10 × 10)',
     blancas: 'Llevan las blancas',
+    puntosMatch: 'Puntos del match',
+    puntosMatchN: (n: number) => (n === 1 ? '1 punto (partida suelta)' : `${n} puntos`),
+    cubo: 'Cubo de doblar',
+    cuboDesc:
+      'Antes de tirar se puede doblar el valor de la partida; el rival acepta o la da por perdida.',
     fichasIniciales: 'Fichas de cada jugador',
     fichasN: (n: number) => `${n} fichas`,
     apuestaMaxima: 'Apuesta máxima',
@@ -2513,6 +2521,49 @@ export const ES = {
     quedan: (n: number) => (n === 1 ? '1 carta' : `${n} cartas`),
     bloqueada: 'La partida se ha bloqueado: gana quien tiene menos cartas.',
     clasificacion: 'Cartas que quedan',
+  },
+
+  backgammon: {
+    tablero: 'Tablero del Backgammon',
+    punto: (p: number, n: number, de: 'tuyas' | 'rival' | null) =>
+      `punto ${p}: ${de === null ? 'vacío' : `${n === 1 ? '1 ficha' : `${n} fichas`} ${de === 'tuyas' ? 'tuyas' : 'del rival'}`}`,
+    barra: (n: number) => `tu barra: ${n === 1 ? '1 ficha' : `${n} fichas`}`,
+    fuera: (n: number) => `fichas sacadas: ${n}`,
+    tuTurnoTirar: 'Tu turno: tira los dados o dobla',
+    tuTurno: 'Tu turno: toca una ficha marcada y después su destino',
+    destino: 'Elige el destino',
+    turnoDe: (quien: string) => `Turno de ${quien}`,
+    decideDoble: (quien: string, valor: number) => `${quien} dobla a ${valor}: ¿aceptas?`,
+    esperaDoble: 'Has doblado: esperando la respuesta',
+    tirar: 'Tirar',
+    doblar: (valor: number) => `Doblar a ${valor}`,
+    aceptar: 'Aceptar',
+    rechazar: 'Rechazar',
+    deshacer: 'Deshacer',
+    mueve: (quien: string, jugada: string) => `${quien} mueve ${jugada}`,
+    sinJugada: (quien: string, propio: boolean, a: number, b: number) =>
+      `${propio ? 'No puedes' : `${quien} no puede`} mover con ${a} y ${b}`,
+    acepta: (quien: string, propio: boolean, valor: number) =>
+      `${propio ? 'Aceptas' : `${quien} acepta`}: el cubo vale ${valor}`,
+    notaBarra: 'barra',
+    notaFuera: 'fuera',
+    ganaPartida: (quien: string, propio: boolean, tipo: string, puntos: number) => {
+      const p = puntos === 1 ? '1 punto' : `${puntos} puntos`;
+      if (tipo === 'rechazo') {
+        return propio
+          ? `Ganas la partida: el rival rechaza el doble (${p})`
+          : `${quien} gana la partida: rechazas el doble (${p})`;
+      }
+      const como =
+        tipo === 'gammon' ? 'un gammon' : tipo === 'backgammon' ? 'un backgammon' : 'la partida';
+      return `${propio ? 'Ganas' : `${quien} gana`} ${como}: ${p}`;
+    },
+    siguientePartida: 'Siguiente partida',
+    aPuntos: (n: number) => (n === 1 ? 'Partida a 1 punto' : `Match a ${n} puntos`),
+    crawford: 'partida Crawford: no se dobla',
+    pips: (n: number) => `${n} pips`,
+    puntos: (n: number) => (n === 1 ? '1 punto' : `${n} puntos`),
+    clasificacion: 'Puntos del match',
   },
 
   damas: {

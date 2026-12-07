@@ -1,5 +1,16 @@
 /** Textos de los ejemplos de las guías (`ayuda/ejemplos/tablero.ts`), por juego y ejemplo. */
 export const TABLERO = {
+  backgammon: {
+    valor: {
+      descripcion:
+        'Lo que vale una partida según cómo se gana y el valor del cubo; si se rechaza un doble, se pierde lo que valía antes de doblar.',
+      titulo: 'Valor de la partida',
+      simple: 'Simple, con el cubo en 1',
+      gammon: 'Gammon, con el cubo en 2',
+      backgammon: 'Backgammon, con el cubo en 4',
+      rechazo: 'Rechazar un doble con el cubo en 2',
+    },
+  },
   damas: {
     mayoria: {
       descripcion:

@@ -40,6 +40,7 @@ export const AYUDA = {
     reversi: 'Cómo se juega al Reversi',
     molino: 'Cómo se juega al Molino',
     damas: 'Cómo se juega a las Damas',
+    backgammon: 'Cómo se juega al Backgammon',
     spider: 'Cómo se juega al Spider',
     piramide: 'Cómo se juega a la Pirámide',
     golf: 'Cómo se juega al Golf',
@@ -4725,6 +4726,63 @@ export const AYUDA = {
       plegada: true,
       texto: [
         'Es uno de los juegos de tablero más antiguos: se han encontrado tableros grabados en piedra de época romana y en templos de distintas épocas, y fue muy popular en la Europa medieval, donde aparece en el Libro de los juegos de Alfonso X. Se le conoce como molino, alquerque de nueve o tres en raya grande, y en inglés como «nine men’s morris».',
+      ],
+    },
+  ],
+
+  backgammon: [
+    {
+      titulo: 'El objetivo',
+      texto: [
+        'Se juega entre dos, con 15 fichas cada uno, en un tablero de 24 puntos. Cada jugador mueve en sentido contrario al otro, desde su punto 24 hacia su casa (los puntos 1 a 6). Gana quien saca antes todas sus fichas del tablero.',
+        'Para empezar, cada uno tira un dado: empieza quien saca más y juega como primera tirada esos dos dados. Después, en cada turno se tiran dos dados.',
+      ],
+    },
+    {
+      titulo: 'Mover',
+      texto: [
+        'Por cada dado se mueve una ficha tantos puntos como marca; puede ser la misma ficha dos veces. Con dobles, el número se juega cuatro veces. No se puede caer en un punto con dos o más fichas del rival.',
+        'Hay que usar todos los dados que se pueda; si solo se puede usar uno, el mayor. Si no se puede mover nada, se pierde el turno.',
+      ],
+    },
+    {
+      titulo: 'Comer y la barra',
+      texto: [
+        'Si una ficha cae en un punto con una sola ficha del rival, la come: esa ficha va a la barra. Quien tiene fichas en la barra tiene que entrarlas en la casa del rival antes de mover ninguna otra: con un 4 entra en el punto 21, con un 1 en el 24.',
+      ],
+    },
+    {
+      titulo: 'Sacar fichas',
+      texto: [
+        'Cuando tienes las 15 fichas en tu casa, puedes empezar a sacarlas: con un 4 sacas una ficha del punto 4. Con un dado mayor que tu punto más alto, sacas una de ese punto. Si te comen una ficha mientras sacas, tienes que volver a tenerlas todas en casa antes de seguir.',
+      ],
+    },
+    {
+      titulo: 'Valor de la partida, el cubo y el match',
+      texto: [
+        'La partida vale 1 punto; 2 (gammon) si el rival no ha sacado ninguna ficha, y 3 (backgammon) si además le queda alguna en la barra o en tu casa. Ese valor se multiplica por el cubo.',
+        'Antes de tirar, puedes doblar si el cubo está en el centro o es tuyo. El rival acepta, y se queda el cubo con el doble de valor, o rechaza y pierde la partida por lo que valía. Se juegan partidas hasta que alguien llega a los puntos del match; en la partida siguiente a que alguien se quede a un punto (la partida Crawford) no se puede doblar.',
+      ],
+      ejemplo: 'valor',
+    },
+    {
+      titulo: 'En la mesa',
+      texto: [
+        'Toca una ficha marcada y después uno de sus destinos: cada movimiento usa un dado, y los dados usados se atenúan. «Deshacer» devuelve el último movimiento. Al usar todos los dados, el turno se juega solo. Si no puedes doblar, los dados se tiran solos. Los movimientos del rival se quedan resaltados.',
+      ],
+    },
+    {
+      titulo: 'Consejos',
+      texto: [
+        'Haz puntos (dos fichas juntas) en tu casa y delante de ella, sobre todo seguidos: le cierran el paso al rival. Evita dejar fichas solas donde el rival las alcance con muchas tiradas.',
+        'Cuando vas por delante en la carrera, corre y deja de arriesgar. Dobla cuando tengas una ventaja clara, y acepta mientras te quede una de cada cuatro opciones de ganar.',
+      ],
+    },
+    {
+      titulo: 'Un poco de historia',
+      plegada: true,
+      texto: [
+        'Los juegos de carreras con dados son de los más antiguos que se conocen: hace casi 5.000 años ya se jugaban en Mesopotamia. Los romanos jugaban a la tabula, y en la Edad Media el juego de las tablas se describe en el libro de juegos de Alfonso X. El cubo de doblar se inventó en Nueva York en los años veinte del siglo XX, y con él llegaron los matches y los torneos.',
       ],
     },
   ],

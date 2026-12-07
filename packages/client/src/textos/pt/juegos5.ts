@@ -517,6 +517,48 @@ export const JUEGOS5 = {
     piezas: (n: number) => (n === 1 ? '1 peça' : `${n} peças`),
     clasificacion: 'Peças',
   },
+  backgammon: {
+    tablero: 'Tabuleiro do Gamão',
+    punto: (p: number, n: number, de: 'tuyas' | 'rival' | null) =>
+      `ponto ${p}: ${de === null ? 'vazio' : `${n === 1 ? '1 peça' : `${n} peças`} ${de === 'tuyas' ? 'suas' : 'do adversário'}`}`,
+    barra: (n: number) => `a sua barra: ${n === 1 ? '1 peça' : `${n} peças`}`,
+    fuera: (n: number) => `peças tiradas: ${n}`,
+    tuTurnoTirar: 'Sua vez: lance os dados ou dobre',
+    tuTurno: 'Sua vez: toque numa peça marcada e depois no destino',
+    destino: 'Escolha o destino',
+    turnoDe: (quien: string) => `Vez de ${quien}`,
+    decideDoble: (quien: string, valor: number) => `${quien} dobra para ${valor}: aceita?`,
+    esperaDoble: 'Dobrou: à espera da resposta',
+    tirar: 'Lançar',
+    doblar: (valor: number) => `Dobrar para ${valor}`,
+    aceptar: 'Aceitar',
+    rechazar: 'Recusar',
+    deshacer: 'Desfazer',
+    mueve: (quien: string, jugada: string) => `${quien} move ${jugada}`,
+    sinJugada: (quien: string, propio: boolean, a: number, b: number) =>
+      `${propio ? 'Não pode' : `${quien} não pode`} mover com ${a} e ${b}`,
+    acepta: (quien: string, propio: boolean, valor: number) =>
+      `${propio ? 'Aceita' : `${quien} aceita`}: o cubo vale ${valor}`,
+    notaBarra: 'barra',
+    notaFuera: 'fora',
+    ganaPartida: (quien: string, propio: boolean, tipo: string, puntos: number) => {
+      const p = puntos === 1 ? '1 ponto' : `${puntos} pontos`;
+      if (tipo === 'rechazo') {
+        return propio
+          ? `Ganha a partida: o adversário recusa o dobro (${p})`
+          : `${quien} ganha a partida: recusa o dobro (${p})`;
+      }
+      const como =
+        tipo === 'gammon' ? 'um gammon' : tipo === 'backgammon' ? 'um backgammon' : 'a partida';
+      return `${propio ? 'Ganha' : `${quien} ganha`} ${como}: ${p}`;
+    },
+    siguientePartida: 'Partida seguinte',
+    aPuntos: (n: number) => (n === 1 ? 'Partida a 1 ponto' : `Match a ${n} pontos`),
+    crawford: 'partida Crawford: não se dobra',
+    pips: (n: number) => `${n} pips`,
+    puntos: (n: number) => (n === 1 ? '1 ponto' : `${n} pontos`),
+    clasificacion: 'Pontos do match',
+  },
 } satisfies Pick<
   Textos,
   | 'preference'
@@ -533,6 +575,7 @@ export const JUEGOS5 = {
   | 'reversi'
   | 'molino'
   | 'damas'
+  | 'backgammon'
   | 'boston'
   | 'escaleraCuarenta'
   | 'fiveHundred'

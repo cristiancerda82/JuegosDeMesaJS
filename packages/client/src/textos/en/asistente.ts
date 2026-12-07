@@ -82,6 +82,13 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Actions that mean something else in a particular game. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  backgammon: {
+    tirar: 'roll the dice',
+    doblar: 'double the stakes',
+    aceptar: 'accept the double',
+    rechazar: 'decline the double',
+    mover: 'move the highlighted checkers',
+  },
   damas: { mover: 'play the highlighted piece' },
   molino: {
     poner: 'place on the highlighted point',
@@ -169,6 +176,13 @@ const RAZONES: Readonly<Record<string, string>> = {
 
 /** Reasons that change in a particular game. */
 const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  backgammon: {
+    tirar: 'you are not far enough ahead to double yet',
+    doblar: 'you are far enough ahead to double',
+    aceptar: 'you still have chances to win',
+    rechazar: 'you would lose more playing it doubled',
+    mover: 'it leaves you best placed against your opponent’s rolls',
+  },
   damas: { mover: 'it leaves you best placed, looking several moves ahead' },
   molino: {
     poner: 'it leaves you best placed, looking several moves ahead',
@@ -430,6 +444,13 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  backgammon: {
+    tirar: ['rolls the dice'],
+    doblar: ['doubles', 'they think they are ahead'],
+    aceptar: ['accepts the double', 'they think they can still win'],
+    rechazar: ['declines the double', 'they think they are lost'],
+    mover: ['moves their checkers', 'they want to make points and avoid single checkers'],
+  },
   damas: { mover: ['moves a piece', 'they are after a capture or a crown'] },
   molino: {
     poner: ['places a piece', 'they are after a mill or blocking one of yours'],
@@ -712,6 +733,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Nine Men’s Morris: while placing, take the junctions and leave room to move; aim for two mills that share pieces and block the ones your opponent has half made.',
   damas:
     'Draughts: don’t leave loose pieces, remember that capturing is compulsory and you must take the biggest capture; keep the men on your back row so your opponent can’t crown.',
+  backgammon:
+    'Backgammon: make points in a row in your home board, don’t leave single checkers within your opponent’s reach, and run when you are ahead in the race. Double with a clear advantage and accept if you still have one chance in four.',
   bourre:
     'Bourré: win tricks to take the pot. If you don’t have good cards, it’s better not to enter the hand.',
   tresillo:

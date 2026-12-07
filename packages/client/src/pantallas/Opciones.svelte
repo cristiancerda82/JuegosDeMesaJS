@@ -81,6 +81,7 @@
     ConfigReversi,
     ConfigMolino,
     ConfigDamas,
+    ConfigBackgammon,
     ConfigOhHell,
     ConfigSpiteMalice,
     ConfigPiramide,
@@ -238,6 +239,7 @@
   let reversiConfig: Editable<ConfigReversi> = $state({ ...JUEGOS.reversi.configPorDefecto });
   let molinoConfig: Editable<ConfigMolino> = $state({ ...JUEGOS.molino.configPorDefecto });
   let damasConfig: Editable<ConfigDamas> = $state({ ...JUEGOS.damas.configPorDefecto });
+  let backgammonConfig: Editable<ConfigBackgammon> = $state({ ...JUEGOS.backgammon.configPorDefecto });
   /** Jugadores del Dominó: «4p» en parejas, «4i» cada uno por su cuenta. */
   let dominoModo: '2' | '3' | '4p' | '4i' = $state('4p');
   let bostonConfig: Editable<ConfigBoston> = $state({ ...JUEGOS.boston.configPorDefecto });
@@ -386,6 +388,7 @@
       reversi: reversiConfig,
       molino: molinoConfig,
       damas: damasConfig,
+      backgammon: backgammonConfig,
       domino: {
         ...dominoConfig,
         jugadores: dominoModo === '2' ? 2 : dominoModo === '3' ? 3 : 4,
@@ -670,6 +673,18 @@
           >
         {/each}
       </Eleccion>
+    {:else if juego === 'backgammon'}
+      <Eleccion titulo={T.opciones.puntosMatch} testid="backgammon-puntos">
+        {#each [1, 3, 5, 7] as const as p (p)}
+          <label
+            ><input type="radio" bind:group={backgammonConfig.puntos} value={p} data-testid="backgammon-puntos-{p}" />
+            {T.opciones.puntosMatchN(p)}</label
+          >
+        {/each}
+      </Eleccion>
+      <Interruptor titulo={T.opciones.cubo} descripcion={T.opciones.cuboDesc}>
+        <input type="checkbox" role="switch" bind:checked={backgammonConfig.cubo} data-testid="opcion-cubo" />
+      </Interruptor>
     {:else if juego === 'damas'}
       <Eleccion titulo={T.opciones.variante} testid="damas-variante">
         <label
