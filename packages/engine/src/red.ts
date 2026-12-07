@@ -89,6 +89,7 @@ import { CONFIG_DOMINO_POR_DEFECTO, domino } from './juegos/domino';
 import { CONFIG_GENERALA_POR_DEFECTO, generala } from './juegos/generala';
 import { CONFIG_REVERSI_POR_DEFECTO, reversi } from './juegos/reversi';
 import { CONFIG_MOLINO_POR_DEFECTO, molino } from './juegos/molino';
+import { CONFIG_DAMAS_POR_DEFECTO, damas } from './juegos/damas';
 import {
   CONFIG_ESCALERA_CUARENTA_POR_DEFECTO,
   escaleraACuarenta,
@@ -188,6 +189,7 @@ export const IDS_JUEGOS_EN_RED = [
   'generala',
   'reversi',
   'molino',
+  'damas',
 ] as const;
 
 export type IdJuegoRed = (typeof IDS_JUEGOS_EN_RED)[number];
@@ -316,6 +318,7 @@ export const JUEGOS_EN_RED: Readonly<Record<IdJuegoRed, JuegoEnRed>> = {
   generala: entrada(generala, IAS.generala, CONFIG_GENERALA_POR_DEFECTO),
   reversi: entrada(reversi, IAS.reversi, CONFIG_REVERSI_POR_DEFECTO),
   molino: entrada(molino, IAS.molino, CONFIG_MOLINO_POR_DEFECTO),
+  damas: entrada(damas, IAS.damas, CONFIG_DAMAS_POR_DEFECTO),
 };
 
 export const esJuegoEnRed = (id: unknown): id is IdJuegoRed =>

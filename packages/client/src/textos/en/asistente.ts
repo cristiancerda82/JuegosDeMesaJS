@@ -82,6 +82,7 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Actions that mean something else in a particular game. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  damas: { mover: 'play the highlighted piece' },
   molino: {
     poner: 'place on the highlighted point',
     mover: 'move the highlighted piece',
@@ -168,6 +169,7 @@ const RAZONES: Readonly<Record<string, string>> = {
 
 /** Reasons that change in a particular game. */
 const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  damas: { mover: 'it leaves you best placed, looking several moves ahead' },
   molino: {
     poner: 'it leaves you best placed, looking several moves ahead',
     mover: 'it leaves you best placed, looking several moves ahead',
@@ -428,6 +430,7 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  damas: { mover: ['moves a piece', 'they are after a capture or a crown'] },
   molino: {
     poner: ['places a piece', 'they are after a mill or blocking one of yours'],
     mover: ['moves a piece', 'they are after a mill or blocking one of yours'],
@@ -707,6 +710,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Reversi: go for the corners, avoid the squares next to an empty corner and, early on, aim for many moves rather than many discs.',
   molino:
     'Nine Men’s Morris: while placing, take the junctions and leave room to move; aim for two mills that share pieces and block the ones your opponent has half made.',
+  damas:
+    'Draughts: don’t leave loose pieces, remember that capturing is compulsory and you must take the biggest capture; keep the men on your back row so your opponent can’t crown.',
   bourre:
     'Bourré: win tricks to take the pot. If you don’t have good cards, it’s better not to enter the hand.',
   tresillo:

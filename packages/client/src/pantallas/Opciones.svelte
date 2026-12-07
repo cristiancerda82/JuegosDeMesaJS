@@ -80,6 +80,7 @@
     ConfigGenerala,
     ConfigReversi,
     ConfigMolino,
+    ConfigDamas,
     ConfigOhHell,
     ConfigSpiteMalice,
     ConfigPiramide,
@@ -236,6 +237,7 @@
   let generalaConfig: Editable<ConfigGenerala> = $state({ ...JUEGOS.generala.configPorDefecto });
   let reversiConfig: Editable<ConfigReversi> = $state({ ...JUEGOS.reversi.configPorDefecto });
   let molinoConfig: Editable<ConfigMolino> = $state({ ...JUEGOS.molino.configPorDefecto });
+  let damasConfig: Editable<ConfigDamas> = $state({ ...JUEGOS.damas.configPorDefecto });
   /** Jugadores del Dominó: «4p» en parejas, «4i» cada uno por su cuenta. */
   let dominoModo: '2' | '3' | '4p' | '4i' = $state('4p');
   let bostonConfig: Editable<ConfigBoston> = $state({ ...JUEGOS.boston.configPorDefecto });
@@ -383,6 +385,7 @@
       generala: generalaConfig,
       reversi: reversiConfig,
       molino: molinoConfig,
+      damas: damasConfig,
       domino: {
         ...dominoConfig,
         jugadores: dominoModo === '2' ? 2 : dominoModo === '3' ? 3 : 4,
@@ -657,6 +660,31 @@
         {#each [0, 1, 'azar'] as const as e (e)}
           <label
             ><input type="radio" bind:group={cuatroConfig.empieza} value={e} data-testid="cuatro-empieza-{e}" />
+            {e === 'azar'
+              ? T.opciones.empiezaAzar
+              : red || empezarEnRed
+                ? T.opciones.empiezaAsiento(e + 1)
+                : e === 0
+                  ? T.opciones.empiezaYo
+                  : T.opciones.empiezaIA}</label
+          >
+        {/each}
+      </Eleccion>
+    {:else if juego === 'damas'}
+      <Eleccion titulo={T.opciones.variante} testid="damas-variante">
+        <label
+          ><input type="radio" bind:group={damasConfig.variante} value="espanola" data-testid="damas-espanola" />
+          {T.opciones.damasEspanolas}</label
+        >
+        <label
+          ><input type="radio" bind:group={damasConfig.variante} value="internacional" data-testid="damas-internacional" />
+          {T.opciones.damasInternacionales}</label
+        >
+      </Eleccion>
+      <Eleccion titulo={T.opciones.blancas} testid="damas-blancas">
+        {#each [0, 1, 'azar'] as const as e (e)}
+          <label
+            ><input type="radio" bind:group={damasConfig.blancas} value={e} data-testid="damas-blancas-{e}" />
             {e === 'azar'
               ? T.opciones.empiezaAzar
               : red || empezarEnRed

@@ -7,6 +7,7 @@ const SIN_MARCADOR: ReadonlySet<IdJuegoRed> = new Set<IdJuegoRed>([
   'burro',
   'casitaRobada',
   'crapette',
+  'damas',
   'durak',
   'generala',
   'kingsCorner',

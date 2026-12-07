@@ -1,5 +1,16 @@
 /** Textos de los ejemplos de las guías (`ayuda/ejemplos/tablero.ts`), por juego y ejemplo. */
 export const TABLERO = {
+  damas: {
+    mayoria: {
+      descripcion:
+        'Un peón blanco puede capturar una pieza y otro puede capturar dos seguidas: solo vale la de dos.',
+      titulo: 'Ley de la mayoría',
+      uno: 'Capturar 1 pieza',
+      dos: 'Capturar 2 piezas en cadena',
+      noVale: 'No vale',
+      obligatoria: 'Obligatoria',
+    },
+  },
   molino: {
     molino: {
       descripcion:

@@ -502,6 +502,21 @@ export const JUEGOS5 = {
     fichas: (n: number) => (n === 1 ? '1 peça' : `${n} peças`),
     clasificacion: 'Peças',
   },
+  damas: {
+    tablero: 'Tabuleiro das Damas',
+    pieza: (color: string, dama: boolean) =>
+      `${dama ? 'dama' : 'peão'} ${color === 'blanca' ? (dama ? 'branca' : 'branco') : dama ? 'preta' : 'preto'}`,
+    casilla: (coordenada: string, contenido: string) => `${coordenada}: ${contenido}`,
+    vacia: 'vazia',
+    tuTurno: 'Sua vez: toque numa peça marcada e depois no destino',
+    debesCapturar: 'Tem de capturar: toque na peça e depois na casa final',
+    destino: 'Escolha o destino',
+    turnoDe: (quien: string) => `Vez de ${quien}`,
+    juega: (quien: string, desde: string, hasta: string, capturadas: number, corona: boolean) =>
+      `${quien} joga ${desde}–${hasta}${capturadas > 0 ? ` e captura ${capturadas === 1 ? '1 peça' : `${capturadas} peças`}` : ''}${corona ? ': coroa' : ''}`,
+    piezas: (n: number) => (n === 1 ? '1 peça' : `${n} peças`),
+    clasificacion: 'Peças',
+  },
 } satisfies Pick<
   Textos,
   | 'preference'
@@ -517,6 +532,7 @@ export const JUEGOS5 = {
   | 'generala'
   | 'reversi'
   | 'molino'
+  | 'damas'
   | 'boston'
   | 'escaleraCuarenta'
   | 'fiveHundred'

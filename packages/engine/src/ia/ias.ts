@@ -165,6 +165,7 @@ import { iaDominoBasica } from './domino-basica';
 import { iaGeneralaBasica } from './generala-basica';
 import { iaReversiBasica, iaReversiDificil } from './reversi-basica';
 import { iaMolinoBasica, iaMolinoDificil } from './molino-basica';
+import { iaDamasBasica, iaDamasDificil } from './damas-basica';
 import { iaPokerCincoBasica, iaPokerCincoExperta } from './poker-cinco-basica';
 import { iaHoldemBasica, iaHoldemExperta } from './holdem-basica';
 import { iaTrucBasica } from './truc-basica';
@@ -349,5 +350,10 @@ export const IAS = {
     facil: conErrores(iaMolinoBasica, ERRORES_FACIL),
     normal: iaMolinoBasica,
     dificil: iaMolinoDificil,
+  },
+  damas: {
+    facil: conErrores(iaDamasBasica, ERRORES_FACIL),
+    normal: iaDamasBasica,
+    dificil: iaDamasDificil,
   },
 } as const;

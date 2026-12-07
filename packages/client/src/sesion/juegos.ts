@@ -219,6 +219,12 @@ import {
   type ConfigMolino,
   type EstadoMolino,
   type VistaMolino,
+  damas,
+  CONFIG_DAMAS_POR_DEFECTO,
+  type AccionDamas,
+  type ConfigDamas,
+  type EstadoDamas,
+  type VistaDamas,
   type AccionManilla,
   type ConfigManilla,
   type EstadoManilla,
@@ -739,7 +745,8 @@ export type IdJuego =
   | 'domino'
   | 'generala'
   | 'reversi'
-  | 'molino';
+  | 'molino'
+  | 'damas';
 
 export const ID_JUEGOS: readonly IdJuego[] = [
   'klondike',
@@ -841,6 +848,7 @@ export const ID_JUEGOS: readonly IdJuego[] = [
   'generala',
   'reversi',
   'molino',
+  'damas',
 ];
 
 export type DefKlondike = DefJuego<ConfigKlondike, EstadoKlondike, AccionKlondike, VistaKlondike>;
@@ -2772,6 +2780,25 @@ export const DEF_MOLINO: DefMolino = {
   },
 };
 
+export type DefDamas = DefJuego<ConfigDamas, EstadoDamas, AccionDamas, VistaDamas>;
+
+/** Tiempo para ver la jugada del rival y lo que captura. */
+const PAUSA_DAMAS_MS = 600;
+
+export const DEF_DAMAS: DefDamas = {
+  id: 'damas',
+  nombre: T.menu.damas,
+  juego: damas,
+  configPorDefecto: CONFIG_DAMAS_POR_DEFECTO,
+  ia: IAS.damas,
+  // La jugada del rival, para ver su recorrido.
+  pausaTras(antes, despues) {
+    const jugada = despues.ultima;
+    if (jugada === null || jugada === antes.ultima) return 0;
+    return jugada.asiento !== despues.asiento ? PAUSA_DAMAS_MS : 0;
+  },
+};
+
 export const JUEGOS = {
   klondike: DEF_KLONDIKE,
   brisca: DEF_BRISCA,
@@ -2872,6 +2899,7 @@ export const JUEGOS = {
   generala: DEF_GENERALA,
   reversi: DEF_REVERSI,
   molino: DEF_MOLINO,
+  damas: DEF_DAMAS,
 } as const;
 
 /** Semilla nueva para una partida; el cliente sí puede usar azar del sistema. */

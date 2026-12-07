@@ -82,6 +82,7 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Ações que significam outra coisa num jogo concreto. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  damas: { mover: 'jogue a peça destacada' },
   molino: {
     poner: 'coloque no ponto destacado',
     mover: 'mova a peça destacada',
@@ -168,6 +169,7 @@ const RAZONES: Readonly<Record<string, string>> = {
 
 /** Razões que mudam num jogo concreto. */
 const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  damas: { mover: 'é a que melhor o deixa olhando várias jogadas à frente' },
   molino: {
     poner: 'é a que melhor o deixa olhando várias jogadas à frente',
     mover: 'é a que melhor o deixa olhando várias jogadas à frente',
@@ -419,6 +421,7 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  damas: { mover: ['move uma peça', 'procura capturar ou coroar'] },
   molino: {
     poner: ['coloca uma peça', 'procura um moinho ou fecha-lhe um'],
     mover: ['move uma peça', 'procura um moinho ou fecha-lhe um'],
@@ -697,6 +700,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Reversi: procure os cantos, evite as casas coladas a um canto livre e, no começo, mais do que peças procure ter muitas jogadas.',
   molino:
     'Trilha: ao colocar, ocupe os cruzamentos e deixe espaço para mover; procure dois moinhos que partilhem peças e tape os que o adversário tem meio feitos.',
+  damas:
+    'Damas: não deixe peças soltas, lembre-se de que capturar é obrigatório e que se escolhe a captura que leva mais peças; guarde os peões da sua última fila para o adversário não coroar.',
   bourre:
     'Bourré: ganhe vazas para ficar com o pote. Se não tiver cartas boas, é melhor não entrar na mão.',
   tresillo:

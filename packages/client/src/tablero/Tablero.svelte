@@ -26,8 +26,15 @@
     soloVer?: boolean;
     /** Nombre accesible del tablero entero. */
     nombre?: string;
-    /** Huecos redondos en madera (4 en raya) o casillas cuadradas sobre tapete (Reversi…). */
-    estilo?: 'huecos' | 'cuadros';
+    /**
+     * Huecos redondos en madera (4 en raya), casillas cuadradas sobre tapete (Reversi) o casillas
+     * claras y oscuras (Damas).
+     */
+    estilo?: 'huecos' | 'cuadros' | 'ajedrez';
+    /** El tablero visto desde el otro lado: la fila 0 arriba (quien lleva las negras). */
+    girado?: boolean;
+    /** Casillas cuyas fichas llevan corona (las damas de las Damas). */
+    coronas?: readonly number[];
     /** El color de la ficha de cada dueño: un sufijo de `--ficha-…`. Por defecto, el dueño. */
     colorDe?: (duenio: number) => string | number;
     /** Fichas que acaban de cambiar de color: giran al mostrarse. */
@@ -50,6 +57,8 @@
     estilo = 'huecos',
     colorDe = (d) => d,
     girando = [],
+    girado = false,
+    coronas = [],
     testid = 'tablero',
   }: Props = $props();
 
@@ -57,9 +66,14 @@
   const orden = $derived(
     Array.from({ length: filas * columnas }, (_, k) => {
       const fila = filas - 1 - Math.floor(k / columnas);
-      return fila * columnas + (k % columnas);
+      const casilla = fila * columnas + (k % columnas);
+      // Girado, el tablero se recorre al revés: la fila 0 arriba y la columna 0 a la derecha.
+      return girado ? filas * columnas - 1 - casilla : casilla;
     }),
   );
+  const coronasSet = $derived(new Set(coronas));
+  const oscura = (casilla: number) =>
+    (Math.floor(casilla / columnas) + (casilla % columnas)) % 2 === 0;
   const ganadorasSet = $derived(new Set(ganadoras));
   const girandoSet = $derived(new Set(girando));
 
@@ -89,7 +103,9 @@
     const d = flechas[evento.key];
     if (d) {
       evento.preventDefault();
-      mover(casilla, d[0], d[1]);
+      // Con el tablero girado, las flechas van al revés para seguir lo que se ve.
+      const s = girado ? -1 : 1;
+      mover(casilla, s * d[0], s * d[1]);
     }
   }
 
@@ -106,7 +122,8 @@
 <div
   class="tablero"
   class:solo-ver={soloVer}
-  class:cuadros={estilo === 'cuadros'}
+  class:cuadros={estilo === 'cuadros' || estilo === 'ajedrez'}
+  class:ajedrez={estilo === 'ajedrez'}
   style:--filas={filas}
   style:--columnas={columnas}
   style:--duracion-caida={duracion}
@@ -118,9 +135,9 @@
     {@const duenio = fichas[casilla] ?? null}
     {@const fila = Math.floor(casilla / columnas)}
     {#if soloVer}
-      <span class="casilla">
+      <span class="casilla" class:oscura={oscura(casilla)}>
         {#if duenio !== null}
-          <span class="pieza"><Ficha color={colorDe(duenio)} ganadora={ganadorasSet.has(casilla)} ultima={casilla === ultima} /></span>
+          <span class="pieza"><Ficha color={colorDe(duenio)} ganadora={ganadorasSet.has(casilla)} ultima={casilla === ultima} corona={coronasSet.has(casilla)} /></span>
         {/if}
       </span>
     {:else}
@@ -128,6 +145,7 @@
       <button
         bind:this={botones[casilla]}
         class="casilla"
+        class:oscura={oscura(casilla)}
         class:jugable={accion !== null}
         tabindex={casilla === casillaConFoco ? 0 : -1}
         aria-label={nombreDe(casilla)}
@@ -149,7 +167,12 @@
               data-testid="ficha-{casilla}"
               data-color={colorDe(duenio)}
             >
-              <Ficha color={colorDe(duenio)} ganadora={ganadorasSet.has(casilla)} ultima={casilla === ultima} />
+              <Ficha
+                color={colorDe(duenio)}
+                ganadora={ganadorasSet.has(casilla)}
+                ultima={casilla === ultima}
+                corona={coronasSet.has(casilla)}
+              />
             </span>
           {/key}
         {/if}
@@ -310,6 +333,30 @@
   .cuadros .jugable:hover::before,
   .cuadros .jugable:focus-visible::before {
     background: rgb(255 255 255 / 0.55);
+  }
+
+  /* Casillas claras y oscuras en tonos de madera (Damas). */
+  .ajedrez {
+    background: var(--madera-oscura);
+    gap: 0;
+    grid-template-columns: repeat(var(--columnas), var(--lado-casilla));
+    grid-template-rows: repeat(var(--filas), var(--lado-casilla));
+  }
+
+  .ajedrez .casilla,
+  .ajedrez button.casilla:hover,
+  .ajedrez button.casilla:active {
+    background: #e9d2a6;
+  }
+
+  .ajedrez .casilla.oscura,
+  .ajedrez button.casilla.oscura:hover,
+  .ajedrez button.casilla.oscura:active {
+    background: #9a6a3c;
+  }
+
+  .ajedrez .jugable::before {
+    background: rgb(255 255 255 / 0.45);
   }
 
   @keyframes caer {

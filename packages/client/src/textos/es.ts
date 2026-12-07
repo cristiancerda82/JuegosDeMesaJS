@@ -182,6 +182,9 @@ export const ES = {
     molino: 'Molino',
     molinoDesc:
       'Pon y mueve tus nueve fichas para hacer tres en línea: cada molino te deja quitar una ficha al rival.',
+    damas: 'Damas',
+    damasDesc:
+      'Las españolas o las internacionales: captura en cadena, que es obligatorio, y corona tus peones en damas que vuelan.',
     bostonDesc:
       'El whist de la Guerra de la Independencia: pide 5 bazas, sostén un pido o vete solo a por 8, con el boston por encima de todo.',
     escaleraCuarentaDesc:
@@ -504,6 +507,10 @@ export const ES = {
     servidaGanaDesc: 'Cinco iguales en la primera tirada del turno ganan la partida en el acto.',
     volar: 'Volar con tres fichas',
     volarDesc: 'Con solo tres fichas, se pueden mover a cualquier punto libre.',
+    variante: 'Variante',
+    damasEspanolas: 'Españolas (8 × 8)',
+    damasInternacionales: 'Internacionales (10 × 10)',
+    blancas: 'Llevan las blancas',
     fichasIniciales: 'Fichas de cada jugador',
     fichasN: (n: number) => `${n} fichas`,
     apuestaMaxima: 'Apuesta máxima',
@@ -2506,6 +2513,22 @@ export const ES = {
     quedan: (n: number) => (n === 1 ? '1 carta' : `${n} cartas`),
     bloqueada: 'La partida se ha bloqueado: gana quien tiene menos cartas.',
     clasificacion: 'Cartas que quedan',
+  },
+
+  damas: {
+    tablero: 'Tablero de las Damas',
+    pieza: (color: string, dama: boolean) =>
+      `${dama ? 'dama' : 'peón'} ${color === 'blanca' ? (dama ? 'blanca' : 'blanco') : dama ? 'negra' : 'negro'}`,
+    casilla: (coordenada: string, contenido: string) => `${coordenada}: ${contenido}`,
+    vacia: 'vacía',
+    tuTurno: 'Tu turno: toca una pieza marcada y después su destino',
+    debesCapturar: 'Tienes que capturar: toca la pieza y después la casilla final',
+    destino: 'Elige el destino',
+    turnoDe: (quien: string) => `Turno de ${quien}`,
+    juega: (quien: string, desde: string, hasta: string, capturadas: number, corona: boolean) =>
+      `${quien} juega ${desde}–${hasta}${capturadas > 0 ? ` y captura ${capturadas === 1 ? '1 pieza' : `${capturadas} piezas`}` : ''}${corona ? ': corona' : ''}`,
+    piezas: (n: number) => (n === 1 ? '1 pieza' : `${n} piezas`),
+    clasificacion: 'Piezas',
   },
 
   molino: {

@@ -1,4 +1,5 @@
 import {
+  damas,
   molino,
   reversi,
   volteadasReversi,
@@ -75,6 +76,21 @@ test('Molino: la ficha marcada cierra un molino y obliga a quitar', () => {
   const tras = molino.transicion(antes, 0, { tipo: 'poner', punto: e.marcada });
   expect(tras.quitando).toBe(0);
   expect(molino.accionesLegales(tras, 0).every((a) => a.tipo === 'quitar')).toBe(true);
+});
+
+test('Damas: con una captura de una pieza y otra de dos, solo vale la de dos', () => {
+  const e = tablero.ejemplo('damas', 'mayoria', 'tabla');
+  expect(e.filas).toHaveLength(2);
+  // La posición del ejemplo: c3 puede llevarse d4 y f6; a5 solo puede llevarse b6.
+  const inicial = damas.crear({ variante: 'espanola', blancas: 0 }, 'x');
+  if (!inicial.ok) throw new Error(inicial.error);
+  const c = (n: string) => (Number(n[1]) - 1) * 8 + n.charCodeAt(0) - 97;
+  const piezas = new Array<{ duenio: number; dama: boolean } | null>(64).fill(null);
+  for (const n of ['c3', 'a5']) piezas[c(n)] = { duenio: 0, dama: false };
+  for (const n of ['d4', 'f6', 'b6']) piezas[c(n)] = { duenio: 1, dama: false };
+  const legales = damas.accionesLegales({ ...inicial.valor, tablero: piezas, turno: 0 }, 0);
+  expect(legales).toHaveLength(1);
+  expect(legales[0]!.capturadas).toHaveLength(2);
 });
 
 test('las posiciones de los ejemplos son de partida: sin líneas y con la ficha en su sitio', () => {

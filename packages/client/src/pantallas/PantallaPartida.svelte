@@ -63,6 +63,7 @@
   import MesaGenerala from '../mesas/MesaGenerala.svelte';
   import MesaReversi from '../mesas/MesaReversi.svelte';
   import MesaMolino from '../mesas/MesaMolino.svelte';
+  import MesaDamas from '../mesas/MesaDamas.svelte';
   import MesaBourre from '../mesas/MesaBourre.svelte';
   import MesaTresillo from '../mesas/MesaTresillo.svelte';
   import MesaConquian from '../mesas/MesaConquian.svelte';
@@ -290,6 +291,8 @@
     <MesaReversi sesion={partida.sesion} />
   {:else if partida.id === 'molino'}
     <MesaMolino sesion={partida.sesion} />
+  {:else if partida.id === 'damas'}
+    <MesaDamas sesion={partida.sesion} />
   {:else if partida.id === 'bourre'}
     <MesaBourre sesion={partida.sesion} />
   {:else if partida.id === 'tresillo'}

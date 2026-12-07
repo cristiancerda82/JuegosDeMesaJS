@@ -100,6 +100,9 @@ export const INTERFAZ = {
     molino: 'Nine Men’s Morris',
     molinoDesc:
       'Place and move your nine pieces to make three in a row: each mill lets you remove one of your opponent’s pieces.',
+    damas: 'Draughts',
+    damasDesc:
+      'Spanish or international: capture in chains, which is compulsory, and crown your men into flying kings.',
     bostonDesc:
       'The whist of the American War of Independence: bid 5 tricks, support a proposal or go alone for 8, with the boston above all.',
     escaleraCuarentaDesc:
@@ -419,6 +422,10 @@ export const INTERFAZ = {
     servidaGanaDesc: 'Five of a kind on the first roll of a turn wins the game outright.',
     volar: 'Fly with three pieces',
     volarDesc: 'With only three pieces left, they can move to any free point.',
+    variante: 'Variant',
+    damasEspanolas: 'Spanish (8 × 8)',
+    damasInternacionales: 'International (10 × 10)',
+    blancas: 'Who plays white',
     fichasIniciales: 'Chips per player',
     fichasN: (n: number) => `${n} chips`,
     apuestaMaxima: 'Maximum bet',

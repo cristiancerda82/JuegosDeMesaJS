@@ -521,6 +521,21 @@ export const JUEGOS5 = {
     fichas: (n: number) => plural(n, 'piece', 'pieces'),
     clasificacion: 'Pieces',
   },
+  damas: {
+    tablero: 'Draughts board',
+    pieza: (color: string, dama: boolean) =>
+      `${color === 'blanca' ? 'white' : 'black'} ${dama ? 'king' : 'man'}`,
+    casilla: (coordenada: string, contenido: string) => `${coordenada}: ${contenido}`,
+    vacia: 'empty',
+    tuTurno: 'Your turn: tap a marked piece and then its destination',
+    debesCapturar: 'You must capture: tap the piece and then the final square',
+    destino: 'Choose the destination',
+    turnoDe: (quien: string) => `${quien}’s turn`,
+    juega: (quien: string, desde: string, hasta: string, capturadas: number, corona: boolean) =>
+      `${verbo(quien, 'play', 'plays')} ${desde}–${hasta}${capturadas > 0 ? `, capturing ${plural(capturadas, 'piece', 'pieces')}` : ''}${corona ? ' and crowns' : ''}`,
+    piezas: (n: number) => plural(n, 'piece', 'pieces'),
+    clasificacion: 'Pieces',
+  },
 } satisfies Pick<
   Textos,
   | 'preference'
@@ -536,6 +551,7 @@ export const JUEGOS5 = {
   | 'generala'
   | 'reversi'
   | 'molino'
+  | 'damas'
   | 'boston'
   | 'escaleraCuarenta'
   | 'fiveHundred'

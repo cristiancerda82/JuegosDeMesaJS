@@ -777,4 +777,52 @@ export const PARTE11 = {
       ],
     },
   ],
+  damas: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Joga-se entre dois, um com peças brancas e outro com pretas, só nas casas escuras. Nas espanholas, o tabuleiro é de 8 × 8 com 12 peças cada um; nas internacionais, de 10 × 10 com 20. As brancas começam. Ganha quem deixar o adversário sem peças ou sem jogadas.',
+      ],
+    },
+    {
+      titulo: 'Mover',
+      texto: [
+        'Os peões avançam na diagonal para uma casa vizinha livre, sempre para a frente. As damas voam: movem-se na diagonal quantas casas quiserem, para a frente ou para trás, enquanto o caminho estiver livre.',
+      ],
+    },
+    {
+      titulo: 'Capturar',
+      texto: [
+        'Captura-se saltando uma peça adversária na diagonal até a casa livre de trás. Capturar é obrigatório, e se depois de um salto puder saltar outra peça, continua na mesma jogada. As peças capturadas saem no fim e não se pode saltar duas vezes a mesma.',
+        'É preciso escolher a captura que leva mais peças e, nas espanholas, em caso de empate, a que leva mais damas. Nas espanholas os peões capturam só para a frente; nas internacionais, também para trás. A dama captura à distância e cai em qualquer casa livre de trás.',
+      ],
+      ejemplo: 'mayoria',
+    },
+    {
+      titulo: 'Coroar e fim',
+      texto: [
+        'Um peão que termina a jogada na última fila do adversário coroa: passa a ser dama. Perde quem não tiver peças ou não puder mover, e se houver 50 jogadas seguidas sem capturas nem movimentos de peão, a partida empata.',
+      ],
+    },
+    {
+      titulo: 'Na mesa',
+      texto: [
+        'Toque numa peça marcada e depois no destino; numa captura longa, toque diretamente na casa onde termina. A última jogada do adversário fica destacada. As damas levam coroa.',
+      ],
+    },
+    {
+      titulo: 'Dicas',
+      texto: [
+        'Não deixe peças soltas que o adversário possa capturar de graça, e lembre-se de que capturar é obrigatório: às vezes oferece-se uma peça para levar o adversário aonde convém.',
+        'Mantenha os peões da sua última fila enquanto puder: impedem que o adversário coroe. Uma dama vale muito mais do que um peão.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'As Damas nasceram na Idade Média, quando se começou a jogar o alquerque num tabuleiro de xadrez; em Espanha já são descritas no final do século XV. A dama voadora e a captura obrigatória espalharam-se depois, e a variante internacional de 10 × 10 popularizou-se em França e nos Países Baixos e é a dos campeonatos do mundo.',
+      ],
+    },
+  ],
 } as const;

@@ -6,13 +6,15 @@
     ganadora?: boolean;
     /** Última ficha jugada: lleva una marca. */
     ultima?: boolean;
+    /** Lleva corona: es una dama de las Damas. */
+    corona?: boolean;
   }
 
-  let { color, ganadora = false, ultima = false }: Props = $props();
+  let { color, ganadora = false, ultima = false, corona = false }: Props = $props();
 </script>
 
 <!-- Ficha redonda dibujada con CSS, sin imágenes; su tamaño lo da el contenedor. -->
-<span class="ficha" class:ganadora class:ultima style:--color-ficha="var(--ficha-{color})" data-color={color}
+<span class="ficha" class:ganadora class:ultima class:corona style:--color-ficha="var(--ficha-{color})" data-color={color}
 ></span>
 
 <style>
@@ -49,6 +51,19 @@
     translate: -50% -50%;
     border-radius: 50%;
     background: rgb(255 255 255 / 0.75);
+  }
+
+  /* La corona de las damas: tres puntas en el centro de la ficha. */
+  .corona::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 44%;
+    height: 30%;
+    translate: -50% -50%;
+    background: var(--resalte);
+    clip-path: polygon(0 100%, 0 20%, 25% 60%, 50% 0, 75% 60%, 100% 20%, 100% 100%);
   }
 
   .ganadora {

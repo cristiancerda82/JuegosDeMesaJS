@@ -1,5 +1,16 @@
 /** Texts of the guide examples (`ayuda/ejemplos/tablero.ts`), by game and example. */
 export const TABLERO = {
+  damas: {
+    mayoria: {
+      descripcion:
+        'One white man can capture one piece and another can capture two in a row: only the two-piece capture is allowed.',
+      titulo: 'The majority rule',
+      uno: 'Capture 1 piece',
+      dos: 'Capture 2 pieces in a chain',
+      noVale: 'Not allowed',
+      obligatoria: 'Compulsory',
+    },
+  },
   molino: {
     molino: {
       descripcion:

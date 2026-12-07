@@ -39,6 +39,7 @@ export const AYUDA = {
     generala: 'Cómo se juega a la Generala',
     reversi: 'Cómo se juega al Reversi',
     molino: 'Cómo se juega al Molino',
+    damas: 'Cómo se juega a las Damas',
     spider: 'Cómo se juega al Spider',
     piramide: 'Cómo se juega a la Pirámide',
     golf: 'Cómo se juega al Golf',
@@ -4724,6 +4725,55 @@ export const AYUDA = {
       plegada: true,
       texto: [
         'Es uno de los juegos de tablero más antiguos: se han encontrado tableros grabados en piedra de época romana y en templos de distintas épocas, y fue muy popular en la Europa medieval, donde aparece en el Libro de los juegos de Alfonso X. Se le conoce como molino, alquerque de nueve o tres en raya grande, y en inglés como «nine men’s morris».',
+      ],
+    },
+  ],
+
+  damas: [
+    {
+      titulo: 'El objetivo',
+      texto: [
+        'Se juega entre dos, uno con piezas blancas y otro con negras, solo en las casillas oscuras. En las españolas, el tablero es de 8 × 8 con 12 piezas cada uno; en las internacionales, de 10 × 10 con 20. Empiezan las blancas. Gana quien deja al rival sin piezas o sin jugadas.',
+      ],
+    },
+    {
+      titulo: 'Mover',
+      texto: [
+        'Los peones avanzan en diagonal a una casilla vecina libre, siempre hacia delante. Las damas vuelan: se mueven en diagonal tantas casillas como quieran, hacia delante o hacia atrás, mientras el camino esté libre.',
+      ],
+    },
+    {
+      titulo: 'Capturar',
+      texto: [
+        'Se captura saltando una pieza rival en diagonal hasta la casilla libre de detrás. Capturar es obligatorio, y si tras un salto puedes saltar otra pieza, sigues en la misma jugada. Las piezas capturadas se quitan al terminar y no se puede saltar dos veces la misma.',
+        'Hay que elegir la captura que más piezas se lleva y, en las españolas, a igualdad, la que más damas se lleva. En las españolas los peones capturan solo hacia delante; en las internacionales, también hacia atrás. La dama captura a distancia y cae en cualquier casilla libre de detrás.',
+      ],
+      ejemplo: 'mayoria',
+    },
+    {
+      titulo: 'Coronar y fin',
+      texto: [
+        'Un peón que termina su jugada en la última fila del rival corona: pasa a ser dama. Pierde quien no tiene piezas o no puede mover, y si se hacen 50 jugadas seguidas sin capturas ni movimientos de peón, la partida es tablas.',
+      ],
+    },
+    {
+      titulo: 'En la mesa',
+      texto: [
+        'Toca una pieza marcada y después su destino; en una captura larga, toca directamente la casilla donde termina. La última jugada del rival se queda resaltada. Las damas llevan corona.',
+      ],
+    },
+    {
+      titulo: 'Consejos',
+      texto: [
+        'No dejes piezas sueltas que el rival pueda capturar gratis, y recuerda que capturar es obligatorio: a veces se ofrece una pieza para llevar al rival a donde conviene.',
+        'Mantén los peones de tu última fila mientras puedas: impiden que el rival corone. Una dama vale mucho más que un peón.',
+      ],
+    },
+    {
+      titulo: 'Un poco de historia',
+      plegada: true,
+      texto: [
+        'Las Damas nacieron en la Edad Media, cuando se empezó a jugar al alquerque en un tablero de ajedrez; en España ya se describen a finales del siglo XV. La dama voladora y la captura obligatoria se extendieron después, y la variante internacional de 10 × 10 se popularizó en Francia y los Países Bajos y es la de los campeonatos del mundo.',
       ],
     },
   ],

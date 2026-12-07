@@ -100,6 +100,9 @@ export const INTERFAZ = {
     molino: 'Trilha',
     molinoDesc:
       'Coloque e mova as suas nove peças para fazer três em linha: cada moinho deixa você tirar uma peça do adversário.',
+    damas: 'Damas',
+    damasDesc:
+      'As espanholas ou as internacionais: capture em cadeia, que é obrigatório, e coroe os seus peões em damas que voam.',
     bostonDesc:
       'O whist da Guerra de Independência dos EUA: peça 5 vazas, apoie um pedido ou vá sozinho atrás de 8, com o boston acima de tudo.',
     escaleraCuarentaDesc:
@@ -420,6 +423,10 @@ export const INTERFAZ = {
     servidaGanaDesc: 'Cinco iguais no primeiro lançamento do turno ganham a partida na hora.',
     volar: 'Voar com três peças',
     volarDesc: 'Com só três peças, podem mover-se para qualquer ponto livre.',
+    variante: 'Variante',
+    damasEspanolas: 'Espanholas (8 × 8)',
+    damasInternacionales: 'Internacionais (10 × 10)',
+    blancas: 'Quem joga com as brancas',
     fichasIniciales: 'Fichas de cada jogador',
     fichasN: (n: number) => `${n} fichas`,
     apuestaMaxima: 'Aposta máxima',

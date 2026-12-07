@@ -26,6 +26,7 @@
         nombreDe={() => ''}
         estilo={m.estilo ?? 'huecos'}
         colorDe={(d) => m.colores?.[d] ?? d}
+        coronas={m.coronas ?? []}
         soloVer
       />
     </span>

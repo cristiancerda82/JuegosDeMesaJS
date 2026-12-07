@@ -7,7 +7,8 @@ import {
 } from '@juegos/engine';
 
 /** Juegos de tablero del catálogo: los que se muestran con una miniatura en lugar de cartas. */
-export type IdJuegoTablero = 'cuatroEnRaya' | 'domino' | 'generala' | 'reversi' | 'molino';
+export type IdJuegoTablero =
+  'cuatroEnRaya' | 'domino' | 'generala' | 'reversi' | 'molino' | 'damas';
 
 /** Una miniatura: una rejilla con fichas, una línea de fichas de dominó o unos dados. */
 export type Miniatura = MiniaturaRejilla | MiniaturaDomino | MiniaturaDados | MiniaturaMolino;
@@ -37,8 +38,9 @@ export interface MiniaturaRejilla {
   readonly fichas: readonly (number | null)[];
   readonly ganadoras: readonly number[];
   /** Estilo del tablero y color de las fichas de cada dueño, si no son los de por defecto. */
-  readonly estilo?: 'cuadros';
+  readonly estilo?: 'cuadros' | 'ajedrez';
   readonly colores?: readonly string[];
+  readonly coronas?: readonly number[];
 }
 
 function cuatroEnRaya(): MiniaturaRejilla {
@@ -91,6 +93,24 @@ function molino(): MiniaturaMolino {
   return { tipo: 'molino', puntos, molino: [0, 1, 2] };
 }
 
+function damas(): MiniaturaRejilla {
+  const fichas = new Array<number | null>(64).fill(null);
+  const casilla = (n: string) => (Number(n[1]) - 1) * 8 + n.charCodeAt(0) - 97;
+  // Un medio juego con una dama blanca.
+  for (const n of ['a1', 'c1', 'b2', 'd2', 'c3', 'e3', 'f6']) fichas[casilla(n)] = 0;
+  for (const n of ['b6', 'd6', 'c7', 'e7', 'h8', 'g7', 'f8']) fichas[casilla(n)] = 1;
+  return {
+    tipo: 'rejilla',
+    filas: 8,
+    columnas: 8,
+    fichas,
+    ganadoras: [],
+    estilo: 'ajedrez',
+    colores: ['blanca', 'negra'],
+    coronas: [casilla('f6')],
+  };
+}
+
 /** La posición fija que enseña cada juego de tablero en el menú. */
 export const MINIATURAS: Readonly<Record<IdJuegoTablero, Miniatura>> = {
   cuatroEnRaya: cuatroEnRaya(),
@@ -105,6 +125,7 @@ export const MINIATURAS: Readonly<Record<IdJuegoTablero, Miniatura>> = {
   },
   reversi: reversi(),
   molino: molino(),
+  damas: damas(),
   // Tres cincos: camino de la generala.
   generala: { tipo: 'dados', valores: [5, 5, 5] },
 };

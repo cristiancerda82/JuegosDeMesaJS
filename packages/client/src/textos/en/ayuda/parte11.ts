@@ -777,4 +777,52 @@ export const PARTE11 = {
       ],
     },
   ],
+  damas: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'Two players, one with white pieces and one with black, play only on the dark squares. In Spanish draughts the board is 8 × 8 with 12 pieces each; in international draughts it is 10 × 10 with 20. White moves first. You win by leaving your opponent with no pieces or no moves.',
+      ],
+    },
+    {
+      titulo: 'Moving',
+      texto: [
+        'Men move diagonally to a free neighbouring square, always forward. Kings fly: they move diagonally as many squares as they like, forward or backward, as long as the path is clear.',
+      ],
+    },
+    {
+      titulo: 'Capturing',
+      texto: [
+        'You capture by jumping over an opponent’s piece diagonally to the free square behind it. Capturing is compulsory, and if after a jump you can jump another piece, you carry on in the same move. Captured pieces are removed at the end and the same piece can’t be jumped twice.',
+        'You must take the capture that takes the most pieces and, in Spanish draughts, if equal, the one that takes the most kings. In Spanish draughts men capture only forward; in international draughts, backward too. A king captures from a distance and lands on any free square behind.',
+      ],
+      ejemplo: 'mayoria',
+    },
+    {
+      titulo: 'Crowning and the end',
+      texto: [
+        'A man that ends its move on the opponent’s back row is crowned: it becomes a king. You lose when you have no pieces or no moves, and if 50 moves in a row go by with no captures and no man moves, the game is a draw.',
+      ],
+    },
+    {
+      titulo: 'At the table',
+      texto: [
+        'Tap a marked piece and then its destination; in a long capture, tap straight away the square where it ends. Your opponent’s last move stays highlighted. Kings wear a crown.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'Don’t leave loose pieces your opponent can capture for free, and remember that capturing is compulsory: sometimes you offer a piece to lead your opponent where you want.',
+        'Keep the men on your back row as long as you can: they stop your opponent crowning. A king is worth far more than a man.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'Draughts was born in the Middle Ages, when people began to play alquerque on a chessboard; in Spain it was already described in the late 15th century. Flying kings and compulsory capture spread later, and the 10 × 10 international variant became popular in France and the Netherlands and is the one played at world championships.',
+      ],
+    },
+  ],
 } as const;

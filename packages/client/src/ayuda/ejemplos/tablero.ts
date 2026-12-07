@@ -36,6 +36,17 @@ const puntosJugada = (dados: readonly number[], c: CategoriaGenerala, servida = 
 const rev = (n: string) => casillaReversi(Number(n[1]) - 1, n.charCodeAt(0) - 97);
 
 export const TABLERO: Partial<Record<IdJuego, EjemplosJuego>> = {
+  damas: {
+    mayoria: {
+      tipo: 'tabla',
+      descripcion: E.damas.mayoria.descripcion,
+      titulo: E.damas.mayoria.titulo,
+      filas: [
+        [E.damas.mayoria.uno, E.damas.mayoria.noVale],
+        [E.damas.mayoria.dos, E.damas.mayoria.obligatoria],
+      ],
+    },
+  },
   molino: {
     // Rojas en 0 y 1, amarillas en 9 y 13: las rojas ponen en 2 y cierran el lado de arriba.
     molino: {
