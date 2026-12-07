@@ -32,6 +32,7 @@ export const PARTE1 = {
     damas: 'How to play Draughts',
     backgammon: 'How to play Backgammon',
     ajedrez: 'How to play Chess',
+    continental: 'How to play Continental',
     spider: 'How to play Spider',
     piramide: 'How to play Pyramid',
     golf: 'How to play Golf',

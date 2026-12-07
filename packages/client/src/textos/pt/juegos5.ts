@@ -600,6 +600,32 @@ export const JUEGOS5 = {
         acuerdo: 'Empate por acordo',
       })[motivo] ?? '',
   },
+  continental: {
+    contrato: (codigo: string) => {
+      const t = [...codigo].filter((x) => x === 'T').length;
+      const e = codigo.length - t;
+      const trios = ['', 'um trio', 'dois trios', 'três trios', 'quatro trios'][t] ?? '';
+      const escadas = ['', 'uma sequência', 'duas sequências', 'três sequências'][e] ?? '';
+      return [trios, escadas].filter(Boolean).join(' e ');
+    },
+    mano: (n: number, total: number) => `Mão ${n} de ${total}`,
+    manoCorta: 'Contrato',
+    total: 'Total',
+    comprasQuedan: (n: number) => (n === 1 ? 'Resta-lhe 1 compra' : `Restam-lhe ${n} compras`),
+    bajado: 'baixou',
+    faseBajarse: 'Escolha as cartas de todo o contrato e baixe, ou descarte',
+    faseColocar: 'Coloque cartas na mesa, troque curingas ou descarte',
+    antesBajate: 'Primeiro tem de baixar o contrato',
+    unaCarta: 'Escolha uma só carta para a colocar',
+    puedesComprar: 'Pode comprar o descarte fora de vez',
+    preguntaCompra: (carta: string) => `Compra ${carta}? Leva também uma carta do monte`,
+    comprar: 'Comprar',
+    dejar: 'Deixar',
+    decideCompra: (quien: string) => `${quien} decide se compra o descarte`,
+    compra: (quien: string, carta: string) => `${quien} compra ${carta} fora de vez`,
+    bajarse: 'Baixar',
+    deGolpe: (quien: string) => `${quien} baixa e fecha de uma vez: −10`,
+  },
 } satisfies Pick<
   Textos,
   | 'preference'
@@ -618,6 +644,7 @@ export const JUEGOS5 = {
   | 'damas'
   | 'backgammon'
   | 'ajedrez'
+  | 'continental'
   | 'boston'
   | 'escaleraCuarenta'
   | 'fiveHundred'

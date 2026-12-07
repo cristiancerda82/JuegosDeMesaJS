@@ -82,6 +82,16 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Acciones que significan otra cosa en un juego concreto. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  continental: {
+    robarMazo: 'roba del mazo',
+    robarPozo: 'llévate la carta del pozo',
+    comprar: 'compra el descarte de contra',
+    pasar: 'deja el descarte',
+    bajar: 'bájate con el contrato',
+    colocar: 'coloca la carta en la mesa',
+    cambiar: 'cambia el comodín de la mesa',
+    descartar: 'descarta la carta resaltada',
+  },
   ajedrez: {
     mover: 'juega la jugada sugerida',
     aceptarTablas: 'acepta las tablas',
@@ -181,6 +191,16 @@ const RAZONES: Readonly<Record<string, string>> = {
 
 /** Razones que cambian en un juego concreto. */
 const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  continental: {
+    robarMazo: 'el pozo no te acerca al contrato',
+    robarPozo: 'te acerca al contrato',
+    comprar: 'te acerca al contrato',
+    pasar: 'no te sirve y te dejaría más cartas en la mano',
+    bajar: 'ya tienes el contrato',
+    colocar: 'te quita puntos de la mano',
+    cambiar: 'te llevas un comodín',
+    descartar: 'es la que menos te sirve y más pesa',
+  },
   ajedrez: {
     mover: 'es la que mejor te deja mirando varias jugadas por delante',
     aceptarTablas: 'vas peor y unas tablas te salvan',
@@ -447,6 +467,13 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  continental: {
+    robarPozo: ['se lleva la carta del pozo', 'le acerca al contrato'],
+    comprar: ['compra de contra', 'le acerca al contrato'],
+    bajar: ['se baja', 'ya tiene el contrato'],
+    colocar: ['coloca una carta', 'se quita puntos'],
+    descartar: ['descarta', 'no le sirve'],
+  },
   ajedrez: {
     mover: ['mueve una pieza', 'busca material, ataque o seguridad para su rey'],
     ofrecerTablas: ['ofrece tablas'],
@@ -745,6 +772,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Backgammon: haz puntos seguidos en tu casa, no dejes fichas solas al alcance del rival y corre cuando vayas por delante en la carrera. Dobla con ventaja clara y acepta si te queda una de cada cuatro.',
   ajedrez:
     'Ajedrez: ocupa el centro, saca las piezas menores y enroca pronto. Antes de mover, mira qué amenaza el rival y no dejes piezas sin defender.',
+  continental:
+    'Continental: guarda los comodines, compra de contra solo lo que te acerca al contrato y, cuando otro se haya bajado, suelta las cartas altas que no te sirvan.',
   bourre:
     'Bourré: gana bazas para quedarte con el bote. Si no tienes cartas buenas, es mejor no entrar en la mano.',
   tresillo:

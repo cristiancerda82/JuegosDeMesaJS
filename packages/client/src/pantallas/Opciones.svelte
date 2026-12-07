@@ -83,6 +83,7 @@
     ConfigDamas,
     ConfigBackgammon,
     ConfigAjedrez,
+    ConfigContinental,
     ConfigOhHell,
     ConfigSpiteMalice,
     ConfigPiramide,
@@ -242,6 +243,7 @@
   let damasConfig: Editable<ConfigDamas> = $state({ ...JUEGOS.damas.configPorDefecto });
   let backgammonConfig: Editable<ConfigBackgammon> = $state({ ...JUEGOS.backgammon.configPorDefecto });
   let ajedrezConfig: Editable<ConfigAjedrez> = $state({ ...JUEGOS.ajedrez.configPorDefecto });
+  let continentalConfig: Editable<ConfigContinental> = $state({ ...JUEGOS.continental.configPorDefecto });
   /** Jugadores del Dominó: «4p» en parejas, «4i» cada uno por su cuenta. */
   let dominoModo: '2' | '3' | '4p' | '4i' = $state('4p');
   let bostonConfig: Editable<ConfigBoston> = $state({ ...JUEGOS.boston.configPorDefecto });
@@ -392,6 +394,7 @@
       damas: damasConfig,
       backgammon: backgammonConfig,
       ajedrez: ajedrezConfig,
+      continental: continentalConfig,
       domino: {
         ...dominoConfig,
         jugadores: dominoModo === '2' ? 2 : dominoModo === '3' ? 3 : 4,
@@ -675,6 +678,25 @@
                   : T.opciones.empiezaIA}</label
           >
         {/each}
+      </Eleccion>
+    {:else if juego === 'continental'}
+      <Eleccion titulo={T.opciones.jugadores}>
+        {#each [2, 3, 4, 5, 6] as const as j (j)}
+          <label
+            ><input type="radio" bind:group={continentalConfig.jugadores} value={j} data-testid="continental-jugadores-{j}" />
+            {T.opciones.jugadoresN(j)}</label
+          >
+        {/each}
+      </Eleccion>
+      <Eleccion titulo={T.opciones.reglas} testid="continental-reglas">
+        <label
+          ><input type="radio" bind:group={continentalConfig.reglas} value="continental" data-testid="continental-reglas-continental" />
+          {T.opciones.reglasContinental}</label
+        >
+        <label
+          ><input type="radio" bind:group={continentalConfig.reglas} value="carioca" data-testid="continental-reglas-carioca" />
+          {T.opciones.reglasCarioca}</label
+        >
       </Eleccion>
     {:else if juego === 'ajedrez'}
       <Eleccion titulo={T.opciones.blancas} testid="ajedrez-blancas">

@@ -191,6 +191,9 @@ export const ES = {
     ajedrez: 'Ajedrez',
     ajedrezDesc:
       'El rey de los juegos de tablero: enroque, captura al paso y promoción, con reloj opcional, deshacer contra la IA y la partida anotada.',
+    continental: 'Continental',
+    continentalDesc:
+      'El rummy por contratos: siete manos con su bajada obligatoria, comodines y robar de contra. Con la opción Carioca, las reglas chilenas.',
     bostonDesc:
       'El whist de la Guerra de la Independencia: pide 5 bazas, sostén un pido o vete solo a por 8, con el boston por encima de todo.',
     escaleraCuarentaDesc:
@@ -524,6 +527,9 @@ export const ES = {
       'Antes de tirar se puede doblar el valor de la partida; el rival acepta o la da por perdida.',
     reloj: 'Reloj',
     relojN: (m: number) => (m === 0 ? 'Sin reloj' : `${m} minutos`),
+    reglas: 'Reglas',
+    reglasContinental: 'Continental (7 manos)',
+    reglasCarioca: 'Carioca (8 rondas de 12 cartas)',
     fichasIniciales: 'Fichas de cada jugador',
     fichasN: (n: number) => `${n} fichas`,
     apuestaMaxima: 'Apuesta máxima',
@@ -2526,6 +2532,33 @@ export const ES = {
     quedan: (n: number) => (n === 1 ? '1 carta' : `${n} cartas`),
     bloqueada: 'La partida se ha bloqueado: gana quien tiene menos cartas.',
     clasificacion: 'Cartas que quedan',
+  },
+
+  continental: {
+    contrato: (codigo: string) => {
+      const t = [...codigo].filter((x) => x === 'T').length;
+      const e = codigo.length - t;
+      const trios = ['', 'un trío', 'dos tríos', 'tres tríos', 'cuatro tríos'][t] ?? '';
+      const escaleras = ['', 'una escalera', 'dos escaleras', 'tres escaleras'][e] ?? '';
+      return [trios, escaleras].filter(Boolean).join(' y ');
+    },
+    mano: (n: number, total: number) => `Mano ${n} de ${total}`,
+    manoCorta: 'Contrato',
+    total: 'Total',
+    comprasQuedan: (n: number) => (n === 1 ? 'Te queda 1 compra' : `Te quedan ${n} compras`),
+    bajado: 'bajado',
+    faseBajarse: 'Elige las cartas de todo el contrato y bájate, o descarta',
+    faseColocar: 'Coloca cartas en la mesa, cambia comodines o descarta',
+    antesBajate: 'Primero tienes que bajarte con el contrato',
+    unaCarta: 'Elige una sola carta para colocarla',
+    puedesComprar: 'Puedes comprar el descarte de contra',
+    preguntaCompra: (carta: string) => `¿Compras ${carta}? Te llevas también una carta del mazo`,
+    comprar: 'Comprar',
+    dejar: 'Dejar',
+    decideCompra: (quien: string) => `${quien} decide si compra el descarte`,
+    compra: (quien: string, carta: string) => `${quien} compra ${carta} de contra`,
+    bajarse: 'Bajarse',
+    deGolpe: (quien: string) => `${quien} se baja y cierra de golpe: −10`,
   },
 
   ajedrez: {

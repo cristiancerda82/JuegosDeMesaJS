@@ -296,6 +296,11 @@ export const CATALOGO: Readonly<Record<IdJuego, EntradaCatalogo>> = {
     'picas-13',
     'picas-1',
   ]),
+  continental: entrada('combinaciones', F, T.menu.continentalDesc, [
+    'corazones-7',
+    'picas-7',
+    'comodin-1',
+  ]),
 
   // ── Captura ──
   escoba: entrada('captura', E, T.menu.escobaDesc, ['oros-7', 'copas-11', 'espadas-6']),

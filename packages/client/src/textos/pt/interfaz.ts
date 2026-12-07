@@ -109,6 +109,9 @@ export const INTERFAZ = {
     ajedrez: 'Xadrez',
     ajedrezDesc:
       'O rei dos jogos de tabuleiro: roque, captura en passant e promoção, com relógio opcional, desfazer contra a IA e a partida anotada.',
+    continental: 'Continental',
+    continentalDesc:
+      'O rummy por contratos: sete mãos com a sua baixada obrigatória, curingas e comprar fora de vez. Com a opção Carioca, as regras chilenas.',
     bostonDesc:
       'O whist da Guerra de Independência dos EUA: peça 5 vazas, apoie um pedido ou vá sozinho atrás de 8, com o boston acima de tudo.',
     escaleraCuarentaDesc:
@@ -440,6 +443,9 @@ export const INTERFAZ = {
       'Antes de lançar pode dobrar o valor da partida; o adversário aceita ou dá-a por perdida.',
     reloj: 'Relógio',
     relojN: (m: number) => (m === 0 ? 'Sem relógio' : `${m} minutos`),
+    reglas: 'Regras',
+    reglasContinental: 'Continental (7 mãos)',
+    reglasCarioca: 'Carioca (8 rodadas de 12 cartas)',
     fichasIniciales: 'Fichas de cada jogador',
     fichasN: (n: number) => `${n} fichas`,
     apuestaMaxima: 'Aposta máxima',

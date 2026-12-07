@@ -617,6 +617,32 @@ export const JUEGOS5 = {
         acuerdo: 'Draw by agreement',
       })[motivo] ?? '',
   },
+  continental: {
+    contrato: (codigo: string) => {
+      const t = [...codigo].filter((x) => x === 'T').length;
+      const e = codigo.length - t;
+      const sets = ['', 'one set', 'two sets', 'three sets', 'four sets'][t] ?? '';
+      const runs = ['', 'one run', 'two runs', 'three runs'][e] ?? '';
+      return [sets, runs].filter(Boolean).join(' and ');
+    },
+    mano: (n: number, total: number) => `Hand ${n} of ${total}`,
+    manoCorta: 'Contract',
+    total: 'Total',
+    comprasQuedan: (n: number) => (n === 1 ? '1 buy left' : `${n} buys left`),
+    bajado: 'laid down',
+    faseBajarse: 'Choose the cards of the whole contract and lay down, or discard',
+    faseColocar: 'Add cards to the table, swap jokers or discard',
+    antesBajate: 'You must lay down your contract first',
+    unaCarta: 'Choose a single card to add it',
+    puedesComprar: 'You can buy the discard out of turn',
+    preguntaCompra: (carta: string) => `Buy ${carta}? You also take a card from the stock`,
+    comprar: 'Buy',
+    dejar: 'Leave it',
+    decideCompra: (quien: string) => `${quien} is deciding whether to buy the discard`,
+    compra: (quien: string, carta: string) => `${verbo(quien, 'buy', 'buys')} ${carta} out of turn`,
+    bajarse: 'Lay down',
+    deGolpe: (quien: string) => `${verbo(quien, 'lay', 'lays')} down and go out at once: −10`,
+  },
 } satisfies Pick<
   Textos,
   | 'preference'
@@ -635,6 +661,7 @@ export const JUEGOS5 = {
   | 'damas'
   | 'backgammon'
   | 'ajedrez'
+  | 'continental'
   | 'boston'
   | 'escaleraCuarenta'
   | 'fiveHundred'

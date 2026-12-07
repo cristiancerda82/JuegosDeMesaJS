@@ -42,6 +42,7 @@ export const AYUDA = {
     damas: 'Cómo se juega a las Damas',
     backgammon: 'Cómo se juega al Backgammon',
     ajedrez: 'Cómo se juega al Ajedrez',
+    continental: 'Cómo se juega al Continental',
     spider: 'Cómo se juega al Spider',
     piramide: 'Cómo se juega a la Pirámide',
     golf: 'Cómo se juega al Golf',
@@ -4727,6 +4728,73 @@ export const AYUDA = {
       plegada: true,
       texto: [
         'Es uno de los juegos de tablero más antiguos: se han encontrado tableros grabados en piedra de época romana y en templos de distintas épocas, y fue muy popular en la Europa medieval, donde aparece en el Libro de los juegos de Alfonso X. Se le conoce como molino, alquerque de nueve o tres en raya grande, y en inglés como «nine men’s morris».',
+      ],
+    },
+  ],
+
+  continental: [
+    {
+      titulo: 'El objetivo',
+      texto: [
+        'Se juega de 2 a 6, cada uno por su cuenta, con dos barajas francesas y 4 comodines (tres barajas y 6 comodines a partir de 5). La partida son siete manos y en cada una hay que hacer un contrato fijo. Las cartas que te quedan en la mano cuando otro cierra suman puntos, y gana quien tiene menos al final.',
+      ],
+    },
+    {
+      titulo: 'Tríos, escaleras y comodines',
+      texto: [
+        'Un trío son 3 o más cartas del mismo número, de cualquier palo. Una escalera son 4 o más cartas seguidas del mismo palo; puede dar la vuelta por el As (Q-K-A-2). El comodín sustituye a cualquier carta, pero en una escalera no puede haber dos comodines seguidos.',
+      ],
+    },
+    {
+      titulo: 'Los contratos',
+      texto: [
+        'Cada mano tiene su contrato, de menos a más difícil, y se reparte una carta más de las que hacen falta.',
+      ],
+      ejemplo: 'contratos',
+    },
+    {
+      titulo: 'El turno',
+      texto: [
+        'En tu turno robas una carta del mazo o te llevas la del pozo, y terminas descartando una. Cuando tienes el contrato puedes bajarte: pones esas combinaciones en la mesa. Desde entonces, en tus turnos colocas cartas en cualquier combinación de la mesa, tuya o ajena, y puedes cambiar el comodín de una escalera por la carta que sustituye.',
+      ],
+    },
+    {
+      titulo: 'Robar de contra',
+      texto: [
+        'Si al que le toca no se lleva el descarte, los demás que aún no se han bajado pueden comprarlo por orden, llevándose además una carta del mazo como castigo. Cada uno puede comprar tres veces por mano como mucho.',
+      ],
+    },
+    {
+      titulo: 'Cerrar y puntuar',
+      texto: [
+        'Cierra quien se queda sin cartas, descartando la última o colocándolas todas. Los demás se apuntan sus cartas; quien se baja y cierra en el mismo turno se apunta −10.',
+      ],
+      ejemplo: 'puntos',
+    },
+    {
+      titulo: 'Carioca',
+      texto: [
+        'Con la opción Carioca se juega como en Chile: ocho rondas de 12 cartas, la última con cuatro tríos, el comodín vale 30 y el As no puede ir entre el Rey y el 2. Las reglas del Carioca cambian de una familia a otra; esta es una versión común.',
+      ],
+    },
+    {
+      titulo: 'En la mesa',
+      texto: [
+        'Para bajarte, elige las cartas de todo el contrato y pulsa «Bajarse». Para colocar, elige una carta y toca la combinación. Cuando puedes comprar de contra, la mesa te enseña la carta y eliges entre comprarla o dejarla.',
+      ],
+    },
+    {
+      titulo: 'Consejos',
+      texto: [
+        'No te deshagas de los comodines: valen mucho y completan cualquier contrato. Compra de contra solo cartas que te acerquen al contrato, porque cada compra te deja una carta más en la mano.',
+        'Cuando alguien se ha bajado, suelta las cartas altas que no te sirvan: si cierra, te pesarán menos.',
+      ],
+    },
+    {
+      titulo: 'Un poco de historia',
+      plegada: true,
+      texto: [
+        'El Continental pertenece a la familia de los rummies por contratos, que se popularizaron en el siglo XX con nombres como Contract Rummy o Shanghai. En España se juega desde hace décadas con este nombre, y en Chile su pariente, el Carioca, es uno de los juegos de cartas más populares en las reuniones familiares.',
       ],
     },
   ],

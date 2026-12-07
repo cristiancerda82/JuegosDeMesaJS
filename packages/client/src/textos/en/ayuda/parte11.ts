@@ -944,4 +944,70 @@ export const PARTE11 = {
       ],
     },
   ],
+  continental: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'From 2 to 6 players, each for themselves, with two French decks and 4 jokers (three decks and 6 jokers from 5 players). A game has seven hands, each with a fixed contract to make. The cards left in your hand when someone goes out score points, and whoever has the fewest at the end wins.',
+      ],
+    },
+    {
+      titulo: 'Sets, runs and jokers',
+      texto: [
+        'A set is 3 or more cards of the same number, any suit. A run is 4 or more consecutive cards of the same suit; it can go round the ace (Q-K-A-2). A joker stands for any card, but a run cannot have two jokers next to each other.',
+      ],
+    },
+    {
+      titulo: 'The contracts',
+      texto: [
+        'Each hand has its contract, from easiest to hardest, and you are dealt one card more than you need.',
+      ],
+      ejemplo: 'contratos',
+    },
+    {
+      titulo: 'Your turn',
+      texto: [
+        'On your turn you draw from the stock or take the top discard, and you finish by discarding a card. Once you have the contract you can lay down: you put those melds on the table. From then on, on your turns you add cards to any meld on the table, yours or not, and you can swap a joker in a run for the card it stands for.',
+      ],
+    },
+    {
+      titulo: 'Buying out of turn',
+      texto: [
+        'If the player whose turn it is doesn’t take the discard, the others who haven’t laid down yet can buy it in order, taking a card from the stock as a penalty too. Each player can buy at most three times per hand.',
+      ],
+    },
+    {
+      titulo: 'Going out and scoring',
+      texto: [
+        'You go out when you run out of cards, discarding the last one or laying everything down. The others score their cards; if you lay down and go out in the same turn, you score −10.',
+      ],
+      ejemplo: 'puntos',
+    },
+    {
+      titulo: 'Carioca',
+      texto: [
+        'With the Carioca option you play as in Chile: eight rounds of 12 cards, the last one with four sets, the joker is worth 30 and the ace cannot go between the king and the 2. Carioca rules vary from family to family; this is a common version.',
+      ],
+    },
+    {
+      titulo: 'At the table',
+      texto: [
+        'To lay down, choose the cards of the whole contract and tap “Lay down”. To add a card, choose it and tap the meld. When you can buy out of turn, the table shows you the card and you choose to buy it or leave it.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'Don’t throw away jokers: they are worth a lot and complete any contract. Only buy out of turn cards that bring you closer to the contract, because each buy leaves you an extra card in hand.',
+        'Once someone has laid down, get rid of high cards you don’t need: if they go out, they will cost you less.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'Continental belongs to the family of contract rummies, which became popular in the 20th century under names such as Contract Rummy or Shanghai. In Spain it has been played under this name for decades, and in Chile its relative, Carioca, is one of the most popular card games at family gatherings.',
+      ],
+    },
+  ],
 } as const;

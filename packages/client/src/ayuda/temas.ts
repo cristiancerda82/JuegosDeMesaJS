@@ -11,6 +11,11 @@ import type { IdJuego } from '../sesion/juegos';
  * tienen sección.
  */
 const TEMAS: Partial<Record<IdJuego, Readonly<Record<string, number>>>> = {
+  // El turno, los contratos y robar de contra.
+  continental: {
+    accion: 3,
+    jugada: 3,
+  },
   // Cómo se mueven las piezas.
   ajedrez: {
     accion: 1,

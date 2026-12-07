@@ -1,4 +1,5 @@
 import {
+  puntosCartaContinental,
   bajadasConquian,
   bajadasPosibles,
   bajadasRemigio,
@@ -31,7 +32,7 @@ import {
 import { expect, test } from 'vitest';
 import { T } from '../../textos';
 import type { EjemploAntesDespues } from '../tipos';
-import { COMBINACIONES } from './combinaciones';
+import { CARTAS_PUNTOS_CONTINENTAL, COMBINACIONES } from './combinaciones';
 import { verificador } from './comprobar';
 
 const v = verificador(COMBINACIONES);
@@ -219,6 +220,18 @@ test('Cribbage: los puntos al jugar y el recuento', () => {
   const d = puntosRecuento(cartas.slice(0, 4), cartas[4]!, false);
   expect(recuento.resultado).toBe(`= ${d.total}`);
   expect(d).toMatchObject({ quinces: 8, parejas: 2, escaleras: 0, color: 0, nobs: 1 });
+});
+
+test('Continental: los contratos y los puntos son los del motor', () => {
+  const contratos = v.ejemplo('continental', 'contratos', 'tabla');
+  expect(contratos.filas).toHaveLength(7);
+  expect(contratos.filas[0]![0]).toContain(T.continental.contrato('TT'));
+  expect(contratos.filas[6]![1]).toBe(T.ayuda.ejemplos.continental.contratos.cartas(13));
+  const puntos = v.ejemplo('continental', 'puntos', 'tabla');
+  expect(puntos.filas.map((f) => f[1])).toEqual([50, 20, 10, 7].map((n) => T.ayuda.puntos(n)));
+  expect(CARTAS_PUNTOS_CONTINENTAL.map((c) => puntosCartaContinental(c, 'continental'))).toEqual([
+    50, 20, 10, 7,
+  ]);
 });
 
 test('todos los ejemplos de las combinaciones están comprobados', () => {

@@ -82,6 +82,16 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Actions that mean something else in a particular game. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  continental: {
+    robarMazo: 'draw from the stock',
+    robarPozo: 'take the discard',
+    comprar: 'buy the discard out of turn',
+    pasar: 'leave the discard',
+    bajar: 'lay down your contract',
+    colocar: 'add the card to the table',
+    cambiar: 'swap the joker on the table',
+    descartar: 'discard the highlighted card',
+  },
   ajedrez: {
     mover: 'play the suggested move',
     aceptarTablas: 'accept the draw',
@@ -181,6 +191,16 @@ const RAZONES: Readonly<Record<string, string>> = {
 
 /** Reasons that change in a particular game. */
 const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  continental: {
+    robarMazo: 'the discard doesn’t bring you closer to the contract',
+    robarPozo: 'it brings you closer to the contract',
+    comprar: 'it brings you closer to the contract',
+    pasar: 'it doesn’t help and would leave you more cards',
+    bajar: 'you already have the contract',
+    colocar: 'it takes points out of your hand',
+    cambiar: 'you get a joker',
+    descartar: 'it helps you least and weighs most',
+  },
   ajedrez: {
     mover: 'it leaves you best placed, looking several moves ahead',
     aceptarTablas: 'you are worse and a draw saves you',
@@ -454,6 +474,13 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  continental: {
+    robarPozo: ['takes the discard', 'it brings them closer to the contract'],
+    comprar: ['buys out of turn', 'it brings them closer to the contract'],
+    bajar: ['lays down', 'they have the contract'],
+    colocar: ['adds a card', 'they shed points'],
+    descartar: ['discards', 'it doesn’t help them'],
+  },
   ajedrez: {
     mover: ['moves a piece', 'they are after material, an attack or king safety'],
     ofrecerTablas: ['offers a draw'],
@@ -753,6 +780,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Backgammon: make points in a row in your home board, don’t leave single checkers within your opponent’s reach, and run when you are ahead in the race. Double with a clear advantage and accept if you still have one chance in four.',
   ajedrez:
     'Chess: take the centre, develop your minor pieces and castle early. Before moving, check what your opponent threatens and don’t leave pieces undefended.',
+  continental:
+    'Continental: keep your jokers, only buy out of turn what brings you closer to the contract and, once someone has laid down, get rid of high cards you don’t need.',
   bourre:
     'Bourré: win tricks to take the pot. If you don’t have good cards, it’s better not to enter the hand.',
   tresillo:

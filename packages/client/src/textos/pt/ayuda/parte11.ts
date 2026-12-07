@@ -944,4 +944,70 @@ export const PARTE11 = {
       ],
     },
   ],
+  continental: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Joga-se de 2 a 6, cada um por si, com dois baralhos franceses e 4 curingas (três baralhos e 6 curingas a partir de 5). A partida tem sete mãos e em cada uma há que fazer um contrato fixo. As cartas que lhe ficam na mão quando outro fecha somam pontos, e ganha quem tiver menos no fim.',
+      ],
+    },
+    {
+      titulo: 'Trios, sequências e curingas',
+      texto: [
+        'Um trio são 3 ou mais cartas do mesmo número, de qualquer naipe. Uma sequência são 4 ou mais cartas seguidas do mesmo naipe; pode dar a volta pelo Ás (Q-K-A-2). O curinga substitui qualquer carta, mas numa sequência não pode haver dois curingas seguidos.',
+      ],
+    },
+    {
+      titulo: 'Os contratos',
+      texto: [
+        'Cada mão tem o seu contrato, do mais fácil ao mais difícil, e dá-se uma carta a mais das que fazem falta.',
+      ],
+      ejemplo: 'contratos',
+    },
+    {
+      titulo: 'A vez',
+      texto: [
+        'Na sua vez compra uma carta do monte ou leva a do lixo, e termina descartando uma. Quando tiver o contrato pode baixar: põe essas combinações na mesa. A partir daí, nas suas vezes coloca cartas em qualquer combinação da mesa, sua ou alheia, e pode trocar o curinga de uma sequência pela carta que substitui.',
+      ],
+    },
+    {
+      titulo: 'Comprar fora de vez',
+      texto: [
+        'Se quem joga não levar o descarte, os outros que ainda não baixaram podem comprá-lo por ordem, levando também uma carta do monte como castigo. Cada um pode comprar no máximo três vezes por mão.',
+      ],
+    },
+    {
+      titulo: 'Fechar e pontuar',
+      texto: [
+        'Fecha quem ficar sem cartas, descartando a última ou colocando-as todas. Os outros contam as suas cartas; quem baixa e fecha na mesma vez conta −10.',
+      ],
+      ejemplo: 'puntos',
+    },
+    {
+      titulo: 'Carioca',
+      texto: [
+        'Com a opção Carioca joga-se como no Chile: oito rodadas de 12 cartas, a última com quatro trios, o curinga vale 30 e o Ás não pode ir entre o Rei e o 2. As regras do Carioca mudam de família para família; esta é uma versão comum.',
+      ],
+    },
+    {
+      titulo: 'Na mesa',
+      texto: [
+        'Para baixar, escolha as cartas de todo o contrato e toque em «Baixar». Para colocar, escolha uma carta e toque na combinação. Quando puder comprar fora de vez, a mesa mostra-lhe a carta e escolhe entre comprá-la ou deixá-la.',
+      ],
+    },
+    {
+      titulo: 'Dicas',
+      texto: [
+        'Não se desfaça dos curingas: valem muito e completam qualquer contrato. Compre fora de vez só cartas que o aproximem do contrato, porque cada compra deixa-lhe uma carta a mais na mão.',
+        'Quando alguém já baixou, livre-se das cartas altas que não lhe sirvam: se fechar, pesar-lhe-ão menos.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'O Continental pertence à família dos rummies por contratos, que se popularizaram no século XX com nomes como Contract Rummy ou Shanghai. Em Espanha joga-se há décadas com este nome, e no Chile o seu parente, o Carioca, é um dos jogos de cartas mais populares nas reuniões de família.',
+      ],
+    },
+  ],
 } as const;

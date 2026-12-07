@@ -1,5 +1,17 @@
 /** Textos dos exemplos do guia (`ayuda/ejemplos/combinaciones.ts`), por jogo e exemplo. */
 export const COMBINACIONES = {
+  continental: {
+    contratos: {
+      descripcion: 'As sete mãos do Continental, com o seu contrato e as cartas que se dão.',
+      titulo: 'Os contratos',
+      cartas: (n: number) => `${n} cartas`,
+    },
+    puntos: {
+      descripcion: 'O que soma cada carta que lhe fica na mão quando outro fecha.',
+      titulo: 'Valor das cartas na mão',
+      etiquetas: ['Curinga', 'Ás', 'Figura (J, Q, K)', 'Um 7'],
+    },
+  },
   chinchon: {
     combinaciones: {
       descripcion:

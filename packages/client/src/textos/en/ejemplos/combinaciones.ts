@@ -1,5 +1,17 @@
 /** Texts of the guide examples (`ayuda/ejemplos/combinaciones.ts`), by game and example. */
 export const COMBINACIONES = {
+  continental: {
+    contratos: {
+      descripcion: 'The seven hands of Continental, with their contract and the cards dealt.',
+      titulo: 'The contracts',
+      cartas: (n: number) => `${n} cards`,
+    },
+    puntos: {
+      descripcion: 'What each card left in your hand scores when someone else goes out.',
+      titulo: 'Card values in hand',
+      etiquetas: ['Joker', 'Ace', 'Face card (J, Q, K)', 'A 7'],
+    },
+  },
   chinchon: {
     combinaciones: {
       descripcion:

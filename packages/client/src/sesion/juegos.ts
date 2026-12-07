@@ -237,6 +237,12 @@ import {
   type ConfigAjedrez,
   type EstadoAjedrez,
   type VistaAjedrez,
+  continental,
+  CONFIG_CONTINENTAL_POR_DEFECTO,
+  type AccionContinental,
+  type ConfigContinental,
+  type EstadoContinental,
+  type VistaContinental,
   type AccionManilla,
   type ConfigManilla,
   type EstadoManilla,
@@ -767,7 +773,8 @@ export type IdJuego =
   | 'molino'
   | 'damas'
   | 'backgammon'
-  | 'ajedrez';
+  | 'ajedrez'
+  | 'continental';
 
 export const ID_JUEGOS: readonly IdJuego[] = [
   'klondike',
@@ -872,6 +879,7 @@ export const ID_JUEGOS: readonly IdJuego[] = [
   'damas',
   'backgammon',
   'ajedrez',
+  'continental',
 ];
 
 export type DefKlondike = DefJuego<ConfigKlondike, EstadoKlondike, AccionKlondike, VistaKlondike>;
@@ -2871,6 +2879,29 @@ export const DEF_AJEDREZ: DefAjedrez = {
   },
 };
 
+export type DefContinental = DefJuego<
+  ConfigContinental,
+  EstadoContinental,
+  AccionContinental,
+  VistaContinental
+>;
+
+export const DEF_CONTINENTAL: DefContinental = {
+  id: 'continental',
+  nombre: T.menu.continental,
+  juego: continental,
+  configPorDefecto: CONFIG_CONTINENTAL_POR_DEFECTO,
+  ia: IAS.continental,
+  // Como en la Escalera a cuarenta: el cierre de la mano lo detiene la propia mesa con el resumen.
+  pausaTras(antes, despues) {
+    const accion = despues.ultimaAccion;
+    if (accion === null || accion === antes.ultimaAccion) return 0;
+    if (despues.resultadosManos.length > antes.resultadosManos.length) return 0;
+    if (accion.tipo === 'pasar') return 0;
+    return accion.asiento !== despues.asiento ? PAUSA_REMIGIO_MS : 0;
+  },
+};
+
 export const JUEGOS = {
   klondike: DEF_KLONDIKE,
   brisca: DEF_BRISCA,
@@ -2974,6 +3005,7 @@ export const JUEGOS = {
   damas: DEF_DAMAS,
   backgammon: DEF_BACKGAMMON,
   ajedrez: DEF_AJEDREZ,
+  continental: DEF_CONTINENTAL,
 } as const;
 
 /** Semilla nueva para una partida; el cliente sí puede usar azar del sistema. */

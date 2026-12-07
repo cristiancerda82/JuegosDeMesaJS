@@ -109,6 +109,9 @@ export const INTERFAZ = {
     ajedrez: 'Chess',
     ajedrezDesc:
       'The king of board games: castling, en passant and promotion, with an optional clock, undo against the AI and the game written down.',
+    continental: 'Continental',
+    continentalDesc:
+      'The contract rummy: seven hands, each with its required meld, jokers and buying out of turn. With the Carioca option, the Chilean rules.',
     bostonDesc:
       'The whist of the American War of Independence: bid 5 tricks, support a proposal or go alone for 8, with the boston above all.',
     escaleraCuarentaDesc:
@@ -439,6 +442,9 @@ export const INTERFAZ = {
       'Before rolling you can double the stakes; your opponent accepts or gives up the game.',
     reloj: 'Clock',
     relojN: (m: number) => (m === 0 ? 'No clock' : `${m} minutes`),
+    reglas: 'Rules',
+    reglasContinental: 'Continental (7 hands)',
+    reglasCarioca: 'Carioca (8 rounds of 12 cards)',
     fichasIniciales: 'Chips per player',
     fichasN: (n: number) => `${n} chips`,
     apuestaMaxima: 'Maximum bet',

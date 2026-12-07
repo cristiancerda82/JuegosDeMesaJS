@@ -1,3 +1,4 @@
+import { CONTRATOS, puntosCartaContinental, type CartaRemigio } from '@juegos/engine';
 import type { IdJuego } from '../../sesion/juegos';
 import type { EjemplosJuego } from '../tipos';
 import { valores } from './bazas-puntos';
@@ -6,7 +7,35 @@ import { T } from '../../textos';
 const E = T.ayuda.ejemplos;
 
 /** Ejemplos de las guías de los juegos de combinaciones. */
+/** Las cartas del ejemplo de los puntos del Continental: comodín, As, figura y un 7. */
+export const CARTAS_PUNTOS_CONTINENTAL: readonly CartaRemigio[] = [
+  'comodin-1#0',
+  'picas-1#0',
+  'corazones-12#0',
+  'treboles-7#0',
+];
+
 export const COMBINACIONES: Partial<Record<IdJuego, EjemplosJuego>> = {
+  continental: {
+    contratos: {
+      tipo: 'tabla',
+      descripcion: E.continental.contratos.descripcion,
+      titulo: E.continental.contratos.titulo,
+      filas: CONTRATOS.continental.map((m, i) => [
+        `${i + 1}. ${T.continental.contrato(m.contrato.join(''))}`,
+        E.continental.contratos.cartas(m.cartas),
+      ]),
+    },
+    puntos: {
+      tipo: 'tabla',
+      descripcion: E.continental.puntos.descripcion,
+      titulo: E.continental.puntos.titulo,
+      filas: CARTAS_PUNTOS_CONTINENTAL.map((c, i) => [
+        E.continental.puntos.etiquetas[i]!,
+        T.ayuda.puntos(puntosCartaContinental(c, 'continental')),
+      ]),
+    },
+  },
   chinchon: {
     combinaciones: {
       tipo: 'jugadas',
