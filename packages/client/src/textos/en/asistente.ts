@@ -82,6 +82,11 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Actions that mean something else in a particular game. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  ajedrez: {
+    mover: 'play the suggested move',
+    aceptarTablas: 'accept the draw',
+    rechazarTablas: 'decline the draw',
+  },
   backgammon: {
     tirar: 'roll the dice',
     doblar: 'double the stakes',
@@ -176,6 +181,11 @@ const RAZONES: Readonly<Record<string, string>> = {
 
 /** Reasons that change in a particular game. */
 const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  ajedrez: {
+    mover: 'it leaves you best placed, looking several moves ahead',
+    aceptarTablas: 'you are worse and a draw saves you',
+    rechazarTablas: 'you can still win',
+  },
   backgammon: {
     tirar: 'you are not far enough ahead to double yet',
     doblar: 'you are far enough ahead to double',
@@ -444,6 +454,12 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  ajedrez: {
+    mover: ['moves a piece', 'they are after material, an attack or king safety'],
+    ofrecerTablas: ['offers a draw'],
+    aceptarTablas: ['accepts the draw', 'they are worse'],
+    rechazarTablas: ['declines the draw', 'they think they can still win'],
+  },
   backgammon: {
     tirar: ['rolls the dice'],
     doblar: ['doubles', 'they think they are ahead'],
@@ -735,6 +751,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Draughts: don’t leave loose pieces, remember that capturing is compulsory and you must take the biggest capture; keep the men on your back row so your opponent can’t crown.',
   backgammon:
     'Backgammon: make points in a row in your home board, don’t leave single checkers within your opponent’s reach, and run when you are ahead in the race. Double with a clear advantage and accept if you still have one chance in four.',
+  ajedrez:
+    'Chess: take the centre, develop your minor pieces and castle early. Before moving, check what your opponent threatens and don’t leave pieces undefended.',
   bourre:
     'Bourré: win tricks to take the pot. If you don’t have good cards, it’s better not to enter the hand.',
   tresillo:

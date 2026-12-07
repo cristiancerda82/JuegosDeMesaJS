@@ -188,6 +188,9 @@ export const ES = {
     backgammon: 'Backgammon',
     backgammonDesc:
       'El clásico de dados y fichas: lleva tus 15 fichas a casa y sácalas antes que el rival, con el cubo para doblar la apuesta.',
+    ajedrez: 'Ajedrez',
+    ajedrezDesc:
+      'El rey de los juegos de tablero: enroque, captura al paso y promoción, con reloj opcional, deshacer contra la IA y la partida anotada.',
     bostonDesc:
       'El whist de la Guerra de la Independencia: pide 5 bazas, sostén un pido o vete solo a por 8, con el boston por encima de todo.',
     escaleraCuarentaDesc:
@@ -519,6 +522,8 @@ export const ES = {
     cubo: 'Cubo de doblar',
     cuboDesc:
       'Antes de tirar se puede doblar el valor de la partida; el rival acepta o la da por perdida.',
+    reloj: 'Reloj',
+    relojN: (m: number) => (m === 0 ? 'Sin reloj' : `${m} minutos`),
     fichasIniciales: 'Fichas de cada jugador',
     fichasN: (n: number) => `${n} fichas`,
     apuestaMaxima: 'Apuesta máxima',
@@ -2521,6 +2526,48 @@ export const ES = {
     quedan: (n: number) => (n === 1 ? '1 carta' : `${n} cartas`),
     bloqueada: 'La partida se ha bloqueado: gana quien tiene menos cartas.',
     clasificacion: 'Cartas que quedan',
+  },
+
+  ajedrez: {
+    tablero: 'Tablero de ajedrez',
+    letras: { R: 'R', D: 'D', T: 'T', A: 'A', C: 'C' },
+    pieza: (tipo: number, blanca: boolean) => {
+      const nombre = ['', 'peón', 'caballo', 'alfil', 'torre', 'dama', 'rey'][tipo] ?? '';
+      const femenina = tipo === 4 || tipo === 5;
+      return `${nombre} ${blanca ? (femenina ? 'blanca' : 'blanco') : femenina ? 'negra' : 'negro'}`;
+    },
+    casilla: (coordenada: string, contenido: string) => `${coordenada}: ${contenido}`,
+    vacia: 'vacía',
+    decimal: ',',
+    tuTurno: 'Tu turno: toca una pieza y después su destino',
+    destino: 'Elige el destino',
+    promocion: 'Elige la pieza del peón que corona',
+    turnoDe: (quien: string) => `Turno de ${quien}`,
+    juega: (quien: string, jugada: string) => `${quien} juega ${jugada}`,
+    jaque: '¡Jaque!',
+    ofrecerTablas: 'Ofrecer tablas',
+    ofreceTablas: (quien: string) => `${quien} ofrece tablas`,
+    esperaTablas: 'Has ofrecido tablas: esperando la respuesta',
+    rechazaTablas: (quien: string) => `${quien} rechaza las tablas`,
+    aceptarTablas: 'Aceptar tablas',
+    rechazarTablas: 'Rechazar',
+    rendirse: 'Rendirse',
+    confirmarRendirse: '¿Seguro que te rindes?',
+    si: 'Sí, me rindo',
+    no: 'No',
+    deshacer: 'Deshacer',
+    jugadas: 'Jugadas de la partida',
+    motivo: (motivo: string) =>
+      ({
+        mate: 'Jaque mate',
+        ahogado: 'Rey ahogado: tablas',
+        repeticion: 'Tablas por triple repetición',
+        cincuenta: 'Tablas por la regla de los 50 movimientos',
+        material: 'Tablas por material insuficiente',
+        rendicion: 'Abandono',
+        tiempo: 'Fin del tiempo',
+        acuerdo: 'Tablas de mutuo acuerdo',
+      })[motivo] ?? '',
   },
 
   backgammon: {

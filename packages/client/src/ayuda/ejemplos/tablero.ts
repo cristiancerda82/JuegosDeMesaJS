@@ -1,4 +1,9 @@
 import {
+  ajedrez,
+  CONFIG_AJEDREZ_POR_DEFECTO,
+  notacionAjedrez,
+  VALOR_PIEZA,
+  type EstadoAjedrez,
   casillaReversi,
   hojaVaciaGenerala,
   puntosFicha,
@@ -36,7 +41,53 @@ const puntosJugada = (dados: readonly number[], c: CategoriaGenerala, servida = 
 /** Casilla del Reversi por su nombre: «d3». */
 const rev = (n: string) => casillaReversi(Number(n[1]) - 1, n.charCodeAt(0) - 97);
 
+/** Las jugadas del mate del pastor, como casillas de salida y de llegada. */
+export const PASTOR = ['e2e4', 'e7e5', 'f1c4', 'b8c6', 'd1h5', 'g8f6', 'h5f7'] as const;
+
+/** La partida del mate del pastor jugada con el motor. */
+export function partidaPastor(): EstadoAjedrez {
+  const r = ajedrez.crear(CONFIG_AJEDREZ_POR_DEFECTO, 'pastor');
+  if (!r.ok) throw new Error(r.error);
+  const casilla = (n: string) => (Number(n[1]) - 1) * 8 + n.charCodeAt(0) - 97;
+  return PASTOR.reduce(
+    (e, j) =>
+      ajedrez.transicion(e, e.turno, {
+        tipo: 'mover',
+        desde: casilla(j.slice(0, 2)),
+        hasta: casilla(j.slice(2, 4)),
+      }),
+    r.valor,
+  );
+}
+
+/** Las filas del ejemplo: «1.» y «e4 e5», con las letras del idioma. */
+function filasPastor(): [string, string][] {
+  const notas = partidaPastor().jugadas.map((j) => notacionAjedrez(j.notacion, T.ajedrez.letras));
+  const filas: [string, string][] = [];
+  for (let i = 0; i < notas.length; i += 2) {
+    filas.push([`${i / 2 + 1}.`, [notas[i], notas[i + 1]].filter(Boolean).join(' ')]);
+  }
+  return filas;
+}
+
 export const TABLERO: Partial<Record<IdJuego, EjemplosJuego>> = {
+  ajedrez: {
+    valores: {
+      tipo: 'tabla',
+      descripcion: E.ajedrez.valores.descripcion,
+      titulo: E.ajedrez.valores.titulo,
+      filas: E.ajedrez.valores.piezas.map((nombre, i) => [
+        nombre,
+        E.ajedrez.valores.peones(Math.round(VALOR_PIEZA[i + 1]! / 100)),
+      ]),
+    },
+    pastor: {
+      tipo: 'tabla',
+      descripcion: E.ajedrez.pastor.descripcion,
+      titulo: E.ajedrez.pastor.titulo,
+      filas: filasPastor(),
+    },
+  },
   backgammon: {
     valor: {
       tipo: 'tabla',

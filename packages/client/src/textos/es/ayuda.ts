@@ -41,6 +41,7 @@ export const AYUDA = {
     molino: 'Cómo se juega al Molino',
     damas: 'Cómo se juega a las Damas',
     backgammon: 'Cómo se juega al Backgammon',
+    ajedrez: 'Cómo se juega al Ajedrez',
     spider: 'Cómo se juega al Spider',
     piramide: 'Cómo se juega a la Pirámide',
     golf: 'Cómo se juega al Golf',
@@ -4726,6 +4727,70 @@ export const AYUDA = {
       plegada: true,
       texto: [
         'Es uno de los juegos de tablero más antiguos: se han encontrado tableros grabados en piedra de época romana y en templos de distintas épocas, y fue muy popular en la Europa medieval, donde aparece en el Libro de los juegos de Alfonso X. Se le conoce como molino, alquerque de nueve o tres en raya grande, y en inglés como «nine men’s morris».',
+      ],
+    },
+  ],
+
+  ajedrez: [
+    {
+      titulo: 'El objetivo',
+      texto: [
+        'Se juega entre dos en un tablero de 8 × 8, uno con las blancas y otro con las negras, cada uno con un rey, una dama, dos torres, dos alfiles, dos caballos y ocho peones. Empiezan las blancas. Gana quien da jaque mate: ataca al rey rival de forma que no pueda escapar.',
+      ],
+    },
+    {
+      titulo: 'Cómo se mueven las piezas',
+      texto: [
+        'El rey se mueve una casilla en cualquier dirección. La dama, tantas como quiera en línea recta o en diagonal; la torre, en línea recta; el alfil, en diagonal. El caballo salta en «L» (dos casillas en una dirección y una de lado) por encima de las demás piezas. El peón avanza una casilla (dos desde su casilla inicial) y captura en diagonal hacia delante.',
+        'Salvo el caballo, ninguna pieza salta por encima de otra. Se captura ocupando la casilla de una pieza rival.',
+      ],
+      ejemplo: 'valores',
+    },
+    {
+      titulo: 'Jugadas especiales',
+      texto: [
+        'Enroque: el rey va dos casillas hacia una torre y la torre salta al otro lado del rey. Solo se puede si ninguno de los dos se ha movido, no hay piezas entre ellos, el rey no está en jaque y no pasa ni cae en una casilla atacada.',
+        'Captura al paso: si un peón rival avanza dos casillas y queda al lado de uno tuyo, en la jugada siguiente puedes capturarlo como si hubiera avanzado una. Promoción: el peón que llega a la última fila se convierte en dama, torre, alfil o caballo.',
+      ],
+    },
+    {
+      titulo: 'Jaque y jaque mate',
+      texto: [
+        'Un rey atacado está en jaque, y nunca puedes dejar tu rey en jaque: hay que salir moviendo el rey, tapando el ataque o capturando la pieza que ataca. Si no hay forma, es jaque mate y la partida termina.',
+      ],
+      ejemplo: 'pastor',
+    },
+    {
+      titulo: 'Tablas',
+      texto: [
+        'La partida termina en tablas si el que mueve no está en jaque y no tiene ninguna jugada (rey ahogado), si la misma posición se repite tres veces, si pasan 50 movimientos de cada uno sin capturas ni movimientos de peón, o si no queda material para dar mate (por ejemplo, solo los reyes).',
+      ],
+    },
+    {
+      titulo: 'Reloj, tablas y rendirse',
+      texto: [
+        'Contra la IA puedes jugar con reloj: 5, 10 o 15 minutos para cada uno. Si se te acaba el tiempo pierdes, salvo que el rival no tenga material para darte mate, y entonces son tablas.',
+        'En tu turno, antes de mover, puedes ofrecer tablas: la IA solo las acepta si va claramente peor. También puedes rendirte.',
+      ],
+    },
+    {
+      titulo: 'En la mesa',
+      texto: [
+        'Toca una pieza y después una de las casillas marcadas; al coronar, elige la pieza. La última jugada se queda resaltada y el rey en jaque se marca en rojo. Debajo del tablero tienes la partida anotada. Contra la IA, «Deshacer» devuelve tu última jugada y la respuesta de la IA.',
+      ],
+    },
+    {
+      titulo: 'Consejos',
+      texto: [
+        'Al empezar, ocupa el centro con los peones, saca los caballos y los alfiles, y enroca pronto para poner el rey a salvo. No muevas la dama demasiado pronto.',
+        'Antes de cada jugada, mira qué amenaza el rival y no dejes piezas sin defender. Cuenta el valor de lo que cambias: un caballo por un peón es un mal negocio.',
+      ],
+    },
+    {
+      titulo: 'Un poco de historia',
+      plegada: true,
+      texto: [
+        'El ajedrez viene del chaturanga de la India, de hacia el siglo VI, que pasó a Persia y al mundo árabe y llegó a Europa por la península ibérica. Alfonso X lo describió en su libro de juegos de 1283. A finales del siglo XV la dama y el alfil ganaron sus movimientos largos, y así nació el ajedrez de hoy; el primer campeonato del mundo oficial se jugó en 1886.',
       ],
     },
   ],

@@ -138,7 +138,7 @@ describe('almacenamiento', () => {
     const valida = serie([ganada]).est;
     datos['juegos-de-mesa/estadisticas'] = JSON.stringify({
       version: 1,
-      juegos: { brisca: valida, ajedrez: valida, tute: { jugadas: -1 } },
+      juegos: { brisca: valida, parchis: valida, tute: { jugadas: -1 } },
     });
     expect(leerEstadisticas()).toEqual({ brisca: valida });
   });

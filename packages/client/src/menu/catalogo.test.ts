@@ -47,6 +47,7 @@ describe('catálogo del menú', () => {
       'molino',
       'damas',
       'backgammon',
+      'ajedrez',
     ]);
     expect(juegosDeFamilia('dados')).toEqual(['generala']);
   });

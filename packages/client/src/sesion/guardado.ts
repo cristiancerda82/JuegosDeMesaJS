@@ -22,6 +22,8 @@ export interface Guardado {
   readonly asistido?: boolean;
   /** Fases ya aconsejadas por el modo asistido en la partida. */
   readonly fasesAconsejadas?: readonly string[];
+  /** Con reloj, los milisegundos que le quedaban a cada asiento. */
+  readonly relojes?: readonly number[];
 }
 
 export const VERSION_GUARDADO = 1;
@@ -81,7 +83,9 @@ export function leerGuardado(): Lectura {
       typeof g.config === 'object' &&
       g.config !== null &&
       (g.nivel === undefined || NIVELES_IA.includes(g.nivel)) &&
-      (g.pistas === undefined || (Number.isInteger(g.pistas) && g.pistas >= 0));
+      (g.pistas === undefined || (Number.isInteger(g.pistas) && g.pistas >= 0)) &&
+      (g.relojes === undefined ||
+        (Array.isArray(g.relojes) && g.relojes.every((ms) => typeof ms === 'number')));
     return valido ? { tipo: 'valido', guardado: g as Guardado } : { tipo: 'invalido' };
   } catch {
     return { tipo: 'invalido' };

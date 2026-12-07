@@ -203,6 +203,10 @@ import {
   type ConfigBackgammon,
   type EstadoBackgammon,
   type VistaBackgammon,
+  type AccionAjedrez,
+  type ConfigAjedrez,
+  type EstadoAjedrez,
+  type VistaAjedrez,
   type ConfigBurroBazas,
   type EstadoBurroBazas,
   type VistaBurroBazas,
@@ -492,6 +496,7 @@ import {
   DEF_MOLINO,
   DEF_DAMAS,
   DEF_BACKGAMMON,
+  DEF_AJEDREZ,
   DEF_KINGS_CORNER,
   DEF_OH_HELL,
   DEF_SPITE_MALICE,
@@ -690,6 +695,7 @@ export type SesionDomino = SesionMesa<ConfigDomino, EstadoDomino, AccionDomino, 
 export type SesionReversi = SesionMesa<ConfigReversi, EstadoReversi, AccionReversi, VistaReversi>;
 export type SesionMolino = SesionMesa<ConfigMolino, EstadoMolino, AccionMolino, VistaMolino>;
 export type SesionDamas = SesionMesa<ConfigDamas, EstadoDamas, AccionDamas, VistaDamas>;
+export type SesionAjedrez = SesionMesa<ConfigAjedrez, EstadoAjedrez, AccionAjedrez, VistaAjedrez>;
 export type SesionBackgammon = SesionMesa<
   ConfigBackgammon,
   EstadoBackgammon,
@@ -974,7 +980,8 @@ export type Partida =
   | { readonly id: 'reversi'; readonly sesion: SesionReversi }
   | { readonly id: 'molino'; readonly sesion: SesionMolino }
   | { readonly id: 'damas'; readonly sesion: SesionDamas }
-  | { readonly id: 'backgammon'; readonly sesion: SesionBackgammon };
+  | { readonly id: 'backgammon'; readonly sesion: SesionBackgammon }
+  | { readonly id: 'ajedrez'; readonly sesion: SesionAjedrez };
 
 export type ConfigJuego =
   | ConfigKlondike
@@ -1076,7 +1083,8 @@ export type ConfigJuego =
   | ConfigReversi
   | ConfigMolino
   | ConfigDamas
-  | ConfigBackgammon;
+  | ConfigBackgammon
+  | ConfigAjedrez;
 
 function etiquetar<T>(id: IdJuego, r: Resultado<T>): Resultado<Partida> {
   return r.ok ? { ok: true, valor: { id, sesion: r.valor } as Partida } : r;
@@ -1283,6 +1291,8 @@ function conDef<R>(id: IdJuego, hacer: <C, E, A, V>(def: DefJuego<C, E, A, V>) =
       return hacer(DEF_DAMAS);
     case 'backgammon':
       return hacer(DEF_BACKGAMMON);
+    case 'ajedrez':
+      return hacer(DEF_AJEDREZ);
     case 'ohHell':
       return hacer(DEF_OH_HELL);
     case 'spiteMalice':

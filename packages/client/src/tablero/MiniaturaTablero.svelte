@@ -5,6 +5,7 @@
   import Tablero from './Tablero.svelte';
   import TableroMolino from './TableroMolino.svelte';
   import TableroBackgammon from './TableroBackgammon.svelte';
+  import PiezaAjedrez from './PiezaAjedrez.svelte';
 
   interface Props {
     juego: IdJuegoTablero;
@@ -34,6 +35,22 @@
   {:else if m.tipo === 'molino'}
     <span class="molino">
       <TableroMolino puntos={m.puntos} resaltados={m.molino} nombreDe={() => ''} soloVer />
+    </span>
+  {:else if m.tipo === 'ajedrez'}
+    {@const tablero = m.tablero}
+    <span class="rejilla" style:--columnas-mini={8}>
+      <Tablero
+        filas={8}
+        columnas={8}
+        fichas={tablero.map((p) => (p === 0 ? null : p > 0 ? 0 : 1))}
+        nombreDe={() => ''}
+        estilo="ajedrez"
+        soloVer
+      >
+        {#snippet contenido(casilla)}
+          <PiezaAjedrez tipo={Math.abs(tablero[casilla]!)} blanca={tablero[casilla]! > 0} />
+        {/snippet}
+      </Tablero>
     </span>
   {:else if m.tipo === 'backgammon'}
     <span class="backgammon">

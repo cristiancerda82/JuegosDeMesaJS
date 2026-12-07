@@ -8,11 +8,29 @@ import {
 
 /** Juegos de tablero del catálogo: los que se muestran con una miniatura en lugar de cartas. */
 export type IdJuegoTablero =
-  'cuatroEnRaya' | 'domino' | 'generala' | 'reversi' | 'molino' | 'damas' | 'backgammon';
+  | 'cuatroEnRaya'
+  | 'domino'
+  | 'generala'
+  | 'reversi'
+  | 'molino'
+  | 'damas'
+  | 'backgammon'
+  | 'ajedrez';
 
 /** Una miniatura: una rejilla con fichas, una línea de fichas de dominó o unos dados. */
 export type Miniatura =
-  MiniaturaRejilla | MiniaturaDomino | MiniaturaDados | MiniaturaMolino | MiniaturaBackgammon;
+  | MiniaturaRejilla
+  | MiniaturaDomino
+  | MiniaturaDados
+  | MiniaturaMolino
+  | MiniaturaBackgammon
+  | MiniaturaAjedrez;
+
+export interface MiniaturaAjedrez {
+  readonly tipo: 'ajedrez';
+  /** El código de pieza de cada casilla, como en el motor. */
+  readonly tablero: readonly number[];
+}
 
 export interface MiniaturaBackgammon {
   readonly tipo: 'backgammon';
@@ -141,6 +159,21 @@ function backgammon(): MiniaturaBackgammon {
   return { tipo: 'backgammon', puntos, dados: [6, 5] };
 }
 
+function ajedrez(): MiniaturaAjedrez {
+  // Una apertura italiana: 1. e4 e5 2. Cf3 Cc6 3. Ac4 Ac5.
+  const tablero = new Array<number>(64).fill(0);
+  const casilla = (n: string) => (Number(n[1]) - 1) * 8 + n.charCodeAt(0) - 97;
+  const pon = (piezas: string, signo: number) => {
+    for (const p of piezas.split(' '))
+      tablero[casilla(p.slice(1))] = signo * 'PCATDR'.indexOf(p[0]!) + signo;
+  };
+  pon('Ta1 Ab1 Dd1 Re1 Th1 Pa2 Pb2 Pc2 Pd2 Pf2 Pg2 Ph2 Pe4 Cf3 Ac4 Cc3', 1);
+  pon('Ta8 Ac8 Dd8 Re8 Th8 Pa7 Pb7 Pc7 Pd7 Pf7 Pg7 Ph7 Pe5 Cc6 Ac5 Cf6', -1);
+  tablero[casilla('b1')] = 0;
+  tablero[casilla('b8')] = 0;
+  return { tipo: 'ajedrez', tablero };
+}
+
 /** La posición fija que enseña cada juego de tablero en el menú. */
 export const MINIATURAS: Readonly<Record<IdJuegoTablero, Miniatura>> = {
   cuatroEnRaya: cuatroEnRaya(),
@@ -157,6 +190,7 @@ export const MINIATURAS: Readonly<Record<IdJuegoTablero, Miniatura>> = {
   molino: molino(),
   damas: damas(),
   backgammon: backgammon(),
+  ajedrez: ajedrez(),
   // Tres cincos: camino de la generala.
   generala: { tipo: 'dados', valores: [5, 5, 5] },
 };

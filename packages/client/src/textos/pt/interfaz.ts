@@ -106,6 +106,9 @@ export const INTERFAZ = {
     backgammon: 'Gamão',
     backgammonDesc:
       'O clássico de dados e peças: leve as suas 15 peças para casa e tire-as antes do adversário, com o cubo para dobrar a aposta.',
+    ajedrez: 'Xadrez',
+    ajedrezDesc:
+      'O rei dos jogos de tabuleiro: roque, captura en passant e promoção, com relógio opcional, desfazer contra a IA e a partida anotada.',
     bostonDesc:
       'O whist da Guerra de Independência dos EUA: peça 5 vazas, apoie um pedido ou vá sozinho atrás de 8, com o boston acima de tudo.',
     escaleraCuarentaDesc:
@@ -435,6 +438,8 @@ export const INTERFAZ = {
     cubo: 'Cubo de dobrar',
     cuboDesc:
       'Antes de lançar pode dobrar o valor da partida; o adversário aceita ou dá-a por perdida.',
+    reloj: 'Relógio',
+    relojN: (m: number) => (m === 0 ? 'Sem relógio' : `${m} minutos`),
     fichasIniciales: 'Fichas de cada jogador',
     fichasN: (n: number) => `${n} fichas`,
     apuestaMaxima: 'Aposta máxima',

@@ -24,7 +24,13 @@ import { ritmo } from '../ritmo/ritmo.svelte';
 import { registrarPartida, resultadoDe, type Novedades } from '../estadisticas/estadisticas';
 import { borrarGuardado, guardar, type Guardado } from './guardado';
 import type { DefJuego } from './juegos';
-import { bazaCerrada, type InfoRed, type Lectura, type SesionMesa } from './sesion-mesa';
+import {
+  bazaCerrada,
+  type InfoRed,
+  type Lectura,
+  type RelojMesa,
+  type SesionMesa,
+} from './sesion-mesa';
 
 /** En modo local el humano ocupa siempre el asiento 0. */
 export const HUMANO: Asiento = 0;
@@ -126,6 +132,13 @@ export class Sesion<C, E, A, V> implements SesionMesa<C, E, A, V> {
   #azarEsperas: Generador;
   #cerrada = false;
   #pausada = false;
+  // ── Reloj (spec juego-ajedrez): lo que le queda a cada asiento y quién corre desde cuándo ──
+  #restante = $state<number[] | null>(null);
+  #corriendo = $state<Asiento | null>(null);
+  #corriendoDesde = 0;
+  #temporizadorReloj: ReturnType<typeof setTimeout> | null = null;
+  /** Cambia con cada jugada y cada deshacer, para que `puedeDeshacer` se recalcule en la mesa. */
+  #cambios = $state(0);
   /** Al pausar quedó una pausa o un turno de la IA por ejecutar. */
   #pendiente = false;
 
@@ -140,8 +153,15 @@ export class Sesion<C, E, A, V> implements SesionMesa<C, E, A, V> {
     pistas = 0,
     asistido = false,
     fasesAconsejadas: readonly string[] = [],
+    relojes: readonly number[] | null = null,
   ) {
     this.pistas = pistas;
+    const ms = def.reloj?.ms(config) ?? null;
+    if (ms !== null) {
+      this.#restante = relojes
+        ? [...relojes]
+        : Array.from({ length: def.juego.asientos(estado) }, () => ms);
+    }
     this.#asistente = new AsistenteSesion(
       def.id,
       config,
@@ -214,8 +234,110 @@ export class Sesion<C, E, A, V> implements SesionMesa<C, E, A, V> {
         // Las partidas guardadas antes del modo asistido se retoman sin él.
         g.asistido ?? false,
         g.fasesAconsejadas ?? [],
+        g.relojes ?? null,
       ),
     );
+  }
+
+  // ── Reloj ──
+
+  /** El reloj de la partida, o `null` si se juega sin reloj. */
+  get reloj(): RelojMesa | null {
+    if (this.#restante === null) return null;
+    const corriendo = this.#corriendo;
+    return { restante: (asiento) => this.#restanteDe(asiento), corriendo };
+  }
+
+  #restanteDe(asiento: Asiento): number {
+    const base = this.#restante?.[asiento] ?? 0;
+    const corre = this.#corriendo === asiento ? Date.now() - this.#corriendoDesde : 0;
+    return Math.max(0, base - corre);
+  }
+
+  /** Apunta el tiempo gastado por el que corría y para el reloj. */
+  #pararReloj(): void {
+    if (this.#temporizadorReloj !== null) clearTimeout(this.#temporizadorReloj);
+    this.#temporizadorReloj = null;
+    const a = this.#corriendo;
+    if (this.#restante === null || a === null) return;
+    const restante = [...this.#restante];
+    restante[a] = this.#restanteDe(a);
+    this.#restante = restante;
+    this.#corriendo = null;
+  }
+
+  /** Pone a correr el reloj del asiento que tiene que actuar, y programa su fin de tiempo. */
+  #arrancarReloj(): void {
+    if (this.#restante === null || this.#cerrada || this.#pausada || this.fin !== null) return;
+    this.#pararReloj();
+    const juego = this.def.juego;
+    const asientos = Array.from({ length: juego.asientos(this.#estado) }, (_, a) => a);
+    const actua = asientos.find((a) => juego.accionesLegales(this.#estado, a).length > 0);
+    if (actua === undefined) return;
+    this.#corriendo = actua;
+    this.#corriendoDesde = Date.now();
+    this.#temporizadorReloj = setTimeout(() => this.#sinTiempo(actua), this.#restante[actua]!);
+  }
+
+  /** Se acabó el tiempo de `asiento`: juega por él la acción de tiempo agotado, si puede. */
+  #sinTiempo(asiento: Asiento): void {
+    this.#temporizadorReloj = null;
+    if (this.#cerrada || this.fin !== null || this.#corriendo !== asiento) return;
+    if (this.#restanteDe(asiento) > 0) {
+      this.#arrancarReloj();
+      return;
+    }
+    const agotado = this.def.reloj!.agotado;
+    if (
+      !this.def.juego.accionesLegales(this.#estado, asiento).some((a) => igualesJSON(a, agotado))
+    ) {
+      return;
+    }
+    this.#pararReloj();
+    if (this.#temporizador !== null) clearTimeout(this.#temporizador);
+    this.#temporizador = null;
+    this.pensando = null;
+    this.#aplicar(asiento, agotado);
+  }
+
+  // ── Deshacer ──
+
+  /** Se puede deshacer: el juego lo permite y el jugador ya ha jugado en esta partida. */
+  get puedeDeshacer(): boolean {
+    void this.#cambios;
+    return (
+      this.def.deshacer === true &&
+      this.fin === null &&
+      !this.#cerrada &&
+      this.#jugadas.some((j) => j.asiento === HUMANO)
+    );
+  }
+
+  /**
+   * Quita la última jugada del jugador y las de la IA que vinieron después, y reconstruye el
+   * estado repitiendo el registro. El reloj no se devuelve.
+   */
+  deshacer(): void {
+    if (!this.puedeDeshacer) return;
+    let i = this.#jugadas.length - 1;
+    while (i >= 0 && this.#jugadas[i]!.asiento !== HUMANO) i--;
+    const jugadas = this.#jugadas.slice(0, i);
+    const r = repetir(this.def.juego, { config: this.config, semilla: this.semilla, jugadas });
+    if (!r.ok) return;
+    if (this.#temporizador !== null) clearTimeout(this.#temporizador);
+    this.#temporizador = null;
+    this.#cancelarEsperas();
+    this.#pararReloj();
+    this.#estado = r.valor;
+    this.#jugadas = jugadas;
+    this.#cambios++;
+    this.#azares.clear();
+    this.lecturas = [];
+    this.pensando = null;
+    this.bloqueada = false;
+    this.retenida = false;
+    this.#guardar();
+    this.#continuar();
   }
 
   /** Tiempo jugado; se detiene al terminar la partida. */
@@ -324,6 +446,7 @@ export class Sesion<C, E, A, V> implements SesionMesa<C, E, A, V> {
 
   cerrar(): void {
     if (this.#cerrada) return;
+    this.#pararReloj();
     this.#guardar();
     this.#cerrada = true;
     if (this.#temporizador !== null) clearTimeout(this.#temporizador);
@@ -338,6 +461,7 @@ export class Sesion<C, E, A, V> implements SesionMesa<C, E, A, V> {
   /** Detiene los turnos de la IA (p. ej. mientras se consulta la guía). No cambia el juego. */
   pausar(): void {
     if (this.#pausada || this.#cerrada) return;
+    this.#pararReloj();
     this.#pausada = true;
     if (this.#temporizador !== null) {
       clearTimeout(this.#temporizador);
@@ -357,6 +481,8 @@ export class Sesion<C, E, A, V> implements SesionMesa<C, E, A, V> {
     if (this.#pendiente) {
       this.#pendiente = false;
       this.#continuar();
+    } else {
+      this.#arrancarReloj();
     }
   }
 
@@ -364,8 +490,10 @@ export class Sesion<C, E, A, V> implements SesionMesa<C, E, A, V> {
     const antes = this.vista;
     const r = aplicar(this.def.juego, this.#estado, asiento, accion);
     if (!r.ok) return false;
+    this.#pararReloj();
     this.#estado = r.valor;
     this.#jugadas.push({ asiento, accion });
+    this.#cambios++;
     if (this.fin !== null) {
       this.#tiempoPrevio += Date.now() - this.#desde;
       borrarGuardado();
@@ -409,6 +537,7 @@ export class Sesion<C, E, A, V> implements SesionMesa<C, E, A, V> {
       this.fin === null && this.def.ia !== null
         ? asientos.find((a) => a !== HUMANO && juego.accionesLegales(this.#estado, a).length > 0)
         : undefined;
+    this.#arrancarReloj();
     if (turnoIA === undefined) {
       this.pensando = null;
       this.bloqueada = false;
@@ -551,6 +680,9 @@ export class Sesion<C, E, A, V> implements SesionMesa<C, E, A, V> {
       pistas: this.pistas,
       asistido: this.asistido,
       fasesAconsejadas: this.#asistente.fases,
+      ...(this.#restante !== null
+        ? { relojes: this.#restante.map((_, a) => this.#restanteDe(a)) }
+        : {}),
     });
   }
 }

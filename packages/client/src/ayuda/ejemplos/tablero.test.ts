@@ -1,4 +1,5 @@
 import {
+  VALOR_PIEZA,
   backgammon,
   CONFIG_BACKGAMMON_POR_DEFECTO,
   damas,
@@ -24,7 +25,14 @@ import { expect, test } from 'vitest';
 import { T } from '../../textos';
 import { posicionEjemplo } from '../posicion-tablero';
 import { verificador } from './comprobar';
-import { CIERRE_ELLOS, CIERRE_NOSOTROS, FICHAS_PUNTOS, JUGADAS_GENERALA, TABLERO } from './tablero';
+import {
+  CIERRE_ELLOS,
+  CIERRE_NOSOTROS,
+  FICHAS_PUNTOS,
+  JUGADAS_GENERALA,
+  partidaPastor,
+  TABLERO,
+} from './tablero';
 
 const tablero = verificador(TABLERO);
 
@@ -128,6 +136,22 @@ test('Backgammon: un gammon con el cubo en 2 vale 4 y rechazar un doble a 4 cues
     tipo: 'rechazar',
   });
   expect(rechazo.marcador).toEqual([2, 0]);
+});
+
+test('Ajedrez: los valores son los de la IA y el pastor acaba en mate', () => {
+  const valores = tablero.ejemplo('ajedrez', 'valores', 'tabla');
+  expect(valores.filas.map((f) => f[1])).toEqual(
+    [1, 3, 3, 5, 9].map((n) => T.ayuda.ejemplos.ajedrez.valores.peones(n)),
+  );
+  expect([1, 2, 3, 4, 5].map((t) => Math.round(VALOR_PIEZA[t]! / 100))).toEqual([1, 3, 3, 5, 9]);
+  const pastor = tablero.ejemplo('ajedrez', 'pastor', 'tabla');
+  expect(pastor.filas).toEqual([
+    ['1.', 'e4 e5'],
+    ['2.', 'Ac4 Cc6'],
+    ['3.', 'Dh5 Cf6'],
+    ['4.', 'Dxf7#'],
+  ]);
+  expect(partidaPastor().fin).toEqual({ motivo: 'mate', ganador: 0 });
 });
 
 test('las posiciones de los ejemplos son de partida: sin líneas y con la ficha en su sitio', () => {

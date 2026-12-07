@@ -231,6 +231,12 @@ import {
   type ConfigBackgammon,
   type EstadoBackgammon,
   type VistaBackgammon,
+  ajedrez,
+  CONFIG_AJEDREZ_POR_DEFECTO,
+  type AccionAjedrez,
+  type ConfigAjedrez,
+  type EstadoAjedrez,
+  type VistaAjedrez,
   type AccionManilla,
   type ConfigManilla,
   type EstadoManilla,
@@ -650,6 +656,13 @@ export interface DefJuego<C, E, A, V> {
   readonly simultaneo?: {
     esperaIA(vista: V, accion: A, g: Generador, nivel: NivelIA): number;
   };
+  /** Contra la IA, el jugador puede deshacer su última jugada y las respuestas de la IA. */
+  readonly deshacer?: boolean;
+  /**
+   * Reloj por jugador, solo en local: los milisegundos de cada uno con esta configuración (`null`
+   * sin reloj) y la acción que se juega por quien se queda sin tiempo.
+   */
+  readonly reloj?: { ms(config: C): number | null; readonly agotado: A };
 }
 
 export type IdJuego =
@@ -753,7 +766,8 @@ export type IdJuego =
   | 'reversi'
   | 'molino'
   | 'damas'
-  | 'backgammon';
+  | 'backgammon'
+  | 'ajedrez';
 
 export const ID_JUEGOS: readonly IdJuego[] = [
   'klondike',
@@ -857,6 +871,7 @@ export const ID_JUEGOS: readonly IdJuego[] = [
   'molino',
   'damas',
   'backgammon',
+  'ajedrez',
 ];
 
 export type DefKlondike = DefJuego<ConfigKlondike, EstadoKlondike, AccionKlondike, VistaKlondike>;
@@ -2833,6 +2848,29 @@ export const DEF_BACKGAMMON: DefBackgammon = {
   },
 };
 
+export type DefAjedrez = DefJuego<ConfigAjedrez, EstadoAjedrez, AccionAjedrez, VistaAjedrez>;
+
+/** Tiempo para ver la jugada del rival. */
+const PAUSA_AJEDREZ_MS = 500;
+
+export const DEF_AJEDREZ: DefAjedrez = {
+  id: 'ajedrez',
+  nombre: T.menu.ajedrez,
+  juego: ajedrez,
+  configPorDefecto: CONFIG_AJEDREZ_POR_DEFECTO,
+  ia: IAS.ajedrez,
+  pausaTras(antes, despues) {
+    const jugada = despues.jugadas.at(-1);
+    if (jugada === undefined || despues.jugadas.length === antes.jugadas.length) return 0;
+    return jugada.asiento !== despues.asiento ? PAUSA_AJEDREZ_MS : 0;
+  },
+  deshacer: true,
+  reloj: {
+    ms: (config) => (config.reloj > 0 ? config.reloj * 60_000 : null),
+    agotado: { tipo: 'sinTiempo' },
+  },
+};
+
 export const JUEGOS = {
   klondike: DEF_KLONDIKE,
   brisca: DEF_BRISCA,
@@ -2935,6 +2973,7 @@ export const JUEGOS = {
   molino: DEF_MOLINO,
   damas: DEF_DAMAS,
   backgammon: DEF_BACKGAMMON,
+  ajedrez: DEF_AJEDREZ,
 } as const;
 
 /** Semilla nueva para una partida; el cliente sí puede usar azar del sistema. */

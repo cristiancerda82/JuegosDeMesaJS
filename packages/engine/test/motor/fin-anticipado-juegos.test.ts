@@ -4,6 +4,7 @@ import { IDS_JUEGOS_EN_RED, JUEGOS_EN_RED, type IdJuegoRed } from '../../src/red
 
 /** Juegos sin marcador de partida: no ofrecen terminar antes (spec terminar-partida-antes). */
 const SIN_MARCADOR: ReadonlySet<IdJuegoRed> = new Set<IdJuegoRed>([
+  'ajedrez',
   'burro',
   'casitaRobada',
   'crapette',

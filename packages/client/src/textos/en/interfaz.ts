@@ -106,6 +106,9 @@ export const INTERFAZ = {
     backgammon: 'Backgammon',
     backgammonDesc:
       'The classic of dice and checkers: bring your 15 checkers home and bear them off before your opponent, with the cube to double the stakes.',
+    ajedrez: 'Chess',
+    ajedrezDesc:
+      'The king of board games: castling, en passant and promotion, with an optional clock, undo against the AI and the game written down.',
     bostonDesc:
       'The whist of the American War of Independence: bid 5 tricks, support a proposal or go alone for 8, with the boston above all.',
     escaleraCuarentaDesc:
@@ -434,6 +437,8 @@ export const INTERFAZ = {
     cubo: 'Doubling cube',
     cuboDesc:
       'Before rolling you can double the stakes; your opponent accepts or gives up the game.',
+    reloj: 'Clock',
+    relojN: (m: number) => (m === 0 ? 'No clock' : `${m} minutes`),
     fichasIniciales: 'Chips per player',
     fichasN: (n: number) => `${n} chips`,
     apuestaMaxima: 'Maximum bet',

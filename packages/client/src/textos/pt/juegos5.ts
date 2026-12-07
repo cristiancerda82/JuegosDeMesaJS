@@ -559,6 +559,47 @@ export const JUEGOS5 = {
     puntos: (n: number) => (n === 1 ? '1 ponto' : `${n} pontos`),
     clasificacion: 'Pontos do match',
   },
+  ajedrez: {
+    tablero: 'Tabuleiro de xadrez',
+    letras: { R: 'R', D: 'D', T: 'T', A: 'B', C: 'C' },
+    pieza: (tipo: number, blanca: boolean) => {
+      const nombre = ['', 'peão', 'cavalo', 'bispo', 'torre', 'dama', 'rei'][tipo] ?? '';
+      const femenina = tipo === 4 || tipo === 5;
+      return `${nombre} ${blanca ? (femenina ? 'branca' : 'branco') : femenina ? 'preta' : 'preto'}`;
+    },
+    casilla: (coordenada: string, contenido: string) => `${coordenada}: ${contenido}`,
+    vacia: 'vazia',
+    decimal: ',',
+    tuTurno: 'Sua vez: toque numa peça e depois no destino',
+    destino: 'Escolha o destino',
+    promocion: 'Escolha a peça do peão que promove',
+    turnoDe: (quien: string) => `Vez de ${quien}`,
+    juega: (quien: string, jugada: string) => `${quien} joga ${jugada}`,
+    jaque: 'Xeque!',
+    ofrecerTablas: 'Propor empate',
+    ofreceTablas: (quien: string) => `${quien} propõe empate`,
+    esperaTablas: 'Propôs empate: à espera da resposta',
+    rechazaTablas: (quien: string) => `${quien} recusa o empate`,
+    aceptarTablas: 'Aceitar o empate',
+    rechazarTablas: 'Recusar',
+    rendirse: 'Abandonar',
+    confirmarRendirse: 'Tem a certeza de que quer abandonar?',
+    si: 'Sim, abandono',
+    no: 'Não',
+    deshacer: 'Desfazer',
+    jugadas: 'Lances da partida',
+    motivo: (motivo: string) =>
+      ({
+        mate: 'Xeque-mate',
+        ahogado: 'Rei afogado: empate',
+        repeticion: 'Empate por tripla repetição',
+        cincuenta: 'Empate pela regra dos 50 lances',
+        material: 'Empate por material insuficiente',
+        rendicion: 'Abandono',
+        tiempo: 'Fim do tempo',
+        acuerdo: 'Empate por acordo',
+      })[motivo] ?? '',
+  },
 } satisfies Pick<
   Textos,
   | 'preference'
@@ -576,6 +617,7 @@ export const JUEGOS5 = {
   | 'molino'
   | 'damas'
   | 'backgammon'
+  | 'ajedrez'
   | 'boston'
   | 'escaleraCuarenta'
   | 'fiveHundred'

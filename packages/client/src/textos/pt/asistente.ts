@@ -82,6 +82,11 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Ações que significam outra coisa num jogo concreto. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  ajedrez: {
+    mover: 'jogue o lance sugerido',
+    aceptarTablas: 'aceite o empate',
+    rechazarTablas: 'recuse o empate',
+  },
   backgammon: {
     tirar: 'lance os dados',
     doblar: 'dobre o valor da partida',
@@ -176,6 +181,11 @@ const RAZONES: Readonly<Record<string, string>> = {
 
 /** Razões que mudam num jogo concreto. */
 const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  ajedrez: {
+    mover: 'é o que melhor o deixa olhando vários lances à frente',
+    aceptarTablas: 'está pior e um empate salva-o',
+    rechazarTablas: 'ainda pode ganhar',
+  },
   backgammon: {
     tirar: 'ainda não tem vantagem para dobrar',
     doblar: 'vai suficientemente à frente para dobrar',
@@ -435,6 +445,12 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  ajedrez: {
+    mover: ['move uma peça', 'procura material, ataque ou segurança para o rei'],
+    ofrecerTablas: ['propõe empate'],
+    aceptarTablas: ['aceita o empate', 'está pior'],
+    rechazarTablas: ['recusa o empate', 'acha que ainda pode ganhar'],
+  },
   backgammon: {
     tirar: ['lança os dados'],
     doblar: ['dobra', 'acha que vai à frente'],
@@ -725,6 +741,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Damas: não deixe peças soltas, lembre-se de que capturar é obrigatório e que se escolhe a captura que leva mais peças; guarde os peões da sua última fila para o adversário não coroar.',
   backgammon:
     'Gamão: faça pontos seguidos na sua casa, não deixe peças sozinhas ao alcance do adversário e corra quando for à frente na corrida. Dobre com vantagem clara e aceite se lhe restar uma em cada quatro.',
+  ajedrez:
+    'Xadrez: ocupe o centro, desenvolva as peças menores e faça o roque cedo. Antes de mover, veja o que o adversário ameaça e não deixe peças sem defesa.',
   bourre:
     'Bourré: ganhe vazas para ficar com o pote. Se não tiver cartas boas, é melhor não entrar na mão.',
   tresillo:

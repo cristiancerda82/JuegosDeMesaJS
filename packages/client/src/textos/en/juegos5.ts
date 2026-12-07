@@ -579,6 +579,44 @@ export const JUEGOS5 = {
     puntos: (n: number) => plural(n, 'point', 'points'),
     clasificacion: 'Match points',
   },
+  ajedrez: {
+    tablero: 'Chessboard',
+    letras: { R: 'K', D: 'Q', T: 'R', A: 'B', C: 'N' },
+    pieza: (tipo: number, blanca: boolean) =>
+      `${blanca ? 'white' : 'black'} ${['', 'pawn', 'knight', 'bishop', 'rook', 'queen', 'king'][tipo] ?? ''}`,
+    casilla: (coordenada: string, contenido: string) => `${coordenada}: ${contenido}`,
+    vacia: 'empty',
+    decimal: '.',
+    tuTurno: 'Your turn: tap a piece and then its destination',
+    destino: 'Choose the destination',
+    promocion: 'Choose the piece for the promoting pawn',
+    turnoDe: (quien: string) => `${quien}’s turn`,
+    juega: (quien: string, jugada: string) => `${verbo(quien, 'play', 'plays')} ${jugada}`,
+    jaque: 'Check!',
+    ofrecerTablas: 'Offer a draw',
+    ofreceTablas: (quien: string) => `${verbo(quien, 'offer', 'offers')} a draw`,
+    esperaTablas: 'You offered a draw: waiting for the answer',
+    rechazaTablas: (quien: string) => `${verbo(quien, 'decline', 'declines')} the draw`,
+    aceptarTablas: 'Accept the draw',
+    rechazarTablas: 'Decline',
+    rendirse: 'Resign',
+    confirmarRendirse: 'Are you sure you want to resign?',
+    si: 'Yes, resign',
+    no: 'No',
+    deshacer: 'Undo',
+    jugadas: 'Moves of the game',
+    motivo: (motivo: string) =>
+      ({
+        mate: 'Checkmate',
+        ahogado: 'Stalemate: draw',
+        repeticion: 'Draw by threefold repetition',
+        cincuenta: 'Draw by the 50-move rule',
+        material: 'Draw by insufficient material',
+        rendicion: 'Resignation',
+        tiempo: 'Out of time',
+        acuerdo: 'Draw by agreement',
+      })[motivo] ?? '',
+  },
 } satisfies Pick<
   Textos,
   | 'preference'
@@ -596,6 +634,7 @@ export const JUEGOS5 = {
   | 'molino'
   | 'damas'
   | 'backgammon'
+  | 'ajedrez'
   | 'boston'
   | 'escaleraCuarenta'
   | 'fiveHundred'

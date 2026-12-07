@@ -1,4 +1,5 @@
 <script lang="ts" generics="A">
+  import type { Snippet } from 'svelte';
   import { ritmo } from '../ritmo/ritmo.svelte';
   import Ficha from './Ficha.svelte';
 
@@ -39,6 +40,12 @@
     colorDe?: (duenio: number) => string | number;
     /** Fichas que acaban de cambiar de color: giran al mostrarse. */
     girando?: readonly number[];
+    /** Lo que se dibuja en una casilla ocupada en lugar de la ficha (las piezas del Ajedrez). */
+    contenido?: Snippet<[number]>;
+    /** Casillas con el fondo resaltado (la última jugada del Ajedrez). */
+    resaltadas?: readonly number[];
+    /** Casilla en alerta (el rey en jaque). */
+    alerta?: number | null;
     testid?: string;
   }
 
@@ -59,6 +66,9 @@
     girando = [],
     girado = false,
     coronas = [],
+    contenido,
+    resaltadas = [],
+    alerta = null,
     testid = 'tablero',
   }: Props = $props();
 
@@ -76,6 +86,7 @@
     (Math.floor(casilla / columnas) + (casilla % columnas)) % 2 === 0;
   const ganadorasSet = $derived(new Set(ganadoras));
   const girandoSet = $derived(new Set(girando));
+  const resaltadasSet = $derived(new Set(resaltadas));
 
   // ── Teclado: una sola casilla en el orden de tabulación (roving tabindex) ──
   let foco = $state<number | null>(null);
@@ -135,8 +146,10 @@
     {@const duenio = fichas[casilla] ?? null}
     {@const fila = Math.floor(casilla / columnas)}
     {#if soloVer}
-      <span class="casilla" class:oscura={oscura(casilla)}>
-        {#if duenio !== null}
+      <span class="casilla" class:oscura={oscura(casilla)} class:resaltada={resaltadasSet.has(casilla)}>
+        {#if duenio !== null && contenido}
+          <span class="pieza">{@render contenido(casilla)}</span>
+        {:else if duenio !== null}
           <span class="pieza"><Ficha color={colorDe(duenio)} ganadora={ganadorasSet.has(casilla)} ultima={casilla === ultima} corona={coronasSet.has(casilla)} /></span>
         {/if}
       </span>
@@ -147,6 +160,9 @@
         class="casilla"
         class:oscura={oscura(casilla)}
         class:jugable={accion !== null}
+        class:resaltada={resaltadasSet.has(casilla)}
+        class:alerta={casilla === alerta}
+        class:elegida={contenido !== undefined && ganadorasSet.has(casilla)}
         tabindex={casilla === casillaConFoco ? 0 : -1}
         aria-label={nombreDe(casilla)}
         aria-disabled={accion === null}
@@ -156,7 +172,9 @@
         onclick={() => tocar(casilla)}
         onkeydown={(e) => teclear(e, casilla)}
       >
-        {#if duenio !== null}
+        {#if duenio !== null && contenido}
+          <span class="pieza" data-testid="ficha-{casilla}" data-color={colorDe(duenio)}>{@render contenido(casilla)}</span>
+        {:else if duenio !== null}
           <!-- Al cambiar de color la ficha se vuelve a montar, y así gira si acaba de voltearse. -->
           {#key colorDe(duenio)}
             <span
@@ -357,6 +375,39 @@
 
   .ajedrez .jugable::before {
     background: rgb(255 255 255 / 0.45);
+  }
+
+  /* Con pieza encima, el punto no se vería: la casilla jugable lleva un marco. */
+  .ajedrez .jugable:has(.pieza)::before {
+    inset: 0;
+    left: 0;
+    top: 0;
+    width: auto;
+    height: auto;
+    translate: none;
+    background: transparent;
+    box-shadow: inset 0 0 0 3px rgb(255 255 255 / 0.7);
+  }
+
+  /* La pieza elegida para mover (Ajedrez). */
+  .ajedrez .casilla.elegida {
+    box-shadow: inset 0 0 0 3px var(--acento);
+  }
+
+  /* La última jugada y el rey en jaque (Ajedrez). */
+  .ajedrez .casilla.resaltada,
+  .ajedrez button.casilla.resaltada:hover {
+    background: #d8c25a;
+  }
+
+  .ajedrez .casilla.oscura.resaltada,
+  .ajedrez button.casilla.oscura.resaltada:hover {
+    background: #b39433;
+  }
+
+  .ajedrez .casilla.alerta,
+  .ajedrez button.casilla.alerta:hover {
+    background: radial-gradient(circle, #ff5a4a 0 35%, #c0392b 75%);
   }
 
   @keyframes caer {

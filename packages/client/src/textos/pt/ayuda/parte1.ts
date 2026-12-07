@@ -31,6 +31,7 @@ export const PARTE1 = {
     molino: 'Como jogar Trilha',
     damas: 'Como jogar Damas',
     backgammon: 'Como jogar Gamão',
+    ajedrez: 'Como jogar Xadrez',
     spider: 'Como jogar Spider',
     piramide: 'Como jogar Pirâmide',
     golf: 'Como jogar Golf',

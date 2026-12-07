@@ -82,6 +82,7 @@
     ConfigMolino,
     ConfigDamas,
     ConfigBackgammon,
+    ConfigAjedrez,
     ConfigOhHell,
     ConfigSpiteMalice,
     ConfigPiramide,
@@ -240,6 +241,7 @@
   let molinoConfig: Editable<ConfigMolino> = $state({ ...JUEGOS.molino.configPorDefecto });
   let damasConfig: Editable<ConfigDamas> = $state({ ...JUEGOS.damas.configPorDefecto });
   let backgammonConfig: Editable<ConfigBackgammon> = $state({ ...JUEGOS.backgammon.configPorDefecto });
+  let ajedrezConfig: Editable<ConfigAjedrez> = $state({ ...JUEGOS.ajedrez.configPorDefecto });
   /** Jugadores del Dominó: «4p» en parejas, «4i» cada uno por su cuenta. */
   let dominoModo: '2' | '3' | '4p' | '4i' = $state('4p');
   let bostonConfig: Editable<ConfigBoston> = $state({ ...JUEGOS.boston.configPorDefecto });
@@ -389,6 +391,7 @@
       molino: molinoConfig,
       damas: damasConfig,
       backgammon: backgammonConfig,
+      ajedrez: ajedrezConfig,
       domino: {
         ...dominoConfig,
         jugadores: dominoModo === '2' ? 2 : dominoModo === '3' ? 3 : 4,
@@ -673,6 +676,32 @@
           >
         {/each}
       </Eleccion>
+    {:else if juego === 'ajedrez'}
+      <Eleccion titulo={T.opciones.blancas} testid="ajedrez-blancas">
+        {#each [0, 1, 'azar'] as const as e (e)}
+          <label
+            ><input type="radio" bind:group={ajedrezConfig.blancas} value={e} data-testid="ajedrez-blancas-{e}" />
+            {e === 'azar'
+              ? T.opciones.empiezaAzar
+              : red || empezarEnRed
+                ? T.opciones.empiezaAsiento(e + 1)
+                : e === 0
+                  ? T.opciones.empiezaYo
+                  : T.opciones.empiezaIA}</label
+          >
+        {/each}
+      </Eleccion>
+      <!-- El reloj lo mide la sesión local: en red no se ofrece. -->
+      {#if !red && !empezarEnRed}
+        <Eleccion titulo={T.opciones.reloj} testid="ajedrez-reloj">
+          {#each [0, 5, 10, 15] as const as m (m)}
+            <label
+              ><input type="radio" bind:group={ajedrezConfig.reloj} value={m} data-testid="ajedrez-reloj-{m}" />
+              {T.opciones.relojN(m)}</label
+            >
+          {/each}
+        </Eleccion>
+      {/if}
     {:else if juego === 'backgammon'}
       <Eleccion titulo={T.opciones.puntosMatch} testid="backgammon-puntos">
         {#each [1, 3, 5, 7] as const as p (p)}

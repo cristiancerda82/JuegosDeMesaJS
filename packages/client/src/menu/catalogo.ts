@@ -360,6 +360,7 @@ export const CATALOGO: Readonly<Record<IdJuego, EntradaCatalogo>> = {
   molino: entradaTablero('tablero', T.menu.molinoDesc, 'molino'),
   damas: entradaTablero('tablero', T.menu.damasDesc, 'damas'),
   backgammon: entradaTablero('tablero', T.menu.backgammonDesc, 'backgammon'),
+  ajedrez: entradaTablero('tablero', T.menu.ajedrezDesc, 'ajedrez'),
 
   // ── Dados ──
   generala: entradaTablero('dados', T.menu.generalaDesc, 'generala'),

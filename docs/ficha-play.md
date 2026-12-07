@@ -20,7 +20,7 @@ Si cambia el número de juegos, hay que actualizarlo en las tres descripciones.
 
 **Descripción completa:**
 
-> 94 juegos de naipes, el 4 en raya, el Dominó, la Generala, el Reversi, el Molino, las Damas y el Backgammon en una sola app, con la baraja española y la francesa:
+> 94 juegos de naipes, el 4 en raya, el Dominó, la Generala, el Reversi, el Molino, las Damas, el Backgammon y el Ajedrez en una sola app, con la baraja española y la francesa:
 > juega contra la IA sin conexión o con tus amigos en red.
 >
 > **Juegos de bazas:** Brisca, Tute, Guiñote, Mus, Butifarra, Bridge, Picas, Corazones, Euchre,
@@ -29,7 +29,7 @@ Si cambia el número de juegos, hay que actualizarlo en las tres descripciones.
 > **De captura:** Escoba, Scopa, Casino, Cuarenta, Pishti…
 > **Solitarios:** Klondike, FreeCell, Spider, Pirámide, Golf y otros, con pistas.
 > **Y además:** Ocho loco, Culo, Durak, Blackjack, póker y Texas Hold'em, siempre sin dinero.
-> **De mesa:** las Damas, el Backgammon con su cubo de doblar, el 4 en raya, el Reversi, el Molino, el Dominó, en parejas o cada uno por su cuenta, y la Generala con dados.
+> **De mesa:** el Ajedrez con reloj, las Damas, el Backgammon con su cubo de doblar, el 4 en raya, el Reversi, el Molino, el Dominó, en parejas o cada uno por su cuenta, y la Generala con dados.
 >
 > **Qué incluye:**
 >
@@ -52,7 +52,7 @@ Si cambia el número de juegos, hay que actualizarlo en las tres descripciones.
 
 **Descripción completa:**
 
-> 94 card games, Four in a Row, Dominoes, Generala, Reversi, Nine Men’s Morris, Draughts and Backgammon in one app, with French and Spanish decks: play against
+> 94 card games, Four in a Row, Dominoes, Generala, Reversi, Nine Men’s Morris, Draughts, Backgammon and Chess in one app, with French and Spanish decks: play against
 > the AI offline or with your friends online.
 >
 > **Trick-taking games:** Hearts, Spades, Euchre, Bridge, Whist, Oh Hell, Brisca, Tute
@@ -62,7 +62,7 @@ Si cambia el número de juegos, hay que actualizarlo en las tres descripciones.
 > **Solitaire:** Klondike, FreeCell, Spider, Pyramid, Golf, TriPeaks and more, with hints.
 > **And also:** Crazy Eights, Go Fish, President, Durak, Blackjack, five-card draw and Texas
 > Hold'em, always without real money.
-> **Board games:** Draughts, Backgammon with its doubling cube, Four in a Row, Reversi, Nine Men’s Morris, Dominoes in pairs or each for themselves, and Generala with dice.
+> **Board games:** Chess with a clock, Draughts, Backgammon with its doubling cube, Four in a Row, Reversi, Nine Men’s Morris, Dominoes in pairs or each for themselves, and Generala with dice.
 >
 > **What's included:**
 >
@@ -85,7 +85,7 @@ Si cambia el número de juegos, hay que actualizarlo en las tres descripciones.
 
 **Descripción completa:**
 
-> 94 jogos de cartas, o Quatro em Linha, o Dominó, a General, o Reversi, a Trilha, as Damas e o Gamão em um só app, com baralho francês e espanhol:
+> 94 jogos de cartas, o Quatro em Linha, o Dominó, a General, o Reversi, a Trilha, as Damas, o Gamão e o Xadrez em um só app, com baralho francês e espanhol:
 > jogue contra a IA sem internet ou com seus amigos online.
 >
 > **Jogos de vazas:** Truco, Copas, Spades, Sueca, Brisca, Tute, Bridge, Whist e muitos mais.
@@ -94,7 +94,7 @@ Si cambia el número de juegos, hay que actualizarlo en las tres descripciones.
 > **Paciências:** Klondike, FreeCell, Spider, Pirâmide, Golf e outras, com dicas.
 > **E também:** Oito Maluco, Presidente, Durak, Blackjack, pôquer e Texas Hold'em, sempre sem
 > dinheiro.
-> **De tabuleiro:** as Damas, o Gamão com o seu cubo de dobrar, o Quatro em Linha, o Reversi, a Trilha, o Dominó em duplas ou cada um por si, e a General com dados.
+> **De tabuleiro:** o Xadrez com relógio, as Damas, o Gamão com o seu cubo de dobrar, o Quatro em Linha, o Reversi, a Trilha, o Dominó em duplas ou cada um por si, e a General com dados.
 >
 > **O que inclui:**
 >

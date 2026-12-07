@@ -881,4 +881,67 @@ export const PARTE11 = {
       ],
     },
   ],
+  ajedrez: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Joga-se entre dois num tabuleiro de 8 × 8, um com as brancas e outro com as pretas, cada um com um rei, uma dama, duas torres, dois bispos, dois cavalos e oito peões. As brancas começam. Ganha quem der xeque-mate: atacar o rei adversário de forma que não possa escapar.',
+      ],
+    },
+    {
+      titulo: 'Como se movem as peças',
+      texto: [
+        'O rei move-se uma casa em qualquer direção. A dama, quantas quiser em linha reta ou na diagonal; a torre, em linha reta; o bispo, na diagonal. O cavalo salta em «L» (duas casas numa direção e uma para o lado) por cima das outras peças. O peão avança uma casa (duas a partir da casa inicial) e captura na diagonal para a frente.',
+        'Exceto o cavalo, nenhuma peça salta por cima de outra. Captura-se ocupando a casa de uma peça adversária.',
+      ],
+      ejemplo: 'valores',
+    },
+    {
+      titulo: 'Lances especiais',
+      texto: [
+        'Roque: o rei vai duas casas em direção a uma torre e a torre salta para o outro lado do rei. Só é possível se nenhum dos dois se moveu, não há peças entre eles, o rei não está em xeque e não passa nem cai numa casa atacada.',
+        'Captura en passant: se um peão adversário avançar duas casas e ficar ao lado de um seu, no lance seguinte pode capturá-lo como se tivesse avançado uma. Promoção: o peão que chega à última fila transforma-se em dama, torre, bispo ou cavalo.',
+      ],
+    },
+    {
+      titulo: 'Xeque e xeque-mate',
+      texto: [
+        'Um rei atacado está em xeque, e nunca pode deixar o seu rei em xeque: é preciso sair movendo o rei, tapando o ataque ou capturando a peça que ataca. Se não houver forma, é xeque-mate e a partida termina.',
+      ],
+      ejemplo: 'pastor',
+    },
+    {
+      titulo: 'Empates',
+      texto: [
+        'A partida empata se quem joga não estiver em xeque e não tiver nenhum lance (rei afogado), se a mesma posição se repetir três vezes, se passarem 50 lances de cada um sem capturas nem movimentos de peão, ou se não restar material para dar mate (por exemplo, só os reis).',
+      ],
+    },
+    {
+      titulo: 'Relógio, empates e abandonar',
+      texto: [
+        'Contra a IA pode jogar com relógio: 5, 10 ou 15 minutos para cada um. Se o seu tempo acabar perde, a não ser que o adversário não tenha material para lhe dar mate, e então é empate.',
+        'Na sua vez, antes de mover, pode propor empate: a IA só aceita se estiver claramente pior. Também pode abandonar.',
+      ],
+    },
+    {
+      titulo: 'Na mesa',
+      texto: [
+        'Toque numa peça e depois numa das casas marcadas; ao promover, escolha a peça. O último lance fica destacado e o rei em xeque marca-se a vermelho. Por baixo do tabuleiro tem a partida anotada. Contra a IA, «Desfazer» devolve o seu último lance e a resposta da IA.',
+      ],
+    },
+    {
+      titulo: 'Dicas',
+      texto: [
+        'No início, ocupe o centro com os peões, desenvolva os cavalos e os bispos, e faça o roque cedo para pôr o rei a salvo. Não mova a dama demasiado cedo.',
+        'Antes de cada lance, veja o que o adversário ameaça e não deixe peças sem defesa. Conte o valor do que troca: um cavalo por um peão é um mau negócio.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'O xadrez vem do chaturanga da Índia, por volta do século VI, que passou à Pérsia e ao mundo árabe e chegou à Europa pela Península Ibérica. Afonso X descreveu-o no seu livro de jogos de 1283. No final do século XV a dama e o bispo ganharam os seus movimentos longos, e assim nasceu o xadrez de hoje; o primeiro campeonato do mundo oficial jogou-se em 1886.',
+      ],
+    },
+  ],
 } as const;

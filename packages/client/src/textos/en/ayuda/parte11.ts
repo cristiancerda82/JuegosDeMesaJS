@@ -881,4 +881,67 @@ export const PARTE11 = {
       ],
     },
   ],
+  ajedrez: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'Two players play on an 8 × 8 board, one with white and one with black, each with a king, a queen, two rooks, two bishops, two knights and eight pawns. White moves first. You win by checkmate: attacking the opposing king so that it cannot escape.',
+      ],
+    },
+    {
+      titulo: 'How the pieces move',
+      texto: [
+        'The king moves one square in any direction. The queen moves any number of squares in a straight line or diagonally; the rook in a straight line; the bishop diagonally. The knight jumps in an “L” (two squares in one direction and one to the side) over other pieces. The pawn moves forward one square (two from its starting square) and captures diagonally forward.',
+        'Except for the knight, no piece can jump over another. You capture by moving onto the square of an opposing piece.',
+      ],
+      ejemplo: 'valores',
+    },
+    {
+      titulo: 'Special moves',
+      texto: [
+        'Castling: the king moves two squares towards a rook and the rook jumps to the other side of the king. It is only allowed if neither has moved, there are no pieces between them, the king is not in check and does not pass through or land on an attacked square.',
+        'En passant: if an opposing pawn moves two squares and lands next to one of yours, on the very next move you can capture it as if it had moved one. Promotion: a pawn that reaches the last rank becomes a queen, rook, bishop or knight.',
+      ],
+    },
+    {
+      titulo: 'Check and checkmate',
+      texto: [
+        'An attacked king is in check, and you can never leave your king in check: you must get out by moving the king, blocking the attack or capturing the attacking piece. If there is no way, it is checkmate and the game ends.',
+      ],
+      ejemplo: 'pastor',
+    },
+    {
+      titulo: 'Draws',
+      texto: [
+        'The game is drawn if the player to move is not in check and has no legal move (stalemate), if the same position occurs three times, if 50 moves by each player go by without captures or pawn moves, or if there is not enough material left to checkmate (for example, only the kings).',
+      ],
+    },
+    {
+      titulo: 'Clock, draws and resigning',
+      texto: [
+        'Against the AI you can play with a clock: 5, 10 or 15 minutes each. If your time runs out you lose, unless your opponent has no material to checkmate you, in which case it is a draw.',
+        'On your turn, before moving, you can offer a draw: the AI only accepts if it is clearly worse. You can also resign.',
+      ],
+    },
+    {
+      titulo: 'At the table',
+      texto: [
+        'Tap a piece and then one of the marked squares; when promoting, choose the piece. The last move stays highlighted and a king in check is marked in red. Below the board you have the game written down. Against the AI, “Undo” takes back your last move and the AI’s reply.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'At the start, take the centre with your pawns, bring out your knights and bishops, and castle early to keep your king safe. Don’t bring your queen out too soon.',
+        'Before each move, check what your opponent threatens and don’t leave pieces undefended. Count the value of what you trade: a knight for a pawn is a bad deal.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'Chess comes from chaturanga, played in India around the 6th century, which passed to Persia and the Arab world and reached Europe through the Iberian Peninsula. Alfonso X of Castile described it in his book of games of 1283. In the late 15th century the queen and the bishop gained their long moves, and modern chess was born; the first official world championship was played in 1886.',
+      ],
+    },
+  ],
 } as const;

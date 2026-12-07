@@ -96,6 +96,7 @@ import { CONFIG_REVERSI_POR_DEFECTO, reversi } from '../../src/juegos/reversi';
 import { CONFIG_MOLINO_POR_DEFECTO, molino } from '../../src/juegos/molino';
 import { CONFIG_DAMAS_POR_DEFECTO, damas } from '../../src/juegos/damas';
 import { backgammon } from '../../src/juegos/backgammon';
+import { CONFIG_AJEDREZ_POR_DEFECTO, ajedrez } from '../../src/juegos/ajedrez';
 import {
   CONFIG_ESCALERA_CUARENTA_POR_DEFECTO,
   escaleraACuarenta,
@@ -324,6 +325,7 @@ export const JUEGOS_CON_NIVELES: readonly JuegoConNiveles[] = [
   entrada('Damas', damas, CONFIG_DAMAS_POR_DEFECTO, IAS.damas, 2),
   // Partidas sueltas, para que la prueba de fuerza cuente partidas y no matches.
   entrada('Backgammon', backgammon, { puntos: 1, cubo: true }, IAS.backgammon, 2),
+  entrada('Ajedrez', ajedrez, CONFIG_AJEDREZ_POR_DEFECTO, IAS.ajedrez, 2),
   entrada(
     'Dominó a 2',
     domino,

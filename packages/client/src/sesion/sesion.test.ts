@@ -97,3 +97,53 @@ describe('terminar antes en local', () => {
     r.valor.cerrar();
   });
 });
+
+// Spec juego-ajedrez y mesa-cliente: deshacer contra la IA y el reloj de la sesión local.
+describe('deshacer y reloj', () => {
+  const mover = (desde: number, hasta: number) => ({ tipo: 'mover' as const, desde, hasta });
+
+  it('deshacer quita la jugada del jugador y la respuesta de la IA', async () => {
+    const def = JUEGOS.ajedrez;
+    const r = Sesion.nueva(def, def.configPorDefecto, 'deshacer', 'normal');
+    if (!r.ok) throw new Error(r.error);
+    const sesion = r.valor;
+    expect(sesion.puedeDeshacer).toBe(false);
+    sesion.jugar(mover(12, 28));
+    await vi.runOnlyPendingTimersAsync();
+    await vi.runOnlyPendingTimersAsync();
+    expect(sesion.vista.jugadas).toHaveLength(2);
+    expect(sesion.puedeDeshacer).toBe(true);
+    sesion.deshacer();
+    expect(sesion.vista.jugadas).toHaveLength(0);
+    expect(sesion.vista.tablero[12]).toBe(1);
+    expect(sesion.legales).toContainEqual(mover(12, 28));
+    sesion.cerrar();
+  });
+
+  it('el reloj corre para el que mueve y, a cero, juega el tiempo agotado', async () => {
+    const def = JUEGOS.ajedrez;
+    const r = Sesion.nueva(def, { blancas: 0, reloj: 5 }, 'reloj', 'normal');
+    if (!r.ok) throw new Error(r.error);
+    const sesion = r.valor;
+    expect(sesion.reloj?.corriendo).toBe(0);
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(sesion.reloj!.restante(0)).toBe(240_000);
+    expect(sesion.reloj!.restante(1)).toBe(300_000);
+    await vi.advanceTimersByTimeAsync(240_000);
+    expect(sesion.fin).toEqual({ ganadores: [1], empate: false });
+    expect(sesion.vista.fin?.motivo).toBe('tiempo');
+    sesion.cerrar();
+  });
+
+  it('sin reloj, no hay reloj; y en los juegos que no lo declaran no se deshace', () => {
+    const r = Sesion.nueva(JUEGOS.ajedrez, JUEGOS.ajedrez.configPorDefecto, 'sin', 'normal');
+    if (!r.ok) throw new Error(r.error);
+    expect(r.valor.reloj).toBeNull();
+    r.valor.cerrar();
+    const def = JUEGOS.damas as Def;
+    const d = Sesion.nueva(def, def.configPorDefecto, 'sin', 'normal');
+    if (!d.ok) throw new Error(d.error);
+    expect(d.valor.puedeDeshacer).toBe(false);
+    d.valor.cerrar();
+  });
+});

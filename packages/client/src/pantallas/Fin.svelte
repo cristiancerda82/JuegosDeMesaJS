@@ -1,5 +1,12 @@
 <script lang="ts">
-  import { valorPartidaPiquet, clasificacionCulo, marcadorFinal, OBJETIVO_GIN_RUMMY, totalGenerala } from '@juegos/engine';
+  import {
+    valorPartidaPiquet,
+    clasificacionCulo,
+    marcadorFinal,
+    notacionAjedrez,
+    OBJETIVO_GIN_RUMMY,
+    totalGenerala,
+  } from '@juegos/engine';
   import { columnasBandos, nombresBandos } from '../mesas/bandos';
   import { nombreAsiento, nombreNumerado } from '../mesas/bazas/asientos';
   import { bandoDe, porBando } from '../sesion/sesion-mesa';
@@ -201,6 +208,7 @@
       partida.id !== 'molino' &&
       partida.id !== 'damas' &&
       partida.id !== 'backgammon' &&
+      partida.id !== 'ajedrez' &&
       partida.sesion.vista.config.jugadores === 4),
   );
 
@@ -526,6 +534,14 @@
           {/each}
         </tbody>
       </table>
+    {:else if partida.id === 'ajedrez'}
+      {@const vista = partida.sesion.vista}
+      <p class="motivo-ajedrez" data-testid="motivo-ajedrez">{T.ajedrez.motivo(vista.fin?.motivo ?? 'acuerdo')}</p>
+      <ol class="jugadas-ajedrez" data-testid="jugadas-final">
+        {#each vista.jugadas as j, i (i)}
+          <li>{i % 2 === 0 ? `${i / 2 + 1}. ` : ''}{notacionAjedrez(j.notacion, T.ajedrez.letras)}</li>
+        {/each}
+      </ol>
     {:else if partida.id === 'backgammon'}
       {@const vista = partida.sesion.vista}
       <table data-testid="clasificacion-backgammon">
@@ -1642,6 +1658,24 @@
 </div>
 
 <style>
+  .motivo-ajedrez {
+    margin: 0 0 8px;
+    font-weight: 600;
+  }
+
+  .jugadas-ajedrez {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 8px;
+    max-width: 520px;
+    max-height: 8em;
+    margin: 0 auto;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+    font-size: 0.85rem;
+  }
+
   .velo {
     position: fixed;
     inset: 0;

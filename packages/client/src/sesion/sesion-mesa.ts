@@ -80,6 +80,19 @@ export interface SesionMesa<C, E, A, V> {
   terminar(): void;
   /** En red, acepta o rechaza la votación abierta. */
   votarFin(acepta: boolean): void;
+  // ── Deshacer y reloj, solo en local y en los juegos que los declaran ──
+  /** Se puede deshacer ahora la última jugada del jugador (y las respuestas de la IA). */
+  readonly puedeDeshacer?: boolean;
+  deshacer?(): void;
+  /** El reloj de la partida, o `null` sin reloj. */
+  readonly reloj?: RelojMesa | null;
+}
+
+/** El tiempo que le queda a cada asiento, que la mesa lee para enseñarlo. */
+export interface RelojMesa {
+  restante(asiento: Asiento): number;
+  /** El asiento cuyo reloj corre, o `null` si está parado. */
+  readonly corriendo: Asiento | null;
 }
 
 /** El estado de la sesión que no depende de los tipos del juego. */

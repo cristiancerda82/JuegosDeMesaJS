@@ -82,6 +82,11 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Acciones que significan otra cosa en un juego concreto. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  ajedrez: {
+    mover: 'juega la jugada sugerida',
+    aceptarTablas: 'acepta las tablas',
+    rechazarTablas: 'rechaza las tablas',
+  },
   backgammon: {
     tirar: 'tira los dados',
     doblar: 'dobla el valor de la partida',
@@ -176,6 +181,11 @@ const RAZONES: Readonly<Record<string, string>> = {
 
 /** Razones que cambian en un juego concreto. */
 const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  ajedrez: {
+    mover: 'es la que mejor te deja mirando varias jugadas por delante',
+    aceptarTablas: 'vas peor y unas tablas te salvan',
+    rechazarTablas: 'todavía puedes ganar',
+  },
   backgammon: {
     tirar: 'aún no tienes ventaja para doblar',
     doblar: 'vas lo bastante por delante para doblar',
@@ -437,6 +447,12 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  ajedrez: {
+    mover: ['mueve una pieza', 'busca material, ataque o seguridad para su rey'],
+    ofrecerTablas: ['ofrece tablas'],
+    aceptarTablas: ['acepta las tablas', 'va peor'],
+    rechazarTablas: ['rechaza las tablas', 'cree que aún puede ganar'],
+  },
   backgammon: {
     tirar: ['tira los dados'],
     doblar: ['dobla', 'cree que va por delante'],
@@ -727,6 +743,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Damas: no dejes piezas sueltas, recuerda que capturar es obligatorio y que se elige la captura que más piezas se lleva; guarda los peones de tu última fila para que el rival no corone.',
   backgammon:
     'Backgammon: haz puntos seguidos en tu casa, no dejes fichas solas al alcance del rival y corre cuando vayas por delante en la carrera. Dobla con ventaja clara y acepta si te queda una de cada cuatro.',
+  ajedrez:
+    'Ajedrez: ocupa el centro, saca las piezas menores y enroca pronto. Antes de mover, mira qué amenaza el rival y no dejes piezas sin defender.',
   bourre:
     'Bourré: gana bazas para quedarte con el bote. Si no tienes cartas buenas, es mejor no entrar en la mano.',
   tresillo:

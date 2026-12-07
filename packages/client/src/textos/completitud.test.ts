@@ -49,6 +49,16 @@ const MUESTRAS: Readonly<Record<string, readonly (readonly unknown[])[]>> = {
     ['Ana', 'matrimonio', 'picas', 20],
     ['Ana', 'bezique', null, 40],
   ],
+  'ajedrez.motivo': [
+    'mate',
+    'ahogado',
+    'repeticion',
+    'cincuenta',
+    'material',
+    'rendicion',
+    'tiempo',
+    'acuerdo',
+  ].map((m) => [m]),
   'bridge.denominacion': [['picas'], ['sinTriunfo']],
   'bridge.denominacionLarga': [['picas'], ['sinTriunfo']],
   'treinta.jugada': [

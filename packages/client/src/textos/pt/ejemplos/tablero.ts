@@ -1,5 +1,19 @@
 /** Textos dos exemplos dos guias (`ayuda/ejemplos/tablero.ts`), por jogo e exemplo. */
 export const TABLERO = {
+  ajedrez: {
+    valores: {
+      descripcion:
+        'O que vale cada peça, em peões, para saber se uma troca lhe convém. O rei não tem preço.',
+      titulo: 'Valor das peças',
+      piezas: ['Peão', 'Cavalo', 'Bispo', 'Torre', 'Dama'],
+      peones: (n: number) => (n === 1 ? '1 peão' : `${n} peões`),
+    },
+    pastor: {
+      descripcion:
+        'O mate do pastor: a dama e o bispo atacam f7, que só o rei defende, e a dama captura-o com xeque-mate.',
+      titulo: 'O mate do pastor',
+    },
+  },
   backgammon: {
     valor: {
       descripcion:
