@@ -79,6 +79,7 @@
     ConfigDomino,
     ConfigGenerala,
     ConfigReversi,
+    ConfigMolino,
     ConfigOhHell,
     ConfigSpiteMalice,
     ConfigPiramide,
@@ -234,6 +235,7 @@
   let dominoConfig: Editable<ConfigDomino> = $state({ ...JUEGOS.domino.configPorDefecto });
   let generalaConfig: Editable<ConfigGenerala> = $state({ ...JUEGOS.generala.configPorDefecto });
   let reversiConfig: Editable<ConfigReversi> = $state({ ...JUEGOS.reversi.configPorDefecto });
+  let molinoConfig: Editable<ConfigMolino> = $state({ ...JUEGOS.molino.configPorDefecto });
   /** Jugadores del Dominó: «4p» en parejas, «4i» cada uno por su cuenta. */
   let dominoModo: '2' | '3' | '4p' | '4i' = $state('4p');
   let bostonConfig: Editable<ConfigBoston> = $state({ ...JUEGOS.boston.configPorDefecto });
@@ -380,6 +382,7 @@
       cuatroEnRaya: cuatroConfig,
       generala: generalaConfig,
       reversi: reversiConfig,
+      molino: molinoConfig,
       domino: {
         ...dominoConfig,
         jugadores: dominoModo === '2' ? 2 : dominoModo === '3' ? 3 : 4,
@@ -664,6 +667,24 @@
           >
         {/each}
       </Eleccion>
+    {:else if juego === 'molino'}
+      <Eleccion titulo={T.opciones.empieza} testid="molino-empieza">
+        {#each [0, 1, 'azar'] as const as e (e)}
+          <label
+            ><input type="radio" bind:group={molinoConfig.empieza} value={e} data-testid="molino-empieza-{e}" />
+            {e === 'azar'
+              ? T.opciones.empiezaAzar
+              : red || empezarEnRed
+                ? T.opciones.empiezaAsiento(e + 1)
+                : e === 0
+                  ? T.opciones.empiezaYo
+                  : T.opciones.empiezaIA}</label
+          >
+        {/each}
+      </Eleccion>
+      <Interruptor titulo={T.opciones.volar} descripcion={T.opciones.volarDesc}>
+        <input type="checkbox" role="switch" bind:checked={molinoConfig.volar} data-testid="opcion-volar" />
+      </Interruptor>
     {:else if juego === 'reversi'}
       <!-- En red no hay «yo» ni «la IA»: se elige el asiento. -->
       <Eleccion titulo={T.opciones.negras} testid="reversi-negras">

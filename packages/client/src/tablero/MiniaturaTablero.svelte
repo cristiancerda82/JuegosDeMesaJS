@@ -3,6 +3,7 @@
   import FichaDomino from './FichaDomino.svelte';
   import { MINIATURAS, type IdJuegoTablero } from './miniaturas';
   import Tablero from './Tablero.svelte';
+  import TableroMolino from './TableroMolino.svelte';
 
   interface Props {
     juego: IdJuegoTablero;
@@ -27,6 +28,10 @@
         colorDe={(d) => m.colores?.[d] ?? d}
         soloVer
       />
+    </span>
+  {:else if m.tipo === 'molino'}
+    <span class="molino">
+      <TableroMolino puntos={m.puntos} resaltados={m.molino} nombreDe={() => ''} soloVer />
     </span>
   {:else if m.tipo === 'dados'}
     <span class="dados">
@@ -68,6 +73,15 @@
     align-items: center;
     justify-content: center;
     height: calc(var(--u) * 2);
+  }
+
+  .molino :global(.molino) {
+    --lado-molino: 100cqw;
+  }
+
+  .molino :global(.ganadora) {
+    animation: none;
+    outline-width: 1.5px;
   }
 
   .dados {

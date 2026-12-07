@@ -97,6 +97,9 @@ export const INTERFAZ = {
     reversi: 'Reversi',
     reversiDesc:
       'Trap your opponent’s discs between two of yours to flip them: whoever ends with more discs of their colour wins.',
+    molino: 'Nine Men’s Morris',
+    molinoDesc:
+      'Place and move your nine pieces to make three in a row: each mill lets you remove one of your opponent’s pieces.',
     bostonDesc:
       'The whist of the American War of Independence: bid 5 tricks, support a proposal or go alone for 8, with the boston above all.',
     escaleraCuarentaDesc:
@@ -414,6 +417,8 @@ export const INTERFAZ = {
     negras: 'Who plays black',
     servidaGana: 'A natural generala wins',
     servidaGanaDesc: 'Five of a kind on the first roll of a turn wins the game outright.',
+    volar: 'Fly with three pieces',
+    volarDesc: 'With only three pieces left, they can move to any free point.',
     fichasIniciales: 'Chips per player',
     fichasN: (n: number) => `${n} chips`,
     apuestaMaxima: 'Maximum bet',

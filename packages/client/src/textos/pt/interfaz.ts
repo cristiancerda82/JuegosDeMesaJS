@@ -97,6 +97,9 @@ export const INTERFAZ = {
     reversi: 'Reversi',
     reversiDesc:
       'Prenda as peças do adversário entre duas suas para virá-las: ganha quem terminar com mais peças da sua cor.',
+    molino: 'Trilha',
+    molinoDesc:
+      'Coloque e mova as suas nove peças para fazer três em linha: cada moinho deixa você tirar uma peça do adversário.',
     bostonDesc:
       'O whist da Guerra de Independência dos EUA: peça 5 vazas, apoie um pedido ou vá sozinho atrás de 8, com o boston acima de tudo.',
     escaleraCuarentaDesc:
@@ -415,6 +418,8 @@ export const INTERFAZ = {
     negras: 'Quem joga com as pretas',
     servidaGana: 'A general servida ganha',
     servidaGanaDesc: 'Cinco iguais no primeiro lançamento do turno ganham a partida na hora.',
+    volar: 'Voar com três peças',
+    volarDesc: 'Com só três peças, podem mover-se para qualquer ponto livre.',
     fichasIniciales: 'Fichas de cada jogador',
     fichasN: (n: number) => `${n} fichas`,
     apuestaMaxima: 'Aposta máxima',

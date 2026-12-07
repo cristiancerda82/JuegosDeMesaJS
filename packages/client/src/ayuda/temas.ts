@@ -652,6 +652,11 @@ const TEMAS: Partial<Record<IdJuego, Readonly<Record<string, number>>>> = {
     'triunfo-gastado': 1,
   },
   mentiroso: { bajar: 1 },
+  // El molino y quitar.
+  molino: {
+    accion: 2,
+    jugada: 2,
+  },
   mus: { apuesta: 4, contrato: 4, pujar: 4, subasta: 4 },
   ochoLoco: {
     'captura-siete-oros': 4,

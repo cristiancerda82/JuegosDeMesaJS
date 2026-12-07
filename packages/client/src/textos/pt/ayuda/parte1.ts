@@ -28,6 +28,7 @@ export const PARTE1 = {
     domino: 'Como jogar Dominó',
     generala: 'Como jogar General',
     reversi: 'Como jogar Reversi',
+    molino: 'Como jogar Trilha',
     spider: 'Como jogar Spider',
     piramide: 'Como jogar Pirâmide',
     golf: 'Como jogar Golf',

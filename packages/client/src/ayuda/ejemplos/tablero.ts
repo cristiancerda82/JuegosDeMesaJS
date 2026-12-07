@@ -36,6 +36,18 @@ const puntosJugada = (dados: readonly number[], c: CategoriaGenerala, servida = 
 const rev = (n: string) => casillaReversi(Number(n[1]) - 1, n.charCodeAt(0) - 97);
 
 export const TABLERO: Partial<Record<IdJuego, EjemplosJuego>> = {
+  molino: {
+    // Rojas en 0 y 1, amarillas en 9 y 13: las rojas ponen en 2 y cierran el lado de arriba.
+    molino: {
+      tipo: 'tablero',
+      descripcion: E.molino.molino.descripcion,
+      juego: 'molino',
+      jugadas: [0, 9, 1, 13],
+      marcada: 2,
+      efecto: 'molino',
+      explicacion: E.molino.molino.explicacion,
+    },
+  },
   reversi: {
     // Tras d3 y e3, las negras ponen en f3: voltean e3 (en horizontal) y e4 (en diagonal).
     voltear: {

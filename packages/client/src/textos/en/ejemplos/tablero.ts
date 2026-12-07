@@ -1,5 +1,12 @@
 /** Texts of the guide examples (`ayuda/ejemplos/tablero.ts`), by game and example. */
 export const TABLERO = {
+  molino: {
+    molino: {
+      descripcion:
+        'Red places their third piece on the top side of the outer square and makes a mill.',
+      explicacion: 'With the mill, red removes a yellow piece.',
+    },
+  },
   reversi: {
     voltear: {
       descripcion: 'Black plays f3 and traps two white discs: e3 horizontally and e4 diagonally.',

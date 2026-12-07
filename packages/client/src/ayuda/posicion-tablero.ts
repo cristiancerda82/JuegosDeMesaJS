@@ -1,4 +1,6 @@
 import {
+  LINEAS_MOLINO,
+  molino,
   reversi,
   soltarFicha,
   tableroVacioCuatro,
@@ -17,6 +19,15 @@ export function posicionEjemplo(e: EjemploTablero): {
   turno: number;
   ultima: number | null;
 } {
+  if (e.juego === 'molino') {
+    const inicial = molino.crear({ empieza: 0, volar: true }, 'ejemplo');
+    if (!inicial.ok) throw new Error(inicial.error);
+    let estado = inicial.valor;
+    for (const punto of e.jugadas) {
+      estado = molino.transicion(estado, estado.turno, { tipo: 'poner', punto });
+    }
+    return { tablero: estado.puntos, turno: estado.turno, ultima: e.jugadas.at(-1) ?? null };
+  }
   if (e.juego === 'reversi') {
     // Las negras las lleva el asiento 0 y empiezan desde la posición inicial.
     const inicial = reversi.crear({ negras: 0 }, 'ejemplo');
@@ -47,6 +58,14 @@ export function despuesEjemplo(e: EjemploTablero): {
   resaltadas: number[];
 } {
   const p = posicionEjemplo(e);
+  if (e.juego === 'molino') {
+    const tablero = [...p.tablero];
+    tablero[e.marcada] = p.turno;
+    const linea = LINEAS_MOLINO.find(
+      (l) => l.includes(e.marcada) && l.every((q) => tablero[q] === p.turno),
+    );
+    return { tablero, resaltadas: linea ? [...linea] : [e.marcada] };
+  }
   if (e.juego === 'reversi') {
     const volteadas = volteadasReversi(p.tablero, e.marcada, p.turno);
     const tablero = [...p.tablero];

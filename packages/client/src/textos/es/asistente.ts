@@ -82,6 +82,11 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Acciones que significan otra cosa en un juego concreto. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  molino: {
+    poner: 'pon en el punto resaltado',
+    mover: 'mueve la ficha resaltada',
+    quitar: 'quita la ficha resaltada',
+  },
   reversi: { poner: 'pon en la casilla resaltada' },
   generala: { tirar: 'vuelve a tirar', anotar: 'apunta en la casilla resaltada' },
   domino: { poner: 'pon la ficha resaltada', robar: 'roba del pozo' },
@@ -163,6 +168,11 @@ const RAZONES: Readonly<Record<string, string>> = {
 
 /** Razones que cambian en un juego concreto. */
 const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  molino: {
+    poner: 'es la que mejor te deja mirando varias jugadas por delante',
+    mover: 'es la que mejor te deja mirando varias jugadas por delante',
+    quitar: 'es la ficha que más le sirve al rival',
+  },
   reversi: { poner: 'es la que mejor te deja mirando varias jugadas por delante' },
   generala: {
     tirar: 'aún puedes mejorar la jugada',
@@ -411,6 +421,11 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  molino: {
+    poner: ['pone una ficha', 'busca un molino o te cierra uno'],
+    mover: ['mueve una ficha', 'busca un molino o te cierra uno'],
+    quitar: ['te quita una ficha', 'es la que más le molestaba'],
+  },
   reversi: { poner: ['pone una ficha', 'busca esquinas y dejarte pocas jugadas'] },
   generala: {
     tirar: ['vuelve a tirar', 'busca una jugada mejor'],
@@ -682,6 +697,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Generala: guarda los dados del número que más se repite y no taches pronto la generala ni el póker. Si tienes que tachar, empieza por los unos.',
   reversi:
     'Reversi: busca las esquinas, evita las casillas pegadas a una esquina libre y, al principio, más que fichas busca tener muchas jugadas.',
+  molino:
+    'Molino: al poner, ocupa los cruces y deja sitio para mover; busca dos molinos que compartan fichas y tapa los que el rival tiene a medio hacer.',
   bourre:
     'Bourré: gana bazas para quedarte con el bote. Si no tienes cartas buenas, es mejor no entrar en la mano.',
   tresillo:

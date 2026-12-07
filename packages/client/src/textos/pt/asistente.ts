@@ -82,6 +82,11 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Ações que significam outra coisa num jogo concreto. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  molino: {
+    poner: 'coloque no ponto destacado',
+    mover: 'mova a peça destacada',
+    quitar: 'tire a peça destacada',
+  },
   reversi: { poner: 'jogue na casa destacada' },
   generala: { tirar: 'lance de novo', anotar: 'marque na casa destacada' },
   domino: { poner: 'jogue a peça destacada', robar: 'compre do monte' },
@@ -163,6 +168,11 @@ const RAZONES: Readonly<Record<string, string>> = {
 
 /** Razões que mudam num jogo concreto. */
 const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  molino: {
+    poner: 'é a que melhor o deixa olhando várias jogadas à frente',
+    mover: 'é a que melhor o deixa olhando várias jogadas à frente',
+    quitar: 'é a peça que mais serve ao adversário',
+  },
   reversi: { poner: 'é a que melhor o deixa olhando várias jogadas à frente' },
   generala: { tirar: 'ainda dá para melhorar a jogada', anotar: 'é a casa que mais rende agora' },
   domino: { poner: 'você se livra de pontos e fica com números para responder' },
@@ -409,6 +419,11 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  molino: {
+    poner: ['coloca uma peça', 'procura um moinho ou fecha-lhe um'],
+    mover: ['move uma peça', 'procura um moinho ou fecha-lhe um'],
+    quitar: ['tira uma peça sua', 'era a que mais o incomodava'],
+  },
   reversi: { poner: ['coloca uma peça', 'procura cantos e deixar-lhe poucas jogadas'] },
   generala: {
     tirar: ['lança de novo', 'procura uma jogada melhor'],
@@ -680,6 +695,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'General: guarde os dados do número que mais se repete e não risque cedo a general nem a quadra. Se tiver de riscar, comece pelos uns.',
   reversi:
     'Reversi: procure os cantos, evite as casas coladas a um canto livre e, no começo, mais do que peças procure ter muitas jogadas.',
+  molino:
+    'Trilha: ao colocar, ocupe os cruzamentos e deixe espaço para mover; procure dois moinhos que partilhem peças e tape os que o adversário tem meio feitos.',
   bourre:
     'Bourré: ganhe vazas para ficar com o pote. Se não tiver cartas boas, é melhor não entrar na mão.',
   tresillo:

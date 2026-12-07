@@ -179,6 +179,9 @@ export const ES = {
     reversi: 'Reversi',
     reversiDesc:
       'Encierra las fichas del rival entre dos tuyas para voltearlas: gana quien acaba con más fichas de su color.',
+    molino: 'Molino',
+    molinoDesc:
+      'Pon y mueve tus nueve fichas para hacer tres en línea: cada molino te deja quitar una ficha al rival.',
     bostonDesc:
       'El whist de la Guerra de la Independencia: pide 5 bazas, sostén un pido o vete solo a por 8, con el boston por encima de todo.',
     escaleraCuarentaDesc:
@@ -499,6 +502,8 @@ export const ES = {
     negras: 'Llevan las negras',
     servidaGana: 'La generala servida gana',
     servidaGanaDesc: 'Cinco iguales en la primera tirada del turno ganan la partida en el acto.',
+    volar: 'Volar con tres fichas',
+    volarDesc: 'Con solo tres fichas, se pueden mover a cualquier punto libre.',
     fichasIniciales: 'Fichas de cada jugador',
     fichasN: (n: number) => `${n} fichas`,
     apuestaMaxima: 'Apuesta máxima',
@@ -2501,6 +2506,25 @@ export const ES = {
     quedan: (n: number) => (n === 1 ? '1 carta' : `${n} cartas`),
     bloqueada: 'La partida se ha bloqueado: gana quien tiene menos cartas.',
     clasificacion: 'Cartas que quedan',
+  },
+
+  molino: {
+    tablero: 'Tablero del Molino',
+    punto: (n: number, contenido: string) => `Punto ${n}: ${contenido}`,
+    vacio: 'libre',
+    fichaDe: (quien: string) => `ficha de ${quien}`,
+    turnoDe: (quien: string) => `Turno de ${quien}`,
+    pon: (n: number) => `Tu turno: pon una ficha (te quedan ${n})`,
+    mueve: 'Tu turno: toca una ficha tuya y después dónde la llevas',
+    vuela: 'Te quedan tres fichas: puedes llevar una a cualquier punto libre',
+    destino: 'Elige a qué punto la llevas',
+    quita: '¡Molino! Toca una ficha del rival para quitarla',
+    haceMolino: (quien: string, yo: boolean) => (yo ? '¡Haces molino!' : `${quien} hace molino`),
+    quitaUna: (quien: string) => `${quien} te quita una ficha`,
+    porPoner: (n: number) => `por poner ${n}`,
+    quitadas: (n: number) => `quitadas ${n}`,
+    fichas: (n: number) => (n === 1 ? '1 ficha' : `${n} fichas`),
+    clasificacion: 'Fichas',
   },
 
   reversi: {

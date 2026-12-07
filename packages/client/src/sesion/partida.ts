@@ -191,6 +191,10 @@ import {
   type ConfigReversi,
   type EstadoReversi,
   type VistaReversi,
+  type AccionMolino,
+  type ConfigMolino,
+  type EstadoMolino,
+  type VistaMolino,
   type ConfigBurroBazas,
   type EstadoBurroBazas,
   type VistaBurroBazas,
@@ -477,6 +481,7 @@ import {
   DEF_DOMINO,
   DEF_GENERALA,
   DEF_REVERSI,
+  DEF_MOLINO,
   DEF_KINGS_CORNER,
   DEF_OH_HELL,
   DEF_SPITE_MALICE,
@@ -673,6 +678,7 @@ export type SesionCuatroEnRaya = SesionMesa<
 >;
 export type SesionDomino = SesionMesa<ConfigDomino, EstadoDomino, AccionDomino, VistaDomino>;
 export type SesionReversi = SesionMesa<ConfigReversi, EstadoReversi, AccionReversi, VistaReversi>;
+export type SesionMolino = SesionMesa<ConfigMolino, EstadoMolino, AccionMolino, VistaMolino>;
 export type SesionGenerala = SesionMesa<
   ConfigGenerala,
   EstadoGenerala,
@@ -948,7 +954,8 @@ export type Partida =
   | { readonly id: 'cuatroEnRaya'; readonly sesion: SesionCuatroEnRaya }
   | { readonly id: 'domino'; readonly sesion: SesionDomino }
   | { readonly id: 'generala'; readonly sesion: SesionGenerala }
-  | { readonly id: 'reversi'; readonly sesion: SesionReversi };
+  | { readonly id: 'reversi'; readonly sesion: SesionReversi }
+  | { readonly id: 'molino'; readonly sesion: SesionMolino };
 
 export type ConfigJuego =
   | ConfigKlondike
@@ -1047,7 +1054,8 @@ export type ConfigJuego =
   | ConfigCuatroEnRaya
   | ConfigDomino
   | ConfigGenerala
-  | ConfigReversi;
+  | ConfigReversi
+  | ConfigMolino;
 
 function etiquetar<T>(id: IdJuego, r: Resultado<T>): Resultado<Partida> {
   return r.ok ? { ok: true, valor: { id, sesion: r.valor } as Partida } : r;
@@ -1248,6 +1256,8 @@ function conDef<R>(id: IdJuego, hacer: <C, E, A, V>(def: DefJuego<C, E, A, V>) =
       return hacer(DEF_GENERALA);
     case 'reversi':
       return hacer(DEF_REVERSI);
+    case 'molino':
+      return hacer(DEF_MOLINO);
     case 'ohHell':
       return hacer(DEF_OH_HELL);
     case 'spiteMalice':

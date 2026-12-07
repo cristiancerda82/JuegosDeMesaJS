@@ -729,4 +729,52 @@ export const PARTE11 = {
       ],
     },
   ],
+  molino: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'Two players, with 9 pieces each, play on a board of three squares joined by lines, with 24 points. Whoever gets three of their pieces in a row makes a mill and removes one of the opponent’s pieces. You lose when you are down to two pieces or cannot move.',
+      ],
+    },
+    {
+      titulo: 'Placing and moving',
+      texto: [
+        'First, in turn, each player places their 9 pieces on free points. Then each player moves one of their pieces along a line to a neighbouring free point.',
+        'When a player has only three pieces left, they can “fly”: move one to any free point (you can turn this off in the options).',
+      ],
+    },
+    {
+      titulo: 'The mill',
+      texto: [
+        'Three of your pieces on a line of the board (a side of a square or one of the lines joining them) form a mill. When you make one, you remove one of your opponent’s pieces that is not in a mill; if all of them are, you can remove any. Opening a mill and closing it again counts again.',
+      ],
+      ejemplo: 'molino',
+    },
+    {
+      titulo: 'The end',
+      texto: [
+        'You lose when you are down to two pieces, or cannot move on your turn. If 50 moves go by without anyone making a mill, the game is a draw.',
+      ],
+    },
+    {
+      titulo: 'At the table',
+      texto: [
+        'While placing, tap a marked point. To move, tap one of your pieces and then one of the marked points. After a mill, the opponent’s pieces you can remove are marked: tap one.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'While placing, don’t rush for a mill: take the junction points (the middles of the centre square) and leave your pieces room to move.',
+        'Best of all is a “running mill”: two mills that share pieces, so each move closes one.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'It is one of the oldest board games: boards carved in stone have been found from Roman times and in temples of various ages, and it was very popular in medieval Europe, where it appears in Alfonso X’s Book of Games. In Spanish it is called molino or alquerque de nueve, and in English, nine men’s morris.',
+      ],
+    },
+  ],
 } as const;

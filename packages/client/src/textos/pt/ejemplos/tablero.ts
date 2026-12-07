@@ -1,5 +1,12 @@
 /** Textos dos exemplos dos guias (`ayuda/ejemplos/tablero.ts`), por jogo e exemplo. */
 export const TABLERO = {
+  molino: {
+    molino: {
+      descripcion:
+        'As vermelhas colocam a terceira peça no lado de cima do quadrado exterior e fazem moinho.',
+      explicacion: 'Com o moinho, tiram uma peça amarela.',
+    },
+  },
   reversi: {
     voltear: {
       descripcion:

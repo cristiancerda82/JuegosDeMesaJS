@@ -40,7 +40,7 @@ describe('catálogo del menú', () => {
     expect(juegosDeFamilia('captura')).toHaveLength(8);
     expect(juegosDeFamilia('descarte')).toHaveLength(13);
     expect(juegosDeFamilia('envite')).toHaveLength(9);
-    expect(juegosDeFamilia('tablero')).toEqual(['cuatroEnRaya', 'domino', 'reversi']);
+    expect(juegosDeFamilia('tablero')).toEqual(['cuatroEnRaya', 'domino', 'reversi', 'molino']);
     expect(juegosDeFamilia('dados')).toEqual(['generala']);
   });
 

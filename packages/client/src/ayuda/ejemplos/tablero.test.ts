@@ -1,4 +1,5 @@
 import {
+  molino,
   reversi,
   volteadasReversi,
   CONFIG_GENERALA_POR_DEFECTO,
@@ -62,6 +63,18 @@ test('Reversi: la jugada marcada voltea en dos direcciones', () => {
   // Una en la misma fila y otra en otra fila: dos direcciones.
   const filas = new Set(volteadas.map((i) => Math.floor(i / 8)));
   expect(filas.size).toBe(2);
+});
+
+test('Molino: la ficha marcada cierra un molino y obliga a quitar', () => {
+  const e = tablero.ejemplo('molino', 'molino', 'tablero');
+  const p = posicionEjemplo(e);
+  expect(p.turno).toBe(0);
+  const inicial = molino.crear({ empieza: 0, volar: true }, 'x');
+  if (!inicial.ok) throw new Error(inicial.error);
+  const antes = { ...inicial.valor, puntos: p.tablero, porPoner: [7, 7], turno: 0 };
+  const tras = molino.transicion(antes, 0, { tipo: 'poner', punto: e.marcada });
+  expect(tras.quitando).toBe(0);
+  expect(molino.accionesLegales(tras, 0).every((a) => a.tipo === 'quitar')).toBe(true);
 });
 
 test('las posiciones de los ejemplos son de partida: sin líneas y con la ficha en su sitio', () => {

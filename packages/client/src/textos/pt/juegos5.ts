@@ -484,6 +484,24 @@ export const JUEGOS5 = {
     fichas: (n: number) => (n === 1 ? '1 peça' : `${n} peças`),
     clasificacion: 'Peças',
   },
+  molino: {
+    tablero: 'Tabuleiro da Trilha',
+    punto: (n: number, contenido: string) => `Ponto ${n}: ${contenido}`,
+    vacio: 'livre',
+    fichaDe: (quien: string) => `peça de ${quien}`,
+    turnoDe: (quien: string) => `Vez de ${quien}`,
+    pon: (n: number) => `Sua vez: coloque uma peça (restam ${n})`,
+    mueve: 'Sua vez: toque numa peça sua e depois para onde a leva',
+    vuela: 'Restam três peças: pode levar uma a qualquer ponto livre',
+    destino: 'Escolha para que ponto a leva',
+    quita: 'Moinho! Toque numa peça do adversário para tirá-la',
+    haceMolino: (quien: string, yo: boolean) => (yo ? 'Você faz moinho!' : `${quien} faz moinho`),
+    quitaUna: (quien: string) => `${quien} tira uma peça sua`,
+    porPoner: (n: number) => `por colocar ${n}`,
+    quitadas: (n: number) => `perdidas ${n}`,
+    fichas: (n: number) => (n === 1 ? '1 peça' : `${n} peças`),
+    clasificacion: 'Peças',
+  },
 } satisfies Pick<
   Textos,
   | 'preference'
@@ -498,6 +516,7 @@ export const JUEGOS5 = {
   | 'domino'
   | 'generala'
   | 'reversi'
+  | 'molino'
   | 'boston'
   | 'escaleraCuarenta'
   | 'fiveHundred'

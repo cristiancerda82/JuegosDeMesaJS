@@ -503,6 +503,24 @@ export const JUEGOS5 = {
     fichas: (n: number) => plural(n, 'disc', 'discs'),
     clasificacion: 'Discs',
   },
+  molino: {
+    tablero: 'Nine Men’s Morris board',
+    punto: (n: number, contenido: string) => `Point ${n}: ${contenido}`,
+    vacio: 'free',
+    fichaDe: (quien: string) => (quien === TU ? 'your piece' : `${quien}’s piece`),
+    turnoDe: (quien: string) => `${quien}’s turn`,
+    pon: (n: number) => `Your turn: place a piece (${n} left)`,
+    mueve: 'Your turn: tap one of your pieces and then where to move it',
+    vuela: 'You have three pieces left: you can move one to any free point',
+    destino: 'Choose where to move it',
+    quita: 'Mill! Tap one of your opponent’s pieces to remove it',
+    haceMolino: (quien: string, yo: boolean) => (yo ? 'You make a mill!' : `${quien} makes a mill`),
+    quitaUna: (quien: string) => `${quien} removes one of your pieces`,
+    porPoner: (n: number) => `${n} to place`,
+    quitadas: (n: number) => `${n} lost`,
+    fichas: (n: number) => plural(n, 'piece', 'pieces'),
+    clasificacion: 'Pieces',
+  },
 } satisfies Pick<
   Textos,
   | 'preference'
@@ -517,6 +535,7 @@ export const JUEGOS5 = {
   | 'domino'
   | 'generala'
   | 'reversi'
+  | 'molino'
   | 'boston'
   | 'escaleraCuarenta'
   | 'fiveHundred'

@@ -82,6 +82,11 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Actions that mean something else in a particular game. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  molino: {
+    poner: 'place on the highlighted point',
+    mover: 'move the highlighted piece',
+    quitar: 'remove the highlighted piece',
+  },
   reversi: { poner: 'play the highlighted square' },
   generala: { tirar: 'roll again', anotar: 'score in the highlighted box' },
   domino: { poner: 'play the highlighted tile', robar: 'draw from the boneyard' },
@@ -163,6 +168,11 @@ const RAZONES: Readonly<Record<string, string>> = {
 
 /** Reasons that change in a particular game. */
 const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  molino: {
+    poner: 'it leaves you best placed, looking several moves ahead',
+    mover: 'it leaves you best placed, looking several moves ahead',
+    quitar: 'it is the piece that helps your opponent most',
+  },
   reversi: { poner: 'it leaves you best placed, looking several moves ahead' },
   generala: {
     tirar: 'you can still improve the roll',
@@ -418,6 +428,11 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  molino: {
+    poner: ['places a piece', 'they are after a mill or blocking one of yours'],
+    mover: ['moves a piece', 'they are after a mill or blocking one of yours'],
+    quitar: ['removes one of your pieces', 'it was the one bothering them most'],
+  },
   reversi: { poner: ['places a disc', 'they are after corners and leaving you few moves'] },
   generala: {
     tirar: ['rolls again', 'they are after a better combination'],
@@ -690,6 +705,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Generala: keep the dice of the number that repeats most and don’t cross out the generala or four of a kind too early. If you must cross out, start with the ones.',
   reversi:
     'Reversi: go for the corners, avoid the squares next to an empty corner and, early on, aim for many moves rather than many discs.',
+  molino:
+    'Nine Men’s Morris: while placing, take the junctions and leave room to move; aim for two mills that share pieces and block the ones your opponent has half made.',
   bourre:
     'Bourré: win tricks to take the pot. If you don’t have good cards, it’s better not to enter the hand.',
   tresillo:

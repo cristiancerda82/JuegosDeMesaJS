@@ -79,16 +79,16 @@ export interface EjemploTabla {
 export interface EjemploTablero {
   readonly tipo: 'tablero';
   readonly descripcion: string;
-  readonly juego: 'cuatroEnRaya' | 'reversi';
+  readonly juego: 'cuatroEnRaya' | 'reversi' | 'molino';
   /**
-   * Las jugadas, por orden, desde la posición inicial: columnas en el 4 en raya y casillas en
-   * el Reversi.
+   * Las jugadas, por orden, desde la posición inicial: columnas en el 4 en raya, casillas en
+   * el Reversi y puntos donde se pone en el Molino.
    */
   readonly jugadas: readonly number[];
   /** La jugada marcada: su columna o su casilla. */
   readonly marcada: number;
   /** Lo que consigue: ganar la ronda, tapar la línea del rival o voltear en varias direcciones. */
-  readonly efecto: 'gana' | 'bloquea' | 'voltea';
+  readonly efecto: 'gana' | 'bloquea' | 'voltea' | 'molino';
   readonly explicacion: string;
 }
 

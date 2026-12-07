@@ -213,6 +213,12 @@ import {
   type ConfigReversi,
   type EstadoReversi,
   type VistaReversi,
+  molino,
+  CONFIG_MOLINO_POR_DEFECTO,
+  type AccionMolino,
+  type ConfigMolino,
+  type EstadoMolino,
+  type VistaMolino,
   type AccionManilla,
   type ConfigManilla,
   type EstadoManilla,
@@ -732,7 +738,8 @@ export type IdJuego =
   | 'cuatroEnRaya'
   | 'domino'
   | 'generala'
-  | 'reversi';
+  | 'reversi'
+  | 'molino';
 
 export const ID_JUEGOS: readonly IdJuego[] = [
   'klondike',
@@ -833,6 +840,7 @@ export const ID_JUEGOS: readonly IdJuego[] = [
   'domino',
   'generala',
   'reversi',
+  'molino',
 ];
 
 export type DefKlondike = DefJuego<ConfigKlondike, EstadoKlondike, AccionKlondike, VistaKlondike>;
@@ -2745,6 +2753,25 @@ export const DEF_REVERSI: DefReversi = {
   },
 };
 
+export type DefMolino = DefJuego<ConfigMolino, EstadoMolino, AccionMolino, VistaMolino>;
+
+/** Tiempo para ver cada jugada del rival. */
+const PAUSA_MOLINO_MS = 500;
+
+export const DEF_MOLINO: DefMolino = {
+  id: 'molino',
+  nombre: T.menu.molino,
+  juego: molino,
+  configPorDefecto: CONFIG_MOLINO_POR_DEFECTO,
+  ia: IAS.molino,
+  // Cada jugada del rival (también la ficha que quita), para verla.
+  pausaTras(antes, despues) {
+    const jugada = despues.ultima;
+    if (jugada === null || jugada === antes.ultima) return 0;
+    return jugada.asiento !== despues.asiento ? PAUSA_MOLINO_MS : 0;
+  },
+};
+
 export const JUEGOS = {
   klondike: DEF_KLONDIKE,
   brisca: DEF_BRISCA,
@@ -2844,6 +2871,7 @@ export const JUEGOS = {
   domino: DEF_DOMINO,
   generala: DEF_GENERALA,
   reversi: DEF_REVERSI,
+  molino: DEF_MOLINO,
 } as const;
 
 /** Semilla nueva para una partida; el cliente sí puede usar azar del sistema. */

@@ -729,4 +729,52 @@ export const PARTE11 = {
       ],
     },
   ],
+  molino: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Joga-se entre dois, com 9 peças cada um, num tabuleiro de três quadrados unidos por linhas, com 24 pontos. Quem consegue três peças suas em linha faz um moinho e tira uma peça do adversário. Perde quem fica com duas peças ou não pode mover.',
+      ],
+    },
+    {
+      titulo: 'Colocar e mover',
+      texto: [
+        'Primeiro, por turnos, cada um coloca as suas 9 peças em pontos livres. Depois, cada um move uma peça sua por uma linha para um ponto vizinho livre.',
+        'Quando a um jogador restam só três peças, ele pode «voar»: levar uma a qualquer ponto livre (dá para desligar nas opções).',
+      ],
+    },
+    {
+      titulo: 'O moinho',
+      texto: [
+        'Três peças suas numa linha do tabuleiro (um lado de um quadrado ou uma das linhas que os unem) formam um moinho. Ao fazê-lo, tira uma peça do adversário que não esteja num moinho; se todas estiverem, pode tirar qualquer uma. Abrir um moinho e fechá-lo de novo vale outra vez.',
+      ],
+      ejemplo: 'molino',
+    },
+    {
+      titulo: 'Fim',
+      texto: [
+        'Perde quem fica com duas peças, ou quem não pode mover na sua vez. Se passarem 50 jogadas de mover sem que ninguém faça moinho, a partida empata.',
+      ],
+    },
+    {
+      titulo: 'Na mesa',
+      texto: [
+        'Enquanto coloca, toque num ponto marcado. Para mover, toque numa peça sua e depois num dos pontos marcados. Depois de um moinho, as peças do adversário que pode tirar ficam marcadas: toque numa.',
+      ],
+    },
+    {
+      titulo: 'Dicas',
+      texto: [
+        'Ao colocar, não procure o moinho logo: ocupe os pontos de cruzamento (os meios do quadrado do centro) e deixe as suas peças com espaço para se mover.',
+        'O melhor é um «moinho de vai e vem»: dois moinhos que partilham peças, de modo que cada movimento fecha um.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'É um dos jogos de tabuleiro mais antigos: encontraram-se tabuleiros gravados em pedra da época romana e em templos de várias épocas, e foi muito popular na Europa medieval, onde aparece no Livro dos jogos de Afonso X. No Brasil é conhecido como trilha ou moinho, e em inglês como «nine men’s morris».',
+      ],
+    },
+  ],
 } as const;

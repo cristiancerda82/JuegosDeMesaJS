@@ -38,6 +38,7 @@ export const AYUDA = {
     domino: 'Cómo se juega al Dominó',
     generala: 'Cómo se juega a la Generala',
     reversi: 'Cómo se juega al Reversi',
+    molino: 'Cómo se juega al Molino',
     spider: 'Cómo se juega al Spider',
     piramide: 'Cómo se juega a la Pirámide',
     golf: 'Cómo se juega al Golf',
@@ -4674,6 +4675,55 @@ export const AYUDA = {
       plegada: true,
       texto: [
         'El Reversi se inventó en Inglaterra a finales del siglo XIX y fue muy popular en su época. En los años setenta del siglo XX se volvió a hacer famoso con otro nombre comercial, con la misma posición inicial que se usa aquí. Hoy hay torneos y campeonatos del mundo, y es uno de los primeros juegos de tablero en los que los ordenadores superaron a las personas.',
+      ],
+    },
+  ],
+
+  molino: [
+    {
+      titulo: 'El objetivo',
+      texto: [
+        'Se juega entre dos, con 9 fichas cada uno, en un tablero de tres cuadrados unidos por líneas, con 24 puntos. Quien consigue tres fichas suyas en línea hace un molino y quita una ficha al rival. Pierde quien se queda con dos fichas o no puede mover.',
+      ],
+    },
+    {
+      titulo: 'Poner y mover',
+      texto: [
+        'Primero, por turnos, cada uno pone sus 9 fichas en puntos libres. Después, cada uno mueve una ficha suya por una línea a un punto vecino libre.',
+        'Cuando a un jugador le quedan solo tres fichas, puede «volar»: llevar una a cualquier punto libre (se puede quitar en las opciones).',
+      ],
+    },
+    {
+      titulo: 'El molino',
+      texto: [
+        'Tres fichas tuyas en una línea del tablero (un lado de un cuadrado o una de las líneas que los unen) forman un molino. Al hacerlo, quitas una ficha del rival que no esté en un molino; si todas lo están, puedes quitar cualquiera. Abrir un molino y volver a cerrarlo vale otra vez.',
+      ],
+      ejemplo: 'molino',
+    },
+    {
+      titulo: 'Fin',
+      texto: [
+        'Pierde quien se queda con dos fichas, o quien no puede mover cuando le toca. Si pasan 50 jugadas de mover sin que nadie haga molino, la partida es tablas.',
+      ],
+    },
+    {
+      titulo: 'En la mesa',
+      texto: [
+        'Mientras pones, toca un punto marcado. Para mover, toca una ficha tuya y después uno de los puntos marcados. Tras un molino, las fichas del rival que puedes quitar se marcan: toca una.',
+      ],
+    },
+    {
+      titulo: 'Consejos',
+      texto: [
+        'Al poner, no busques el molino enseguida: ocupa los puntos de cruce (los medios del cuadrado del centro) y deja tus fichas con sitio para moverse.',
+        'Lo mejor es un «molino de ida y vuelta»: dos molinos que comparten fichas, de modo que cada movimiento cierra uno.',
+      ],
+    },
+    {
+      titulo: 'Un poco de historia',
+      plegada: true,
+      texto: [
+        'Es uno de los juegos de tablero más antiguos: se han encontrado tableros grabados en piedra de época romana y en templos de distintas épocas, y fue muy popular en la Europa medieval, donde aparece en el Libro de los juegos de Alfonso X. Se le conoce como molino, alquerque de nueve o tres en raya grande, y en inglés como «nine men’s morris».',
       ],
     },
   ],
