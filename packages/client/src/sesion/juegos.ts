@@ -249,6 +249,12 @@ import {
   type ConfigTamalou,
   type EstadoTamalou,
   type VistaTamalou,
+  eleusis,
+  CONFIG_ELEUSIS_POR_DEFECTO,
+  type AccionEleusis,
+  type ConfigEleusis,
+  type EstadoEleusis,
+  type VistaEleusis,
   type AccionManilla,
   type ConfigManilla,
   type EstadoManilla,
@@ -781,7 +787,8 @@ export type IdJuego =
   | 'backgammon'
   | 'ajedrez'
   | 'continental'
-  | 'tamalou';
+  | 'tamalou'
+  | 'eleusis';
 
 export const ID_JUEGOS: readonly IdJuego[] = [
   'klondike',
@@ -888,6 +895,7 @@ export const ID_JUEGOS: readonly IdJuego[] = [
   'ajedrez',
   'continental',
   'tamalou',
+  'eleusis',
 ];
 
 export type DefKlondike = DefJuego<ConfigKlondike, EstadoKlondike, AccionKlondike, VistaKlondike>;
@@ -2929,6 +2937,23 @@ export const DEF_TAMALOU: DefTamalou = {
   },
 };
 
+export type DefEleusis = DefJuego<ConfigEleusis, EstadoEleusis, AccionEleusis, VistaEleusis>;
+
+export const DEF_ELEUSIS: DefEleusis = {
+  id: 'eleusis',
+  nombre: T.menu.eleusis,
+  juego: eleusis,
+  configPorDefecto: CONFIG_ELEUSIS_POR_DEFECTO,
+  ia: IAS.eleusis,
+  // Se ve lo que hace cada rival; el fin de cada ronda lo detiene la propia mesa con el resumen.
+  pausaTras(antes, despues) {
+    const accion = despues.ultimaAccion;
+    if (accion === null || accion === antes.ultimaAccion) return 0;
+    if (despues.resultadosRondas.length > antes.resultadosRondas.length) return 0;
+    return accion.asiento !== despues.asiento ? PAUSA_REMIGIO_MS : 0;
+  },
+};
+
 export const JUEGOS = {
   klondike: DEF_KLONDIKE,
   brisca: DEF_BRISCA,
@@ -3034,6 +3059,7 @@ export const JUEGOS = {
   ajedrez: DEF_AJEDREZ,
   continental: DEF_CONTINENTAL,
   tamalou: DEF_TAMALOU,
+  eleusis: DEF_ELEUSIS,
 } as const;
 
 /** Semilla nueva para una partida; el cliente sí puede usar azar del sistema. */

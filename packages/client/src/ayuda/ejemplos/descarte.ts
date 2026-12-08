@@ -1,4 +1,11 @@
-import { poderTamalou, puntuarRondaTamalou, type IdCarta } from '@juegos/engine';
+import {
+  poderTamalou,
+  puntuarRondaTamalou,
+  REGLAS_SENCILLAS_ELEUSIS,
+  reglasPosiblesEleusis,
+  type IdCarta,
+  type PosicionEleusis,
+} from '@juegos/engine';
 import type { IdJuego } from '../../sesion/juegos';
 import type { EjemplosJuego } from '../tipos';
 import { baza, CUATRO, valores } from './bazas-puntos';
@@ -17,7 +24,34 @@ export const CARTAS_PODERES_TAMALOU: readonly IdCarta[] = [
 /** Las sumas del ejemplo de la puntuación del Tamalou: canta el primero y otro tiene menos. */
 export const SUMAS_TAMALOU: readonly number[] = [8, 5, 8, 15];
 
+/** El ejemplo del Eleusis: la anterior, una correcta y una rechazada con «Alternar rojo y negro». */
+export const CARTAS_ELEUSIS: readonly IdCarta[] = ['picas-4', 'corazones-7', 'treboles-9'];
+/** La fila del ejemplo de deducir: el 9 de tréboles se rechazó tras el 4 de picas. */
+export const FILA_ELEUSIS: readonly PosicionEleusis[] = [
+  { carta: 'picas-4', rechazadas: ['treboles-9'] },
+  { carta: 'corazones-7', rechazadas: [] },
+];
+
 export const DESCARTE: Partial<Record<IdJuego, EjemplosJuego>> = {
+  eleusis: {
+    jugar: {
+      tipo: 'cartas',
+      descripcion: E.eleusis.jugar.descripcion,
+      cartas: CARTAS_ELEUSIS.map((id, i) => ({ id, etiqueta: E.eleusis.jugar.etiquetas[i]! })),
+    },
+    deducir: {
+      tipo: 'tabla',
+      descripcion: E.eleusis.deducir.descripcion,
+      titulo: E.eleusis.deducir.titulo,
+      filas: REGLAS_SENCILLAS_ELEUSIS.map((r) => [
+        T.eleusis.reglas[r],
+        reglasPosiblesEleusis(FILA_ELEUSIS, REGLAS_SENCILLAS_ELEUSIS, []).includes(r)
+          ? E.eleusis.deducir.posible
+          : E.eleusis.deducir.descartada,
+      ]),
+    },
+  },
+
   tamalou: {
     poderes: {
       tipo: 'cartas',

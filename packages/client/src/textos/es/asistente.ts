@@ -82,6 +82,11 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Acciones que significan otra cosa en un juego concreto. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  eleusis: {
+    jugar: 'juega la carta resaltada',
+    sinJugada: 'di «No tengo jugada»',
+    adivinar: 'adivina la regla',
+  },
   tamalou: {
     robarMazo: 'roba del mazo',
     cogerPozo: 'toma la carta del pozo',
@@ -204,6 +209,11 @@ const RAZONES: Readonly<Record<string, string>> = {
 
 /** Razones que cambian en un juego concreto. */
 const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  eleusis: {
+    jugar: 'es la que más reglas posibles cumple',
+    sinJugada: 'ninguna carta cumple ninguna regla posible',
+    adivinar: 'quedan muy pocas reglas posibles',
+  },
   tamalou: {
     robarMazo: 'la carta del pozo no te mejora',
     cogerPozo: 'es baja y mejora tu peor carta',
@@ -493,6 +503,11 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  eleusis: {
+    jugar: ['juega una carta'],
+    sinJugada: ['dice «No tengo jugada»', 'cree que ninguna carta suya vale'],
+    adivinar: ['intenta adivinar la regla', 'le quedan pocas reglas posibles'],
+  },
   tamalou: {
     cogerPozo: ['toma la carta del pozo', 'mejora su fila'],
     cantar: ['canta «¡Tamalou!»', 'cree que suma menos que nadie'],
@@ -809,6 +824,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Continental: guarda los comodines, compra de contra solo lo que te acerca al contrato y, cuando otro se haya bajado, suelta las cartas altas que no te sirvan.',
   tamalou:
     'Tamalou: quítate las cartas altas que conoces, usa el 7 y el 8 para conocer las tuyas y canta solo cuando estés seguro de sumar menos que nadie.',
+  eleusis:
+    'Eleusis: fíjate en qué tienen en común las cartas de la fila con su anterior, juega cartas que descarten reglas y adivina cuando te queden pocas.',
   bourre:
     'Bourré: gana bazas para quedarte con el bote. Si no tienes cartas buenas, es mejor no entrar en la mano.',
   tresillo:

@@ -215,6 +215,10 @@ import {
   type ConfigTamalou,
   type EstadoTamalou,
   type VistaTamalou,
+  type AccionEleusis,
+  type ConfigEleusis,
+  type EstadoEleusis,
+  type VistaEleusis,
   type ConfigBurroBazas,
   type EstadoBurroBazas,
   type VistaBurroBazas,
@@ -507,6 +511,7 @@ import {
   DEF_AJEDREZ,
   DEF_CONTINENTAL,
   DEF_TAMALOU,
+  DEF_ELEUSIS,
   DEF_KINGS_CORNER,
   DEF_OH_HELL,
   DEF_SPITE_MALICE,
@@ -712,6 +717,7 @@ export type SesionContinental = SesionMesa<
   VistaContinental
 >;
 export type SesionTamalou = SesionMesa<ConfigTamalou, EstadoTamalou, AccionTamalou, VistaTamalou>;
+export type SesionEleusis = SesionMesa<ConfigEleusis, EstadoEleusis, AccionEleusis, VistaEleusis>;
 export type SesionAjedrez = SesionMesa<ConfigAjedrez, EstadoAjedrez, AccionAjedrez, VistaAjedrez>;
 export type SesionBackgammon = SesionMesa<
   ConfigBackgammon,
@@ -1000,7 +1006,8 @@ export type Partida =
   | { readonly id: 'backgammon'; readonly sesion: SesionBackgammon }
   | { readonly id: 'ajedrez'; readonly sesion: SesionAjedrez }
   | { readonly id: 'continental'; readonly sesion: SesionContinental }
-  | { readonly id: 'tamalou'; readonly sesion: SesionTamalou };
+  | { readonly id: 'tamalou'; readonly sesion: SesionTamalou }
+  | { readonly id: 'eleusis'; readonly sesion: SesionEleusis };
 
 export type ConfigJuego =
   | ConfigKlondike
@@ -1105,7 +1112,8 @@ export type ConfigJuego =
   | ConfigBackgammon
   | ConfigAjedrez
   | ConfigContinental
-  | ConfigTamalou;
+  | ConfigTamalou
+  | ConfigEleusis;
 
 function etiquetar<T>(id: IdJuego, r: Resultado<T>): Resultado<Partida> {
   return r.ok ? { ok: true, valor: { id, sesion: r.valor } as Partida } : r;
@@ -1318,6 +1326,8 @@ function conDef<R>(id: IdJuego, hacer: <C, E, A, V>(def: DefJuego<C, E, A, V>) =
       return hacer(DEF_CONTINENTAL);
     case 'tamalou':
       return hacer(DEF_TAMALOU);
+    case 'eleusis':
+      return hacer(DEF_ELEUSIS);
     case 'ohHell':
       return hacer(DEF_OH_HELL);
     case 'spiteMalice':

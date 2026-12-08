@@ -85,6 +85,7 @@
     ConfigAjedrez,
     ConfigContinental,
     ConfigTamalou,
+    ConfigEleusis,
     ConfigOhHell,
     ConfigSpiteMalice,
     ConfigPiramide,
@@ -246,6 +247,7 @@
   let ajedrezConfig: Editable<ConfigAjedrez> = $state({ ...JUEGOS.ajedrez.configPorDefecto });
   let continentalConfig: Editable<ConfigContinental> = $state({ ...JUEGOS.continental.configPorDefecto });
   let tamalouConfig: Editable<ConfigTamalou> = $state({ ...JUEGOS.tamalou.configPorDefecto });
+  let eleusisConfig: Editable<ConfigEleusis> = $state({ ...JUEGOS.eleusis.configPorDefecto });
   /** Jugadores del Dominó: «4p» en parejas, «4i» cada uno por su cuenta. */
   let dominoModo: '2' | '3' | '4p' | '4i' = $state('4p');
   let bostonConfig: Editable<ConfigBoston> = $state({ ...JUEGOS.boston.configPorDefecto });
@@ -398,6 +400,7 @@
       ajedrez: ajedrezConfig,
       continental: continentalConfig,
       tamalou: tamalouConfig,
+      eleusis: eleusisConfig,
       domino: {
         ...dominoConfig,
         jugadores: dominoModo === '2' ? 2 : dominoModo === '3' ? 3 : 4,
@@ -681,6 +684,25 @@
                   : T.opciones.empiezaIA}</label
           >
         {/each}
+      </Eleccion>
+    {:else if juego === 'eleusis'}
+      <Eleccion titulo={T.opciones.jugadores}>
+        {#each [2, 3, 4, 5, 6] as const as j (j)}
+          <label
+            ><input type="radio" bind:group={eleusisConfig.jugadores} value={j} data-testid="eleusis-jugadores-{j}" />
+            {T.opciones.jugadoresN(j)}</label
+          >
+        {/each}
+      </Eleccion>
+      <Eleccion titulo={T.opciones.reglas} testid="eleusis-reglas">
+        <label
+          ><input type="radio" bind:group={eleusisConfig.reglas} value="sencillas" data-testid="eleusis-reglas-sencillas" />
+          {T.opciones.reglasSencillas}</label
+        >
+        <label
+          ><input type="radio" bind:group={eleusisConfig.reglas} value="todas" data-testid="eleusis-reglas-todas" />
+          {T.opciones.reglasTodas}</label
+        >
       </Eleccion>
     {:else if juego === 'tamalou'}
       <Eleccion titulo={T.opciones.jugadores}>

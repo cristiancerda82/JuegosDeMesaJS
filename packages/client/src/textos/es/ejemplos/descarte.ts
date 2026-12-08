@@ -1,5 +1,19 @@
 /** Textos de los ejemplos de las guías (`ayuda/ejemplos/descarte.ts`), por juego y ejemplo. */
 export const DESCARTE = {
+  eleusis: {
+    jugar: {
+      descripcion:
+        'Con la regla «Alternar rojo y negro», tras el 4 de picas vale el 7 de corazones y no el 9 de tréboles.',
+      etiquetas: ['Anterior', 'Correcta', 'Rechazada'],
+    },
+    deducir: {
+      descripcion:
+        'Tras el 4 de picas se jugó el 7 de corazones, que fue correcto, y el 9 de tréboles, que fue rechazado. De las reglas sencillas, solo quedan dos posibles.',
+      titulo: 'Las reglas sencillas',
+      posible: 'Sigue siendo posible',
+      descartada: 'Descartada',
+    },
+  },
   tamalou: {
     poderes: {
       descripcion: 'Lo que deja hacer cada carta robada del mazo y descartada sin cambiarla.',

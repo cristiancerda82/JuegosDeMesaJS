@@ -1,5 +1,19 @@
 /** Texts of the guide examples (`ayuda/ejemplos/descarte.ts`), by game and example. */
 export const DESCARTE = {
+  eleusis: {
+    jugar: {
+      descripcion:
+        'With the rule “Alternate red and black”, after the 4 of spades the 7 of hearts is right and the 9 of clubs is not.',
+      etiquetas: ['Previous', 'Right', 'Rejected'],
+    },
+    deducir: {
+      descripcion:
+        'After the 4 of spades, the 7 of hearts was right and the 9 of clubs was rejected. Of the simple rules, only two are still possible.',
+      titulo: 'The simple rules',
+      posible: 'Still possible',
+      descartada: 'Ruled out',
+    },
+  },
   tamalou: {
     poderes: {
       descripcion:

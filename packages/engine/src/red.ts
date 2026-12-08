@@ -94,6 +94,7 @@ import { CONFIG_BACKGAMMON_POR_DEFECTO, backgammon } from './juegos/backgammon';
 import { CONFIG_AJEDREZ_POR_DEFECTO, ajedrez } from './juegos/ajedrez';
 import { CONFIG_CONTINENTAL_POR_DEFECTO, continental } from './juegos/continental';
 import { CONFIG_TAMALOU_POR_DEFECTO, tamalou } from './juegos/tamalou';
+import { CONFIG_ELEUSIS_POR_DEFECTO, eleusis } from './juegos/eleusis';
 import {
   CONFIG_ESCALERA_CUARENTA_POR_DEFECTO,
   escaleraACuarenta,
@@ -198,6 +199,7 @@ export const IDS_JUEGOS_EN_RED = [
   'ajedrez',
   'continental',
   'tamalou',
+  'eleusis',
 ] as const;
 
 export type IdJuegoRed = (typeof IDS_JUEGOS_EN_RED)[number];
@@ -331,6 +333,7 @@ export const JUEGOS_EN_RED: Readonly<Record<IdJuegoRed, JuegoEnRed>> = {
   ajedrez: entrada(ajedrez, IAS.ajedrez, CONFIG_AJEDREZ_POR_DEFECTO),
   continental: entrada(continental, IAS.continental, CONFIG_CONTINENTAL_POR_DEFECTO),
   tamalou: entrada(tamalou, IAS.tamalou, CONFIG_TAMALOU_POR_DEFECTO),
+  eleusis: entrada(eleusis, IAS.eleusis, CONFIG_ELEUSIS_POR_DEFECTO),
 };
 
 export const esJuegoEnRed = (id: unknown): id is IdJuegoRed =>

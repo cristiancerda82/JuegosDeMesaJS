@@ -695,6 +695,58 @@ export const JUEGOS5 = {
     apunta: (n: number) => `Scores ${n}`,
     siguienteRonda: 'Next round',
   },
+  eleusis: {
+    ronda: (n: number, total: number) => `Round ${n} of ${total}`,
+    regla: 'Rule',
+    reglas: {
+      alternarColor: 'Alternate red and black',
+      mismoColor: 'Same colour as the previous card',
+      mismoPalo: 'Same suit as the previous card',
+      paloONumero: 'Same suit or same number as the previous card',
+      alternarParidad: 'Alternate even and odd',
+      mismaParidad: 'Same parity as the previous card',
+      alternarAltoBajo: 'Alternate high (8 to K) and low (ace to 7)',
+      siguientePalo: 'The next suit: spades, hearts, diamonds, clubs',
+      cerca: '1 to 3 away from the previous card, wrapping round',
+      subir: '1 to 6 above the previous card, wrapping round',
+      colorDiceParidad: 'After a red card, even; after a black one, odd',
+      paridadDiceColor: 'After an even card, red; after an odd one, black',
+      colorDicePalo: 'After a black card, red; after a red one, the same suit',
+      mismoColorOtroNumero: 'Same colour and a different number from the previous card',
+      alternarPrimo: 'Alternate prime (2, 3, 5, 7, J, K) and not prime',
+      otroPaloMismaParidad: 'Different suit and same parity as the previous card',
+    },
+    faseJugar: 'Tap a card to play it, say “No play” or guess the rule',
+    sinJugada: 'No play',
+    adivinar: 'Guess the rule',
+    eligeRegla: 'Which is the rule?',
+    cancelar: 'Cancel',
+    fila: 'The line',
+    rechazadas: (n: number) => (n === 1 ? '1 rejected' : `${n} rejected`),
+    descartadas: 'Rules ruled out',
+    mazo: (n: number) => `Stock: ${n}`,
+    cartas: (n: number) => (n === 1 ? '1 card' : `${n} cards`),
+    juega: (quien: string, carta: string, correcta: boolean) =>
+      correcta
+        ? `${verbo(quien, 'play', 'plays')} ${carta}: right`
+        : `${verbo(quien, 'play', 'plays')} ${carta}: wrong, penalty cards`,
+    jugaste: (carta: string, correcta: boolean) =>
+      correcta ? `${carta}: right` : `${carta}: wrong, you draw`,
+    sinJugadaRazon: (quien: string) => `${quien} had no play: 4 cards fewer`,
+    sinJugadaError: (quien: string, carta: string) =>
+      `${quien} did have a play (${carta}) and draws 3`,
+    adivina: (quien: string, regla: string, acierto: boolean) =>
+      acierto
+        ? `${verbo(quien, 'guess', 'guesses')} the rule: “${regla}”`
+        : `${verbo(quien, 'say', 'says')} “${regla}”, and that’s not it`,
+    finRonda: (n: number) => `End of round ${n}`,
+    laRegla: (regla: string) => `The rule was: “${regla}”`,
+    terminaSinCartas: (quien: string) => `${quien} ran out of cards`,
+    terminaAdivino: (quien: string) => `${quien} guessed the rule`,
+    terminaMazo: 'The stock ran out',
+    apunta: (n: number) => `Scores ${n}`,
+    siguienteRonda: 'Next round',
+  },
 } satisfies Pick<
   Textos,
   | 'preference'
@@ -715,6 +767,7 @@ export const JUEGOS5 = {
   | 'ajedrez'
   | 'continental'
   | 'tamalou'
+  | 'eleusis'
   | 'boston'
   | 'escaleraCuarenta'
   | 'fiveHundred'

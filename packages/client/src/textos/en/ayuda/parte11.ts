@@ -1067,4 +1067,59 @@ export const PARTE11 = {
       ],
     },
   ],
+  eleusis: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'From 2 to 6 players, each for themselves, with two French decks. At the start of each round the app thinks of a secret rule saying which card may follow the previous one, and nobody knows it. Everyone gets 12 cards, and whoever ends up with the fewest wins.',
+      ],
+    },
+    {
+      titulo: 'The secret rule',
+      texto: [
+        'A face-up card starts the line. Each card played is compared with the previous one, the last right card in the line: if it follows the rule, it goes to the line; if not, it stays under the previous card, for everyone to see. The rules are about colour, suit, number or whether it is even or odd.',
+      ],
+      ejemplo: 'jugar',
+    },
+    {
+      titulo: 'Your turn',
+      texto: [
+        'On your turn you play a card from your hand. If it’s wrong, you draw 2. You can also say “No play”: if you’re right, you keep 4 fewer cards; if not, the app plays a right card for you and you draw 3.',
+        'Or you can guess the rule by choosing it from the list. If you’re right, the round ends; if not, you draw 3 and that rule is ruled out.',
+      ],
+    },
+    {
+      titulo: 'Working out the rule',
+      texto: [
+        'Each card in the line and each rejected card gives you clues: rules that don’t explain them are ruled out. Look at what the right cards share with the previous one, and what went wrong with the rejected ones.',
+      ],
+      ejemplo: 'deducir',
+    },
+    {
+      titulo: 'End of the round and scoring',
+      texto: [
+        'The round ends when someone runs out of cards, when someone guesses the rule or when the stock runs out, and then the rule is revealed. Everyone scores the cards they have left; whoever ran out or guessed scores 0.',
+        'You play as many rounds as there are players, each with a new rule, and the lowest score at the end wins.',
+      ],
+    },
+    {
+      titulo: 'At the table',
+      texto: [
+        'Tap a card in your hand to play it. “Guess the rule” opens the list of rules; the ones ruled out are crossed out. With the “All” option, rules that compare numbers or combine two conditions come in too.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'Early on, play cards that teach you something: a card very different from the previous one rules out many rules at once. When only a few rules are left, risk a guess: getting it right takes you to 0, and missing only costs 3 cards.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'Eleusis was invented by Robert Abbott in 1956 and made known by Martin Gardner in his mathematical games columns. It has been used to explain how science works: you observe cases, propose hypotheses and discard those that don’t fit. Its name comes from the Eleusinian Mysteries of ancient Greece.',
+      ],
+    },
+  ],
 } as const;

@@ -1,5 +1,8 @@
 import {
   cargaA,
+  cumpleEleusis,
+  REGLAS_SENCILLAS_ELEUSIS,
+  reglasPosiblesEleusis,
   poderTamalou,
   puntuarRondaTamalou,
   vaACasilla,
@@ -55,7 +58,13 @@ import { expect, test } from 'vitest';
 import { T } from '../../textos';
 import type { EjemploAntesDespues } from '../tipos';
 import { triunfoDe, verificador } from './comprobar';
-import { CARTAS_PODERES_TAMALOU, DESCARTE, SUMAS_TAMALOU } from './descarte';
+import {
+  CARTAS_ELEUSIS,
+  CARTAS_PODERES_TAMALOU,
+  DESCARTE,
+  FILA_ELEUSIS,
+  SUMAS_TAMALOU,
+} from './descarte';
 import { ENVITE } from './envite';
 
 const descarte = verificador(DESCARTE);
@@ -303,6 +312,24 @@ test('Tamalou: los poderes y la puntuación son los del motor', () => {
   const puntos = descarte.ejemplo('tamalou', 'puntos', 'tabla').filas;
   expect(puntos.map((f) => f[1])).toEqual([18, 0, 8, 15].map((n) => T.ayuda.puntos(n)));
   expect(puntuarRondaTamalou(SUMAS_TAMALOU, 0)).toEqual([18, 0, 8, 15]);
+});
+
+test('Eleusis: la carta correcta, la rechazada y las reglas posibles son las del motor', () => {
+  const [anterior, correcta, rechazada] = CARTAS_ELEUSIS as [IdCarta, IdCarta, IdCarta];
+  const jugar = descarte.ejemplo('eleusis', 'jugar', 'cartas').cartas;
+  expect(jugar.map((c) => c.id)).toEqual([anterior, correcta, rechazada]);
+  expect(cumpleEleusis('alternarColor', anterior, correcta)).toBe(true);
+  expect(cumpleEleusis('alternarColor', anterior, rechazada)).toBe(false);
+  expect(FILA_ELEUSIS.map((p) => p.carta)).toEqual([anterior, correcta]);
+  expect(FILA_ELEUSIS[0]!.rechazadas).toEqual([rechazada]);
+  const E = T.ayuda.ejemplos.eleusis.deducir;
+  const filas = descarte.ejemplo('eleusis', 'deducir', 'tabla').filas;
+  const posibles = filas.filter((f) => f[1] === E.posible).map((f) => f[0]);
+  expect(posibles).toEqual([T.eleusis.reglas.alternarColor, T.eleusis.reglas.siguientePalo]);
+  expect(reglasPosiblesEleusis(FILA_ELEUSIS, REGLAS_SENCILLAS_ELEUSIS, [])).toEqual([
+    'alternarColor',
+    'siguientePalo',
+  ]);
 });
 
 test('todos los ejemplos de descarte están comprobados', () => {

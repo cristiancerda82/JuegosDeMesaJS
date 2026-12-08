@@ -82,6 +82,11 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Ações que significam outra coisa num jogo concreto. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  eleusis: {
+    jugar: 'jogue a carta destacada',
+    sinJugada: 'diga «Não tenho jogada»',
+    adivinar: 'adivinhe a regra',
+  },
   tamalou: {
     robarMazo: 'compre do monte',
     cogerPozo: 'pegue a carta do lixo',
@@ -204,6 +209,11 @@ const RAZONES: Readonly<Record<string, string>> = {
 
 /** Razões que mudam num jogo concreto. */
 const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  eleusis: {
+    jugar: 'é a que cumpre mais regras possíveis',
+    sinJugada: 'nenhuma carta cumpre nenhuma regra possível',
+    adivinar: 'restam muito poucas regras possíveis',
+  },
   tamalou: {
     robarMazo: 'a carta do lixo não o melhora',
     cogerPozo: 'é baixa e melhora a sua pior carta',
@@ -491,6 +501,11 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  eleusis: {
+    jugar: ['joga uma carta'],
+    sinJugada: ['diz «Não tenho jogada»', 'acha que nenhuma carta sua vale'],
+    adivinar: ['tenta adivinhar a regra', 'restam-lhe poucas regras possíveis'],
+  },
   tamalou: {
     cogerPozo: ['pega a carta do lixo', 'melhora a sua fila'],
     cantar: ['canta «Tamalou!»', 'acha que soma menos do que ninguém'],
@@ -807,6 +822,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Continental: guarde os curingas, compre fora de vez só o que o aproxima do contrato e, quando outro já tiver baixado, livre-se das cartas altas que não lhe sirvam.',
   tamalou:
     'Tamalou: livre-se das cartas altas que conhece, use o 7 e o 8 para conhecer as suas e cante só quando tiver a certeza de somar menos do que ninguém.',
+  eleusis:
+    'Eleusis: repare no que as cartas da fila têm em comum com a anterior, jogue cartas que descartem regras e adivinhe quando lhe restarem poucas.',
   bourre:
     'Bourré: ganhe vazas para ficar com o pote. Se não tiver cartas boas, é melhor não entrar na mão.',
   tresillo:

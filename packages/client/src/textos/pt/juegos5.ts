@@ -673,6 +673,53 @@ export const JUEGOS5 = {
     apunta: (n: number) => `Conta ${n}`,
     siguienteRonda: 'Rodada seguinte',
   },
+  eleusis: {
+    ronda: (n: number, total: number) => `Rodada ${n} de ${total}`,
+    regla: 'Regra',
+    reglas: {
+      alternarColor: 'Alternar vermelho e preto',
+      mismoColor: 'Mesma cor que a anterior',
+      mismoPalo: 'Mesmo naipe que a anterior',
+      paloONumero: 'Mesmo naipe ou mesmo número que a anterior',
+      alternarParidad: 'Alternar par e ímpar',
+      mismaParidad: 'Mesma paridade que a anterior',
+      alternarAltoBajo: 'Alternar alta (8 a K) e baixa (Ás a 7)',
+      siguientePalo: 'O naipe seguinte: espadas, copas, ouros, paus',
+      cerca: 'De 1 a 3 de diferença da anterior, dando a volta',
+      subir: 'De 1 a 6 acima da anterior, dando a volta',
+      colorDiceParidad: 'Depois de uma vermelha, par; depois de uma preta, ímpar',
+      paridadDiceColor: 'Depois de uma par, vermelha; depois de uma ímpar, preta',
+      colorDicePalo: 'Depois de uma preta, vermelha; depois de uma vermelha, o mesmo naipe',
+      mismoColorOtroNumero: 'Mesma cor e número diferente da anterior',
+      alternarPrimo: 'Alternar primo (2, 3, 5, 7, J, K) e não primo',
+      otroPaloMismaParidad: 'Naipe diferente e mesma paridade que a anterior',
+    },
+    faseJugar: 'Toque numa carta para a jogar, diga «Não tenho jogada» ou adivinhe a regra',
+    sinJugada: 'Não tenho jogada',
+    adivinar: 'Adivinhar a regra',
+    eligeRegla: 'Qual é a regra?',
+    cancelar: 'Cancelar',
+    fila: 'A fila',
+    rechazadas: (n: number) => (n === 1 ? '1 rejeitada' : `${n} rejeitadas`),
+    descartadas: 'Regras descartadas',
+    mazo: (n: number) => `Monte: ${n}`,
+    cartas: (n: number) => (n === 1 ? '1 carta' : `${n} cartas`),
+    juega: (quien: string, carta: string, correcta: boolean) =>
+      correcta ? `${quien} joga ${carta}: certa` : `${quien} joga ${carta}: não vale, compra`,
+    jugaste: (carta: string, correcta: boolean) =>
+      correcta ? `${carta}: certa` : `${carta}: não vale, compra`,
+    sinJugadaRazon: (quien: string) => `${quien} não tinha jogada: fica com menos 4 cartas`,
+    sinJugadaError: (quien: string, carta: string) => `${quien} tinha jogada (${carta}) e compra 3`,
+    adivina: (quien: string, regla: string, acierto: boolean) =>
+      acierto ? `${quien} adivinha a regra: «${regla}»` : `${quien} diz «${regla}» e não é`,
+    finRonda: (n: number) => `Fim da rodada ${n}`,
+    laRegla: (regla: string) => `A regra era: «${regla}»`,
+    terminaSinCartas: (quien: string) => `${quien} ficou sem cartas`,
+    terminaAdivino: (quien: string) => `${quien} adivinhou a regra`,
+    terminaMazo: 'O monte acabou',
+    apunta: (n: number) => `Conta ${n}`,
+    siguienteRonda: 'Rodada seguinte',
+  },
 } satisfies Pick<
   Textos,
   | 'preference'
@@ -693,6 +740,7 @@ export const JUEGOS5 = {
   | 'ajedrez'
   | 'continental'
   | 'tamalou'
+  | 'eleusis'
   | 'boston'
   | 'escaleraCuarenta'
   | 'fiveHundred'

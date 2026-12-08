@@ -115,6 +115,9 @@ export const INTERFAZ = {
     tamalou: 'Tamalou',
     tamalouDesc:
       'A memory game: four face-down cards you only half know, powers to peek, spy and swap, and the lowest total wins.',
+    eleusis: 'Eleusis',
+    eleusisDesc:
+      'A deduction game: the app thinks of a secret rule about which card may follow which, and you find it out by playing. Fewest cards left wins.',
     bostonDesc:
       'The whist of the American War of Independence: bid 5 tricks, support a proposal or go alone for 8, with the boston above all.',
     escaleraCuarentaDesc:
@@ -448,6 +451,8 @@ export const INTERFAZ = {
     reglas: 'Rules',
     reglasContinental: 'Continental (7 hands)',
     reglasCarioca: 'Carioca (8 rounds of 12 cards)',
+    reglasSencillas: 'Simple (8 rules)',
+    reglasTodas: 'All (16 rules)',
     igualarDescartes: 'Match discards',
     igualarDescartesDesc: 'After each discard, you can throw a card of the same number',
     recordarVistas: 'Remember seen cards',

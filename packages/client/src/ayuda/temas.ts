@@ -11,6 +11,11 @@ import type { IdJuego } from '../sesion/juegos';
  * tienen sección.
  */
 const TEMAS: Partial<Record<IdJuego, Readonly<Record<string, number>>>> = {
+  // El turno: jugar, «No tengo jugada» o adivinar.
+  eleusis: {
+    accion: 2,
+    jugada: 2,
+  },
   // El turno, los poderes e igualar.
   tamalou: {
     accion: 2,

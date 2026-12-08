@@ -1,5 +1,19 @@
 /** Textos dos exemplos do guia (`ayuda/ejemplos/descarte.ts`), por jogo e exemplo. */
 export const DESCARTE = {
+  eleusis: {
+    jugar: {
+      descripcion:
+        'Com a regra «Alternar vermelho e preto», depois do 4 de espadas vale o 7 de copas e não o 9 de paus.',
+      etiquetas: ['Anterior', 'Certa', 'Rejeitada'],
+    },
+    deducir: {
+      descripcion:
+        'Depois do 4 de espadas jogou-se o 7 de copas, que foi certo, e o 9 de paus, que foi rejeitado. Das regras simples, só restam duas possíveis.',
+      titulo: 'As regras simples',
+      posible: 'Ainda é possível',
+      descartada: 'Descartada',
+    },
+  },
   tamalou: {
     poderes: {
       descripcion: 'O que deixa fazer cada carta comprada do monte e descartada sem a trocar.',

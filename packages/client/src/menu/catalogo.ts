@@ -339,6 +339,7 @@ export const CATALOGO: Readonly<Record<IdJuego, EntradaCatalogo>> = {
   ]),
   crapette: entrada('descarte', F, T.menu.crapetteDesc, ['corazones-1', 'corazones-2', 'picas-13']),
   tamalou: entrada('descarte', F, T.menu.tamalouDesc, ['picas-7', 'corazones-1', 'treboles-12']),
+  eleusis: entrada('descarte', F, T.menu.eleusisDesc, ['picas-4', 'corazones-7', 'treboles-9']),
 
   // ── Envite y apuestas ──
   mus: entrada('envite', E, T.menu.musDesc, ['oros-12', 'copas-3', 'espadas-1']),

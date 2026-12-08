@@ -197,6 +197,9 @@ export const ES = {
     tamalou: 'Tamalou',
     tamalouDesc:
       'De memoria: cuatro cartas boca abajo que solo conoces a medias, poderes para mirar, espiar y cambiar, y gana quien suma menos.',
+    eleusis: 'Eleusis',
+    eleusisDesc:
+      'De deducción: la app piensa una regla secreta sobre qué carta puede seguir a cuál, y la descubres jugando. Gana quien se queda con menos cartas.',
     bostonDesc:
       'El whist de la Guerra de la Independencia: pide 5 bazas, sostén un pido o vete solo a por 8, con el boston por encima de todo.',
     escaleraCuarentaDesc:
@@ -533,6 +536,8 @@ export const ES = {
     reglas: 'Reglas',
     reglasContinental: 'Continental (7 manos)',
     reglasCarioca: 'Carioca (8 rondas de 12 cartas)',
+    reglasSencillas: 'Sencillas (8 reglas)',
+    reglasTodas: 'Todas (16 reglas)',
     igualarDescartes: 'Igualar descartes',
     igualarDescartesDesc: 'Tras cada descarte, se puede tirar una carta del mismo número',
     recordarVistas: 'Recordar las cartas vistas',
@@ -2539,6 +2544,55 @@ export const ES = {
     quedan: (n: number) => (n === 1 ? '1 carta' : `${n} cartas`),
     bloqueada: 'La partida se ha bloqueado: gana quien tiene menos cartas.',
     clasificacion: 'Cartas que quedan',
+  },
+
+  eleusis: {
+    ronda: (n: number, total: number) => `Ronda ${n} de ${total}`,
+    regla: 'Regla',
+    reglas: {
+      alternarColor: 'Alternar rojo y negro',
+      mismoColor: 'Mismo color que la anterior',
+      mismoPalo: 'Mismo palo que la anterior',
+      paloONumero: 'Mismo palo o mismo número que la anterior',
+      alternarParidad: 'Alternar par e impar',
+      mismaParidad: 'Misma paridad que la anterior',
+      alternarAltoBajo: 'Alternar alta (8 a K) y baja (As a 7)',
+      siguientePalo: 'El palo siguiente: picas, corazones, diamantes, tréboles',
+      cerca: 'De 1 a 3 de diferencia con la anterior, dando la vuelta',
+      subir: 'De 1 a 6 por encima de la anterior, dando la vuelta',
+      colorDiceParidad: 'Tras una roja, par; tras una negra, impar',
+      paridadDiceColor: 'Tras una par, roja; tras una impar, negra',
+      colorDicePalo: 'Tras una negra, roja; tras una roja, el mismo palo',
+      mismoColorOtroNumero: 'Mismo color y distinto número que la anterior',
+      alternarPrimo: 'Alternar primo (2, 3, 5, 7, J, K) y no primo',
+      otroPaloMismaParidad: 'Distinto palo y misma paridad que la anterior',
+    },
+    faseJugar: 'Toca una carta para jugarla, di «No tengo jugada» o adivina la regla',
+    sinJugada: 'No tengo jugada',
+    adivinar: 'Adivinar la regla',
+    eligeRegla: '¿Cuál es la regla?',
+    cancelar: 'Cancelar',
+    fila: 'La fila',
+    rechazadas: (n: number) => (n === 1 ? '1 rechazada' : `${n} rechazadas`),
+    descartadas: 'Reglas descartadas',
+    mazo: (n: number) => `Mazo: ${n}`,
+    cartas: (n: number) => (n === 1 ? '1 carta' : `${n} cartas`),
+    juega: (quien: string, carta: string, correcta: boolean) =>
+      correcta ? `${quien} juega ${carta}: correcta` : `${quien} juega ${carta}: no vale, roba`,
+    jugaste: (carta: string, correcta: boolean) =>
+      correcta ? `${carta}: correcta` : `${carta}: no vale, robas`,
+    sinJugadaRazon: (quien: string) => `${quien} no tenía jugada: se queda con 4 cartas menos`,
+    sinJugadaError: (quien: string, carta: string) =>
+      `${quien} sí tenía jugada (${carta}) y roba 3`,
+    adivina: (quien: string, regla: string, acierto: boolean) =>
+      acierto ? `${quien} adivina la regla: «${regla}»` : `${quien} dice «${regla}» y no es`,
+    finRonda: (n: number) => `Fin de la ronda ${n}`,
+    laRegla: (regla: string) => `La regla era: «${regla}»`,
+    terminaSinCartas: (quien: string) => `${quien} se quedó sin cartas`,
+    terminaAdivino: (quien: string) => `${quien} adivinó la regla`,
+    terminaMazo: 'Se acabó el mazo',
+    apunta: (n: number) => `Se apunta ${n}`,
+    siguienteRonda: 'Siguiente ronda',
   },
 
   tamalou: {

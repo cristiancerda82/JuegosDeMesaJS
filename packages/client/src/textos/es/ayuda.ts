@@ -44,6 +44,7 @@ export const AYUDA = {
     ajedrez: 'Cómo se juega al Ajedrez',
     continental: 'Cómo se juega al Continental',
     tamalou: 'Cómo se juega al Tamalou',
+    eleusis: 'Cómo se juega al Eleusis',
     spider: 'Cómo se juega al Spider',
     piramide: 'Cómo se juega a la Pirámide',
     golf: 'Cómo se juega al Golf',
@@ -4729,6 +4730,62 @@ export const AYUDA = {
       plegada: true,
       texto: [
         'Es uno de los juegos de tablero más antiguos: se han encontrado tableros grabados en piedra de época romana y en templos de distintas épocas, y fue muy popular en la Europa medieval, donde aparece en el Libro de los juegos de Alfonso X. Se le conoce como molino, alquerque de nueve o tres en raya grande, y en inglés como «nine men’s morris».',
+      ],
+    },
+  ],
+
+  eleusis: [
+    {
+      titulo: 'El objetivo',
+      texto: [
+        'Se juega de 2 a 6, cada uno por su cuenta, con dos barajas francesas. Al empezar cada ronda la app piensa una regla secreta que dice qué carta puede seguir a la anterior, y nadie la conoce. Cada uno recibe 12 cartas, y gana quien se queda con menos.',
+      ],
+    },
+    {
+      titulo: 'La regla secreta',
+      texto: [
+        'Una carta boca arriba empieza la fila. Cada carta que se juega se compara con la anterior, que es la última carta correcta de la fila: si cumple la regla, va a la fila; si no, queda debajo de la anterior, a la vista de todos. Las reglas hablan del color, del palo, del número o de si es par o impar.',
+      ],
+      ejemplo: 'jugar',
+    },
+    {
+      titulo: 'El turno',
+      texto: [
+        'En tu turno juegas una carta de tu mano. Si no vale, robas 2. También puedes decir «No tengo jugada»: si tienes razón, te quedas con 4 cartas menos; si no, la app juega por ti una carta que valía y robas 3.',
+        'O puedes adivinar la regla eligiéndola de la lista. Si aciertas, la ronda termina; si fallas, robas 3 y esa regla queda descartada.',
+      ],
+    },
+    {
+      titulo: 'Deducir la regla',
+      texto: [
+        'Cada carta de la fila y cada rechazada te dan pistas: las reglas que no las explican quedan descartadas. Mira qué tienen en común las correctas con su anterior, y qué falló en las rechazadas.',
+      ],
+      ejemplo: 'deducir',
+    },
+    {
+      titulo: 'Fin de la ronda y puntos',
+      texto: [
+        'La ronda termina cuando alguien se queda sin cartas, cuando alguien adivina la regla o cuando se acaba el mazo, y entonces se desvela la regla. Cada uno se apunta las cartas que le quedan; quien se quedó sin cartas o adivinó se apunta 0.',
+        'Se juegan tantas rondas como jugadores, cada una con una regla nueva, y gana quien tiene menos puntos al final.',
+      ],
+    },
+    {
+      titulo: 'En la mesa',
+      texto: [
+        'Toca una carta de tu mano para jugarla. «Adivinar la regla» abre la lista de reglas; las descartadas aparecen tachadas. Con la opción «Todas» entran también las reglas que comparan números o combinan dos condiciones.',
+      ],
+    },
+    {
+      titulo: 'Consejos',
+      texto: [
+        'Al principio, juega cartas que te enseñen algo: una carta muy distinta de la anterior descarta muchas reglas de golpe. Cuando te queden pocas reglas posibles, arriésgate a adivinar: acertar te deja a 0 y fallar solo cuesta 3 cartas.',
+      ],
+    },
+    {
+      titulo: 'Un poco de historia',
+      plegada: true,
+      texto: [
+        'El Eleusis lo inventó Robert Abbott en 1956 y lo dio a conocer Martin Gardner en sus columnas de juegos matemáticos. Se ha usado para explicar cómo trabaja la ciencia: se observan casos, se proponen hipótesis y se descartan las que no encajan. Su nombre viene de los misterios de Eleusis de la antigua Grecia.',
       ],
     },
   ],

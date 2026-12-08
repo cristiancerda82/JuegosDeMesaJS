@@ -1067,4 +1067,59 @@ export const PARTE11 = {
       ],
     },
   ],
+  eleusis: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Joga-se de 2 a 6, cada um por si, com dois baralhos franceses. No início de cada rodada a app pensa numa regra secreta que diz que carta pode seguir a anterior, e ninguém a conhece. Cada um recebe 12 cartas, e ganha quem ficar com menos.',
+      ],
+    },
+    {
+      titulo: 'A regra secreta',
+      texto: [
+        'Uma carta virada para cima começa a fila. Cada carta jogada compara-se com a anterior, que é a última carta certa da fila: se cumpre a regra, vai para a fila; se não, fica debaixo da anterior, à vista de todos. As regras falam da cor, do naipe, do número ou de ser par ou ímpar.',
+      ],
+      ejemplo: 'jugar',
+    },
+    {
+      titulo: 'A vez',
+      texto: [
+        'Na sua vez joga uma carta da sua mão. Se não vale, compra 2. Também pode dizer «Não tenho jogada»: se tiver razão, fica com menos 4 cartas; se não, a app joga por si uma carta que valia e compra 3.',
+        'Ou pode adivinhar a regra escolhendo-a da lista. Se acertar, a rodada termina; se falhar, compra 3 e essa regra fica descartada.',
+      ],
+    },
+    {
+      titulo: 'Deduzir a regra',
+      texto: [
+        'Cada carta da fila e cada rejeitada dão-lhe pistas: as regras que não as explicam ficam descartadas. Veja o que as certas têm em comum com a anterior, e o que falhou nas rejeitadas.',
+      ],
+      ejemplo: 'deducir',
+    },
+    {
+      titulo: 'Fim da rodada e pontos',
+      texto: [
+        'A rodada termina quando alguém fica sem cartas, quando alguém adivinha a regra ou quando o monte acaba, e então a regra é revelada. Cada um conta as cartas que lhe restam; quem ficou sem cartas ou adivinhou conta 0.',
+        'Jogam-se tantas rodadas como jogadores, cada uma com uma regra nova, e ganha quem tiver menos pontos no fim.',
+      ],
+    },
+    {
+      titulo: 'Na mesa',
+      texto: [
+        'Toque numa carta da sua mão para a jogar. «Adivinhar a regra» abre a lista de regras; as descartadas aparecem riscadas. Com a opção «Todas» entram também as regras que comparam números ou combinam duas condições.',
+      ],
+    },
+    {
+      titulo: 'Dicas',
+      texto: [
+        'No início, jogue cartas que lhe ensinem algo: uma carta muito diferente da anterior descarta muitas regras de uma vez. Quando lhe restarem poucas regras possíveis, arrisque adivinhar: acertar deixa-o a 0 e falhar só custa 3 cartas.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'O Eleusis foi inventado por Robert Abbott em 1956 e dado a conhecer por Martin Gardner nas suas colunas de jogos matemáticos. Tem sido usado para explicar como trabalha a ciência: observam-se casos, propõem-se hipóteses e descartam-se as que não encaixam. O nome vem dos mistérios de Elêusis da Grécia antiga.',
+      ],
+    },
+  ],
 } as const;

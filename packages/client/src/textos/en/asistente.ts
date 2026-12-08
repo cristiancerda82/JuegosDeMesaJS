@@ -82,6 +82,11 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Actions that mean something else in a particular game. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  eleusis: {
+    jugar: 'play the highlighted card',
+    sinJugada: 'say “No play”',
+    adivinar: 'guess the rule',
+  },
   tamalou: {
     robarMazo: 'draw from the stock',
     cogerPozo: 'take the discard',
@@ -204,6 +209,11 @@ const RAZONES: Readonly<Record<string, string>> = {
 
 /** Reasons that change in a particular game. */
 const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  eleusis: {
+    jugar: 'it fits the most possible rules',
+    sinJugada: 'no card fits any possible rule',
+    adivinar: 'very few possible rules are left',
+  },
   tamalou: {
     robarMazo: 'the discard doesn’t improve your row',
     cogerPozo: 'it’s low and improves your worst card',
@@ -500,6 +510,11 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  eleusis: {
+    jugar: ['plays a card'],
+    sinJugada: ['says “No play”', 'they think none of their cards fits'],
+    adivinar: ['tries to guess the rule', 'they have few possible rules left'],
+  },
   tamalou: {
     cogerPozo: ['takes the discard', 'it improves their row'],
     cantar: ['calls “Tamalou!”', 'they think their total is the lowest'],
@@ -817,6 +832,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Continental: keep your jokers, only buy out of turn what brings you closer to the contract and, once someone has laid down, get rid of high cards you don’t need.',
   tamalou:
     'Tamalou: get rid of the high cards you know, use 7s and 8s to learn your own and only call when you’re sure your total is the lowest.',
+  eleusis:
+    'Eleusis: look at what the cards in the line share with the previous one, play cards that rule out rules and guess when only a few are left.',
   bourre:
     'Bourré: win tricks to take the pot. If you don’t have good cards, it’s better not to enter the hand.',
   tresillo:

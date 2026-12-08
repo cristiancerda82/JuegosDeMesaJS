@@ -162,6 +162,7 @@ import { iaRamsBasica } from './rams-basica';
 import { iaEscaleraCuarentaBasica } from './escalera-cuarenta-basica';
 import { iaContinentalBasica } from './continental-basica';
 import { iaTamalouBasica } from './tamalou-basica';
+import { iaEleusisBasica, iaEleusisDificil } from './eleusis-basica';
 import { iaBostonBasica } from './boston-basica';
 import { iaCrapetteBasica } from './crapette-basica';
 import { iaCuatroEnRayaBasica, iaCuatroEnRayaDificil } from './cuatro-en-raya-basica';
@@ -338,6 +339,12 @@ export const IAS = {
   escaleraCuarenta: niveles(iaEscaleraCuarentaBasica, SIMULABLE_ESCALERA_CUARENTA),
   continental: niveles(iaContinentalBasica, SIMULABLE_CONTINENTAL),
   tamalou: niveles(iaTamalouBasica, SIMULABLE_TAMALOU),
+  // Sin cartas que simular: el difícil deduce igual, pero se arriesga a adivinar antes.
+  eleusis: {
+    facil: conErrores(iaEleusisBasica, ERRORES_FACIL),
+    normal: iaEleusisBasica,
+    dificil: iaEleusisDificil,
+  },
   boston: niveles(iaBostonBasica, SIMULABLE_BOSTON),
   crapette: niveles(iaCrapetteBasica, SIMULABLE_CRAPETTE),
   // Sin cartas ocultas: el difícil no simula, busca más hondo (spec niveles-ia).

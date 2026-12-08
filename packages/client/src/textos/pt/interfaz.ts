@@ -115,6 +115,9 @@ export const INTERFAZ = {
     tamalou: 'Tamalou',
     tamalouDesc:
       'De memória: quatro cartas viradas para baixo que só conhece em parte, poderes para espreitar, espiar e trocar, e ganha quem somar menos.',
+    eleusis: 'Eleusis',
+    eleusisDesc:
+      'De dedução: a app pensa numa regra secreta sobre que carta pode seguir a qual, e descobre-a a jogar. Ganha quem ficar com menos cartas.',
     bostonDesc:
       'O whist da Guerra de Independência dos EUA: peça 5 vazas, apoie um pedido ou vá sozinho atrás de 8, com o boston acima de tudo.',
     escaleraCuarentaDesc:
@@ -449,6 +452,8 @@ export const INTERFAZ = {
     reglas: 'Regras',
     reglasContinental: 'Continental (7 mãos)',
     reglasCarioca: 'Carioca (8 rodadas de 12 cartas)',
+    reglasSencillas: 'Simples (8 regras)',
+    reglasTodas: 'Todas (16 regras)',
     igualarDescartes: 'Igualar descartes',
     igualarDescartesDesc: 'Depois de cada descarte, pode-se atirar uma carta do mesmo número',
     recordarVistas: 'Lembrar as cartas vistas',
