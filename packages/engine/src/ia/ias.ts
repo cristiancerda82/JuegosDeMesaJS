@@ -88,6 +88,7 @@ import { SIMULABLE_CIRULLA } from './reconstruir/cirulla';
 import { SIMULABLE_RAMS } from './reconstruir/rams';
 import { SIMULABLE_ESCALERA_CUARENTA } from './reconstruir/escalera-cuarenta';
 import { SIMULABLE_CONTINENTAL } from './reconstruir/continental';
+import { SIMULABLE_TAMALOU } from './reconstruir/tamalou';
 import { SIMULABLE_BOSTON } from './reconstruir/boston';
 import { SIMULABLE_CRAPETTE } from './reconstruir/crapette';
 import { SIMULABLE_DOMINO } from './reconstruir/domino';
@@ -160,6 +161,7 @@ import { iaCirullaBasica } from './cirulla-basica';
 import { iaRamsBasica } from './rams-basica';
 import { iaEscaleraCuarentaBasica } from './escalera-cuarenta-basica';
 import { iaContinentalBasica } from './continental-basica';
+import { iaTamalouBasica } from './tamalou-basica';
 import { iaBostonBasica } from './boston-basica';
 import { iaCrapetteBasica } from './crapette-basica';
 import { iaCuatroEnRayaBasica, iaCuatroEnRayaDificil } from './cuatro-en-raya-basica';
@@ -335,6 +337,7 @@ export const IAS = {
   // Como en el Remigio: el difícil simula el robo y el descarte; tira, baja y añade como la normal.
   escaleraCuarenta: niveles(iaEscaleraCuarentaBasica, SIMULABLE_ESCALERA_CUARENTA),
   continental: niveles(iaContinentalBasica, SIMULABLE_CONTINENTAL),
+  tamalou: niveles(iaTamalouBasica, SIMULABLE_TAMALOU),
   boston: niveles(iaBostonBasica, SIMULABLE_BOSTON),
   crapette: niveles(iaCrapetteBasica, SIMULABLE_CRAPETTE),
   // Sin cartas ocultas: el difícil no simula, busca más hondo (spec niveles-ia).

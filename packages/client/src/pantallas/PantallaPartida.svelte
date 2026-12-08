@@ -67,6 +67,7 @@
   import MesaBackgammon from '../mesas/MesaBackgammon.svelte';
   import MesaAjedrez from '../mesas/MesaAjedrez.svelte';
   import MesaContinental from '../mesas/MesaContinental.svelte';
+  import MesaTamalou from '../mesas/MesaTamalou.svelte';
   import MesaBourre from '../mesas/MesaBourre.svelte';
   import MesaTresillo from '../mesas/MesaTresillo.svelte';
   import MesaConquian from '../mesas/MesaConquian.svelte';
@@ -302,6 +303,8 @@
     <MesaAjedrez sesion={partida.sesion} />
   {:else if partida.id === 'continental'}
     <MesaContinental sesion={partida.sesion} />
+  {:else if partida.id === 'tamalou'}
+    <MesaTamalou sesion={partida.sesion} />
   {:else if partida.id === 'bourre'}
     <MesaBourre sesion={partida.sesion} />
   {:else if partida.id === 'tresillo'}

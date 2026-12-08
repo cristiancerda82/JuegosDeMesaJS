@@ -210,6 +210,7 @@
       partida.id !== 'backgammon' &&
       partida.id !== 'ajedrez' &&
       partida.id !== 'continental' &&
+      partida.id !== 'tamalou' &&
       partida.sesion.vista.config.jugadores === 4),
   );
 
@@ -533,6 +534,30 @@
               <td data-testid="quedan-{i}">{T.crapette.quedan(vista.crapettes[a]!.cartas + vista.mazos[a]! + vista.pozos[a]!.length)}</td>
             </tr>
           {/each}
+        </tbody>
+      </table>
+    {:else if partida.id === 'tamalou'}
+      {@const vista = partida.sesion.vista}
+      {@const n = vista.config.jugadores}
+      <table data-testid="tabla-tamalou">
+        <caption>{T.remigio.clasificacion}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{T.tamalou.rondaCorta}</th>
+            {#each Array.from({ length: n }, (_, a) => a) as a (a)}<th scope="col">{nombreChinchon(a, n)}</th>{/each}
+          </tr>
+        </thead>
+        <tbody>
+          {#each vista.resultadosRondas as r, i (i)}
+            <tr>
+              <th scope="row">{i + 1}</th>
+              {#each r.puntosRonda as p, a (a)}<td>{p}</td>{/each}
+            </tr>
+          {/each}
+          <tr>
+            <th scope="row">{T.continental.total}</th>
+            {#each vista.puntos as p, a (a)}<td data-testid="total-{a}"><strong>{p}</strong></td>{/each}
+          </tr>
         </tbody>
       </table>
     {:else if partida.id === 'continental'}

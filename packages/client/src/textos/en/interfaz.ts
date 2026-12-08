@@ -112,6 +112,9 @@ export const INTERFAZ = {
     continental: 'Continental',
     continentalDesc:
       'The contract rummy: seven hands, each with its required meld, jokers and buying out of turn. With the Carioca option, the Chilean rules.',
+    tamalou: 'Tamalou',
+    tamalouDesc:
+      'A memory game: four face-down cards you only half know, powers to peek, spy and swap, and the lowest total wins.',
     bostonDesc:
       'The whist of the American War of Independence: bid 5 tricks, support a proposal or go alone for 8, with the boston above all.',
     escaleraCuarentaDesc:
@@ -445,6 +448,10 @@ export const INTERFAZ = {
     reglas: 'Rules',
     reglasContinental: 'Continental (7 hands)',
     reglasCarioca: 'Carioca (8 rounds of 12 cards)',
+    igualarDescartes: 'Match discards',
+    igualarDescartesDesc: 'After each discard, you can throw a card of the same number',
+    recordarVistas: 'Remember seen cards',
+    recordarVistasDesc: 'The cards you already know stay visible, only to you',
     fichasIniciales: 'Chips per player',
     fichasN: (n: number) => `${n} chips`,
     apuestaMaxima: 'Maximum bet',

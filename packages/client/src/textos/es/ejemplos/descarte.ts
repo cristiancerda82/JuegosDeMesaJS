@@ -1,5 +1,22 @@
 /** Textos de los ejemplos de las guías (`ayuda/ejemplos/descarte.ts`), por juego y ejemplo. */
 export const DESCARTE = {
+  tamalou: {
+    poderes: {
+      descripcion: 'Lo que deja hacer cada carta robada del mazo y descartada sin cambiarla.',
+      poder: {
+        mirar: 'Mirar una tuya',
+        espiar: 'Espiar una de un rival',
+        intercambiar: 'Cambiar con un rival',
+        ninguno: 'Sin poder',
+      },
+    },
+    puntos: {
+      descripcion: 'Canta quien suma 8, pero un rival suma 5: el que canta se lleva 10 de castigo.',
+      titulo: 'Lo que se apunta cada uno',
+      jugadores: ['Canta', 'Rival 1', 'Rival 2', 'Rival 3'],
+      fila: (quien: string, suma: number) => `${quien} (suma ${suma})`,
+    },
+  },
   ochoLoco: {
     jugar: {
       descripcion:

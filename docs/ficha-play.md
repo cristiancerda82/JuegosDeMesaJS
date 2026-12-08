@@ -16,11 +16,11 @@ Si cambia el número de juegos, hay que actualizarlo en las tres descripciones.
 
 **Nombre:** Juegos de Cartas: Brisca y más
 
-**Descripción breve:** Brisca, Tute, Escoba, Mus, Chinchón, solitarios y más: 95 juegos de naipes.
+**Descripción breve:** Brisca, Tute, Escoba, Mus, Chinchón, solitarios y más: 96 juegos de naipes.
 
 **Descripción completa:**
 
-> 95 juegos de naipes, el 4 en raya, el Dominó, la Generala, el Reversi, el Molino, las Damas, el Backgammon y el Ajedrez en una sola app, con la baraja española y la francesa:
+> 96 juegos de naipes, el 4 en raya, el Dominó, la Generala, el Reversi, el Molino, las Damas, el Backgammon y el Ajedrez en una sola app, con la baraja española y la francesa:
 > juega contra la IA sin conexión o con tus amigos en red.
 >
 > **Juegos de bazas:** Brisca, Tute, Guiñote, Mus, Butifarra, Bridge, Picas, Corazones, Euchre,
@@ -28,7 +28,7 @@ Si cambia el número de juegos, hay que actualizarlo en las tres descripciones.
 > **De combinaciones:** Chinchón, Continental, Canasta, Escalera a Cuarenta, Gin Rummy, Pinacle, Remigio…
 > **De captura:** Escoba, Scopa, Casino, Cuarenta, Pishti…
 > **Solitarios:** Klondike, FreeCell, Spider, Pirámide, Golf y otros, con pistas.
-> **Y además:** Ocho loco, Culo, Durak, Blackjack, póker y Texas Hold'em, siempre sin dinero.
+> **Y además:** Ocho loco, Tamalou, Culo, Durak, Blackjack, póker y Texas Hold'em, siempre sin dinero.
 > **De mesa:** el Ajedrez con reloj, las Damas, el Backgammon con su cubo de doblar, el 4 en raya, el Reversi, el Molino, el Dominó, en parejas o cada uno por su cuenta, y la Generala con dados.
 >
 > **Qué incluye:**
@@ -48,11 +48,11 @@ Si cambia el número de juegos, hay que actualizarlo en las tres descripciones.
 
 **Nombre:** Card Games: Solitaire & More
 
-**Descripción breve:** Solitaire, Hearts, Spades, Rummy and more: 95 card games, offline or online.
+**Descripción breve:** Solitaire, Hearts, Spades, Rummy and more: 96 card games, offline or online.
 
 **Descripción completa:**
 
-> 95 card games, Four in a Row, Dominoes, Generala, Reversi, Nine Men’s Morris, Draughts, Backgammon and Chess in one app, with French and Spanish decks: play against
+> 96 card games, Four in a Row, Dominoes, Generala, Reversi, Nine Men’s Morris, Draughts, Backgammon and Chess in one app, with French and Spanish decks: play against
 > the AI offline or with your friends online.
 >
 > **Trick-taking games:** Hearts, Spades, Euchre, Bridge, Whist, Oh Hell, Brisca, Tute
@@ -60,7 +60,7 @@ Si cambia el número de juegos, hay que actualizarlo en las tres descripciones.
 > **Rummy and melds:** Continental, Gin Rummy, Canasta, Rummy 500, Hand and Foot, Pinacle, Conquian…
 > **Capture games:** Casino, Scopa, Escoba, Pishti…
 > **Solitaire:** Klondike, FreeCell, Spider, Pyramid, Golf, TriPeaks and more, with hints.
-> **And also:** Crazy Eights, Go Fish, President, Durak, Blackjack, five-card draw and Texas
+> **And also:** Crazy Eights, Tamalou, Go Fish, President, Durak, Blackjack, five-card draw and Texas
 > Hold'em, always without real money.
 > **Board games:** Chess with a clock, Draughts, Backgammon with its doubling cube, Four in a Row, Reversi, Nine Men’s Morris, Dominoes in pairs or each for themselves, and Generala with dice.
 >
@@ -81,18 +81,18 @@ Si cambia el número de juegos, hay que actualizarlo en las tres descripciones.
 
 **Nombre:** Jogos de Cartas: Truco e mais
 
-**Descripción breve:** Truco, Canastra, Paciência, Copas e mais: 95 jogos de cartas offline e online.
+**Descripción breve:** Truco, Canastra, Paciência, Copas e mais: 96 jogos de cartas offline e online.
 
 **Descripción completa:**
 
-> 95 jogos de cartas, o Quatro em Linha, o Dominó, a General, o Reversi, a Trilha, as Damas, o Gamão e o Xadrez em um só app, com baralho francês e espanhol:
+> 96 jogos de cartas, o Quatro em Linha, o Dominó, a General, o Reversi, a Trilha, as Damas, o Gamão e o Xadrez em um só app, com baralho francês e espanhol:
 > jogue contra a IA sem internet ou com seus amigos online.
 >
 > **Jogos de vazas:** Truco, Copas, Spades, Sueca, Brisca, Tute, Bridge, Whist e muitos mais.
 > **Jogos de combinações:** Canastra, Continental, Gin Rummy, Pinacle, Conquian…
 > **Jogos de captura:** Escova, Scopa, Cassino, Pishti, Vai Pescar…
 > **Paciências:** Klondike, FreeCell, Spider, Pirâmide, Golf e outras, com dicas.
-> **E também:** Oito Maluco, Presidente, Durak, Blackjack, pôquer e Texas Hold'em, sempre sem
+> **E também:** Oito Maluco, Tamalou, Presidente, Durak, Blackjack, pôquer e Texas Hold'em, sempre sem
 > dinheiro.
 > **De tabuleiro:** o Xadrez com relógio, as Damas, o Gamão com o seu cubo de dobrar, o Quatro em Linha, o Reversi, a Trilha, o Dominó em duplas ou cada um por si, e a General com dados.
 >

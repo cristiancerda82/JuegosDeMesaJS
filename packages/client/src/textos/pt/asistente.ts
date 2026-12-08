@@ -82,6 +82,19 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Ações que significam outra coisa num jogo concreto. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  tamalou: {
+    robarMazo: 'compre do monte',
+    cogerPozo: 'pegue a carta do lixo',
+    cantar: 'cante «Tamalou!»',
+    cambiar: 'troque a comprada pela carta destacada',
+    descartar: 'descarte a comprada',
+    mirar: 'espreite a carta destacada',
+    espiar: 'espie a carta destacada',
+    intercambiar: 'troque as cartas destacadas',
+    sinPoder: 'não use o poder',
+    igualar: 'iguale com a carta destacada',
+    pasar: 'passe',
+  },
   continental: {
     robarMazo: 'compre do monte',
     robarPozo: 'leve a carta do lixo',
@@ -191,6 +204,19 @@ const RAZONES: Readonly<Record<string, string>> = {
 
 /** Razões que mudam num jogo concreto. */
 const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  tamalou: {
+    robarMazo: 'a carta do lixo não o melhora',
+    cogerPozo: 'é baixa e melhora a sua pior carta',
+    cantar: 'soma pouco e menos do que os outros',
+    cambiar: 'vale menos do que a sua pior carta',
+    descartar: 'não lhe melhora nenhuma carta',
+    mirar: 'não sabe que carta é',
+    espiar: 'é de quem parece ir melhor',
+    intercambiar: 'livra-se de uma carta alta',
+    sinPoder: 'não ganha nada em usá-lo',
+    igualar: 'sabe que é do mesmo número',
+    pasar: 'não conhece nenhuma carta sua igual',
+  },
   continental: {
     robarMazo: 'o lixo não o aproxima do contrato',
     robarPozo: 'aproxima-o do contrato',
@@ -465,6 +491,13 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  tamalou: {
+    cogerPozo: ['pega a carta do lixo', 'melhora a sua fila'],
+    cantar: ['canta «Tamalou!»', 'acha que soma menos do que ninguém'],
+    cambiar: ['fica com a comprada', 'melhora a sua fila'],
+    intercambiar: ['troca uma carta com outro', 'livra-se de uma carta alta'],
+    igualar: ['iguala', 'tinha uma carta do mesmo número'],
+  },
   continental: {
     robarPozo: ['leva a carta do lixo', 'aproxima-o do contrato'],
     comprar: ['compra fora de vez', 'aproxima-o do contrato'],
@@ -772,6 +805,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Xadrez: ocupe o centro, desenvolva as peças menores e faça o roque cedo. Antes de mover, veja o que o adversário ameaça e não deixe peças sem defesa.',
   continental:
     'Continental: guarde os curingas, compre fora de vez só o que o aproxima do contrato e, quando outro já tiver baixado, livre-se das cartas altas que não lhe sirvam.',
+  tamalou:
+    'Tamalou: livre-se das cartas altas que conhece, use o 7 e o 8 para conhecer as suas e cante só quando tiver a certeza de somar menos do que ninguém.',
   bourre:
     'Bourré: ganhe vazas para ficar com o pote. Se não tiver cartas boas, é melhor não entrar na mão.',
   tresillo:

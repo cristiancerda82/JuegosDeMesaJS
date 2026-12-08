@@ -194,6 +194,9 @@ export const ES = {
     continental: 'Continental',
     continentalDesc:
       'El rummy por contratos: siete manos con su bajada obligatoria, comodines y robar de contra. Con la opción Carioca, las reglas chilenas.',
+    tamalou: 'Tamalou',
+    tamalouDesc:
+      'De memoria: cuatro cartas boca abajo que solo conoces a medias, poderes para mirar, espiar y cambiar, y gana quien suma menos.',
     bostonDesc:
       'El whist de la Guerra de la Independencia: pide 5 bazas, sostén un pido o vete solo a por 8, con el boston por encima de todo.',
     escaleraCuarentaDesc:
@@ -530,6 +533,10 @@ export const ES = {
     reglas: 'Reglas',
     reglasContinental: 'Continental (7 manos)',
     reglasCarioca: 'Carioca (8 rondas de 12 cartas)',
+    igualarDescartes: 'Igualar descartes',
+    igualarDescartesDesc: 'Tras cada descarte, se puede tirar una carta del mismo número',
+    recordarVistas: 'Recordar las cartas vistas',
+    recordarVistasDesc: 'Las cartas que ya conoces se quedan a la vista solo para ti',
     fichasIniciales: 'Fichas de cada jugador',
     fichasN: (n: number) => `${n} fichas`,
     apuestaMaxima: 'Apuesta máxima',
@@ -2532,6 +2539,54 @@ export const ES = {
     quedan: (n: number) => (n === 1 ? '1 carta' : `${n} cartas`),
     bloqueada: 'La partida se ha bloqueado: gana quien tiene menos cartas.',
     clasificacion: 'Cartas que quedan',
+  },
+
+  tamalou: {
+    ronda: (n: number, total: number) => `Ronda ${n} de ${total}`,
+    rondaCorta: 'Ronda',
+    faseTurno: 'Roba del mazo, toma la carta del pozo o canta «¡Tamalou!»',
+    eligePozo: 'Toca la carta de tu fila que cambias por la del pozo',
+    faseRobada: 'Toca una carta de tu fila para cambiarla, o descarta la robada',
+    poderMirar: 'Toca una de tus cartas boca abajo para mirarla',
+    poderEspiar: 'Toca una carta boca abajo de un rival para espiarla',
+    poderCambiar: 'Toca una carta tuya y después una de un rival para cambiarlas',
+    faseIgualar: (carta: string) =>
+      `¿Igualas ${carta}? Toca una carta de tu fila del mismo número, o pasa`,
+    decideIgualar: (quien: string) => `${quien} decide si iguala`,
+    cantar: '¡Tamalou!',
+    descartar: 'Descartar',
+    noUsar: 'No usar el poder',
+    pasar: 'Pasar',
+    cancelar: 'Cancelar',
+    robada: 'Tu carta robada',
+    pozo: 'Pozo',
+    mazo: 'Mazo',
+    carta: (n: number) => `Carta ${n}`,
+    vacio: 'Puesto vacío',
+    canto: (quien: string, quedan: number) =>
+      `${quien} ha cantado «¡Tamalou!»: ${quedan === 1 ? 'queda 1 turno' : `quedan ${quedan} turnos`}`,
+    cantoTu: (quedan: number) =>
+      `Has cantado «¡Tamalou!»: ${quedan === 1 ? 'queda 1 turno' : `quedan ${quedan} turnos`}`,
+    roba: (quien: string) => `${quien} roba del mazo`,
+    coge: (quien: string, carta: string) => `${quien} toma la carta del pozo y suelta ${carta}`,
+    cambia: (quien: string, carta: string) => `${quien} se queda la robada y suelta ${carta}`,
+    descarta: (quien: string, carta: string) => `${quien} descarta ${carta}`,
+    mira: (quien: string, n: number) => `${quien} mira su carta ${n}`,
+    espia: (quien: string, de: string, n: number) => `${quien} espía la carta ${n} de ${de}`,
+    espiaTe: (quien: string, n: number) => `${quien} espía tu carta ${n}`,
+    intercambia: (quien: string, de: string) => `${quien} cambia una carta con ${de}`,
+    intercambiaTe: (quien: string, n: number, suya: number) =>
+      `${quien} cambia su carta ${suya} por tu carta ${n}`,
+    sinPoder: (quien: string) => `${quien} no usa el poder`,
+    iguala: (quien: string, carta: string) => `${quien} iguala con ${carta}`,
+    fallaIgualar: (quien: string, carta: string) =>
+      `${quien} falla al igualar con ${carta} y roba una de castigo`,
+    finRonda: (n: number) => `Fin de la ronda ${n}`,
+    sinCantar: 'Se acabó el mazo sin que nadie cantara',
+    cantoQuien: (quien: string) => `Cantó ${quien}`,
+    suma: (n: number) => `Suma ${n}`,
+    apunta: (n: number) => `Se apunta ${n}`,
+    siguienteRonda: 'Siguiente ronda',
   },
 
   continental: {

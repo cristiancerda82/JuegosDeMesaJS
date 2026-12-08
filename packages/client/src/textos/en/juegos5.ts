@@ -643,6 +643,58 @@ export const JUEGOS5 = {
     bajarse: 'Lay down',
     deGolpe: (quien: string) => `${verbo(quien, 'lay', 'lays')} down and go out at once: −10`,
   },
+  tamalou: {
+    ronda: (n: number, total: number) => `Round ${n} of ${total}`,
+    rondaCorta: 'Round',
+    faseTurno: 'Draw from the stock, take the discard or call “Tamalou!”',
+    eligePozo: 'Tap the card in your row you swap for the discard',
+    faseRobada: 'Tap a card in your row to swap it, or discard the card you drew',
+    poderMirar: 'Tap one of your face-down cards to peek at it',
+    poderEspiar: 'Tap an opponent’s face-down card to spy on it',
+    poderCambiar: 'Tap one of your cards and then an opponent’s to swap them',
+    faseIgualar: (carta: string) =>
+      `Match ${carta}? Tap a card in your row of the same number, or pass`,
+    decideIgualar: (quien: string) => `${quien} is deciding whether to match`,
+    cantar: 'Tamalou!',
+    descartar: 'Discard',
+    noUsar: 'Don’t use the power',
+    pasar: 'Pass',
+    cancelar: 'Cancel',
+    robada: 'The card you drew',
+    pozo: 'Discard pile',
+    mazo: 'Stock',
+    carta: (n: number) => `Card ${n}`,
+    vacio: 'Empty spot',
+    canto: (quien: string, quedan: number) =>
+      `${verbo(quien, 'have', 'has')} called “Tamalou!”: ${quedan === 1 ? '1 turn left' : `${quedan} turns left`}`,
+    cantoTu: (quedan: number) =>
+      `You called “Tamalou!”: ${quedan === 1 ? '1 turn left' : `${quedan} turns left`}`,
+    roba: (quien: string) => `${verbo(quien, 'draw', 'draws')} from the stock`,
+    coge: (quien: string, carta: string) =>
+      `${verbo(quien, 'take', 'takes')} the discard, dropping ${carta}`,
+    cambia: (quien: string, carta: string) =>
+      `${verbo(quien, 'keep', 'keeps')} the drawn card, throwing away ${carta}`,
+    descarta: (quien: string, carta: string) => `${verbo(quien, 'discard', 'discards')} ${carta}`,
+    mira: (quien: string, n: number) =>
+      `${verbo(quien, 'peek', 'peeks')} at card ${n} of their row`,
+    espia: (quien: string, de: string, n: number) =>
+      `${verbo(quien, 'spy', 'spies')} on card ${n} of ${de}`,
+    espiaTe: (quien: string, n: number) => `${verbo(quien, 'spy', 'spies')} on your card ${n}`,
+    intercambia: (quien: string, de: string) =>
+      `${verbo(quien, 'swap', 'swaps')} a card with ${de}`,
+    intercambiaTe: (quien: string, n: number, suya: number) =>
+      `${verbo(quien, 'swap', 'swaps')} their card ${suya} for your card ${n}`,
+    sinPoder: (quien: string) => `${verbo(quien, 'skip', 'skips')} the power`,
+    iguala: (quien: string, carta: string) => `${verbo(quien, 'match', 'matches')} with ${carta}`,
+    fallaIgualar: (quien: string, carta: string) =>
+      `${verbo(quien, 'miss', 'misses')} a match with ${carta}, drawing a penalty card`,
+    finRonda: (n: number) => `End of round ${n}`,
+    sinCantar: 'The stock ran out without anyone calling',
+    cantoQuien: (quien: string) => `Called by ${quien}`,
+    suma: (n: number) => `Total ${n}`,
+    apunta: (n: number) => `Scores ${n}`,
+    siguienteRonda: 'Next round',
+  },
 } satisfies Pick<
   Textos,
   | 'preference'
@@ -662,6 +714,7 @@ export const JUEGOS5 = {
   | 'backgammon'
   | 'ajedrez'
   | 'continental'
+  | 'tamalou'
   | 'boston'
   | 'escaleraCuarenta'
   | 'fiveHundred'

@@ -43,6 +43,7 @@ export const AYUDA = {
     backgammon: 'Cómo se juega al Backgammon',
     ajedrez: 'Cómo se juega al Ajedrez',
     continental: 'Cómo se juega al Continental',
+    tamalou: 'Cómo se juega al Tamalou',
     spider: 'Cómo se juega al Spider',
     piramide: 'Cómo se juega a la Pirámide',
     golf: 'Cómo se juega al Golf',
@@ -4728,6 +4729,64 @@ export const AYUDA = {
       plegada: true,
       texto: [
         'Es uno de los juegos de tablero más antiguos: se han encontrado tableros grabados en piedra de época romana y en templos de distintas épocas, y fue muy popular en la Europa medieval, donde aparece en el Libro de los juegos de Alfonso X. Se le conoce como molino, alquerque de nueve o tres en raya grande, y en inglés como «nine men’s morris».',
+      ],
+    },
+  ],
+
+  tamalou: [
+    {
+      titulo: 'El objetivo',
+      texto: [
+        'Se juega de 2 a 6, cada uno por su cuenta, con una baraja francesa. Cada carta vale su número: el As 1, la J 11, la Q 12 y la K 13. Tienes una fila de cartas boca abajo y quieres que sumen lo menos posible; lo difícil es recordar qué tienes y dónde.',
+        'Al empezar cada ronda recibes 4 cartas en fila y solo miras las 2 del centro. La fila no se puede reordenar.',
+      ],
+    },
+    {
+      titulo: 'El turno',
+      texto: [
+        'En tu turno puedes robar del mazo: ves la carta y la cambias por una de tu fila, que va boca arriba al pozo, o la descartas. También puedes tomar la carta del pozo y cambiarla por una de tu fila; esa carta queda boca arriba, a la vista de todos.',
+        'O puedes cantar «¡Tamalou!» si crees que sumas menos que nadie: los demás juegan un último turno y se destapan las cartas.',
+      ],
+    },
+    {
+      titulo: 'Los poderes',
+      texto: [
+        'Si robas del mazo una carta del 7 a la Q y la descartas sin cambiarla, puedes usar su poder: el 7 y el 8 te dejan mirar una carta tuya, el 9 y el 10 espiar una de un rival, y la J y la Q cambiar una carta tuya por una de un rival sin mirarlas. Lo que ves solo lo ves tú, pero todos saben qué carta miraste.',
+      ],
+      ejemplo: 'poderes',
+    },
+    {
+      titulo: 'Igualar',
+      texto: [
+        'Tras cada descarte, por orden y empezando por quien descartó, cada uno puede tirar al pozo una carta de su fila del mismo número. Si aciertas, te quitas la carta. Si fallas, la carta queda boca arriba y robas otra de castigo sin mirarla.',
+      ],
+    },
+    {
+      titulo: 'Fin de la ronda y puntos',
+      texto: [
+        'La ronda termina cuando todos han jugado tras el «¡Tamalou!» o cuando se acaba el mazo. Cada uno suma sus cartas. Si quien cantó tiene menos que nadie, se apunta 0; si empata, él y los empatados se apuntan 0; y si alguien tiene menos, quien cantó se apunta su suma más 10, y los que tienen menos, 0.',
+        'Se juegan tantas rondas como jugadores, y gana quien tiene menos puntos al final.',
+      ],
+      ejemplo: 'puntos',
+    },
+    {
+      titulo: 'En la mesa',
+      texto: [
+        'Toca el mazo para robar, o el pozo y después tu carta para tomarlo. Con la carta robada, toca la carta de tu fila que cambias o pulsa «Descartar». Para usar un poder, toca las cartas; lo que miras se enseña un momento y vuelve a taparse, salvo que actives «Recordar las cartas vistas».',
+      ],
+    },
+    {
+      titulo: 'Consejos',
+      texto: [
+        'Quítate pronto las cartas altas que conoces y usa el 7 y el 8 para conocer las tuyas. Fíjate en lo que miran y cambian los demás: si alguien cambia una carta contigo, probablemente te ha dado una alta.',
+        'Canta cuando estés seguro: si alguien suma menos, te llevas 10 de castigo.',
+      ],
+    },
+    {
+      titulo: 'Un poco de historia',
+      plegada: true,
+      texto: [
+        'El Tamalou pertenece a una familia de juegos de memoria con cartas boca abajo que se juegan en muchos países con nombres distintos; en España también se conoce como Cabo. Su nombre viene del francés «t’as mal où?» («¿dónde te duele?»), lo que se dice al cantar.',
       ],
     },
   ],

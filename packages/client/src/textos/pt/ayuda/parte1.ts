@@ -33,6 +33,7 @@ export const PARTE1 = {
     backgammon: 'Como jogar Gamão',
     ajedrez: 'Como jogar Xadrez',
     continental: 'Como jogar Continental',
+    tamalou: 'Como jogar Tamalou',
     spider: 'Como jogar Spider',
     piramide: 'Como jogar Pirâmide',
     golf: 'Como jogar Golf',

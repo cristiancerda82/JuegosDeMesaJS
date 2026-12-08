@@ -1010,4 +1010,61 @@ export const PARTE11 = {
       ],
     },
   ],
+  tamalou: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'From 2 to 6 players, each for themselves, with a French deck. Each card is worth its number: ace 1, jack 11, queen 12 and king 13. You have a row of face-down cards and want them to add up to as little as possible; the hard part is remembering what you have and where.',
+        'At the start of each round you get 4 cards in a row and only look at the 2 in the middle. The row cannot be rearranged.',
+      ],
+    },
+    {
+      titulo: 'Your turn',
+      texto: [
+        'On your turn you can draw from the stock: you see the card and swap it for one in your row, which goes face up to the discard pile, or you discard it. You can also take the top discard and swap it for one in your row; that card stays face up, for everyone to see.',
+        'Or you can call “Tamalou!” if you think your total is the lowest: the others play one last turn and the cards are turned over.',
+      ],
+    },
+    {
+      titulo: 'The powers',
+      texto: [
+        'If you draw a card from 7 to queen from the stock and discard it without swapping, you can use its power: 7 and 8 let you peek at one of your cards, 9 and 10 spy on an opponent’s, and jack and queen swap one of your cards for an opponent’s without looking. Only you see what you look at, but everyone knows which card you looked at.',
+      ],
+      ejemplo: 'poderes',
+    },
+    {
+      titulo: 'Matching',
+      texto: [
+        'After each discard, in order and starting with whoever discarded, everyone can throw a card from their row of the same number onto the pile. If you’re right, you get rid of the card. If you’re wrong, the card stays face up and you draw a penalty card without looking.',
+      ],
+    },
+    {
+      titulo: 'End of the round and scoring',
+      texto: [
+        'The round ends when everyone has played after “Tamalou!” or when the stock runs out. Everyone adds up their cards. If the caller has the lowest total, they score 0; on a tie, the caller and the tied players score 0; and if someone has less, the caller scores their total plus 10, and those with less score 0.',
+        'You play as many rounds as there are players, and the lowest score at the end wins.',
+      ],
+      ejemplo: 'puntos',
+    },
+    {
+      titulo: 'At the table',
+      texto: [
+        'Tap the stock to draw, or the discard pile and then your card to take it. With the card you drew, tap the card in your row you swap or press “Discard”. To use a power, tap the cards; what you look at is shown for a moment and covered again, unless you turn on “Remember seen cards”.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'Get rid of the high cards you know early and use 7s and 8s to learn your own. Watch what the others look at and swap: if someone swaps a card with you, they have probably given you a high one.',
+        'Only call when you’re sure: if someone has less, you take a 10-point penalty.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'Tamalou belongs to a family of memory games with face-down cards played in many countries under different names; in Spain it is also known as Cabo. Its name comes from the French “t’as mal où?” (“where does it hurt?”), what you say when you call.',
+      ],
+    },
+  ],
 } as const;

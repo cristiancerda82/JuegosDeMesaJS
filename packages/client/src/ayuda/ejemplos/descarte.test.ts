@@ -1,4 +1,10 @@
-import { cargaA, vaACasilla, type CartaCrapette } from '@juegos/engine';
+import {
+  cargaA,
+  poderTamalou,
+  puntuarRondaTamalou,
+  vaACasilla,
+  type CartaCrapette,
+} from '@juegos/engine';
 import {
   burroBazas,
   cartasLegalesRams,
@@ -49,7 +55,7 @@ import { expect, test } from 'vitest';
 import { T } from '../../textos';
 import type { EjemploAntesDespues } from '../tipos';
 import { triunfoDe, verificador } from './comprobar';
-import { DESCARTE } from './descarte';
+import { CARTAS_PODERES_TAMALOU, DESCARTE, SUMAS_TAMALOU } from './descarte';
 import { ENVITE } from './envite';
 
 const descarte = verificador(DESCARTE);
@@ -281,6 +287,22 @@ test('Crapette: bajar en una casilla y cargar al rival', () => {
   expect(cargaA(de(cargar.antes, 'Tu vuelta')[0]!, de(cargar.antes, 'Crapette del rival'))).toBe(
     true,
   );
+});
+
+test('Tamalou: los poderes y la puntuación son los del motor', () => {
+  const poderes = descarte.ejemplo('tamalou', 'poderes', 'cartas').cartas;
+  expect(poderes.map((c) => c.id)).toEqual([...CARTAS_PODERES_TAMALOU]);
+  expect(CARTAS_PODERES_TAMALOU.map(poderTamalou)).toEqual([
+    'mirar',
+    'espiar',
+    'intercambiar',
+    null,
+  ]);
+  const E = T.ayuda.ejemplos.tamalou.poderes.poder;
+  expect(poderes.map((c) => c.etiqueta)).toEqual([E.mirar, E.espiar, E.intercambiar, E.ninguno]);
+  const puntos = descarte.ejemplo('tamalou', 'puntos', 'tabla').filas;
+  expect(puntos.map((f) => f[1])).toEqual([18, 0, 8, 15].map((n) => T.ayuda.puntos(n)));
+  expect(puntuarRondaTamalou(SUMAS_TAMALOU, 0)).toEqual([18, 0, 8, 15]);
 });
 
 test('todos los ejemplos de descarte están comprobados', () => {

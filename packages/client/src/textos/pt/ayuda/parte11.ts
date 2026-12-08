@@ -1010,4 +1010,61 @@ export const PARTE11 = {
       ],
     },
   ],
+  tamalou: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Joga-se de 2 a 6, cada um por si, com um baralho francês. Cada carta vale o seu número: o Ás 1, o J 11, a Q 12 e o K 13. Tem uma fila de cartas viradas para baixo e quer que somem o menos possível; o difícil é lembrar-se do que tem e onde.',
+        'No início de cada rodada recebe 4 cartas em fila e só vê as 2 do centro. A fila não se pode reordenar.',
+      ],
+    },
+    {
+      titulo: 'A vez',
+      texto: [
+        'Na sua vez pode comprar do monte: vê a carta e troca-a por uma da sua fila, que vai virada para cima para o lixo, ou descarta-a. Também pode pegar a carta do lixo e trocá-la por uma da sua fila; essa carta fica virada para cima, à vista de todos.',
+        'Ou pode cantar «Tamalou!» se achar que soma menos do que ninguém: os outros jogam uma última vez e as cartas são destapadas.',
+      ],
+    },
+    {
+      titulo: 'Os poderes',
+      texto: [
+        'Se comprar do monte uma carta do 7 à Q e a descartar sem a trocar, pode usar o seu poder: o 7 e o 8 deixam-no espreitar uma carta sua, o 9 e o 10 espiar uma de um rival, e o J e a Q trocar uma carta sua por uma de um rival sem as ver. O que vê só o vê você, mas todos sabem que carta espreitou.',
+      ],
+      ejemplo: 'poderes',
+    },
+    {
+      titulo: 'Igualar',
+      texto: [
+        'Depois de cada descarte, por ordem e a começar por quem descartou, cada um pode atirar para o lixo uma carta da sua fila do mesmo número. Se acertar, livra-se da carta. Se falhar, a carta fica virada para cima e compra outra de castigo sem a ver.',
+      ],
+    },
+    {
+      titulo: 'Fim da rodada e pontos',
+      texto: [
+        'A rodada termina quando todos jogaram depois do «Tamalou!» ou quando o monte acaba. Cada um soma as suas cartas. Se quem cantou tiver menos do que ninguém, conta 0; se empatar, ele e os empatados contam 0; e se alguém tiver menos, quem cantou conta a sua soma mais 10, e os que têm menos, 0.',
+        'Jogam-se tantas rodadas como jogadores, e ganha quem tiver menos pontos no fim.',
+      ],
+      ejemplo: 'puntos',
+    },
+    {
+      titulo: 'Na mesa',
+      texto: [
+        'Toque no monte para comprar, ou no lixo e depois na sua carta para o pegar. Com a carta comprada, toque na carta da sua fila que troca ou carregue em «Descartar». Para usar um poder, toque nas cartas; o que vê mostra-se um momento e volta a tapar-se, a não ser que ative «Lembrar as cartas vistas».',
+      ],
+    },
+    {
+      titulo: 'Dicas',
+      texto: [
+        'Livre-se cedo das cartas altas que conhece e use o 7 e o 8 para conhecer as suas. Repare no que os outros espreitam e trocam: se alguém troca uma carta consigo, provavelmente deu-lhe uma alta.',
+        'Cante só quando tiver a certeza: se alguém somar menos, leva 10 de castigo.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'O Tamalou pertence a uma família de jogos de memória com cartas viradas para baixo que se jogam em muitos países com nomes diferentes; em Espanha também se conhece como Cabo. O nome vem do francês «t’as mal où?» («onde te dói?»), o que se diz ao cantar.',
+      ],
+    },
+  ],
 } as const;

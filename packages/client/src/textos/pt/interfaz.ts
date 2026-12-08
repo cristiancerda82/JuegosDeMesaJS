@@ -112,6 +112,9 @@ export const INTERFAZ = {
     continental: 'Continental',
     continentalDesc:
       'O rummy por contratos: sete mãos com a sua baixada obrigatória, curingas e comprar fora de vez. Com a opção Carioca, as regras chilenas.',
+    tamalou: 'Tamalou',
+    tamalouDesc:
+      'De memória: quatro cartas viradas para baixo que só conhece em parte, poderes para espreitar, espiar e trocar, e ganha quem somar menos.',
     bostonDesc:
       'O whist da Guerra de Independência dos EUA: peça 5 vazas, apoie um pedido ou vá sozinho atrás de 8, com o boston acima de tudo.',
     escaleraCuarentaDesc:
@@ -446,6 +449,10 @@ export const INTERFAZ = {
     reglas: 'Regras',
     reglasContinental: 'Continental (7 mãos)',
     reglasCarioca: 'Carioca (8 rodadas de 12 cartas)',
+    igualarDescartes: 'Igualar descartes',
+    igualarDescartesDesc: 'Depois de cada descarte, pode-se atirar uma carta do mesmo número',
+    recordarVistas: 'Lembrar as cartas vistas',
+    recordarVistasDesc: 'As cartas que já conhece ficam à vista só para si',
     fichasIniciales: 'Fichas de cada jogador',
     fichasN: (n: number) => `${n} fichas`,
     apuestaMaxima: 'Aposta máxima',

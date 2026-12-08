@@ -243,6 +243,12 @@ import {
   type ConfigContinental,
   type EstadoContinental,
   type VistaContinental,
+  tamalou,
+  CONFIG_TAMALOU_POR_DEFECTO,
+  type AccionTamalou,
+  type ConfigTamalou,
+  type EstadoTamalou,
+  type VistaTamalou,
   type AccionManilla,
   type ConfigManilla,
   type EstadoManilla,
@@ -774,7 +780,8 @@ export type IdJuego =
   | 'damas'
   | 'backgammon'
   | 'ajedrez'
-  | 'continental';
+  | 'continental'
+  | 'tamalou';
 
 export const ID_JUEGOS: readonly IdJuego[] = [
   'klondike',
@@ -880,6 +887,7 @@ export const ID_JUEGOS: readonly IdJuego[] = [
   'backgammon',
   'ajedrez',
   'continental',
+  'tamalou',
 ];
 
 export type DefKlondike = DefJuego<ConfigKlondike, EstadoKlondike, AccionKlondike, VistaKlondike>;
@@ -2902,6 +2910,25 @@ export const DEF_CONTINENTAL: DefContinental = {
   },
 };
 
+export type DefTamalou = DefJuego<ConfigTamalou, EstadoTamalou, AccionTamalou, VistaTamalou>;
+
+export const DEF_TAMALOU: DefTamalou = {
+  id: 'tamalou',
+  nombre: T.menu.tamalou,
+  juego: tamalou,
+  configPorDefecto: CONFIG_TAMALOU_POR_DEFECTO,
+  ia: IAS.tamalou,
+  // Se ve lo que hace cada rival; pasar al igualar no detiene la partida, y el fin de cada ronda
+  // lo detiene la propia mesa con el resumen.
+  pausaTras(antes, despues) {
+    const accion = despues.ultimaAccion;
+    if (accion === null || accion === antes.ultimaAccion) return 0;
+    if (despues.resultadosRondas.length > antes.resultadosRondas.length) return 0;
+    if (accion.tipo === 'pasar') return 0;
+    return accion.asiento !== despues.asiento ? PAUSA_REMIGIO_MS : 0;
+  },
+};
+
 export const JUEGOS = {
   klondike: DEF_KLONDIKE,
   brisca: DEF_BRISCA,
@@ -3006,6 +3033,7 @@ export const JUEGOS = {
   backgammon: DEF_BACKGAMMON,
   ajedrez: DEF_AJEDREZ,
   continental: DEF_CONTINENTAL,
+  tamalou: DEF_TAMALOU,
 } as const;
 
 /** Semilla nueva para una partida; el cliente sí puede usar azar del sistema. */

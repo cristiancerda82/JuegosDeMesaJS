@@ -1,5 +1,23 @@
 /** Texts of the guide examples (`ayuda/ejemplos/descarte.ts`), by game and example. */
 export const DESCARTE = {
+  tamalou: {
+    poderes: {
+      descripcion:
+        'What each card drawn from the stock and discarded without swapping lets you do.',
+      poder: {
+        mirar: 'Peek at yours',
+        espiar: 'Spy on an opponent’s',
+        intercambiar: 'Swap with an opponent',
+        ninguno: 'No power',
+      },
+    },
+    puntos: {
+      descripcion: 'The caller has 8, but an opponent has 5: the caller takes a 10-point penalty.',
+      titulo: 'What each player scores',
+      jugadores: ['Caller', 'Opponent 1', 'Opponent 2', 'Opponent 3'],
+      fila: (quien: string, suma: number) => `${quien} (total ${suma})`,
+    },
+  },
   ochoLoco: {
     jugar: {
       descripcion:

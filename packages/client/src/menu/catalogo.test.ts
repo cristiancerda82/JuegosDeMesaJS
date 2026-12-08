@@ -38,7 +38,7 @@ describe('catálogo del menú', () => {
     ]);
     expect(juegosDeFamilia('combinaciones')).toHaveLength(11);
     expect(juegosDeFamilia('captura')).toHaveLength(8);
-    expect(juegosDeFamilia('descarte')).toHaveLength(13);
+    expect(juegosDeFamilia('descarte')).toHaveLength(14);
     expect(juegosDeFamilia('envite')).toHaveLength(9);
     expect(juegosDeFamilia('tablero')).toEqual([
       'cuatroEnRaya',

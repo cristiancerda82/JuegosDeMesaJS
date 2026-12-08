@@ -626,6 +626,53 @@ export const JUEGOS5 = {
     bajarse: 'Baixar',
     deGolpe: (quien: string) => `${quien} baixa e fecha de uma vez: −10`,
   },
+  tamalou: {
+    ronda: (n: number, total: number) => `Rodada ${n} de ${total}`,
+    rondaCorta: 'Rodada',
+    faseTurno: 'Compre do monte, pegue a carta do lixo ou cante «Tamalou!»',
+    eligePozo: 'Toque na carta da sua fila que troca pela do lixo',
+    faseRobada: 'Toque numa carta da sua fila para a trocar, ou descarte a comprada',
+    poderMirar: 'Toque numa das suas cartas viradas para baixo para a espreitar',
+    poderEspiar: 'Toque numa carta virada para baixo de um rival para a espiar',
+    poderCambiar: 'Toque numa carta sua e depois numa de um rival para as trocar',
+    faseIgualar: (carta: string) =>
+      `Iguala ${carta}? Toque numa carta da sua fila do mesmo número, ou passe`,
+    decideIgualar: (quien: string) => `${quien} decide se iguala`,
+    cantar: 'Tamalou!',
+    descartar: 'Descartar',
+    noUsar: 'Não usar o poder',
+    pasar: 'Passar',
+    cancelar: 'Cancelar',
+    robada: 'A sua carta comprada',
+    pozo: 'Lixo',
+    mazo: 'Monte',
+    carta: (n: number) => `Carta ${n}`,
+    vacio: 'Lugar vazio',
+    canto: (quien: string, quedan: number) =>
+      `${quien} cantou «Tamalou!»: ${quedan === 1 ? 'resta 1 vez' : `restam ${quedan} vezes`}`,
+    cantoTu: (quedan: number) =>
+      `Cantou «Tamalou!»: ${quedan === 1 ? 'resta 1 vez' : `restam ${quedan} vezes`}`,
+    roba: (quien: string) => `${quien} compra do monte`,
+    coge: (quien: string, carta: string) => `${quien} pega a carta do lixo e larga ${carta}`,
+    cambia: (quien: string, carta: string) => `${quien} fica com a comprada e larga ${carta}`,
+    descarta: (quien: string, carta: string) => `${quien} descarta ${carta}`,
+    mira: (quien: string, n: number) => `${quien} espreita a sua carta ${n}`,
+    espia: (quien: string, de: string, n: number) => `${quien} espia a carta ${n} de ${de}`,
+    espiaTe: (quien: string, n: number) => `${quien} espia a sua carta ${n}`,
+    intercambia: (quien: string, de: string) => `${quien} troca uma carta com ${de}`,
+    intercambiaTe: (quien: string, n: number, suya: number) =>
+      `${quien} troca a carta ${suya} dele pela sua carta ${n}`,
+    sinPoder: (quien: string) => `${quien} não usa o poder`,
+    iguala: (quien: string, carta: string) => `${quien} iguala com ${carta}`,
+    fallaIgualar: (quien: string, carta: string) =>
+      `${quien} falha ao igualar com ${carta} e compra uma de castigo`,
+    finRonda: (n: number) => `Fim da rodada ${n}`,
+    sinCantar: 'O monte acabou sem que ninguém cantasse',
+    cantoQuien: (quien: string) => `Cantou ${quien}`,
+    suma: (n: number) => `Soma ${n}`,
+    apunta: (n: number) => `Conta ${n}`,
+    siguienteRonda: 'Rodada seguinte',
+  },
 } satisfies Pick<
   Textos,
   | 'preference'
@@ -645,6 +692,7 @@ export const JUEGOS5 = {
   | 'backgammon'
   | 'ajedrez'
   | 'continental'
+  | 'tamalou'
   | 'boston'
   | 'escaleraCuarenta'
   | 'fiveHundred'

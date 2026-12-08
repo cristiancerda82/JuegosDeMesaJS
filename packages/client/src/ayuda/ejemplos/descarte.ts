@@ -1,3 +1,4 @@
+import { poderTamalou, puntuarRondaTamalou, type IdCarta } from '@juegos/engine';
 import type { IdJuego } from '../../sesion/juegos';
 import type { EjemplosJuego } from '../tipos';
 import { baza, CUATRO, valores } from './bazas-puntos';
@@ -6,7 +7,37 @@ import { T } from '../../textos';
 const E = T.ayuda.ejemplos;
 
 /** Ejemplos de las guías de los juegos de descarte. */
+/** Las cartas del ejemplo de los poderes del Tamalou: una de cada poder y la K, sin poder. */
+export const CARTAS_PODERES_TAMALOU: readonly IdCarta[] = [
+  'picas-7',
+  'corazones-9',
+  'treboles-11',
+  'diamantes-13',
+];
+/** Las sumas del ejemplo de la puntuación del Tamalou: canta el primero y otro tiene menos. */
+export const SUMAS_TAMALOU: readonly number[] = [8, 5, 8, 15];
+
 export const DESCARTE: Partial<Record<IdJuego, EjemplosJuego>> = {
+  tamalou: {
+    poderes: {
+      tipo: 'cartas',
+      descripcion: E.tamalou.poderes.descripcion,
+      cartas: CARTAS_PODERES_TAMALOU.map((id) => ({
+        id,
+        etiqueta: E.tamalou.poderes.poder[poderTamalou(id) ?? 'ninguno'],
+      })),
+    },
+    puntos: {
+      tipo: 'tabla',
+      descripcion: E.tamalou.puntos.descripcion,
+      titulo: E.tamalou.puntos.titulo,
+      filas: puntuarRondaTamalou(SUMAS_TAMALOU, 0).map((p, i) => [
+        E.tamalou.puntos.fila(E.tamalou.puntos.jugadores[i]!, SUMAS_TAMALOU[i]!),
+        T.ayuda.puntos(p),
+      ]),
+    },
+  },
+
   ochoLoco: {
     jugar: {
       tipo: 'cartas',

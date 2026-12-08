@@ -82,6 +82,19 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Actions that mean something else in a particular game. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  tamalou: {
+    robarMazo: 'draw from the stock',
+    cogerPozo: 'take the discard',
+    cantar: 'call “Tamalou!”',
+    cambiar: 'swap the drawn card for the highlighted one',
+    descartar: 'discard the drawn card',
+    mirar: 'peek at the highlighted card',
+    espiar: 'spy on the highlighted card',
+    intercambiar: 'swap the highlighted cards',
+    sinPoder: 'don’t use the power',
+    igualar: 'match with the highlighted card',
+    pasar: 'pass',
+  },
   continental: {
     robarMazo: 'draw from the stock',
     robarPozo: 'take the discard',
@@ -191,6 +204,19 @@ const RAZONES: Readonly<Record<string, string>> = {
 
 /** Reasons that change in a particular game. */
 const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  tamalou: {
+    robarMazo: 'the discard doesn’t improve your row',
+    cogerPozo: 'it’s low and improves your worst card',
+    cantar: 'your total is low and below the others',
+    cambiar: 'it’s worth less than your worst card',
+    descartar: 'it doesn’t improve any card',
+    mirar: 'you don’t know that card',
+    espiar: 'it belongs to whoever seems to be doing best',
+    intercambiar: 'you get rid of a high card',
+    sinPoder: 'using it gains you nothing',
+    igualar: 'you know it’s the same number',
+    pasar: 'you don’t know of any matching card of yours',
+  },
   continental: {
     robarMazo: 'the discard doesn’t bring you closer to the contract',
     robarPozo: 'it brings you closer to the contract',
@@ -474,6 +500,13 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  tamalou: {
+    cogerPozo: ['takes the discard', 'it improves their row'],
+    cantar: ['calls “Tamalou!”', 'they think their total is the lowest'],
+    cambiar: ['keeps the drawn card', 'it improves their row'],
+    intercambiar: ['swaps a card with someone', 'they get rid of a high card'],
+    igualar: ['matches', 'they had a card of the same number'],
+  },
   continental: {
     robarPozo: ['takes the discard', 'it brings them closer to the contract'],
     comprar: ['buys out of turn', 'it brings them closer to the contract'],
@@ -782,6 +815,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Chess: take the centre, develop your minor pieces and castle early. Before moving, check what your opponent threatens and don’t leave pieces undefended.',
   continental:
     'Continental: keep your jokers, only buy out of turn what brings you closer to the contract and, once someone has laid down, get rid of high cards you don’t need.',
+  tamalou:
+    'Tamalou: get rid of the high cards you know, use 7s and 8s to learn your own and only call when you’re sure your total is the lowest.',
   bourre:
     'Bourré: win tricks to take the pot. If you don’t have good cards, it’s better not to enter the hand.',
   tresillo:

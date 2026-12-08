@@ -1,4 +1,5 @@
 import { IAS, type IasPorNivel } from '../../src/ia/ias';
+import { CONFIG_TAMALOU_POR_DEFECTO, tamalou } from '../../src/juegos/tamalou';
 import { brisca, CONFIG_BRISCA_POR_DEFECTO } from '../../src/juegos/brisca';
 import { burro, CONFIG_BURRO_POR_DEFECTO } from '../../src/juegos/burro';
 import { butifarra, CONFIG_BUTIFARRA_POR_DEFECTO } from '../../src/juegos/butifarra';
@@ -328,6 +329,7 @@ export const JUEGOS_CON_NIVELES: readonly JuegoConNiveles[] = [
   entrada('Backgammon', backgammon, { puntos: 1, cubo: true }, IAS.backgammon, 2),
   entrada('Ajedrez', ajedrez, CONFIG_AJEDREZ_POR_DEFECTO, IAS.ajedrez, 2),
   entrada('Continental', continental, { jugadores: 4, reglas: 'continental' }, IAS.continental, 4),
+  entrada('Tamalou', tamalou, CONFIG_TAMALOU_POR_DEFECTO, IAS.tamalou, 4),
   entrada(
     'Dominó a 2',
     domino,
