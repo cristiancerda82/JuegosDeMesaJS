@@ -695,6 +695,46 @@ export const JUEGOS5 = {
     apunta: (n: number) => `Scores ${n}`,
     siguienteRonda: 'Next round',
   },
+  giley: {
+    postura: (n: number) => `Ante: ${n}`,
+    da: 'D',
+    daTitulo: 'Dealer',
+    fase: (fase: string) =>
+      fase === 'envite1'
+        ? 'First betting round'
+        : fase === 'envite2'
+          ? 'Second betting round'
+          : fase === 'descarte'
+            ? 'Discard'
+            : 'Final betting round',
+    puntos: (n: number, giley: boolean) =>
+      giley ? `${n} points: giley!` : plural(n, 'point', 'points'),
+    envite: (n: number) => `bet ${n}`,
+    cambia: (n: number) => (n === 0 ? 'Keeps all' : `Draws ${n}`),
+    descartar: (n: number) =>
+      n === 0 ? 'Keep all' : n === 1 ? 'Discard 1 card' : `Discard ${n} cards`,
+    marca: 'Tap the cards you want to discard',
+    tuTurno: 'Your turn',
+    paso: 'Pass',
+    noQuiero: 'Fold',
+    acepto: (n: number) => `Call ${n}`,
+    envido: (n: number) => `Bet ${n}`,
+    reenvido: (n: number) => `Raise to ${n}`,
+    conTodo: 'All in',
+    fuera: 'Folded',
+    accion: (quien: string, tipo: string, cantidad: number) => {
+      if (tipo === 'cambiar') {
+        return cantidad === 0
+          ? `${quien} ${verbo(quien, 'keep', 'keeps')} all`
+          : `${quien} ${verbo(quien, 'draw', 'draws')} ${cantidad}`;
+      }
+      if (tipo === 'retirarse') return `${quien} ${verbo(quien, 'fold', 'folds')}`;
+      if (tipo === 'pasar') return `${quien} ${verbo(quien, 'pass', 'passes')}`;
+      if (tipo === 'igualar') return `${quien} ${verbo(quien, 'call', 'calls')}`;
+      return `${quien} ${verbo(quien, 'bet', 'bets')} up to ${cantidad}`;
+    },
+  },
+
   eleusis: {
     ronda: (n: number, total: number) => `Round ${n} of ${total}`,
     regla: 'Rule',
@@ -768,6 +808,7 @@ export const JUEGOS5 = {
   | 'continental'
   | 'tamalou'
   | 'eleusis'
+  | 'giley'
   | 'boston'
   | 'escaleraCuarenta'
   | 'fiveHundred'

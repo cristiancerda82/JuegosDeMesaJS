@@ -255,6 +255,12 @@ import {
   type ConfigEleusis,
   type EstadoEleusis,
   type VistaEleusis,
+  giley,
+  CONFIG_GILEY_POR_DEFECTO,
+  type AccionGiley,
+  type ConfigGiley,
+  type EstadoGiley,
+  type VistaGiley,
   type AccionManilla,
   type ConfigManilla,
   type EstadoManilla,
@@ -788,7 +794,8 @@ export type IdJuego =
   | 'ajedrez'
   | 'continental'
   | 'tamalou'
-  | 'eleusis';
+  | 'eleusis'
+  | 'giley';
 
 export const ID_JUEGOS: readonly IdJuego[] = [
   'klondike',
@@ -896,6 +903,7 @@ export const ID_JUEGOS: readonly IdJuego[] = [
   'continental',
   'tamalou',
   'eleusis',
+  'giley',
 ];
 
 export type DefKlondike = DefJuego<ConfigKlondike, EstadoKlondike, AccionKlondike, VistaKlondike>;
@@ -2954,6 +2962,23 @@ export const DEF_ELEUSIS: DefEleusis = {
   },
 };
 
+export type DefGiley = DefJuego<ConfigGiley, EstadoGiley, AccionGiley, VistaGiley>;
+
+export const DEF_GILEY: DefGiley = {
+  id: 'giley',
+  nombre: T.menu.giley,
+  juego: giley,
+  configPorDefecto: CONFIG_GILEY_POR_DEFECTO,
+  ia: IAS.giley,
+  // Como en el Póker de cinco cartas: el cierre de la mano lo detiene la propia mesa con el resumen.
+  pausaTras(antes, despues) {
+    if (despues.resultadosManos.length > antes.resultadosManos.length) return 0;
+    const accion = despues.ultimaAccion;
+    if (accion === null || accion === antes.ultimaAccion) return 0;
+    return accion.asiento !== despues.asiento ? PAUSA_HOLDEM_MS : 0;
+  },
+};
+
 export const JUEGOS = {
   klondike: DEF_KLONDIKE,
   brisca: DEF_BRISCA,
@@ -3060,6 +3085,7 @@ export const JUEGOS = {
   continental: DEF_CONTINENTAL,
   tamalou: DEF_TAMALOU,
   eleusis: DEF_ELEUSIS,
+  giley: DEF_GILEY,
 } as const;
 
 /** Semilla nueva para una partida; el cliente sí puede usar azar del sistema. */

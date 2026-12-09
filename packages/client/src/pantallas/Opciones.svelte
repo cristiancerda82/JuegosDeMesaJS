@@ -86,6 +86,7 @@
     ConfigContinental,
     ConfigTamalou,
     ConfigEleusis,
+    ConfigGiley,
     ConfigOhHell,
     ConfigSpiteMalice,
     ConfigPiramide,
@@ -248,6 +249,7 @@
   let continentalConfig: Editable<ConfigContinental> = $state({ ...JUEGOS.continental.configPorDefecto });
   let tamalouConfig: Editable<ConfigTamalou> = $state({ ...JUEGOS.tamalou.configPorDefecto });
   let eleusisConfig: Editable<ConfigEleusis> = $state({ ...JUEGOS.eleusis.configPorDefecto });
+  let gileyConfig: Editable<ConfigGiley> = $state({ ...JUEGOS.giley.configPorDefecto });
   /** Jugadores del Dominó: «4p» en parejas, «4i» cada uno por su cuenta. */
   let dominoModo: '2' | '3' | '4p' | '4i' = $state('4p');
   let bostonConfig: Editable<ConfigBoston> = $state({ ...JUEGOS.boston.configPorDefecto });
@@ -401,6 +403,7 @@
       continental: continentalConfig,
       tamalou: tamalouConfig,
       eleusis: eleusisConfig,
+      giley: gileyConfig,
       domino: {
         ...dominoConfig,
         jugadores: dominoModo === '2' ? 2 : dominoModo === '3' ? 3 : 4,
@@ -682,6 +685,15 @@
                 : e === 0
                   ? T.opciones.empiezaYo
                   : T.opciones.empiezaIA}</label
+          >
+        {/each}
+      </Eleccion>
+    {:else if juego === 'giley'}
+      <Eleccion titulo={T.opciones.jugadores}>
+        {#each [2, 3, 4, 5] as const as j (j)}
+          <label
+            ><input type="radio" bind:group={gileyConfig.jugadores} value={j} data-testid="giley-jugadores-{j}" />
+            {T.opciones.jugadoresN(j)}</label
           >
         {/each}
       </Eleccion>

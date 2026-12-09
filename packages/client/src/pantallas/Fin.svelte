@@ -212,6 +212,7 @@
       partida.id !== 'continental' &&
       partida.id !== 'tamalou' &&
       partida.id !== 'eleusis' &&
+      partida.id !== 'giley' &&
       partida.sesion.vista.config.jugadores === 4),
   );
 
@@ -533,6 +534,21 @@
             <tr>
               <th scope="row">{nombreAsiento(a, 2, yo, partida.sesion.red)}</th>
               <td data-testid="quedan-{i}">{T.crapette.quedan(vista.crapettes[a]!.cartas + vista.mazos[a]! + vista.pozos[a]!.length)}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    {:else if partida.id === 'giley'}
+      {@const vista = partida.sesion.vista}
+      {@const n = vista.config.jugadores}
+      {@const ganador = vista.eliminados.findIndex((x) => !x)}
+      <table data-testid="clasificacion-giley">
+        <caption>{T.holdem.clasificacion}</caption>
+        <tbody>
+          {#each [ganador, ...[...vista.eliminacion].reverse()] as a, i (a)}
+            <tr>
+              <th scope="row">{i + 1}.º</th>
+              <td data-testid="posicion-{a}">{nombreChinchon(a, n)}</td>
             </tr>
           {/each}
         </tbody>

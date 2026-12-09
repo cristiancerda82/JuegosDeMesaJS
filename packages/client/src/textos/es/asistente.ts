@@ -82,6 +82,12 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Acciones que significan otra cosa en un juego concreto. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  giley: {
+    subir: 'envida',
+    igualar: 'acepta el envite',
+    retirarse: 'di «No quiero»',
+    cambiar: 'descártate de las cartas resaltadas',
+  },
   eleusis: {
     jugar: 'juega la carta resaltada',
     sinJugada: 'di «No tengo jugada»',
@@ -503,6 +509,12 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  giley: {
+    subir: ['envida', 'cree que su mano es buena'],
+    igualar: ['acepta el envite'],
+    retirarse: ['no quiere', 'su mano no da para seguir'],
+    cambiar: ['se descarta'],
+  },
   eleusis: {
     jugar: ['juega una carta'],
     sinJugada: ['dice «No tengo jugada»', 'cree que ninguna carta suya vale'],
@@ -824,6 +836,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Continental: guarda los comodines, compra de contra solo lo que te acerca al contrato y, cuando otro se haya bajado, suelta las cartas altas que no te sirvan.',
   tamalou:
     'Tamalou: quítate las cartas altas que conoces, usa el 7 y el 8 para conocer las tuyas y canta solo cuando estés seguro de sumar menos que nadie.',
+  giley:
+    'Giley: suma los puntos de un mismo palo. Envida con dos cartas del mismo palo, quédate con tu mejor palo al descartarte y fíjate en cuántas cartas cambia cada rival.',
   eleusis:
     'Eleusis: fíjate en qué tienen en común las cartas de la fila con su anterior, juega cartas que descarten reglas y adivina cuando te queden pocas.',
   bourre:

@@ -673,6 +673,44 @@ export const JUEGOS5 = {
     apunta: (n: number) => `Conta ${n}`,
     siguienteRonda: 'Rodada seguinte',
   },
+  giley: {
+    postura: (n: number) => `Entrada: ${n}`,
+    da: 'D',
+    daTitulo: 'Dá as cartas',
+    fase: (fase: string) =>
+      fase === 'envite1'
+        ? 'Primeira aposta'
+        : fase === 'envite2'
+          ? 'Segunda aposta'
+          : fase === 'descarte'
+            ? 'Descarte'
+            : 'Aposta final',
+    puntos: (n: number, giley: boolean) =>
+      giley ? `${n} pontos: giley!` : plural(n, 'ponto', 'pontos'),
+    envite: (n: number) => `aposta ${n}`,
+    cambia: (n: number) => (n === 0 ? 'Fica com todas' : `Troca ${n}`),
+    descartar: (n: number) =>
+      n === 0 ? 'Ficar com todas' : n === 1 ? 'Descartar 1 carta' : `Descartar ${n} cartas`,
+    marca: 'Toque nas cartas que quer descartar',
+    tuTurno: 'Sua vez',
+    paso: 'Passo',
+    noQuiero: 'Desisto',
+    acepto: (n: number) => `Pago ${n}`,
+    envido: (n: number) => `Aposto ${n}`,
+    reenvido: (n: number) => `Aumento para ${n}`,
+    conTodo: 'Tudo',
+    fuera: 'Desistiu',
+    accion: (quien: string, tipo: string, cantidad: number) => {
+      if (tipo === 'cambiar') {
+        return cantidad === 0 ? `${quien} fica com todas` : `${quien} troca ${cantidad}`;
+      }
+      if (tipo === 'retirarse') return `${quien} desiste`;
+      if (tipo === 'pasar') return `${quien} passa`;
+      if (tipo === 'igualar') return `${quien} paga`;
+      return `${quien} aposta até ${cantidad}`;
+    },
+  },
+
   eleusis: {
     ronda: (n: number, total: number) => `Rodada ${n} de ${total}`,
     regla: 'Regra',
@@ -741,6 +779,7 @@ export const JUEGOS5 = {
   | 'continental'
   | 'tamalou'
   | 'eleusis'
+  | 'giley'
   | 'boston'
   | 'escaleraCuarenta'
   | 'fiveHundred'

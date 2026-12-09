@@ -118,6 +118,9 @@ export const INTERFAZ = {
     eleusis: 'Eleusis',
     eleusisDesc:
       'De dedução: a app pensa numa regra secreta sobre que carta pode seguir a qual, e descobre-a a jogar. Ganha quem ficar com menos cartas.',
+    giley: 'Giley',
+    gileyDesc:
+      'O jogo de apostas das feiras de gado espanholas, com baralho espanhol: três rondas de apostas entre as distribuições, e ganha quem somar mais pontos de um mesmo naipe.',
     bostonDesc:
       'O whist da Guerra de Independência dos EUA: peça 5 vazas, apoie um pedido ou vá sozinho atrás de 8, com o boston acima de tudo.',
     escaleraCuarentaDesc:

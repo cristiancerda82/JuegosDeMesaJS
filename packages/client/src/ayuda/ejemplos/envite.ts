@@ -133,6 +133,46 @@ export const ENVITE: Partial<Record<IdJuego, EjemplosJuego>> = {
 
   holdem: { manos: MANOS_POKER },
 
+  giley: {
+    puntos: {
+      tipo: 'jugadas',
+      descripcion: E.giley.puntos.descripcion,
+      filas: [
+        { nombre: E.giley.puntos.filas[0], cartas: ['oros-1', 'oros-12', 'oros-3', 'oros-2'] },
+        {
+          nombre: E.giley.puntos.filas[1],
+          cartas: ['copas-12', 'copas-11', 'copas-10', 'copas-3'],
+        },
+        {
+          nombre: E.giley.puntos.filas[2],
+          cartas: ['espadas-1', 'espadas-12', 'espadas-3', 'espadas-7'],
+        },
+        {
+          nombre: E.giley.puntos.filas[3],
+          cartas: ['bastos-12', 'bastos-11', 'bastos-2', 'bastos-7'],
+        },
+        { nombre: E.giley.puntos.filas[4], cartas: ['oros-1', 'oros-11', 'oros-10', 'copas-7'] },
+        {
+          nombre: E.giley.puntos.filas[5],
+          cartas: ['copas-1', 'copas-10', 'copas-7', 'espadas-12'],
+        },
+      ],
+      nota: E.giley.puntos.nota,
+    },
+    desempate: {
+      tipo: 'jugadas',
+      descripcion: E.giley.desempate.descripcion,
+      filas: [
+        { nombre: E.giley.desempate.filas[0], cartas: ['oros-12', 'oros-11', 'oros-10', 'oros-3'] },
+        {
+          nombre: E.giley.desempate.filas[1],
+          cartas: ['copas-12', 'copas-11', 'copas-10', 'copas-2'],
+        },
+      ],
+      nota: E.giley.desempate.nota,
+    },
+  },
+
   pokerCinco: {
     manos: MANOS_POKER,
     descarte: {

@@ -35,6 +35,7 @@ export const PARTE1 = {
     continental: 'How to play Continental',
     tamalou: 'How to play Tamalou',
     eleusis: 'How to play Eleusis',
+    giley: 'How to play Giley',
     spider: 'How to play Spider',
     piramide: 'How to play Pyramid',
     golf: 'How to play Golf',

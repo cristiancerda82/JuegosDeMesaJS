@@ -163,6 +163,7 @@ import { iaEscaleraCuarentaBasica } from './escalera-cuarenta-basica';
 import { iaContinentalBasica } from './continental-basica';
 import { iaTamalouBasica } from './tamalou-basica';
 import { iaEleusisBasica, iaEleusisDificil } from './eleusis-basica';
+import { iaGileyBasica, iaGileyExperta } from './giley-basica';
 import { iaBostonBasica } from './boston-basica';
 import { iaCrapetteBasica } from './crapette-basica';
 import { iaCuatroEnRayaBasica, iaCuatroEnRayaDificil } from './cuatro-en-raya-basica';
@@ -344,6 +345,11 @@ export const IAS = {
     facil: conErrores(iaEleusisBasica, ERRORES_FACIL),
     normal: iaEleusisBasica,
     dificil: iaEleusisDificil,
+  },
+  giley: {
+    facil: conErrores(iaGileyBasica, ERRORES_FACIL),
+    normal: iaGileyBasica,
+    dificil: iaGileyExperta,
   },
   boston: niveles(iaBostonBasica, SIMULABLE_BOSTON),
   crapette: niveles(iaCrapetteBasica, SIMULABLE_CRAPETTE),

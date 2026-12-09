@@ -118,6 +118,9 @@ export const INTERFAZ = {
     eleusis: 'Eleusis',
     eleusisDesc:
       'A deduction game: the app thinks of a secret rule about which card may follow which, and you find it out by playing. Fewest cards left wins.',
+    giley: 'Giley',
+    gileyDesc:
+      'The betting game of the Spanish cattle fairs, with Spanish cards: three betting rounds between deals, and the most points in one suit wins.',
     bostonDesc:
       'The whist of the American War of Independence: bid 5 tricks, support a proposal or go alone for 8, with the boston above all.',
     escaleraCuarentaDesc:

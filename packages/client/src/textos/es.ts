@@ -200,6 +200,9 @@ export const ES = {
     eleusis: 'Eleusis',
     eleusisDesc:
       'De deducción: la app piensa una regla secreta sobre qué carta puede seguir a cuál, y la descubres jugando. Gana quien se queda con menos cartas.',
+    giley: 'Giley',
+    gileyDesc:
+      'El envite de las ferias de ganado, con baraja española: tres rondas de envites entre reparto y reparto y gana quien suma más puntos de un mismo palo.',
     bostonDesc:
       'El whist de la Guerra de la Independencia: pide 5 bazas, sostén un pido o vete solo a por 8, con el boston por encima de todo.',
     escaleraCuarentaDesc:
@@ -2544,6 +2547,44 @@ export const ES = {
     quedan: (n: number) => (n === 1 ? '1 carta' : `${n} cartas`),
     bloqueada: 'La partida se ha bloqueado: gana quien tiene menos cartas.',
     clasificacion: 'Cartas que quedan',
+  },
+
+  giley: {
+    postura: (n: number) => `Postura: ${n}`,
+    da: 'D',
+    daTitulo: 'Da las cartas',
+    fase: (fase: string) =>
+      fase === 'envite1'
+        ? 'Primer envite'
+        : fase === 'envite2'
+          ? 'Segundo envite'
+          : fase === 'descarte'
+            ? 'Descarte'
+            : 'Envite final',
+    puntos: (n: number, giley: boolean) =>
+      giley ? `${n} puntos: ¡giley!` : n === 1 ? '1 punto' : `${n} puntos`,
+    envite: (n: number) => `envite ${n}`,
+    cambia: (n: number) => (n === 0 ? 'Se queda con todas' : `Cambia ${n}`),
+    descartar: (n: number) =>
+      n === 0 ? 'Me quedo con todas' : n === 1 ? 'Descartar 1 carta' : `Descartar ${n} cartas`,
+    marca: 'Toca las cartas de las que te descartas',
+    tuTurno: 'Tu turno',
+    paso: 'Paso',
+    noQuiero: 'No quiero',
+    acepto: (n: number) => `Acepto ${n}`,
+    envido: (n: number) => `Envido ${n}`,
+    reenvido: (n: number) => `Reenvido a ${n}`,
+    conTodo: 'Con todo',
+    fuera: 'No quiso',
+    accion: (quien: string, tipo: string, cantidad: number) => {
+      if (tipo === 'cambiar') {
+        return cantidad === 0 ? `${quien} se queda con todas` : `${quien} cambia ${cantidad}`;
+      }
+      if (tipo === 'retirarse') return `${quien} no quiere`;
+      if (tipo === 'pasar') return `${quien} pasa`;
+      if (tipo === 'igualar') return `${quien} acepta`;
+      return `${quien} envida hasta ${cantidad}`;
+    },
   },
 
   eleusis: {

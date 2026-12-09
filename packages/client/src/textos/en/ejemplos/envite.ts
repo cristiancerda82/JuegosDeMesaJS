@@ -50,6 +50,18 @@ export const ENVITE = {
       nota: 'The King doesn’t count: it is of another suit, and court cards are worth 0.',
     },
   },
+  giley: {
+    puntos: {
+      descripcion: 'The points of some four-card hands: only the suit that adds up most counts.',
+      filas: ['41: giley', '40: giley', '38: giley', '37: giley', '31', '28'],
+      nota: 'With 31 and 28 the fourth card is of another suit and doesn’t count.',
+    },
+    desempate: {
+      descripcion: 'You deal, so Rival 1 speaks first. Rival 1 and Rival 2 both show 40 points.',
+      filas: ['Rival 1: 40', 'Rival 2: 40'],
+      nota: 'Rival 1 wins, being first after the dealer: in Giley the pot is never split.',
+    },
+  },
   pokerCinco: {
     descarte: {
       descripcion:

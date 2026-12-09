@@ -66,6 +66,20 @@ export const ENVITE = {
       nota: 'El Rey no cuenta: es de otro palo, y las figuras valen 0.',
     },
   },
+  giley: {
+    puntos: {
+      descripcion:
+        'Los puntos de algunas manos de cuatro cartas: solo cuenta el palo que más suma.',
+      filas: ['41: giley', '40: giley', '38: giley', '37: giley', '31', '28'],
+      nota: 'Con 31 y 28 la cuarta carta es de otro palo y no cuenta.',
+    },
+    desempate: {
+      descripcion:
+        'Das tú, así que la mano es el Rival 1. El Rival 1 y el Rival 2 enseñan 40 puntos cada uno.',
+      filas: ['Rival 1: 40', 'Rival 2: 40'],
+      nota: 'Gana el Rival 1, que es la mano: en el Giley el bote no se reparte.',
+    },
+  },
   pokerCinco: {
     descarte: {
       descripcion:

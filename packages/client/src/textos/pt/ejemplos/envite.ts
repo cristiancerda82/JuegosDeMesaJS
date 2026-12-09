@@ -45,6 +45,19 @@ export const ENVITE = {
       nota: 'O Rei não conta: é de outro naipe, e as figuras valem 0.',
     },
   },
+  giley: {
+    puntos: {
+      descripcion: 'Os pontos de algumas mãos de quatro cartas: só conta o naipe que soma mais.',
+      filas: ['41: giley', '40: giley', '38: giley', '37: giley', '31', '28'],
+      nota: 'Com 31 e 28 a quarta carta é de outro naipe e não conta.',
+    },
+    desempate: {
+      descripcion:
+        'Dá você, por isso fala primeiro o Rival 1. O Rival 1 e o Rival 2 mostram 40 pontos cada um.',
+      filas: ['Rival 1: 40', 'Rival 2: 40'],
+      nota: 'Ganha o Rival 1, o primeiro depois de quem dá: no Giley o pote nunca se divide.',
+    },
+  },
   pokerCinco: {
     descarte: {
       descripcion:

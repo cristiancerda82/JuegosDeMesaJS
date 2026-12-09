@@ -20,6 +20,10 @@ import {
   CONFIG_BURRO_BAZAS_POR_DEFECTO,
   ganadoraBurroBazas,
   descartePokerCinco,
+  esGiley,
+  giley,
+  CONFIG_GILEY_POR_DEFECTO,
+  puntosGiley,
   encajaEnMesa,
   encajaKings,
   encajaSevens,
@@ -433,6 +437,29 @@ test('Treinta y uno con viuda: el cambio del ejemplo, como lo hace el motor', ()
   expect(tras.viuda).toEqual(zona(e.despues, 'Viuda'));
   expect(valorManoTreinta(mano)).toBe(19);
   expect(valorManoTreinta(tras.manos[0]!)).toBe(30);
+});
+
+test('Giley: los puntos de cada mano y el desempate por la mano son los del motor', () => {
+  const filas = envite.ejemplo('giley', 'puntos', 'jugadas').filas;
+  for (const f of filas) {
+    expect(f.nombre.startsWith(`${puntosGiley(f.cartas)}`)).toBe(true);
+    expect(f.nombre.includes('giley')).toBe(esGiley(f.cartas));
+  }
+  const empate = envite.ejemplo('giley', 'desempate', 'jugadas').filas;
+  const r = giley.crear(CONFIG_GILEY_POR_DEFECTO, 'ejemplo');
+  if (!r.ok) throw new Error(r.error);
+  // Das tú (el asiento 0): pasan todos hasta el descarte, con el Rival 1 y el Rival 2 a 40.
+  let e = r.valor;
+  expect(e.dador).toBe(0);
+  while (e.fase !== 'descarte') e = giley.transicion(e, e.turno, { tipo: 'pasar' });
+  const pocas: IdCarta[] = ['bastos-7', 'espadas-2'];
+  e = { ...e, manos: [pocas, empate[0]!.cartas, empate[1]!.cartas, ['bastos-3', 'espadas-3']] };
+  while (e.fase === 'descarte') e = giley.transicion(e, e.turno, { tipo: 'cambiar', cartas: [] });
+  while (e.resultadosManos.length === 0) e = giley.transicion(e, e.turno, { tipo: 'pasar' });
+  const fin = e.resultadosManos[0]!;
+  expect(fin.ensenadas.find((m) => m.asiento === 1)!.puntos).toBe(40);
+  expect(fin.ensenadas.find((m) => m.asiento === 2)!.puntos).toBe(40);
+  expect(fin.botes[0]!.ganadores).toEqual([1]);
 });
 
 test('todos los ejemplos de envite están comprobados', () => {

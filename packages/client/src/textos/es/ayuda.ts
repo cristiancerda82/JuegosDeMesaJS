@@ -45,6 +45,7 @@ export const AYUDA = {
     continental: 'Cómo se juega al Continental',
     tamalou: 'Cómo se juega al Tamalou',
     eleusis: 'Cómo se juega al Eleusis',
+    giley: 'Cómo se juega al Giley',
     spider: 'Cómo se juega al Spider',
     piramide: 'Cómo se juega a la Pirámide',
     golf: 'Cómo se juega al Golf',
@@ -4730,6 +4731,58 @@ export const AYUDA = {
       plegada: true,
       texto: [
         'Es uno de los juegos de tablero más antiguos: se han encontrado tableros grabados en piedra de época romana y en templos de distintas épocas, y fue muy popular en la Europa medieval, donde aparece en el Libro de los juegos de Alfonso X. Se le conoce como molino, alquerque de nueve o tres en raya grande, y en inglés como «nine men’s morris».',
+      ],
+    },
+  ],
+
+  giley: [
+    {
+      titulo: 'El objetivo',
+      texto: [
+        'Se juega de 2 a 5, cada uno por su cuenta, con la baraja española sin ochos, nueves, cuatros, cincos ni seises: 28 cartas. Es un torneo: cada uno empieza con 100 fichas, quien se queda sin ellas queda eliminado y gana el último que queda.',
+      ],
+    },
+    {
+      titulo: 'Los puntos',
+      texto: [
+        'El As vale 11; el Rey, el Caballo, la Sota, el Tres y el Dos valen 10, y el Siete vale 7. Tu jugada es la suma de tus cartas de un mismo palo, el que más sume: las de otros palos no cuentan. Con las cuatro del mismo palo tienes un giley, la mejor jugada.',
+      ],
+      ejemplo: 'puntos',
+    },
+    {
+      titulo: 'La mano',
+      texto: [
+        'En cada mano, quien da pone una postura en el bote: 2 fichas, que suben cada 10 manos. Reparte 2 cartas a cada uno y hay un primer envite; los que siguen reciben 2 cartas más y hay un segundo envite; después cada uno se descarta de las cartas que quiera, de 0 a 4, y hay un envite final.',
+        'Habla siempre primero la mano, el siguiente a quien da, y el turno de dar pasa al siguiente en cada mano.',
+      ],
+    },
+    {
+      titulo: 'Los envites',
+      texto: [
+        'En tu turno puedes pasar si nadie ha envidado, envidar, aceptar el envite más alto, reenvidar o decir «No quiero» y dejar la mano. No hay límite, pero nadie puede poner más fichas de las que tiene: quien las pone todas va con todo.',
+        'Si pasan todos, siguen todos. Si alguien envida y nadie acepta, se lleva el bote sin enseñar sus cartas.',
+      ],
+    },
+    {
+      titulo: 'Quién gana',
+      texto: [
+        'Tras el envite final, los que siguen enseñan sus cartas, también si todos pasaron, y gana quien tiene más puntos. Si hay empate, gana el que esté más cerca de la mano.',
+        'Si alguien va con todo, lo que los demás envidan por encima va a un bote aparte que solo pueden ganar ellos.',
+      ],
+      ejemplo: 'desempate',
+    },
+    {
+      titulo: 'Consejos',
+      texto: [
+        'Con las dos primeras cartas, envida con dos del mismo palo y acepta con un As. Al descartarte, quédate con las cartas de tu mejor palo y cambia las demás.',
+        'Fíjate en cuántas cartas cambia cada rival: quien se queda con todas suele tener un giley, y quien cambia tres no tenía casi nada.',
+      ],
+    },
+    {
+      titulo: 'Un poco de historia',
+      plegada: true,
+      texto: [
+        'El giley es un viejo juego de envite español que se jugaba mucho en los pueblos con grandes ferias de ganado, y por eso también lo llamaban «juego de gitanos». Su nombre parece venir de la germanía, la jerga de los bajos fondos, y por su fama de juego de vicio se jugaba más en casinos y casas que a la vista de todos. Se parece al golfo y, de lejos, al póquer: también se envida entre reparto y reparto y se busca reunir cartas de un mismo palo.',
       ],
     },
   ],

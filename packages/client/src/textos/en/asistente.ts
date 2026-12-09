@@ -82,6 +82,12 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Actions that mean something else in a particular game. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  giley: {
+    subir: 'bet',
+    igualar: 'call the bet',
+    retirarse: 'fold',
+    cambiar: 'discard the highlighted cards',
+  },
   eleusis: {
     jugar: 'play the highlighted card',
     sinJugada: 'say “No play”',
@@ -510,6 +516,12 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  giley: {
+    subir: ['bets', 'thinks their hand is good'],
+    igualar: ['calls the bet'],
+    retirarse: ['folds', 'their hand is not worth going on'],
+    cambiar: ['discards'],
+  },
   eleusis: {
     jugar: ['plays a card'],
     sinJugada: ['says “No play”', 'they think none of their cards fits'],
@@ -832,6 +844,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Continental: keep your jokers, only buy out of turn what brings you closer to the contract and, once someone has laid down, get rid of high cards you don’t need.',
   tamalou:
     'Tamalou: get rid of the high cards you know, use 7s and 8s to learn your own and only call when you’re sure your total is the lowest.',
+  giley:
+    'Giley: add up the points of one suit. Bet with two cards of the same suit, keep your best suit when discarding and watch how many cards each rival draws.',
   eleusis:
     'Eleusis: look at what the cards in the line share with the previous one, play cards that rule out rules and guess when only a few are left.',
   bourre:

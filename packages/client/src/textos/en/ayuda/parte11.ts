@@ -1067,6 +1067,57 @@ export const PARTE11 = {
       ],
     },
   ],
+  giley: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'For 2 to 5 players, each on their own, with the Spanish deck without eights, nines, fours, fives or sixes: 28 cards. It is a tournament: everyone starts with 100 chips, whoever runs out is eliminated, and the last one left wins.',
+      ],
+    },
+    {
+      titulo: 'The points',
+      texto: [
+        'The Ace is worth 11; the King, the Knight, the Jack, the Three and the Two are worth 10, and the Seven 7. Your hand is the sum of your cards of one suit, whichever adds up most: cards of other suits don’t count. All four of the same suit make a giley, the best hand.',
+      ],
+      ejemplo: 'puntos',
+    },
+    {
+      titulo: 'The hand',
+      texto: [
+        'In each hand the dealer puts an ante in the pot: 2 chips, going up every 10 hands. Everyone gets 2 cards and there is a first betting round; those still in get 2 more cards and there is a second round; then each player discards as many cards as they like, from 0 to 4, and there is a final betting round.',
+        'The player after the dealer always speaks first, and the deal passes to the next player each hand.',
+      ],
+    },
+    {
+      titulo: 'Betting',
+      texto: [
+        'On your turn you can pass if nobody has bet, bet, call the highest bet, raise or fold and leave the hand. There is no limit, but nobody can put in more chips than they have: whoever puts them all in is all in.',
+        'If everyone passes, everyone stays in. If someone bets and nobody calls, they take the pot without showing their cards.',
+      ],
+    },
+    {
+      titulo: 'Who wins',
+      texto: [
+        'After the final round, those still in show their cards, even if everyone passed, and the most points win. On a tie, the player closest to the one after the dealer wins.',
+        'If someone is all in, whatever the others bet above that goes into a side pot only they can win.',
+      ],
+      ejemplo: 'desempate',
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'With your first two cards, bet with two of the same suit and call with an Ace. When discarding, keep the cards of your best suit and change the rest.',
+        'Watch how many cards each rival draws: whoever keeps them all usually has a giley, and whoever draws three had almost nothing.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'Giley is an old Spanish betting game, much played in the villages with big cattle fairs. Its name seems to come from germanía, the old Spanish underworld slang, and because of its reputation it was played more in casinos and homes than in public. It resembles golfo and, from afar, poker: there is betting between deals and you try to gather cards of one suit.',
+      ],
+    },
+  ],
   eleusis: [
     {
       titulo: 'The goal',

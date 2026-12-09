@@ -1067,6 +1067,57 @@ export const PARTE11 = {
       ],
     },
   ],
+  giley: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Joga-se de 2 a 5, cada um por si, com o baralho espanhol sem oitos, noves, quatros, cincos nem seis: 28 cartas. É um torneio: cada um começa com 100 fichas, quem fica sem elas é eliminado e ganha o último que resta.',
+      ],
+    },
+    {
+      titulo: 'Os pontos',
+      texto: [
+        'O Ás vale 11; o Rei, o Cavalo, o Valete, o Três e o Dois valem 10, e o Sete vale 7. O seu jogo é a soma das suas cartas de um mesmo naipe, o que somar mais: as de outros naipes não contam. Com as quatro do mesmo naipe tem um giley, o melhor jogo.',
+      ],
+      ejemplo: 'puntos',
+    },
+    {
+      titulo: 'A mão',
+      texto: [
+        'Em cada mão, quem dá põe uma entrada no pote: 2 fichas, que sobem a cada 10 mãos. Dá 2 cartas a cada um e há uma primeira ronda de apostas; os que continuam recebem mais 2 cartas e há uma segunda ronda; depois cada um descarta as cartas que quiser, de 0 a 4, e há uma ronda final.',
+        'Fala sempre primeiro o jogador seguinte a quem dá, e a vez de dar passa ao seguinte em cada mão.',
+      ],
+    },
+    {
+      titulo: 'As apostas',
+      texto: [
+        'Na sua vez pode passar se ninguém apostou, apostar, pagar a aposta mais alta, aumentar ou desistir e deixar a mão. Não há limite, mas ninguém pode pôr mais fichas do que tem: quem as põe todas vai com tudo.',
+        'Se todos passam, continuam todos. Se alguém aposta e ninguém paga, leva o pote sem mostrar as cartas.',
+      ],
+    },
+    {
+      titulo: 'Quem ganha',
+      texto: [
+        'Depois da ronda final, os que continuam mostram as cartas, mesmo que todos tenham passado, e ganha quem tiver mais pontos. Em caso de empate, ganha o mais próximo do jogador seguinte a quem dá.',
+        'Se alguém vai com tudo, o que os outros apostam acima disso vai para um pote à parte que só eles podem ganhar.',
+      ],
+      ejemplo: 'desempate',
+    },
+    {
+      titulo: 'Conselhos',
+      texto: [
+        'Com as duas primeiras cartas, aposte com duas do mesmo naipe e pague com um Ás. Ao descartar, fique com as cartas do seu melhor naipe e troque as outras.',
+        'Repare em quantas cartas troca cada rival: quem fica com todas costuma ter um giley, e quem troca três não tinha quase nada.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'O giley é um velho jogo de apostas espanhol, muito jogado nas aldeias com grandes feiras de gado. O nome parece vir da germanía, a antiga gíria do submundo espanhol, e pela sua fama jogava-se mais em casinos e casas do que à vista de todos. Parece-se com o golfo e, de longe, com o pôquer: também se aposta entre as distribuições e procura-se juntar cartas de um mesmo naipe.',
+      ],
+    },
+  ],
   eleusis: [
     {
       titulo: 'O objetivo',
