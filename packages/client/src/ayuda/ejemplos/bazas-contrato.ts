@@ -271,6 +271,27 @@ export const BAZAS_CONTRATO: Partial<Record<IdJuego, EjemplosJuego>> = {
     ),
   },
 
+  tomate: {
+    baza: baza(
+      E.tomate.baza.descripcion,
+      TRES,
+      ['copas-12', 'bastos-4', 'copas-1'],
+      'bastos',
+      1,
+      E.tomate.baza.porque,
+    ),
+    cobro: {
+      tipo: 'tabla',
+      descripcion: E.tomate.cobro.descripcion,
+      titulo: E.tomate.cobro.titulo,
+      filas: [
+        [E.tomate.cobro.filas[0][0], E.tomate.cobro.filas[0][1]],
+        [E.tomate.cobro.filas[1][0], E.tomate.cobro.filas[1][1]],
+        [E.tomate.cobro.filas[2][0], E.tomate.cobro.filas[2][1]],
+      ],
+    },
+  },
+
   julepe: {
     baza: baza(
       E.julepe.baza.descripcion,

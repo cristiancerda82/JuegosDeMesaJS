@@ -75,6 +75,7 @@
   import ResumenButifarra from '../mesas/ResumenButifarra.svelte';
   import ResumenTruc from '../mesas/ResumenTruc.svelte';
   import ResumenJulepe from '../mesas/ResumenJulepe.svelte';
+  import ResumenTomate from '../mesas/ResumenTomate.svelte';
   import ResumenTuteSubastado from '../mesas/ResumenTuteSubastado.svelte';
   import ResumenCuatrola from '../mesas/ResumenCuatrola.svelte';
   import ResumenRemigio from '../mesas/ResumenRemigio.svelte';
@@ -213,6 +214,7 @@
       partida.id !== 'tamalou' &&
       partida.id !== 'eleusis' &&
       partida.id !== 'giley' &&
+      partida.id !== 'tomate' &&
       partida.sesion.vista.config.jugadores === 4),
   );
 
@@ -1583,6 +1585,24 @@
             <tr>
               <th scope="row">{nombreChinchon(a, n)}</th>
               <td data-testid="fichas-{a}">{T.tuteSubastado.fichas(vista.fichas[a]!)}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    {:else if partida.id === 'tomate'}
+      {@const vista = partida.sesion.vista}
+      {@const n = vista.config.jugadores}
+      {@const ultima = vista.resultadosManos.at(-1)}
+      {#if ultima}
+        <ResumenTomate resultado={ultima} nombre={(a) => nombreChinchon(a, n)} />
+      {/if}
+      <table data-testid="clasificacion-tomate">
+        <caption>{T.julepe.clasificacion}</caption>
+        <tbody>
+          {#each Array.from({ length: n }, (_, a) => a).sort((a, b) => vista.fichas[b]! - vista.fichas[a]!) as a (a)}
+            <tr>
+              <th scope="row">{nombreChinchon(a, n)}</th>
+              <td data-testid="fichas-{a}">{T.julepe.fichas(vista.fichas[a]!)}</td>
             </tr>
           {/each}
         </tbody>

@@ -57,6 +57,7 @@ export const PARTE1 = {
     butifarra: 'How to play Butifarra',
     truc: 'How to play Truc',
     julepe: 'How to play Julepe',
+    tomate: 'How to play Tomate',
     tuteSubastado: 'How to play Auction Tute',
     cuatrola: 'How to play Cuatrola',
     mentiroso: 'How to play Cheat',

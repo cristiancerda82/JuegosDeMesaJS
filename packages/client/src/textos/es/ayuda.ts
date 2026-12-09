@@ -67,6 +67,7 @@ export const AYUDA = {
     butifarra: 'Cómo se juega a la Butifarra',
     truc: 'Cómo se juega al Truc',
     julepe: 'Cómo se juega al Julepe',
+    tomate: 'Cómo se juega al Tomate',
     tuteSubastado: 'Cómo se juega al Tute subastado',
     cuatrola: 'Cómo se juega a la Cuatrola',
     mentiroso: 'Cómo se juega al Mentiroso',
@@ -638,6 +639,61 @@ export const AYUDA = {
       plegada: true,
       texto: [
         'Es un juego de combinaciones de la familia del Rummy, muy jugado en España durante el siglo XX, con baraja española o francesa. Se cree que su nombre viene de «Rummy», adaptado al oído español, aunque no es seguro.',
+      ],
+    },
+  ],
+
+  tomate: [
+    {
+      titulo: 'El objetivo',
+      texto: [
+        'Se juega de 3 a 6, cada uno por su cuenta, con la baraja española de 40 cartas. Cada uno empieza con 30 fichas y recibe 3 cartas en cada mano: hay que hacer al menos una baza para que no te den «tomate». Gana quien tiene más fichas al acabar las manos.',
+      ],
+    },
+    {
+      titulo: 'La muestra',
+      texto: [
+        'Quien da pone 3 fichas en el plato, reparte 3 cartas a cada uno y vuelve la siguiente: la muestra, que marca el triunfo. Antes de mirar sus cartas, quien da puede tomar la muestra y soltar una carta; entonces juega por obligación y necesita 2 bazas en vez de una.',
+      ],
+    },
+    {
+      titulo: 'Jugar o pasar',
+      texto: [
+        'Desde la mano, el siguiente a quien da, cada uno dice si juega o pasa. Quien pasa no juega esa mano, ni cobra ni paga. Si no juega nadie, el plato se queda para la mano siguiente.',
+      ],
+    },
+    {
+      titulo: 'La baceta',
+      texto: [
+        'Si juega uno solo, los que pasaron pueden, por orden desde la mano, tomar la baceta: las 3 cartas de arriba del mazo, con las que juegan contra él. Si nadie la toma, el que juega se lleva el plato sin jugar.',
+        'En las opciones se elige cómo se juega la baceta: para la mesa, quien la toma no cobra ni paga; para sí, juega como uno más.',
+      ],
+    },
+    {
+      titulo: 'Las bazas',
+      texto: [
+        'Se juegan 3 bazas con el orden de la Brisca: As, Tres, Rey, Caballo, Sota, 7, 6, 5, 4 y 2. Hay que seguir el palo y superar la carta que gana si se puede; sin el palo, hay que echar triunfo y superar el más alto; y si no, cualquier carta.',
+      ],
+      ejemplo: 'baza',
+    },
+    {
+      titulo: 'El cobro y el tomate',
+      texto: [
+        'Cada baza vale la tercera parte del plato. Quien juega y no hace ninguna baza se lleva tomate: paga lo que valía el plato, que va al plato de la mano siguiente.',
+      ],
+      ejemplo: 'cobro',
+    },
+    {
+      titulo: 'Consejos',
+      texto: [
+        'Con un As o un Tres de triunfo, juega: casi seguro haces una baza. Con cartas bajas y sin triunfos, pasa. La baceta para la mesa no arriesga nada: tómala siempre que puedas.',
+      ],
+    },
+    {
+      titulo: 'Un poco de historia',
+      plegada: true,
+      texto: [
+        'El Tomate es un juego de bazas muy extendido por toda España por su sencillez, y el antepasado del Julepe: el Julepe es un Tomate con 5 cartas en el que hay que hacer 2 bazas. «Dar tomate» a alguien es dejarlo sin ninguna baza.',
       ],
     },
   ],

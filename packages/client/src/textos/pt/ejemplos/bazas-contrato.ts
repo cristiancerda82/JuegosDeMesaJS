@@ -196,6 +196,24 @@ export const BAZAS_CONTRATO = {
       porque: 'O basto é matador: é trunfo, seja qual for o seu naipe, e bate todas as copas.',
     },
   },
+  tomate: {
+    baza: {
+      descripcion:
+        'Com paus de trunfo sai o Rei de copas, a Direita não tem copas e joga o 4 de paus, e a Esquerda o Ás de copas: ganha o 4 de paus.',
+      porque:
+        'Sem copas é obrigatório cortar com trunfo, e o trunfo mais baixo bate todas as copas.',
+    },
+    cobro: {
+      descripcion:
+        'Com um pote de 9 jogam três: cada vaza vale 3. Quem não faz nenhuma leva tomate e paga 9 ao pote da mão seguinte.',
+      titulo: 'Vazas e fichas',
+      filas: [
+        ['Você: 2 vazas', 'cobra 6'],
+        ['Direita: 1 vaza', 'cobra 3'],
+        ['Esquerda: nenhuma', 'tomate: paga 9'],
+      ],
+    },
+  },
   julepe: {
     baza: {
       descripcion:

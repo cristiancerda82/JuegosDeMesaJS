@@ -82,6 +82,14 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Ações que significam outra coisa num jogo concreto. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  tomate: {
+    tomarMuestra: 'pegue a vira',
+    mirar: 'olhe as suas cartas',
+    descartar: 'largue a carta destacada',
+    jugar: 'jogue a mão',
+    tomarBaceta: 'pegue a baceta',
+    dejarBaceta: 'deixe a baceta',
+  },
   giley: {
     subir: 'aposte',
     igualar: 'pague a aposta',
@@ -507,6 +515,12 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  tomate: {
+    tomarMuestra: ['pega a vira', 'é um trunfo alto'],
+    jugar: ['joga a mão', 'acha que fará uma vaza'],
+    tomarBaceta: ['pega a baceta'],
+    dejarBaceta: ['deixa a baceta'],
+  },
   giley: {
     subir: ['aposta', 'acha que a sua mão é boa'],
     igualar: ['paga a aposta'],
@@ -698,6 +712,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
   butifarra:
     'Butifarra: quem escolhe o trunfo pode passá-lo ao parceiro. Nas vazas, os noves e os ases valem muito: garanta-os e jogue com a sua dupla.',
   truc: 'Truc: ganhe duas de três mãos. Aposte com boa mão, blefe às vezes e guarde a sua carta mais forte para a mão decisiva.',
+  tomate:
+    'Tomate: jogue só se espera fazer pelo menos uma vaza; com o Ás ou o Três de trunfo, jogue. A baceta para a mesa não arrisca nada.',
   julepe:
     'Julepe: jogue só se puder ganhar pelo menos duas vazas. Se entrar, conte os trunfos que saem e não fique com vazas de menos.',
   rummy500:

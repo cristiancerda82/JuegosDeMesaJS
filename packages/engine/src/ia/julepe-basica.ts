@@ -95,7 +95,11 @@ function elegir(vista: VistaJulepe, acciones: readonly AccionJulepe[]): AccionJu
   }
 }
 
-function cartaParaJugar(vista: VistaJulepe, cartas: readonly IdCarta[]): IdCarta {
+/** La carta de una baza (también la usa el Tomate): gana con la más barata o entrega la peor. */
+export function cartaParaJugar(
+  vista: Pick<VistaJulepe, 'triunfo' | 'mesa' | 'asiento'>,
+  cartas: readonly IdCarta[],
+): IdCarta {
   const triunfo = vista.triunfo;
   if (vista.mesa.length === 0) {
     const triunfos = cartas.filter((c) => paloDe(c) === triunfo);

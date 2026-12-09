@@ -190,6 +190,44 @@ export const JUEGOS1 = {
     siguienteMano: 'Next hand',
   },
 
+  tomate: {
+    plato: (n: number) => `Pot: ${n}`,
+    aCiegas: 'You only see the turn-up: will you take it?',
+    tomoMuestra: 'I’ll take the turn-up',
+    tomaMuestra: (quien: string) => `${quien} ${verbo(quien, 'take', 'takes')} the turn-up`,
+    marcaMuestra: (quien: string) =>
+      quien === TU
+        ? 'You took the turn-up: you need 2 tricks'
+        : `${quien} took the turn-up: needs 2 tricks`,
+    sueltaUna: 'You took the turn-up: tap the card you drop',
+    bacetaPregunta: 'Only one is playing: will you take the stock hand?',
+    tomoBaceta: 'I’ll take it',
+    noLaTomo: 'I won’t',
+    tomaBaceta: (quien: string) => `${quien} ${verbo(quien, 'take', 'takes')} the stock hand`,
+    dejaBaceta: (quien: string) => `${quien} ${verbo(quien, 'leave', 'leaves')} the stock hand`,
+    marcaBaceta: (quien: string) => `${quien} ${verbo(quien, 'play', 'plays')} with the stock hand`,
+    detalle: (
+      juega: boolean | null,
+      baceta: boolean,
+      bazas: number,
+      fichas: number,
+      eliminado: boolean,
+    ) =>
+      eliminado
+        ? 'eliminated'
+        : juega === false
+          ? `passes · ${fichas}`
+          : juega === null
+            ? `${fichas} chips`
+            : `${baceta ? 'stock' : 'plays'} · ${bazas === 1 ? '1 trick' : `${bazas} tricks`} · ${fichas}`,
+    nadieJuega: 'Nobody plays: the pot stays for the next hand',
+    sinBaceta: (quien: string, n: number) =>
+      `Nobody takes the stock hand: ${quien} ${verbo(quien, 'take', 'takes')} the pot (${n})`,
+    platoMano: (n: number, baza: number) => `Pot of ${n}: each trick is worth ${baza}`,
+    tomateCol: 'Tomato',
+    bacetaCelda: 'stock',
+  },
+
   julepe: {
     rivalN: (n: number) => `Opponent ${n}`,
     triunfo: 'Trumps',
@@ -401,6 +439,7 @@ export const JUEGOS1 = {
   | 'guinote'
   | 'remigio'
   | 'julepe'
+  | 'tomate'
   | 'tuteSubastado'
   | 'mentiroso'
   | 'spite'

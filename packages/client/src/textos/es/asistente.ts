@@ -82,6 +82,14 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Acciones que significan otra cosa en un juego concreto. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  tomate: {
+    tomarMuestra: 'toma la muestra',
+    mirar: 'mira tus cartas',
+    descartar: 'suelta la carta resaltada',
+    jugar: 'juega la mano',
+    tomarBaceta: 'toma la baceta',
+    dejarBaceta: 'deja la baceta',
+  },
   giley: {
     subir: 'envida',
     igualar: 'acepta el envite',
@@ -509,6 +517,12 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  tomate: {
+    tomarMuestra: ['toma la muestra', 'es un triunfo alto'],
+    jugar: ['juega la mano', 'cree que hará una baza'],
+    tomarBaceta: ['toma la baceta'],
+    dejarBaceta: ['deja la baceta'],
+  },
   giley: {
     subir: ['envida', 'cree que su mano es buena'],
     igualar: ['acepta el envite'],
@@ -700,6 +714,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
   butifarra:
     'Butifarra: el que elige el triunfo puede pasarlo a su compañero. En las bazas, los nueves y los ases valen mucho: asegúralos y juega con tu pareja.',
   truc: 'Truc: gana dos de tres manos. Envida con buena mano, farolea a veces y guarda tu carta más fuerte para la mano decisiva.',
+  tomate:
+    'Tomate: juega solo si esperas hacer al menos una baza; con un As o un Tres de triunfo, juega. La baceta para la mesa no arriesga nada.',
   julepe:
     'Julepe: juega solo si puedes ganar al menos dos bazas. Si entras, cuenta los triunfos que salen y no te quedes con bazas de menos.',
   rummy500:

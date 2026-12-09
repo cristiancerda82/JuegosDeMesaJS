@@ -82,6 +82,14 @@ const ACCIONES: Readonly<Record<string, string>> = {
 
 /** Actions that mean something else in a particular game. */
 const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> = {
+  tomate: {
+    tomarMuestra: 'take the turn-up',
+    mirar: 'look at your cards',
+    descartar: 'drop the highlighted card',
+    jugar: 'play the hand',
+    tomarBaceta: 'take the stock hand',
+    dejarBaceta: 'leave the stock hand',
+  },
   giley: {
     subir: 'bet',
     igualar: 'call the bet',
@@ -516,6 +524,12 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
 const ACCIONES_RIVAL_JUEGO: Partial<
   Record<IdJuego, Readonly<Record<string, readonly [string, string?]>>>
 > = {
+  tomate: {
+    tomarMuestra: ['takes the turn-up', 'it is a high trump'],
+    jugar: ['plays the hand', 'thinks they will take a trick'],
+    tomarBaceta: ['takes the stock hand'],
+    dejarBaceta: ['leaves the stock hand'],
+  },
   giley: {
     subir: ['bets', 'thinks their hand is good'],
     igualar: ['calls the bet'],
@@ -707,6 +721,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
   butifarra:
     'Butifarra: whoever chooses trumps can pass the choice to their partner. In the tricks, nines and Aces are worth a lot: secure them and play with your partner.',
   truc: 'Truc: win two of three tricks. Bet with a good hand, bluff now and then and keep your strongest card for the deciding trick.',
+  tomate:
+    'Tomate: play only if you expect to take at least one trick; with the Ace or Three of trumps, play. The stock hand for the table risks nothing.',
   julepe:
     'Julepe: play only if you can win at least two tricks. If you enter, count the trumps as they are played and don’t fall short of tricks.',
   rummy500:

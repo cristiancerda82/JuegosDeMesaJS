@@ -221,6 +221,7 @@ export const ES = {
     remigio: 'Remigio',
     remigioDesc: 'Rummy de dos barajas con comodines: baja, añade a la mesa y cierra de golpe.',
     julepe: 'Julepe',
+    tomate: 'Tomate',
     tuteSubastado: 'Tute subastado',
     cuatrola: 'Cuatrola',
     mentiroso: 'Mentiroso',
@@ -389,6 +390,8 @@ export const ES = {
     tuteSubastadoDesc:
       'De 3 o 4: subasta cuántos puntos harás, elige el triunfo y juega tú solo contra los demás.',
     julepeDesc: 'De 3 a 6: decide si juegas la mano y haz dos bazas, o paga el julepe.',
+    tomateDesc:
+      'El abuelo del Julepe: tres cartas, juega o pasa, y haz al menos una baza para que no te den tomate.',
     truc: 'Truc',
     trucDesc: 'Envit y truc con tres cartas: apuesta, farolea y gana dos de tres bazas.',
     butifarra: 'Butifarra',
@@ -607,6 +610,9 @@ export const ES = {
       'Bailarla: el que reparte puede jugar sin ver sus cartas; cobra el doble por baza y, si no hace 2, paga julepe doble.',
     defensaJulepeDesc:
       'Defensa del bote: si solo juega uno, el que reparte lo defiende con 6 cartas y no paga julepe si pierde.',
+    bacetaTomate: 'La baceta',
+    bacetaMesa: 'Para la mesa: quien la toma no cobra ni paga',
+    bacetaPropia: 'Para sí: quien la toma juega como uno más',
     dominoElegidoBarbu: 'Dominó: elige el número',
     dominoElegidoBarbuDesc:
       'Quien reparte y elige el dominó decide con qué número se abren las filas, en lugar de las Jotas.',
@@ -893,6 +899,49 @@ export const ES = {
     eliminado: 'eliminado',
     clasificacion: 'Puntos',
     siguienteMano: 'Siguiente mano',
+  },
+
+  tomate: {
+    plato: (n: number) => `Plato: ${n}`,
+    aCiegas: 'Solo ves la muestra: ¿la tomas?',
+    tomoMuestra: 'Tomo la muestra',
+    tomaMuestra: (quien: string) =>
+      quien === 'Tú' ? 'Tomas la muestra' : `${quien} toma la muestra`,
+    marcaMuestra: (quien: string) =>
+      quien === 'Tú'
+        ? 'Tomaste la muestra: necesitas 2 bazas'
+        : `${quien} tomó la muestra: necesita 2 bazas`,
+    sueltaUna: 'Has tomado la muestra: toca la carta que sueltas',
+    bacetaPregunta: 'Juega uno solo: ¿tomas la baceta?',
+    tomoBaceta: 'Tomo la baceta',
+    noLaTomo: 'No la tomo',
+    tomaBaceta: (quien: string) => (quien === 'Tú' ? 'Tomas la baceta' : `${quien} toma la baceta`),
+    dejaBaceta: (quien: string) =>
+      quien === 'Tú' ? 'No tomas la baceta' : `${quien} no toma la baceta`,
+    marcaBaceta: (quien: string) =>
+      quien === 'Tú' ? 'Juegas con la baceta' : `${quien} juega con la baceta`,
+    detalle: (
+      juega: boolean | null,
+      baceta: boolean,
+      bazas: number,
+      fichas: number,
+      eliminado: boolean,
+    ) =>
+      eliminado
+        ? 'eliminado'
+        : juega === false
+          ? `pasa · ${fichas}`
+          : juega === null
+            ? `${fichas} fichas`
+            : `${baceta ? 'baceta' : 'juega'} · ${bazas === 1 ? '1 baza' : `${bazas} bazas`} · ${fichas}`,
+    nadieJuega: 'Nadie juega: el plato sigue para la mano siguiente',
+    sinBaceta: (quien: string, n: number) =>
+      quien === 'Tú'
+        ? `Nadie toma la baceta: te llevas el plato (${n})`
+        : `Nadie toma la baceta: ${quien} se lleva el plato (${n})`,
+    platoMano: (n: number, baza: number) => `Plato de ${n}: cada baza vale ${baza}`,
+    tomateCol: 'Tomate',
+    bacetaCelda: 'baceta',
   },
 
   julepe: {

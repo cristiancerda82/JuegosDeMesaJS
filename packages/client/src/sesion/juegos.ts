@@ -261,6 +261,12 @@ import {
   type ConfigGiley,
   type EstadoGiley,
   type VistaGiley,
+  tomate,
+  CONFIG_TOMATE_POR_DEFECTO,
+  type AccionTomate,
+  type ConfigTomate,
+  type EstadoTomate,
+  type VistaTomate,
   type AccionManilla,
   type ConfigManilla,
   type EstadoManilla,
@@ -795,7 +801,8 @@ export type IdJuego =
   | 'continental'
   | 'tamalou'
   | 'eleusis'
-  | 'giley';
+  | 'giley'
+  | 'tomate';
 
 export const ID_JUEGOS: readonly IdJuego[] = [
   'klondike',
@@ -904,6 +911,7 @@ export const ID_JUEGOS: readonly IdJuego[] = [
   'tamalou',
   'eleusis',
   'giley',
+  'tomate',
 ];
 
 export type DefKlondike = DefJuego<ConfigKlondike, EstadoKlondike, AccionKlondike, VistaKlondike>;
@@ -2979,6 +2987,22 @@ export const DEF_GILEY: DefGiley = {
   },
 };
 
+export type DefTomate = DefJuego<ConfigTomate, EstadoTomate, AccionTomate, VistaTomate>;
+
+export const DEF_TOMATE: DefTomate = {
+  id: 'tomate',
+  nombre: T.menu.tomate,
+  juego: tomate,
+  configPorDefecto: CONFIG_TOMATE_POR_DEFECTO,
+  ia: IAS.tomate,
+  // Como en el Julepe: el cierre de la mano lo detiene la propia mesa con el resumen.
+  pausaTras(antes, despues) {
+    if (despues.resultadosManos.length > antes.resultadosManos.length) return PAUSA_BAZA_MS;
+    if (antes.fase !== 'jugar' && antes.turno !== despues.asiento) return PAUSA_DECISION_JULEPE_MS;
+    return pausaBazas(antes, despues);
+  },
+};
+
 export const JUEGOS = {
   klondike: DEF_KLONDIKE,
   brisca: DEF_BRISCA,
@@ -3086,6 +3110,7 @@ export const JUEGOS = {
   tamalou: DEF_TAMALOU,
   eleusis: DEF_ELEUSIS,
   giley: DEF_GILEY,
+  tomate: DEF_TOMATE,
 } as const;
 
 /** Semilla nueva para una partida; el cliente sí puede usar azar del sistema. */

@@ -187,6 +187,48 @@ export const JUEGOS1 = {
     siguienteMano: 'Próxima mão',
   },
 
+  tomate: {
+    plato: (n: number) => `Pote: ${n}`,
+    aCiegas: 'Você só vê a vira: vai pegá-la?',
+    tomoMuestra: 'Pego a vira',
+    tomaMuestra: (quien: string) => (quien === TU ? 'Você pega a vira' : `${quien} pega a vira`),
+    marcaMuestra: (quien: string) =>
+      quien === TU
+        ? 'Você pegou a vira: precisa de 2 vazas'
+        : `${quien} pegou a vira: precisa de 2 vazas`,
+    sueltaUna: 'Você pegou a vira: toque na carta que larga',
+    bacetaPregunta: 'Só um joga: vai pegar a baceta?',
+    tomoBaceta: 'Pego a baceta',
+    noLaTomo: 'Não pego',
+    tomaBaceta: (quien: string) => (quien === TU ? 'Você pega a baceta' : `${quien} pega a baceta`),
+    dejaBaceta: (quien: string) =>
+      quien === TU ? 'Você não pega a baceta' : `${quien} não pega a baceta`,
+    marcaBaceta: (quien: string) =>
+      quien === TU ? 'Você joga com a baceta' : `${quien} joga com a baceta`,
+    detalle: (
+      juega: boolean | null,
+      baceta: boolean,
+      bazas: number,
+      fichas: number,
+      eliminado: boolean,
+    ) =>
+      eliminado
+        ? 'eliminado'
+        : juega === false
+          ? `passa · ${fichas}`
+          : juega === null
+            ? `${fichas} fichas`
+            : `${baceta ? 'baceta' : 'joga'} · ${bazas === 1 ? '1 vaza' : `${bazas} vazas`} · ${fichas}`,
+    nadieJuega: 'Ninguém joga: o pote fica para a mão seguinte',
+    sinBaceta: (quien: string, n: number) =>
+      quien === TU
+        ? `Ninguém pega a baceta: você leva o pote (${n})`
+        : `Ninguém pega a baceta: ${quien} leva o pote (${n})`,
+    platoMano: (n: number, baza: number) => `Pote de ${n}: cada vaza vale ${baza}`,
+    tomateCol: 'Tomate',
+    bacetaCelda: 'baceta',
+  },
+
   julepe: {
     rivalN: (n: number) => `Adversário ${n}`,
     triunfo: 'Trunfo',
@@ -386,6 +428,7 @@ export const JUEGOS1 = {
   | 'guinote'
   | 'remigio'
   | 'julepe'
+  | 'tomate'
   | 'tuteSubastado'
   | 'mentiroso'
   | 'spite'

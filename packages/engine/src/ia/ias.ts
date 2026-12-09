@@ -25,6 +25,7 @@ import { SIMULABLE_PINACLE } from './reconstruir/pinacle';
 import { SIMULABLE_POCHA } from './reconstruir/pocha';
 import { SIMULABLE_SIETE_Y_MEDIA } from './reconstruir/siete-y-media';
 import { SIMULABLE_JULEPE } from './reconstruir/julepe';
+import { SIMULABLE_TOMATE } from './reconstruir/tomate';
 import { SIMULABLE_REMIGIO } from './reconstruir/remigio';
 import { SIMULABLE_TUTE_SUBASTADO } from './reconstruir/tute-subastado';
 import { SIMULABLE_CUATROLA } from './reconstruir/cuatrola';
@@ -97,6 +98,7 @@ import { SIMULABLE_TRUC } from './reconstruir/truc';
 import { SIMULABLE_TUTE } from './reconstruir/tute';
 import { iaSieteYMediaBasica } from './siete-y-media-basica';
 import { iaJulepeBasica } from './julepe-basica';
+import { iaTomateBasica } from './tomate-basica';
 import { iaRemigioBasica } from './remigio-basica';
 import { iaTuteSubastadoBasica } from './tute-subastado-basica';
 import { iaCuatrolaBasica } from './cuatrola-basica';
@@ -351,6 +353,7 @@ export const IAS = {
     normal: iaGileyBasica,
     dificil: iaGileyExperta,
   },
+  tomate: niveles(iaTomateBasica, SIMULABLE_TOMATE),
   boston: niveles(iaBostonBasica, SIMULABLE_BOSTON),
   crapette: niveles(iaCrapetteBasica, SIMULABLE_CRAPETTE),
   // Sin cartas ocultas: el difícil no simula, busca más hondo (spec niveles-ia).

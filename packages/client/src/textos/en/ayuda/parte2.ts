@@ -1,5 +1,59 @@
 /** English guide, part 2: Julepe, Auction Tute, Spite and Malice, Oh Hell, Twenty-Nine, Hand and Foot, Briscola Chiamata and Thirty-One. */
 export const PARTE2 = {
+  tomate: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'For 3 to 6, each on their own, with the 40-card Spanish deck. Everyone starts with 30 chips and gets 3 cards each hand: you must take at least one trick so you don’t get the “tomato”. Whoever has the most chips when the hands are over wins.',
+      ],
+    },
+    {
+      titulo: 'The turn-up',
+      texto: [
+        'The dealer puts 3 chips in the pot, deals 3 cards to each player and turns up the next one: the turn-up, which sets trumps. Before looking at their cards, the dealer may take the turn-up and drop a card; then they must play and need 2 tricks instead of one.',
+      ],
+    },
+    {
+      titulo: 'Play or pass',
+      texto: [
+        'Starting with the player after the dealer, each says whether they play or pass. Whoever passes sits that hand out and neither collects nor pays. If nobody plays, the pot stays for the next hand.',
+      ],
+    },
+    {
+      titulo: 'The stock hand',
+      texto: [
+        'If only one plays, those who passed may, in order, take the stock hand: the top 3 cards of the deck, to play against them. If nobody takes it, the player takes the pot without playing.',
+        'The options choose how the stock hand is played: for the table, whoever takes it neither collects nor pays; for themselves, they play like anyone else.',
+      ],
+    },
+    {
+      titulo: 'Tricks',
+      texto: [
+        'Three tricks are played with the Brisca order: Ace, Three, King, Knight, Jack, 7, 6, 5, 4 and 2. You must follow suit and beat the winning card if you can; without the suit, you must trump and beat the highest trump; otherwise, any card.',
+      ],
+      ejemplo: 'baza',
+    },
+    {
+      titulo: 'Collecting and the tomato',
+      texto: [
+        'Each trick is worth a third of the pot. Whoever plays and takes no trick gets the tomato: they pay what the pot was worth, which goes to the next hand’s pot.',
+      ],
+      ejemplo: 'cobro',
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'With the Ace or Three of trumps, play: you will almost surely take a trick. With low cards and no trumps, pass. The stock hand for the table risks nothing: take it whenever you can.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'Tomate is a trick game played all over Spain for its simplicity, and the ancestor of Julepe: Julepe is a Tomate with 5 cards where you need 2 tricks. In Spanish, “giving someone tomato” means leaving them without a single trick.',
+      ],
+    },
+  ],
   julepe: [
     {
       titulo: 'The goal',

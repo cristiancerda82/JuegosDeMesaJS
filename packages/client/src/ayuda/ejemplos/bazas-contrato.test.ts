@@ -33,6 +33,9 @@ import {
   type PaloFrances,
   type PujaFiveHundred,
   type PujaPreference,
+  tomate,
+  CONFIG_TOMATE_POR_DEFECTO,
+  type EstadoTomate,
 } from '@juegos/engine';
 import { expect, test } from 'vitest';
 import type { IdJuego } from '../../sesion/juegos';
@@ -76,6 +79,7 @@ test('las bazas las gana la carta que dice el ejemplo', () => {
   gana('tuteSubastado', (e) => cartaGanadora(mesaDe(e), triunfoDe(e) as PaloEspanol).asiento);
   gana('cuatrola', (e) => ganadoraCuatrola(mesaDe(e), triunfoDe(e) as PaloEspanol).asiento);
   gana('julepe', (e) => cartaGanadora(mesaDe(e), triunfoDe(e) as PaloEspanol).asiento);
+  gana('tomate', (e) => cartaGanadora(mesaDe(e), triunfoDe(e) as PaloEspanol).asiento);
   gana('euchre', (e) => ganadoraEuchre(mesaDe(e), palo(e)).asiento);
   gana('bourre', (e) => ganadoraBourre(mesaDe(e), palo(e)).asiento);
   gana('tarot', (e) => ganadoraTarot(mesaDe(e)).asiento);
@@ -194,6 +198,36 @@ test('Tarot: los puntos de las cartas', () => {
   for (const { id, etiqueta } of v.ejemplo('tarot', 'puntos', 'cartas').cartas) {
     expect(etiqueta, id).toBe(String(mediosTarot(id) / 2).replace('.', ','));
   }
+});
+
+test('Tomate: el cobro del ejemplo es el del motor', () => {
+  const t = v.ejemplo('tomate', 'cobro', 'tabla');
+  const r = tomate.crear({ ...CONFIG_TOMATE_POR_DEFECTO, jugadores: 3 }, 'ejemplo');
+  if (!r.ok) throw new Error(r.error);
+  // Juegan los tres con un plato de 9: tú haces 2 bazas, la Derecha 1 y la Izquierda ninguna.
+  let e: EstadoTomate = {
+    ...r.valor,
+    fase: 'jugar',
+    turno: 0,
+    triunfo: 'oros',
+    juega: [true, true, true],
+    plato: 9,
+    platoMano: 9,
+    manos: [
+      ['oros-1', 'oros-3', 'copas-2'],
+      ['oros-2', 'oros-4', 'copas-1'],
+      ['oros-5', 'oros-6', 'copas-4'],
+    ] as IdCarta[][],
+  };
+  while (e.resultadosManos.length === 0) {
+    e = tomate.transicion(e, e.turno, tomate.accionesLegales(e, e.turno)[0]!);
+  }
+  const fin = e.resultadosManos[0]!;
+  expect(fin.bazas).toEqual([2, 1, 0]);
+  fin.cobrado.forEach((c, a) => {
+    if (c > 0) expect(t.filas[a]![1]).toContain(String(c));
+  });
+  expect(t.filas[2]![1]).toContain(String(fin.tomate[2]));
 });
 
 test('todos los ejemplos de las bazas con contrato están comprobados', () => {

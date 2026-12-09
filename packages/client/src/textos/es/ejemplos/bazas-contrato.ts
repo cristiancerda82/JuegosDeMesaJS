@@ -199,6 +199,23 @@ export const BAZAS_CONTRATO = {
       porque: 'El basto es un matador: es triunfo, sea del palo que sea, y gana a todas las copas.',
     },
   },
+  tomate: {
+    baza: {
+      descripcion:
+        'Con triunfo de bastos sale el Rey de copas, la Derecha no tiene copas y echa el 4 de bastos, y la Izquierda el As de copas: gana el 4 de bastos.',
+      porque: 'Sin copas hay que fallar con triunfo, y el triunfo más bajo gana a todas las copas.',
+    },
+    cobro: {
+      descripcion:
+        'Con un plato de 9 juegan tres: cada baza vale 3. Quien no hace ninguna se lleva tomate y paga 9 al plato de la mano siguiente.',
+      titulo: 'Bazas y fichas',
+      filas: [
+        ['Tú: 2 bazas', 'cobras 6'],
+        ['Derecha: 1 baza', 'cobra 3'],
+        ['Izquierda: ninguna', 'tomate: paga 9'],
+      ],
+    },
+  },
   julepe: {
     baza: {
       descripcion:

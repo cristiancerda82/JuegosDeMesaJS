@@ -138,6 +138,7 @@ export const INTERFAZ = {
     remigio: 'Remigio',
     remigioDesc: 'Two-deck rummy with jokers: lay down, add to the table and go out in one go.',
     julepe: 'Julepe',
+    tomate: 'Tomate',
     tuteSubastado: 'Auction Tute',
     cuatrola: 'Cuatrola',
     mentiroso: 'Cheat',
@@ -304,6 +305,8 @@ export const INTERFAZ = {
       'For 3 or 4: bid how many points you will make, choose trumps and play alone against the rest.',
     julepeDesc:
       'For 3 to 6: decide whether to play the hand and take two tricks, or pay the julepe.',
+    tomateDesc:
+      'The grandfather of Julepe: three cards, play or pass, and take at least one trick so you don’t get the tomato.',
     truc: 'Truc',
     trucDesc: 'Envit and truc with three cards: bet, bluff and win two of three tricks.',
     butifarra: 'Butifarra',
@@ -521,6 +524,9 @@ export const INTERFAZ = {
       'Bailarla: the dealer may play without looking at their cards; they collect double per trick and, if they don’t take 2, pay a double julepe.',
     defensaJulepeDesc:
       'Defending the pot: if only one player plays, the dealer defends it with 6 cards and doesn’t pay julepe if they lose.',
+    bacetaTomate: 'The stock hand',
+    bacetaMesa: 'For the table: whoever takes it neither collects nor pays',
+    bacetaPropia: 'For themselves: whoever takes it plays like anyone else',
     dominoElegidoBarbu: 'Dominoes: choose the rank',
     dominoElegidoBarbuDesc:
       'The dealer who chooses dominoes decides which rank opens the rows, instead of the Jacks.',

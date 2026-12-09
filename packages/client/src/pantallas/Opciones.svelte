@@ -87,6 +87,7 @@
     ConfigTamalou,
     ConfigEleusis,
     ConfigGiley,
+    ConfigTomate,
     ConfigOhHell,
     ConfigSpiteMalice,
     ConfigPiramide,
@@ -250,6 +251,7 @@
   let tamalouConfig: Editable<ConfigTamalou> = $state({ ...JUEGOS.tamalou.configPorDefecto });
   let eleusisConfig: Editable<ConfigEleusis> = $state({ ...JUEGOS.eleusis.configPorDefecto });
   let gileyConfig: Editable<ConfigGiley> = $state({ ...JUEGOS.giley.configPorDefecto });
+  let tomateConfig: Editable<ConfigTomate> = $state({ ...JUEGOS.tomate.configPorDefecto });
   /** Jugadores del Dominó: «4p» en parejas, «4i» cada uno por su cuenta. */
   let dominoModo: '2' | '3' | '4p' | '4i' = $state('4p');
   let bostonConfig: Editable<ConfigBoston> = $state({ ...JUEGOS.boston.configPorDefecto });
@@ -404,6 +406,7 @@
       tamalou: tamalouConfig,
       eleusis: eleusisConfig,
       giley: gileyConfig,
+      tomate: tomateConfig,
       domino: {
         ...dominoConfig,
         jugadores: dominoModo === '2' ? 2 : dominoModo === '3' ? 3 : 4,
@@ -687,6 +690,30 @@
                   : T.opciones.empiezaIA}</label
           >
         {/each}
+      </Eleccion>
+    {:else if juego === 'tomate'}
+      <Eleccion titulo={T.opciones.jugadores}>
+        {#each [3, 4, 5, 6] as const as j (j)}
+          <label
+            ><input type="radio" bind:group={tomateConfig.jugadores} value={j} data-testid="tomate-jugadores-{j}" />
+            {T.opciones.jugadoresN(j)}</label
+          >
+        {/each}
+      </Eleccion>
+      <Eleccion titulo={T.opciones.manosJulepe}>
+        {#each [12, 6, 20] as const as m (m)}
+          <label><input type="radio" bind:group={tomateConfig.manos} value={m} /> {T.opciones.manosJulepeN(m)}</label>
+        {/each}
+      </Eleccion>
+      <Eleccion titulo={T.opciones.bacetaTomate}>
+        <label
+          ><input type="radio" bind:group={tomateConfig.baceta} value="mesa" data-testid="tomate-baceta-mesa" />
+          {T.opciones.bacetaMesa}</label
+        >
+        <label
+          ><input type="radio" bind:group={tomateConfig.baceta} value="propia" data-testid="tomate-baceta-propia" />
+          {T.opciones.bacetaPropia}</label
+        >
       </Eleccion>
     {:else if juego === 'giley'}
       <Eleccion titulo={T.opciones.jugadores}>

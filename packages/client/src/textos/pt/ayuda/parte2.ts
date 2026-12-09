@@ -1,5 +1,59 @@
 /** Guia em português, parte 2: Julepe, Tute Leiloado, Spite and Malice, Oh Hell, Twenty-Nine, Hand and Foot, Briscola Chiamata e Trinta e Um. */
 export const PARTE2 = {
+  tomate: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Joga-se de 3 a 6, cada um por si, com o baralho espanhol de 40 cartas. Cada um começa com 30 fichas e recebe 3 cartas em cada mão: é preciso fazer pelo menos uma vaza para não levar «tomate». Ganha quem tiver mais fichas no fim das mãos.',
+      ],
+    },
+    {
+      titulo: 'A vira',
+      texto: [
+        'Quem dá põe 3 fichas no pote, dá 3 cartas a cada um e vira a seguinte: a vira, que marca o trunfo. Antes de olhar as cartas, quem dá pode pegar a vira e largar uma carta; então joga por obrigação e precisa de 2 vazas em vez de uma.',
+      ],
+    },
+    {
+      titulo: 'Jogar ou passar',
+      texto: [
+        'A começar pelo jogador seguinte a quem dá, cada um diz se joga ou passa. Quem passa não joga essa mão, nem cobra nem paga. Se ninguém joga, o pote fica para a mão seguinte.',
+      ],
+    },
+    {
+      titulo: 'A baceta',
+      texto: [
+        'Se só um joga, os que passaram podem, por ordem, pegar a baceta: as 3 cartas de cima do monte, com as quais jogam contra ele. Se ninguém a pega, quem joga leva o pote sem jogar.',
+        'Nas opções escolhe-se como se joga a baceta: para a mesa, quem a pega não cobra nem paga; para si, joga como mais um.',
+      ],
+    },
+    {
+      titulo: 'As vazas',
+      texto: [
+        'Jogam-se 3 vazas com a ordem da Bisca: Ás, Três, Rei, Cavalo, Valete, 7, 6, 5, 4 e 2. É obrigatório seguir o naipe e superar a carta que ganha se puder; sem o naipe, jogar trunfo e superar o mais alto; senão, qualquer carta.',
+      ],
+      ejemplo: 'baza',
+    },
+    {
+      titulo: 'Cobrar e o tomate',
+      texto: [
+        'Cada vaza vale um terço do pote. Quem joga e não faz nenhuma vaza leva tomate: paga o que o pote valia, que vai para o pote da mão seguinte.',
+      ],
+      ejemplo: 'cobro',
+    },
+    {
+      titulo: 'Conselhos',
+      texto: [
+        'Com o Ás ou o Três de trunfo, jogue: quase certo que faz uma vaza. Com cartas baixas e sem trunfos, passe. A baceta para a mesa não arrisca nada: pegue-a sempre que puder.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'O Tomate é um jogo de vazas muito difundido por toda a Espanha pela sua simplicidade, e o antepassado do Julepe: o Julepe é um Tomate com 5 cartas em que é preciso fazer 2 vazas. Em espanhol, «dar tomate» a alguém é deixá-lo sem nenhuma vaza.',
+      ],
+    },
+  ],
   julepe: [
     {
       titulo: 'O objetivo',

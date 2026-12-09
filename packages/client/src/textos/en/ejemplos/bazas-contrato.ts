@@ -198,6 +198,23 @@ export const BAZAS_CONTRATO = {
       porque: 'The basto is a matador: it is a trump, whatever its suit, and beats all the cups.',
     },
   },
+  tomate: {
+    baza: {
+      descripcion:
+        'With clubs as trumps the King of cups is led, Right has no cups and plays the 4 of clubs, and Left the Ace of cups: the 4 of clubs wins.',
+      porque: 'Without cups you must trump, and the lowest trump beats all the cups.',
+    },
+    cobro: {
+      descripcion:
+        'With a pot of 9, three play: each trick is worth 3. Whoever takes none gets the tomato and pays 9 into the next hand’s pot.',
+      titulo: 'Tricks and chips',
+      filas: [
+        ['You: 2 tricks', 'you collect 6'],
+        ['Right: 1 trick', 'collects 3'],
+        ['Left: none', 'tomato: pays 9'],
+      ],
+    },
+  },
   julepe: {
     baza: {
       descripcion:
