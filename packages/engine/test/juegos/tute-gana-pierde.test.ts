@@ -5,6 +5,7 @@ import {
   CONFIG_TUTE_GANA_PIERDE_POR_DEFECTO,
   parejaEnBaza,
   penalizadosGanaPierde,
+  perdedoresCabron,
   tuteGanaPierde,
   type ConfigTuteGanaPierde,
   type EstadoTuteGanaPierde,
@@ -216,6 +217,100 @@ describe('fin de la partida', () => {
   });
 });
 
+describe('reglas del Tute cabrón', () => {
+  const CABRON = { reglas: 'cabron' as const };
+
+  it('con 4 jugadores, la baraja de 40 y 10 cartas a cada uno; con Núñez, 4 no vale', () => {
+    const e = nueva({ ...CABRON, jugadores: 4 });
+    expect(e.manos.map((m) => m.length)).toEqual([10, 10, 10, 10]);
+    expect(new Set(e.manos.flat()).size).toBe(40);
+    expect(e.manos.flat().some((x) => x.endsWith('-2'))).toBe(true);
+    expect(e.triunfo).toBeNull();
+    expect(tuteGanaPierde.asientos(e)).toBe(4);
+    expect(tuteGanaPierde.vistaDe(e, 0).config).toMatchObject({ jugadores: 4, reglas: 'cabron' });
+    expect(
+      tuteGanaPierde.crear({ ...CONFIG_TUTE_GANA_PIERDE_POR_DEFECTO, jugadores: 4 }, 's').ok,
+    ).toBe(false);
+  });
+
+  it('sin la opción, las reglas de Núñez con 3', () => {
+    const r = tuteGanaPierde.crear({ limite: 6 }, 's');
+    expect(r.ok && r.valor.config).toEqual({ limite: 6, reglas: 'ganaPierde', jugadores: 3 });
+  });
+
+  it('quién pierde: sin bazas, más de 100, en medio y los empates', () => {
+    const casos: [number[], number[], number[], string][] = [
+      [[70, 60, 0], [5, 7, 0], [2], 'sinBazas'],
+      [[105, 15, 10], [8, 2, 2], [0], 'masDeCien'],
+      [[70, 40, 20], [4, 4, 4], [1], 'enMedio'],
+      [[100, 15, 15], [6, 3, 3], [1, 2], 'enMedio'],
+      [[65, 65, 0], [5, 5, 2], [0, 1], 'enMedio'],
+      [[60, 60, 10, 0], [3, 3, 2, 2], [2], 'enMedio'],
+      [[50, 40, 30, 10], [3, 3, 2, 2], [1, 2], 'enMedio'],
+      [[40, 40, 40], [4, 4, 4], [0, 1, 2], 'enMedio'],
+    ];
+    for (const [tantos, bazas, perdedores, motivo] of casos) {
+      expect(perdedoresCabron(tantos, bazas)).toEqual({ perdedores, motivo });
+    }
+  });
+
+  it('la mano guarda las bazas y el motivo, y penaliza según las reglas', () => {
+    const e = jugar(
+      conManos(['1o', '4o', '3b'], {
+        config: { limite: 6, reglas: 'cabron', jugadores: 3 },
+        tantos: [60, 0, 59],
+        bazas: [5, 0, 6],
+      }),
+      '1o',
+      '4o',
+      '3b',
+    );
+    const r = e.resultadosManos.at(-1)!;
+    expect(r.penalizados).toEqual([1]);
+    expect(r.motivo).toBe('sinBazas');
+    expect(r.bazas).toEqual([6, 0, 6]);
+  });
+
+  it('dos parejas en una baza de 4: 40 y 20, y el triunfo es la primera', () => {
+    const base = nueva({ ...CABRON, jugadores: 4 });
+    const e = jugar(
+      { ...base, manos: [c('12o 4b'), c('11o 5b'), c('12c 6b'), c('11c 7b')], turno: 0 },
+      '12o',
+      '11o',
+      '12c',
+      '11c',
+    );
+    expect(e.cantes.map((x) => [x.palo, x.puntos])).toEqual([
+      ['oros', 40],
+      ['copas', 20],
+    ]);
+    expect(e.triunfo).toBe('oros');
+    expect(e.ultimaBaza?.otroCante?.palo).toBe('copas');
+    expect(e.tantos[0]).toBe(4 + 3 + 4 + 3 + 60);
+  });
+
+  it('con empate en lo más bajo al llegar al límite, se juega otra mano', () => {
+    const cerrar = (penalizaciones: number[], tantos: number[]) =>
+      jugar(
+        conManos(['1o', '4o', '3b'], {
+          config: { limite: 3, reglas: 'cabron', jugadores: 3 },
+          penalizaciones,
+          tantos,
+          bazas: [3, 3, 3],
+        }),
+        '1o',
+        '4o',
+        '3b',
+      );
+    // Pierde el de en medio (el 2), que llega a 3; los otros dos empatan a 0: sigue.
+    const sigue = cerrar([0, 0, 2], [50, 0, 30]);
+    expect(sigue.penalizaciones).toEqual([0, 0, 3]);
+    expect(tuteGanaPierde.resultado(sigue)).toBeNull();
+    const acaba = cerrar([1, 0, 2], [50, 0, 30]);
+    expect(tuteGanaPierde.resultado(acaba)?.ganadores).toEqual([1]);
+  });
+});
+
 describe('vista', () => {
   it('ve su mano y solo cuántas cartas tienen los demás', () => {
     const e = nueva();
@@ -229,7 +324,12 @@ describe('vista', () => {
 });
 
 describirContrato(tuteGanaPierde, {
-  configs: [CONFIG_TUTE_GANA_PIERDE_POR_DEFECTO, { limite: 3 }],
+  configs: [
+    CONFIG_TUTE_GANA_PIERDE_POR_DEFECTO,
+    { limite: 3 },
+    { limite: 3, reglas: 'cabron', jugadores: 3 },
+    { limite: 3, reglas: 'cabron', jugadores: 4 },
+  ],
   cartasOcultas: (e, asiento) => {
     const vistas = new Set<string>([
       ...e.bazasJugadas.flatMap((b) => b.cartas.map((j) => j.carta)),

@@ -196,6 +196,33 @@ export const JUEGOS8 = {
       }
       return `${quienes.join(' e ')} não têm o mínimo: levam a penalização`;
     },
+    penalizadosCabron: (
+      quienes: readonly string[],
+      motivo: 'sinBazas' | 'masDeCien' | 'enMedio',
+    ) => {
+      if (quienes.length === 0) return 'Ninguém leva a penalização';
+      const tu = quienes.length === 1 && quienes[0] === TU;
+      const uno = quienes.length === 1;
+      const lista = quienes.join(' e ');
+      if (motivo === 'sinBazas') {
+        if (tu) return 'Você não fez nenhuma vaza: leva a penalização';
+        return uno
+          ? `${lista} não fez nenhuma vaza: leva a penalização`
+          : `${lista} não fizeram nenhuma vaza: levam a penalização`;
+      }
+      if (motivo === 'masDeCien') {
+        if (tu) return 'Você passa de 100 pontos: leva a penalização';
+        return uno
+          ? `${lista} passa de 100 pontos: leva a penalização`
+          : `${lista} passam de 100 pontos: levam a penalização`;
+      }
+      if (tu) return 'Você fica no meio: leva a penalização';
+      return uno
+        ? `${lista} fica no meio: leva a penalização`
+        : `${lista} ficam no meio: levam a penalização`;
+    },
+    bazasCortas: (n: number) => (n === 1 ? '1 vaza' : `${n} vazas`),
+    bazasCol: 'Vazas',
     cartasCol: 'Cartas',
     cantesCol: 'Cantos',
     ultimasCol: 'Última',

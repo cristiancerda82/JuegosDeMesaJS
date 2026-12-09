@@ -5705,6 +5705,15 @@ export const AYUDA = {
       ejemplo: 'penalizacion',
     },
     {
+      titulo: 'Variante: el Tute cabrón',
+      texto: [
+        'Con la opción Tute cabrón se juega de 3 o de 4. Con 4 se usa la baraja de 40 cartas, con los doses, y cada uno recibe 10. Las bazas, el triunfo y los cantes son como siempre; con 4, si en una baza caen dos parejas, quien la gana canta las dos.',
+        'Al acabar la mano se lleva la penalización quien no ha hecho ninguna baza. Si todos han hecho alguna, quien pasa de 100 tantos. Si nadie pasa de 100, los que no tienen para ellos solos ni el máximo ni el mínimo de tantos: con 4, normalmente dos.',
+        'Cuando alguien llega al límite de penalizaciones, la partida sigue mientras haya empate entre los que tienen menos.',
+      ],
+      ejemplo: 'cabron',
+    },
+    {
       titulo: 'Cómo jugar una carta',
       texto: [
         'Arrastra la carta a la mesa, o tócala y toca la mesa. Con un doble toque también se juega.',

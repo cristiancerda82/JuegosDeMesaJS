@@ -1,9 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
 import { abrirJuego, elegir } from './menu';
 
-async function empezar(page: Page, query: string, limite = 6) {
+async function empezar(page: Page, query: string, limite = 6, cabron: 3 | 4 | null = null) {
   await page.goto(`./?${query}`);
   await abrirJuego(page, 'tuteGanaPierde');
+  if (cabron !== null) {
+    await elegir(page.getByTestId('tute-gana-pierde-reglas-cabron'));
+    await elegir(page.getByTestId(`tute-gana-pierde-jugadores-${cabron}`));
+  }
   if (limite !== 6) await elegir(page.getByTestId(`tute-gana-pierde-limite-${limite}`));
   await page.getByTestId('empezar').click();
 }
@@ -109,4 +113,57 @@ test('la guía explica el triunfo, los cantes y la penalización', async ({ page
   const guia = page.getByTestId('como-se-juega');
   await expect(guia).toContainText('El triunfo y los cantes');
   await expect(guia).toContainText('Quién se lleva la penalización');
+});
+
+test('partida del Tute cabrón de 4 a 3 penalizaciones, con las bazas y el motivo', async ({
+  page,
+}) => {
+  test.setTimeout(900_000);
+  await empezar(page, 'rapido&semilla=cabron-4', 3, 4);
+  await expect(mano(page)).toHaveCount(10);
+  await expect(page.getByTestId('asiento-3')).toContainText('0 bazas');
+  await hastaElResumen(page);
+  const resumen = page.getByTestId('resumen-tute-gana-pierde');
+  await expect(resumen).toBeVisible();
+  // Las bazas de los cuatro suman 10 y el aviso da el motivo de la penalización.
+  const bazas = await Promise.all(
+    [0, 1, 2, 3].map(async (i) => Number(await page.getByTestId(`bazas-${i}`).textContent())),
+  );
+  expect(bazas.reduce((s, b) => s + b, 0)).toBe(10);
+  await expect(page.getByTestId('resumen-medio')).toContainText(
+    /ninguna baza|pasa(s|n)? de 100|en medio/,
+  );
+  await page.screenshot({
+    path: `test-results/cabron-resumen-${page.viewportSize()!.width}.png`,
+  });
+  for (let i = 0; i < 80 && !(await page.getByTestId('fin').isVisible()); i++) {
+    if (await page.getByTestId('panel-mano').isVisible()) {
+      await page.getByTestId('siguiente-mano').click();
+    }
+    await hastaElResumen(page);
+  }
+  const fin = page.getByTestId('fin');
+  await expect(fin).toBeVisible();
+  await expect(fin.getByTestId('penalizaciones-fin-3')).toBeVisible();
+  await page.screenshot({ path: `test-results/cabron-fin-${page.viewportSize()!.width}.png` });
+});
+
+test('las opciones del Tute cabrón: los jugadores solo con sus reglas, y la búsqueda', async ({
+  page,
+}) => {
+  await page.goto('./?rapido');
+  await page.getByTestId('buscar').fill('cabrón');
+  await expect(page.getByTestId('juego-tuteGanaPierde')).toBeVisible();
+  await abrirJuego(page, 'tuteGanaPierde');
+  await expect(page.getByTestId('tute-gana-pierde-jugadores-4')).toHaveCount(0);
+  await elegir(page.getByTestId('tute-gana-pierde-reglas-cabron'));
+  await expect(page.getByTestId('tute-gana-pierde-jugadores-4')).toHaveCount(1);
+  const anchos = await page.evaluate(() => ({
+    pagina: document.documentElement.scrollWidth,
+    ventana: window.innerWidth,
+  }));
+  expect(anchos.pagina).toBeLessThanOrEqual(anchos.ventana);
+  await page.screenshot({ path: `test-results/cabron-opciones-${page.viewportSize()!.width}.png` });
+  await page.getByTestId('ver-ayuda').click();
+  await expect(page.getByTestId('como-se-juega')).toContainText('Variante: el Tute cabrón');
 });

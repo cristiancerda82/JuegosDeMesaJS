@@ -167,6 +167,15 @@ export const PARTE11 = {
       ejemplo: 'penalizacion',
     },
     {
+      titulo: 'Variant: Tute cabrón',
+      texto: [
+        'With the Tute cabrón option you play with 3 or 4. With 4 you use the 40-card deck, twos included, and each player gets 10. Tricks, trumps and declarations work as usual; with 4, if two pairs fall in one trick, whoever wins it declares both.',
+        'At the end of the hand, whoever took no tricks takes the penalty. If everyone took some, whoever goes over 100 points. If nobody goes over 100, those who have neither the highest nor the lowest score on their own: with 4, usually two.',
+        'When someone reaches the penalty limit, the game goes on while there is a tie among those with the fewest.',
+      ],
+      ejemplo: 'cabron',
+    },
+    {
       titulo: 'How to play a card',
       texto: [
         'Drag the card to the table, or tap it and tap the table. A double tap also plays it.',

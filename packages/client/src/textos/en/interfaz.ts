@@ -61,7 +61,7 @@ export const INTERFAZ = {
     manilla: 'Manilla',
     tuteGanaPierde: 'Tute Win-Lose',
     tuteGanaPierdeDesc:
-      'Tute for 3 the other way round: score more than anyone or less than anyone; whoever ends up in the middle loses.',
+      'Tute for 3 the other way round: score more than anyone or less than anyone; whoever ends up in the middle loses. With the Tute cabrón option, also for 4.',
     cuarentaYTres: 'Forty-Three',
     cuarentaYTresDesc:
       'Tute for 3 without declarations: the turn-up sets trumps and everyone collects whatever they score above 43.',
@@ -463,6 +463,8 @@ export const INTERFAZ = {
     reglas: 'Rules',
     reglasContinental: 'Continental (7 hands)',
     reglasCarioca: 'Carioca (8 rounds of 12 cards)',
+    reglasGanaPierde: 'Win-or-lose (for 3)',
+    reglasCabron: 'Tute cabrón (for 3 or 4)',
     reglasSencillas: 'Simple (8 rules)',
     reglasTodas: 'All (16 rules)',
     igualarDescartes: 'Match discards',

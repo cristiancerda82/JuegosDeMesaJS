@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ID_JUEGOS, JUEGOS } from '../sesion/juegos';
 import {
   CATALOGO,
+  coincideBusqueda,
   FAMILIAS,
   juegosDeFamilia,
   juegosEnOrden,
@@ -83,6 +84,13 @@ describe('catálogo del menú', () => {
     expect(pasaFiltro('remigio', 'espanola')).toBe(true);
     expect(pasaFiltro('remigio', 'francesa')).toBe(true);
     for (const id of ID_JUEGOS) expect(pasaFiltro(id, 'todas')).toBe(true);
+  });
+
+  it('encuentra el Tute gana-pierde por el Tute cabrón', () => {
+    expect(
+      coincideBusqueda(JUEGOS.tuteGanaPierde.nombre, normalizar('cabrón'), 'tuteGanaPierde'),
+    ).toBe(true);
+    expect(coincideBusqueda(JUEGOS.tute.nombre, normalizar('cabrón'), 'tute')).toBe(false);
   });
 
   it('normaliza sin tildes ni mayúsculas', () => {

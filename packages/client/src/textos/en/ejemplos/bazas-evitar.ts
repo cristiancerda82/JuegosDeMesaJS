@@ -74,5 +74,16 @@ export const BAZAS_EVITAR = {
         ['130, 0 and 0', 'The one with 130'],
       ],
     },
+    cabron: {
+      descripcion:
+        'In Tute cabrón for 4, who takes the penalty according to each player’s points and, in brackets, tricks.',
+      titulo: 'Points (tricks) of the four and who takes the penalty',
+      filas: [
+        ['60 (3), 60 (4), 10 (2) and 0 (1)', 'The one with 10'],
+        ['70 (4), 40 (3), 20 (3) and 0 (0)', 'The one with 0'],
+        ['105 (6), 15 (2), 10 (1) and 0 (1)', 'The one with 105'],
+        ['50 (3), 40 (3), 40 (2) and 0 (2)', 'Both with 40'],
+      ],
+    },
   },
 } as const;

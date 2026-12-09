@@ -114,5 +114,16 @@ export const BAZAS_EVITAR = {
         ['130, 0 y 0', 'El de 130'],
       ],
     },
+    cabron: {
+      descripcion:
+        'En el Tute cabrón de 4, quién se lleva la penalización según los tantos y, entre paréntesis, las bazas de cada uno.',
+      titulo: 'Tantos (bazas) de los cuatro y quién se lleva la penalización',
+      filas: [
+        ['60 (3), 60 (4), 10 (2) y 0 (1)', 'El de 10'],
+        ['70 (4), 40 (3), 20 (3) y 0 (0)', 'El de 0'],
+        ['105 (6), 15 (2), 10 (1) y 0 (1)', 'El de 105'],
+        ['50 (3), 40 (3), 40 (2) y 0 (2)', 'Los dos de 40'],
+      ],
+    },
   },
 } as const;

@@ -401,7 +401,11 @@
       casitaRobada: casitaConfig,
       burroBazas: burroBazasConfig,
       manilla: manillaConfig,
-      tuteGanaPierde: tuteGanaPierdeConfig,
+      // Con las reglas de Núñez se juega siempre de 3.
+      tuteGanaPierde: {
+        ...tuteGanaPierdeConfig,
+        jugadores: tuteGanaPierdeConfig.reglas === 'cabron' ? (tuteGanaPierdeConfig.jugadores ?? 3) : 3,
+      },
       cuarentaYTres: cuarentaYTresConfig,
       cuatroSeises: cuatroSeisesConfig,
       cirulla: cirullaConfig,
@@ -1201,6 +1205,41 @@
         {/each}
       </Eleccion>
     {:else if juego === 'tuteGanaPierde'}
+      <Eleccion titulo={T.opciones.reglas} testid="tute-gana-pierde-reglas">
+        <label
+          ><input
+            type="radio"
+            bind:group={tuteGanaPierdeConfig.reglas}
+            value="ganaPierde"
+            data-testid="tute-gana-pierde-reglas-ganaPierde"
+          />
+          {T.opciones.reglasGanaPierde}</label
+        >
+        <label
+          ><input
+            type="radio"
+            bind:group={tuteGanaPierdeConfig.reglas}
+            value="cabron"
+            data-testid="tute-gana-pierde-reglas-cabron"
+          />
+          {T.opciones.reglasCabron}</label
+        >
+      </Eleccion>
+      {#if tuteGanaPierdeConfig.reglas === 'cabron'}
+        <Eleccion titulo={T.opciones.jugadores}>
+          {#each [3, 4] as const as j (j)}
+            <label
+              ><input
+                type="radio"
+                bind:group={tuteGanaPierdeConfig.jugadores}
+                value={j}
+                data-testid="tute-gana-pierde-jugadores-{j}"
+              />
+              {T.opciones.jugadoresN(j)}</label
+            >
+          {/each}
+        </Eleccion>
+      {/if}
       <Eleccion titulo={T.opciones.limiteBurroBazas}>
         {#each [6, 3] as const as l (l)}
           <label

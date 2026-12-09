@@ -4,6 +4,7 @@ import { cartasFuera } from '../../baraja/cartas';
 import {
   barajaTuteGanaPierde,
   penalizadosGanaPierde,
+  perdedoresCabron,
   tuteGanaPierde,
   type AccionTuteGanaPierde,
   type ConfigTuteGanaPierde,
@@ -29,7 +30,7 @@ export function reconstruirTuteGanaPierde(
   const yo = vista.asiento;
   const { cartas, azar: azarReparto } = barajar(
     cartasFuera(
-      barajaTuteGanaPierde(),
+      barajaTuteGanaPierde(vista.config.jugadores),
       vista.miMano ?? [],
       vista.mesa.map((j) => j.carta),
       vista.bazasJugadas.flatMap((b) => b.cartas.map((j) => j.carta)),
@@ -49,7 +50,11 @@ export function reconstruirTuteGanaPierde(
     new Generador(azarReparto),
   );
   return {
-    config: { limite: vista.config.limite },
+    config: {
+      limite: vista.config.limite,
+      reglas: vista.config.reglas,
+      jugadores: vista.config.jugadores,
+    },
     azar,
     repartidor: vista.repartidor,
     manos: repartidas.map((m, a) => (a === yo && vista.miMano ? [...vista.miMano] : m)),
@@ -71,8 +76,12 @@ const PENA_MEDIO = 10;
 const TANTOS_MANO = 130;
 
 /** Sin penalización, cuanto más lejos de los demás, más seguro; con ella, lo peor. */
-function valorMano(tantos: readonly number[], asiento: Asiento): number {
-  if (penalizadosGanaPierde(tantos).includes(asiento)) return -PENA_MEDIO;
+function valorMano(
+  tantos: readonly number[],
+  penalizados: readonly Asiento[],
+  asiento: Asiento,
+): number {
+  if (penalizados.includes(asiento)) return -PENA_MEDIO;
   const mios = tantos[asiento]!;
   const separacion = Math.min(
     ...tantos.flatMap((t, a) => (a === asiento ? [] : [Math.abs(mios - t)])),
@@ -92,7 +101,12 @@ export const SIMULABLE_TUTE_GANA_PIERDE: Simulable<
   valorar(inicio, final, asiento) {
     const bono = bonoPartida(tuteGanaPierde.resultado(final), asiento);
     const cerrada = final.resultadosManos[inicio.resultadosManos.length];
-    return valorMano(cerrada ? cerrada.tantos : final.tantos, asiento) + bono;
+    if (cerrada) return valorMano(cerrada.tantos, cerrada.penalizados, asiento) + bono;
+    const penalizados =
+      final.config.reglas === 'cabron'
+        ? perdedoresCabron(final.tantos, final.bazas).perdedores
+        : penalizadosGanaPierde(final.tantos);
+    return valorMano(final.tantos, penalizados, asiento) + bono;
   },
   reconstrucciones: 24,
   presupuesto: 160,

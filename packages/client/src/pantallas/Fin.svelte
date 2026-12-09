@@ -405,14 +405,15 @@
     {:else if partida.id === 'tuteGanaPierde'}
       {@const vista = partida.sesion.vista}
       {@const ultima = vista.resultadosManos.at(-1)}
-      {@const nombre = (a: number) => nombreNumerado(a, 3, yo, partida.sesion.red, T.brisca.rivalN)}
+      {@const n = vista.config.jugadores}
+      {@const nombre = (a: number) => nombreNumerado(a, n, yo, partida.sesion.red, T.brisca.rivalN)}
       {#if ultima}
         <ResumenTuteGanaPierde resultado={ultima} {yo} {nombre} />
       {/if}
       <table data-testid="penalizaciones-tute-gana-pierde">
         <caption>{T.burroBazas.clasificacion}</caption>
         <tbody>
-          {#each [0, 1, 2].sort((a, b) => vista.penalizaciones[a]! - vista.penalizaciones[b]!) as a, i (a)}
+          {#each Array.from({ length: n }, (_, a) => a).sort((a, b) => vista.penalizaciones[a]! - vista.penalizaciones[b]!) as a, i (a)}
             <tr
               ><th scope="row">{nombre(a)}</th><td data-testid="penalizaciones-fin-{i}">{vista.penalizaciones[a]}</td></tr
             >

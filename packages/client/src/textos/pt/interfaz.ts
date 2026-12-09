@@ -61,7 +61,7 @@ export const INTERFAZ = {
     manilla: 'Manilla',
     tuteGanaPierde: 'Tute Ganha-Perde',
     tuteGanaPierdeDesc:
-      'O Tute para 3 ao contrário: faça mais pontos que todos ou menos que todos; quem fica no meio perde.',
+      'O Tute para 3 ao contrário: faça mais pontos que todos ou menos que todos; quem fica no meio perde. Com a opção Tute cabrón, também para 4.',
     cuarentaYTres: 'Quarenta e Três',
     cuarentaYTresDesc:
       'O Tute para 3 sem cantos: a vira marca o trunfo e cada um recebe o que passar de 43 pontos.',
@@ -464,6 +464,8 @@ export const INTERFAZ = {
     reglas: 'Regras',
     reglasContinental: 'Continental (7 mãos)',
     reglasCarioca: 'Carioca (8 rodadas de 12 cartas)',
+    reglasGanaPierde: 'Ganha-perde (para 3)',
+    reglasCabron: 'Tute cabrón (para 3 ou 4)',
     reglasSencillas: 'Simples (8 regras)',
     reglasTodas: 'Todas (16 regras)',
     igualarDescartes: 'Igualar descartes',

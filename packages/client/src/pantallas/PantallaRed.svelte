@@ -92,7 +92,7 @@
   const encontrados = $derived(
     texto === ''
       ? []
-      : familias.flatMap((f) => f.juegos).filter((id) => coincideBusqueda(JUEGOS[id].nombre, texto)),
+      : familias.flatMap((f) => f.juegos).filter((id) => coincideBusqueda(JUEGOS[id].nombre, texto, id)),
   );
   // Con una familia abierta, el botón atrás vuelve a las familias.
   $effect(() => (eligiendo && familia !== null ? abrirCapa(() => (familia = null)) : undefined));

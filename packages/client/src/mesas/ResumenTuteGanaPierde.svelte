@@ -19,7 +19,13 @@
   const orden = $derived(Array.from({ length: n }, (_, i) => (yo + i) % n));
   const ultimas = (a: Asiento) => (a === resultado.ultimas ? DIEZ_DE_ULTIMAS_GANA_PIERDE : 0);
   const cartas = (a: Asiento) => resultado.tantos[a]! - resultado.cantados[a]! - ultimas(a);
-  const nota = $derived(T.tuteGanaPierde.penalizados(resultado.penalizados.map(nombre)));
+  // En el cabrón, el resumen da las bazas y el motivo de la penalización.
+  const bazas = $derived(resultado.bazas ?? null);
+  const nota = $derived(
+    resultado.motivo
+      ? T.tuteGanaPierde.penalizadosCabron(resultado.penalizados.map(nombre), resultado.motivo)
+      : T.tuteGanaPierde.penalizados(resultado.penalizados.map(nombre)),
+  );
 </script>
 
 <p class="medio" class:propio={resultado.penalizados.includes(yo)} data-testid="resumen-medio">{nota}</p>
@@ -27,6 +33,7 @@
   <thead>
     <tr>
       <th scope="col">{T.burroBazas.jugadorCol}</th>
+      {#if bazas}<th scope="col">{T.tuteGanaPierde.bazasCol}</th>{/if}
       <th scope="col">{T.tuteGanaPierde.cartasCol}</th>
       <th scope="col">{T.tuteGanaPierde.cantesCol}</th>
       <th scope="col">{T.tuteGanaPierde.ultimasCol}</th>
@@ -38,6 +45,7 @@
     {#each orden as a, i (a)}
       <tr class:nuestro={i === 0} class:penalizado={resultado.penalizados.includes(a)}>
         <th scope="row">{nombre(a)}</th>
+        {#if bazas}<td data-testid="bazas-{i}">{bazas[a]}</td>{/if}
         <td>{cartas(a)}</td>
         <td>{resultado.cantados[a]}</td>
         <td>{ultimas(a)}</td>

@@ -17,6 +17,7 @@ import {
   penalizaPolignac,
   parejaEnBaza,
   penalizadosGanaPierde,
+  perdedoresCabron,
   puntosDe,
   cartaGanadora,
   PALOS_ESPANOLES,
@@ -242,6 +243,31 @@ test('Tute gana-pierde: la baza de las cuarenta y quién se lleva la penalizaci�
     const esperado = pierden.length === 1 ? `El de ${pierden[0]}` : `Los dos de ${pierden[0]}`;
     expect(quien, tantos).toBe(esperado);
   }
+});
+
+test('Tute cabrón: quién se lleva la penalización con 4', () => {
+  const t = evitar.ejemplo('tuteGanaPierde', 'cabron', 'tabla');
+  const motivos = new Set<string>();
+  for (const [fila, quien] of t.filas) {
+    const pares = [...fila.matchAll(/(\d+) \((\d+)\)/g)];
+    const tantos = pares.map((m) => Number(m[1]));
+    const bazas = pares.map((m) => Number(m[2]));
+    expect(tantos, fila).toHaveLength(4);
+    expect(
+      tantos.reduce((s, v) => s + v, 0),
+      fila,
+    ).toBe(130);
+    expect(
+      bazas.reduce((s, v) => s + v, 0),
+      fila,
+    ).toBe(10);
+    const { perdedores, motivo } = perdedoresCabron(tantos, bazas);
+    motivos.add(motivo);
+    const pierden = perdedores.map((a) => tantos[a]!);
+    const esperado = pierden.length === 1 ? `El de ${pierden[0]}` : `Los dos de ${pierden[0]}`;
+    expect(quien, fila).toBe(esperado);
+  }
+  expect([...motivos].sort()).toEqual(['enMedio', 'masDeCien', 'sinBazas']);
 });
 
 test('todos los ejemplos de las bazas para evitar y de captura están comprobados', () => {

@@ -68,7 +68,7 @@ ull. */
     busqueda === ''
       ? []
       : juegosEnOrden().filter(
-          (id) => pasaFiltro(id, preferencias.filtro) && coincideBusqueda(JUEGOS[id].nombre, busqueda),
+          (id) => pasaFiltro(id, preferencias.filtro) && coincideBusqueda(JUEGOS[id].nombre, busqueda, id),
         ),
   );
 

@@ -401,12 +401,19 @@ export function normalizar(texto: string): string {
     .trim();
 }
 
+/** Otros nombres con los que se busca un juego: sus variantes conocidas por otro nombre. */
+const OTROS_NOMBRES: Partial<Record<IdJuego, readonly string[]>> = {
+  tuteGanaPierde: ['Tute cabrón'],
+};
+
 /**
  * ¿Encuentra la búsqueda (ya normalizada) el juego de nombre `nombre`? Vale su nombre en el idioma
  * activo y también el español (spec menu-juegos, «Buscador de juegos»): «corazones» encuentra Hearts.
+ * Con el `id`, también sus otros nombres: «cabrón» encuentra el Tute gana-pierde.
  */
-export function coincideBusqueda(nombre: string, busqueda: string): boolean {
+export function coincideBusqueda(nombre: string, busqueda: string, id?: IdJuego): boolean {
   if (normalizar(nombre).includes(busqueda)) return true;
+  if (id && OTROS_NOMBRES[id]?.some((otro) => normalizar(otro).includes(busqueda))) return true;
   const clave = Object.entries(T.menu).find(([, valor]) => valor === nombre)?.[0];
   const espanol: unknown =
     clave === undefined ? undefined : (ES.menu as Record<string, unknown>)[clave];

@@ -126,5 +126,16 @@ export const BAZAS_EVITAR: Partial<Record<IdJuego, EjemplosJuego>> = {
         [E.tuteGanaPierde.penalizacion.filas[3][0], E.tuteGanaPierde.penalizacion.filas[3][1]],
       ],
     },
+    cabron: {
+      tipo: 'tabla',
+      descripcion: E.tuteGanaPierde.cabron.descripcion,
+      titulo: E.tuteGanaPierde.cabron.titulo,
+      filas: [
+        [E.tuteGanaPierde.cabron.filas[0][0], E.tuteGanaPierde.cabron.filas[0][1]],
+        [E.tuteGanaPierde.cabron.filas[1][0], E.tuteGanaPierde.cabron.filas[1][1]],
+        [E.tuteGanaPierde.cabron.filas[2][0], E.tuteGanaPierde.cabron.filas[2][1]],
+        [E.tuteGanaPierde.cabron.filas[3][0], E.tuteGanaPierde.cabron.filas[3][1]],
+      ],
+    },
   },
 };

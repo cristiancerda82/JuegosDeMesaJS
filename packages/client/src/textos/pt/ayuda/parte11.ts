@@ -167,6 +167,15 @@ export const PARTE11 = {
       ejemplo: 'penalizacion',
     },
     {
+      titulo: 'Variante: o Tute cabrón',
+      texto: [
+        'Com a opção Tute cabrón joga-se a 3 ou a 4. Com 4 usa-se o baralho de 40 cartas, com os dois, e cada um recebe 10. As vazas, o trunfo e os cantos são como sempre; com 4, se numa vaza caem dois pares, quem a ganha canta os dois.',
+        'No fim da mão, leva a penalidade quem não fez nenhuma vaza. Se todos fizeram alguma, quem passa de 100 pontos. Se ninguém passa de 100, os que não têm sozinhos nem o máximo nem o mínimo de pontos: com 4, normalmente dois.',
+        'Quando alguém chega ao limite de penalidades, a partida continua enquanto houver empate entre os que têm menos.',
+      ],
+      ejemplo: 'cabron',
+    },
+    {
       titulo: 'Como jogar uma carta',
       texto: [
         'Arraste a carta até a mesa, ou toque nela e toque na mesa. Com um toque duplo também se joga.',

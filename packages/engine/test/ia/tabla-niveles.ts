@@ -312,6 +312,13 @@ export const JUEGOS_CON_NIVELES: readonly JuegoConNiveles[] = [
     3,
   ),
   entrada(
+    'Tute cabrón de 4',
+    tuteGanaPierde,
+    { ...CONFIG_TUTE_GANA_PIERDE_POR_DEFECTO, reglas: 'cabron' as const, jugadores: 4 as const },
+    IAS.tuteGanaPierde,
+    4,
+  ),
+  entrada(
     'Cuarenta y tres',
     cuarentaYTres,
     CONFIG_CUARENTA_Y_TRES_POR_DEFECTO,

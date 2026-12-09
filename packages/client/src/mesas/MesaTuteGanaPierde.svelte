@@ -37,7 +37,9 @@
 
   const jugable = (carta: IdCarta) => legales.some((a) => a.carta === carta);
   // Cada uno contra todos: los rivales se numeran, sin compañero.
-  const nombre = (asiento: Asiento) => nombreNumerado(asiento, 3, yo, sesion.red, T.brisca.rivalN);
+  const nombre = (asiento: Asiento) =>
+    nombreNumerado(asiento, vista.config.jugadores, yo, sesion.red, T.brisca.rivalN);
+  const cabron = $derived(vista.config.reglas === 'cabron');
   const palo = (p: PaloEspanol) => {
     const nombre = T.cartas.palos[p] ?? p;
     return nombre.charAt(0).toUpperCase() + nombre.slice(1);
@@ -45,6 +47,8 @@
 
   const detalle = (asiento: Asiento) => {
     const marcas = [T.tuteGanaPierde.tantosCortos(vista.tantos[asiento] ?? 0)];
+    // En el cabrón, quien no hace ninguna baza pierde: las bazas de cada uno, a la vista.
+    if (cabron) marcas.push(T.tuteGanaPierde.bazasCortas(vista.bazas[asiento] ?? 0));
     if (asiento === vista.repartidor) marcas.push(T.burroBazas.reparte);
     const penas = vista.penalizaciones[asiento] ?? 0;
     if (penas > 0) marcas.push(T.burroBazas.penalizacionesCortas(penas));
@@ -66,10 +70,17 @@
   const aviso = $derived.by(() => {
     const cante = vista.ultimaBaza?.cante ?? null;
     if (cante === null || vista.mesa.length > 0) return null;
-    const quien = nombre(cante.asiento);
-    return cante.puntos === 40
-      ? T.tuteGanaPierde.cantaCuarenta(quien, T.cartas.palos[cante.palo] ?? cante.palo)
-      : T.tuteGanaPierde.cantaVeinte(quien, T.cartas.palos[cante.palo] ?? cante.palo);
+    // Con 4, una baza puede completar dos parejas: se cantan las dos.
+    const cantes = [cante, ...(vista.ultimaBaza?.otroCante ? [vista.ultimaBaza.otroCante] : [])];
+    return cantes
+      .map((c) => {
+        const quien = nombre(c.asiento);
+        const p = T.cartas.palos[c.palo] ?? c.palo;
+        return c.puntos === 40
+          ? T.tuteGanaPierde.cantaCuarenta(quien, p)
+          : T.tuteGanaPierde.cantaVeinte(quien, p);
+      })
+      .join(' · ');
   });
 
   // ── Resumen al terminar cada mano ──────────────────────────────────────────

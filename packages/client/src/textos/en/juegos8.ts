@@ -197,6 +197,33 @@ export const JUEGOS8 = {
       }
       return `${quienes.join(' and ')} don’t reach the minimum: they take the penalty`;
     },
+    penalizadosCabron: (
+      quienes: readonly string[],
+      motivo: 'sinBazas' | 'masDeCien' | 'enMedio',
+    ) => {
+      if (quienes.length === 0) return 'Nobody takes the penalty';
+      const tu = quienes.length === 1 && quienes[0] === TU;
+      const uno = quienes.length === 1;
+      const lista = quienes.join(' and ');
+      if (motivo === 'sinBazas') {
+        if (tu) return 'You took no tricks: you take the penalty';
+        return uno
+          ? `${lista} took no tricks: takes the penalty`
+          : `${lista} took no tricks: they take the penalty`;
+      }
+      if (motivo === 'masDeCien') {
+        if (tu) return 'You go over 100 points: you take the penalty';
+        return uno
+          ? `${lista} goes over 100 points: takes the penalty`
+          : `${lista} go over 100 points: they take the penalty`;
+      }
+      if (tu) return 'You end up in the middle: you take the penalty';
+      return uno
+        ? `${lista} ends up in the middle: takes the penalty`
+        : `${lista} end up in the middle: they take the penalty`;
+    },
+    bazasCortas: (n: number) => (n === 1 ? '1 trick' : `${n} tricks`),
+    bazasCol: 'Tricks',
     cartasCol: 'Cards',
     cantesCol: 'Decl.',
     ultimasCol: 'Last',

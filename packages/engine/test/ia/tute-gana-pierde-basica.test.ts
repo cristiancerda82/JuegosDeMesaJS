@@ -84,6 +84,123 @@ describe('IA básica del Tute gana-pierde', () => {
   });
 });
 
+describe('IA básica con las reglas del Tute cabrón', () => {
+  const cabron = (n: 3 | 4 = 3): EstadoTuteGanaPierde => {
+    const r = tuteGanaPierde.crear({ limite: 6, reglas: 'cabron', jugadores: n }, 'ia-cabron');
+    if (!r.ok) throw new Error(r.error);
+    return r.valor;
+  };
+
+  it('a por el mínimo y sin bazas, gana una baza barata con la carta más alta', () => {
+    const e: EstadoTuteGanaPierde = {
+      ...cabron(),
+      turno: 2,
+      tantos: [20, 30, 0],
+      bazas: [2, 3, 0],
+      mesa: [
+        { asiento: 0, carta: una('4c') },
+        { asiento: 1, carta: una('5c') },
+      ],
+      manos: [c('4b'), c('5b'), c('7c 6c 1o')],
+    };
+    expect(objetivoGanaPierde(tuteGanaPierde.vistaDe(e, 2))).toBe('minimo');
+    expect(decide(e)).toEqual({ tipo: 'jugar', carta: una('7c') });
+    // Con las reglas de Núñez gana con la que menos aporta y menos fuerza tiene.
+    expect(decide({ ...e, config: { limite: 6 } })).toEqual({ tipo: 'jugar', carta: una('6c') });
+  });
+
+  it('a por el mínimo, sin bazas y con pocas cartas, sale con la más fuerte', () => {
+    const e: EstadoTuteGanaPierde = {
+      ...cabron(),
+      turno: 2,
+      tantos: [20, 30, 0],
+      bazas: [3, 3, 0],
+      manos: [c('4o 5o 6o'), c('4c 5c 6c'), c('1c 4b 5e')],
+    };
+    expect(decide(e)).toEqual({ tipo: 'jugar', carta: una('1c') });
+  });
+
+  it('con 4, a por el máximo cerca de 100, sale con una carta baja', () => {
+    const e: EstadoTuteGanaPierde = {
+      ...cabron(4),
+      turno: 3,
+      tantos: [10, 5, 0, 90],
+      bazas: [2, 2, 1, 5],
+      manos: [c('4o 5o'), c('4c 6c'), c('4e 6e'), c('1c 5b')],
+    };
+    expect(objetivoGanaPierde(tuteGanaPierde.vistaDe(e, 3))).toBe('maximo');
+    expect(decide(e)).toEqual({ tipo: 'jugar', carta: una('5b') });
+  });
+
+  it('con 3, una vez empezada la mano, va siempre a por el mínimo', () => {
+    const e: EstadoTuteGanaPierde = {
+      ...cabron(),
+      turno: 2,
+      tantos: [10, 5, 60],
+      bazas: [2, 2, 5],
+      manos: [c('4o 5o'), c('4c 6c'), c('1c 5b')],
+    };
+    expect(objetivoGanaPierde(tuteGanaPierde.vistaDe(e, 2))).toBe('minimo');
+    expect(objetivoGanaPierde(tuteGanaPierde.vistaDe({ ...e, config: { limite: 6 } }, 2))).toBe(
+      'maximo',
+    );
+  });
+
+  it('partidas del cabrón de 3 y de 4 entre IAs terminan sin acciones ilegales', () => {
+    for (const jugadores of [3, 4] as const) {
+      const r = duelo(
+        tuteGanaPierde,
+        { limite: 3, reglas: 'cabron', jugadores },
+        iaTuteGanaPierdeBasica,
+        IAS.tuteGanaPierde.facil,
+        20,
+        unoContraTodos(jugadores),
+        `cabron-${jugadores}`,
+      );
+      expect(r.partidas).toBe(20);
+      expect(r.maxMs).toBeLessThan(500);
+    }
+  });
+
+  it.each([3, 4] as const)('con %i se lleva menos penalizaciones que el azar', (n) => {
+    const azar = aleatorio<VistaTuteGanaPierde, AccionTuteGanaPierde>();
+    let mias = 0;
+    let suyas = 0;
+    for (let i = 0; i < 400; i++) {
+      const r = tuteGanaPierde.crear({ limite: 3, reglas: 'cabron', jugadores: n }, `c${n}-${i}`);
+      if (!r.ok) throw new Error(r.error);
+      let e = r.valor;
+      let az = crearAzar(`a${i}`);
+      while (tuteGanaPierde.resultado(e) === null) {
+        const s = e.turno;
+        const d = (s === i % n ? iaTuteGanaPierdeBasica : azar).decidir(
+          tuteGanaPierde.vistaDe(e, s),
+          tuteGanaPierde.accionesLegales(e, s),
+          az,
+        );
+        az = d.azar;
+        e = tuteGanaPierde.transicion(e, s, d.accion);
+      }
+      mias += e.penalizaciones[i % n]!;
+      suyas += e.penalizaciones.reduce((x, p) => x + p, 0) - e.penalizaciones[i % n]!;
+    }
+    expect(mias).toBeLessThan((suyas / (n - 1)) * 0.9);
+  });
+
+  it('la difícil del cabrón de 4 decide en menos de 500 ms', () => {
+    const r = duelo(
+      tuteGanaPierde,
+      { limite: 3, reglas: 'cabron', jugadores: 4 },
+      IAS.tuteGanaPierde.dificil,
+      iaTuteGanaPierdeBasica,
+      1,
+      unoContraTodos(4),
+      'tiempo-4',
+    );
+    expect(r.maxMs).toBeLessThan(500);
+  });
+});
+
 describe('IA del Tute gana-pierde en partidas', () => {
   const azar = aleatorio<VistaTuteGanaPierde, AccionTuteGanaPierde>();
 

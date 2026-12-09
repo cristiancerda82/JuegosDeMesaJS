@@ -143,7 +143,7 @@ export const ES = {
     manilla: 'Manilla',
     tuteGanaPierde: 'Tute gana-pierde',
     tuteGanaPierdeDesc:
-      'El Tute para 3 al revés: haz más tantos que nadie o menos que nadie; quien se queda en medio, pierde.',
+      'El Tute para 3 al revés: haz más tantos que nadie o menos que nadie; quien se queda en medio, pierde. Con la opción Tute cabrón, también de 4.',
     cuarentaYTres: 'Cuarenta y tres',
     cuarentaYTresDesc:
       'El Tute para 3 sin cantes: la muestra marca el triunfo y cada uno cobra lo que pase de 43 tantos.',
@@ -548,6 +548,8 @@ export const ES = {
     reglas: 'Reglas',
     reglasContinental: 'Continental (7 manos)',
     reglasCarioca: 'Carioca (8 rondas de 12 cartas)',
+    reglasGanaPierde: 'Gana-pierde (de 3)',
+    reglasCabron: 'Tute cabrón (de 3 o de 4)',
     reglasSencillas: 'Sencillas (8 reglas)',
     reglasTodas: 'Todas (16 reglas)',
     igualarDescartes: 'Igualar descartes',
@@ -4285,6 +4287,33 @@ export const ES = {
       }
       return `${quienes.join(' y ')} no tienen el mínimo: se llevan la penalización`;
     },
+    penalizadosCabron: (
+      quienes: readonly string[],
+      motivo: 'sinBazas' | 'masDeCien' | 'enMedio',
+    ) => {
+      if (quienes.length === 0) return 'Nadie se lleva la penalización';
+      const tu = quienes.length === 1 && quienes[0] === 'Tú';
+      const uno = quienes.length === 1;
+      const lista = quienes.join(' y ');
+      if (motivo === 'sinBazas') {
+        if (tu) return 'No has hecho ninguna baza: te llevas la penalización';
+        return uno
+          ? `${lista} no ha hecho ninguna baza: se lleva la penalización`
+          : `${lista} no han hecho ninguna baza: se llevan la penalización`;
+      }
+      if (motivo === 'masDeCien') {
+        if (tu) return 'Pasas de 100 tantos: te llevas la penalización';
+        return uno
+          ? `${lista} pasa de 100 tantos: se lleva la penalización`
+          : `${lista} pasan de 100 tantos: se llevan la penalización`;
+      }
+      if (tu) return 'Te quedas en medio: te llevas la penalización';
+      return uno
+        ? `${lista} se queda en medio: se lleva la penalización`
+        : `${lista} se quedan en medio: se llevan la penalización`;
+    },
+    bazasCortas: (n: number) => (n === 1 ? '1 baza' : `${n} bazas`),
+    bazasCol: 'Bazas',
     cartasCol: 'Cartas',
     cantesCol: 'Cantes',
     ultimasCol: 'Últimas',
