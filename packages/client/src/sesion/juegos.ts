@@ -267,6 +267,12 @@ import {
   type ConfigTomate,
   type EstadoTomate,
   type VistaTomate,
+  pokerChino,
+  CONFIG_POKER_CHINO_POR_DEFECTO,
+  type AccionPokerChino,
+  type ConfigPokerChino,
+  type EstadoPokerChino,
+  type VistaPokerChino,
   type AccionManilla,
   type ConfigManilla,
   type EstadoManilla,
@@ -802,7 +808,8 @@ export type IdJuego =
   | 'tamalou'
   | 'eleusis'
   | 'giley'
-  | 'tomate';
+  | 'tomate'
+  | 'pokerChino';
 
 export const ID_JUEGOS: readonly IdJuego[] = [
   'klondike',
@@ -912,6 +919,7 @@ export const ID_JUEGOS: readonly IdJuego[] = [
   'eleusis',
   'giley',
   'tomate',
+  'pokerChino',
 ];
 
 export type DefKlondike = DefJuego<ConfigKlondike, EstadoKlondike, AccionKlondike, VistaKlondike>;
@@ -3003,6 +3011,35 @@ export const DEF_TOMATE: DefTomate = {
   },
 };
 
+export type DefPokerChino = DefJuego<
+  ConfigPokerChino,
+  EstadoPokerChino,
+  AccionPokerChino,
+  VistaPokerChino
+>;
+
+/** Lo que tarda la IA en poner cada carta y en confirmar, como alguien que las va ordenando. */
+function retrasoPokerChino(
+  _vista: VistaPokerChino,
+  accion: AccionPokerChino,
+  g: Generador,
+): number {
+  const [desde, hasta] = accion.tipo === 'confirmar' ? [700, 1500] : [250, 700];
+  return desde + g.enteroHasta(hasta - desde);
+}
+
+export const DEF_POKER_CHINO: DefPokerChino = {
+  id: 'pokerChino',
+  nombre: T.menu.pokerChino,
+  juego: pokerChino,
+  configPorDefecto: CONFIG_POKER_CHINO_POR_DEFECTO,
+  ia: IAS.pokerChino,
+  // La comparación de cada mano la detiene la propia mesa.
+  pausaTras: () => 0,
+  // Todos colocan a la vez: la IA no espera al jugador (spec mesa-cliente).
+  simultaneo: { esperaIA: retrasoPokerChino },
+};
+
 export const JUEGOS = {
   klondike: DEF_KLONDIKE,
   brisca: DEF_BRISCA,
@@ -3111,6 +3148,7 @@ export const JUEGOS = {
   eleusis: DEF_ELEUSIS,
   giley: DEF_GILEY,
   tomate: DEF_TOMATE,
+  pokerChino: DEF_POKER_CHINO,
 } as const;
 
 /** Semilla nueva para una partida; el cliente sí puede usar azar del sistema. */

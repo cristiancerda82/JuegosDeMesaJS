@@ -11,6 +11,11 @@ import type { IdJuego } from '../sesion/juegos';
  * tienen sección.
  */
 const TEMAS: Partial<Record<IdJuego, Readonly<Record<string, number>>>> = {
+  // Las tres filas.
+  pokerChino: {
+    accion: 1,
+    jugada: 1,
+  },
   // Jugar o pasar y las bazas.
   tomate: {
     accion: 2,

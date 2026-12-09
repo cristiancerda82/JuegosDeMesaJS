@@ -90,6 +90,11 @@ const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>>
     tomarBaceta: 'pegue a baceta',
     dejarBaceta: 'deixe a baceta',
   },
+  pokerChino: {
+    poner: 'ponha a carta destacada na sua fila',
+    quitar: 'tire a carta destacada da fila',
+    confirmar: 'confirme as suas filas',
+  },
   giley: {
     subir: 'aposte',
     igualar: 'pague a aposta',
@@ -521,6 +526,11 @@ const ACCIONES_RIVAL_JUEGO: Partial<
     tomarBaceta: ['pega a baceta'],
     dejarBaceta: ['deixa a baceta'],
   },
+  pokerChino: {
+    poner: ['coloca uma carta'],
+    quitar: ['muda uma carta de fila'],
+    confirmar: ['confirma as suas filas'],
+  },
   giley: {
     subir: ['aposta', 'acha que a sua mão é boa'],
     igualar: ['paga a aposta'],
@@ -850,6 +860,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Continental: guarde os curingas, compre fora de vez só o que o aproxima do contrato e, quando outro já tiver baixado, livre-se das cartas altas que não lhe sirvam.',
   tamalou:
     'Tamalou: livre-se das cartas altas que conhece, use o 7 e o 8 para conhecer as suas e cante só quando tiver a certeza de somar menos do que ninguém.',
+  pokerChino:
+    'Pôquer Chinês: ponha a sua melhor mão de cinco cartas embaixo, a seguinte no meio e o que sobrar em cima, sem fazer falta: embaixo tem de valer mais que no meio, e no meio mais que em cima.',
   giley:
     'Giley: some os pontos de um mesmo naipe. Aposte com duas cartas do mesmo naipe, fique com o seu melhor naipe ao descartar e repare em quantas cartas troca cada rival.',
   eleusis:

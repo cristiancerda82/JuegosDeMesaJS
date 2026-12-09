@@ -1,10 +1,23 @@
-import { valorCarta, type IdCarta } from '@juegos/engine';
+import { valorCarta, type FilasPokerChino, type IdCarta } from '@juegos/engine';
 import type { IdJuego } from '../../sesion/juegos';
 import { T } from '../../textos';
 import type { EjemploCartas, EjemploJugadas, EjemplosJuego } from '../tipos';
 import { baza, CUATRO } from './bazas-puntos';
 
 const E = T.ayuda.ejemplos;
+
+/** Las filas del ejemplo del Póker chino: pareja, doble pareja y escalera. */
+export const FILAS_POKER_CHINO_EJEMPLO: FilasPokerChino = {
+  arriba: ['picas-5', 'corazones-5', 'diamantes-13'],
+  medio: ['picas-9', 'corazones-9', 'diamantes-11', 'treboles-11', 'picas-2'],
+  abajo: ['corazones-4', 'diamantes-5', 'treboles-6', 'picas-7', 'corazones-8'],
+};
+/** Las del rival del ejemplo: carta alta, pareja y doble pareja. */
+export const FILAS_POKER_CHINO_RIVAL: FilasPokerChino = {
+  arriba: ['picas-1', 'corazones-12', 'diamantes-3'],
+  medio: ['picas-10', 'corazones-10', 'diamantes-6', 'treboles-4', 'corazones-2'],
+  abajo: ['picas-13', 'corazones-13', 'diamantes-12', 'treboles-12', 'picas-3'],
+};
 
 /** Las cartas de mayor a menor, con su puesto debajo. */
 const jerarquia = (
@@ -132,6 +145,25 @@ export const ENVITE: Partial<Record<IdJuego, EjemplosJuego>> = {
   },
 
   holdem: { manos: MANOS_POKER },
+
+  pokerChino: {
+    filas: {
+      tipo: 'jugadas',
+      descripcion: E.pokerChino.filas.descripcion,
+      filas: [
+        { nombre: E.pokerChino.filas.filas[0], cartas: FILAS_POKER_CHINO_EJEMPLO.arriba },
+        { nombre: E.pokerChino.filas.filas[1], cartas: FILAS_POKER_CHINO_EJEMPLO.medio },
+        { nombre: E.pokerChino.filas.filas[2], cartas: FILAS_POKER_CHINO_EJEMPLO.abajo },
+      ],
+      nota: E.pokerChino.filas.nota,
+    },
+    puntos: {
+      tipo: 'tabla',
+      descripcion: E.pokerChino.puntos.descripcion,
+      titulo: E.pokerChino.puntos.titulo,
+      filas: E.pokerChino.puntos.filas.map(([a, b]) => [a, b] as const),
+    },
+  },
 
   giley: {
     puntos: {

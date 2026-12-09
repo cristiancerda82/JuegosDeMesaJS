@@ -50,6 +50,24 @@ export const ENVITE = {
       nota: 'The King doesn’t count: it is of another suit, and court cards are worth 0.',
     },
   },
+  pokerChino: {
+    filas: {
+      descripcion: 'A valid arrangement: each row is worth at least as much as the one above.',
+      filas: ['Top: pair', 'Middle: two pair', 'Bottom: straight'],
+      nota: 'With the straight in the middle and two pair at the bottom it would be a foul, and you would pay 6 to each rival.',
+    },
+    puntos: {
+      descripcion:
+        'Your rows from before against a rival with high card on top, a pair in the middle and two pair at the bottom.',
+      titulo: 'Row by row',
+      filas: [
+        ['Top: pair against high card', 'you win'],
+        ['Middle: two pair against a pair', 'you win'],
+        ['Bottom: straight against two pair', 'you win'],
+        ['All three rows', 'scoop: +6'],
+      ],
+    },
+  },
   giley: {
     puntos: {
       descripcion: 'The points of some four-card hands: only the suit that adds up most counts.',

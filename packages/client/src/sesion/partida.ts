@@ -227,6 +227,10 @@ import {
   type ConfigTomate,
   type EstadoTomate,
   type VistaTomate,
+  type AccionPokerChino,
+  type ConfigPokerChino,
+  type EstadoPokerChino,
+  type VistaPokerChino,
   type ConfigBurroBazas,
   type EstadoBurroBazas,
   type VistaBurroBazas,
@@ -522,6 +526,7 @@ import {
   DEF_ELEUSIS,
   DEF_GILEY,
   DEF_TOMATE,
+  DEF_POKER_CHINO,
   DEF_KINGS_CORNER,
   DEF_OH_HELL,
   DEF_SPITE_MALICE,
@@ -730,6 +735,12 @@ export type SesionTamalou = SesionMesa<ConfigTamalou, EstadoTamalou, AccionTamal
 export type SesionEleusis = SesionMesa<ConfigEleusis, EstadoEleusis, AccionEleusis, VistaEleusis>;
 export type SesionGiley = SesionMesa<ConfigGiley, EstadoGiley, AccionGiley, VistaGiley>;
 export type SesionTomate = SesionMesa<ConfigTomate, EstadoTomate, AccionTomate, VistaTomate>;
+export type SesionPokerChino = SesionMesa<
+  ConfigPokerChino,
+  EstadoPokerChino,
+  AccionPokerChino,
+  VistaPokerChino
+>;
 export type SesionAjedrez = SesionMesa<ConfigAjedrez, EstadoAjedrez, AccionAjedrez, VistaAjedrez>;
 export type SesionBackgammon = SesionMesa<
   ConfigBackgammon,
@@ -1021,7 +1032,8 @@ export type Partida =
   | { readonly id: 'tamalou'; readonly sesion: SesionTamalou }
   | { readonly id: 'eleusis'; readonly sesion: SesionEleusis }
   | { readonly id: 'giley'; readonly sesion: SesionGiley }
-  | { readonly id: 'tomate'; readonly sesion: SesionTomate };
+  | { readonly id: 'tomate'; readonly sesion: SesionTomate }
+  | { readonly id: 'pokerChino'; readonly sesion: SesionPokerChino };
 
 export type ConfigJuego =
   | ConfigKlondike
@@ -1129,7 +1141,8 @@ export type ConfigJuego =
   | ConfigTamalou
   | ConfigEleusis
   | ConfigGiley
-  | ConfigTomate;
+  | ConfigTomate
+  | ConfigPokerChino;
 
 function etiquetar<T>(id: IdJuego, r: Resultado<T>): Resultado<Partida> {
   return r.ok ? { ok: true, valor: { id, sesion: r.valor } as Partida } : r;
@@ -1348,6 +1361,8 @@ function conDef<R>(id: IdJuego, hacer: <C, E, A, V>(def: DefJuego<C, E, A, V>) =
       return hacer(DEF_GILEY);
     case 'tomate':
       return hacer(DEF_TOMATE);
+    case 'pokerChino':
+      return hacer(DEF_POKER_CHINO);
     case 'ohHell':
       return hacer(DEF_OH_HELL);
     case 'spiteMalice':

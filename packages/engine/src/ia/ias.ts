@@ -99,6 +99,7 @@ import { SIMULABLE_TUTE } from './reconstruir/tute';
 import { iaSieteYMediaBasica } from './siete-y-media-basica';
 import { iaJulepeBasica } from './julepe-basica';
 import { iaTomateBasica } from './tomate-basica';
+import { iaPokerChinoBasica, iaPokerChinoDificil, iaPokerChinoFacil } from './poker-chino-basica';
 import { iaRemigioBasica } from './remigio-basica';
 import { iaTuteSubastadoBasica } from './tute-subastado-basica';
 import { iaCuatrolaBasica } from './cuatrola-basica';
@@ -354,6 +355,11 @@ export const IAS = {
     dificil: iaGileyExperta,
   },
   tomate: niveles(iaTomateBasica, SIMULABLE_TOMATE),
+  pokerChino: {
+    facil: iaPokerChinoFacil,
+    normal: iaPokerChinoBasica,
+    dificil: iaPokerChinoDificil,
+  },
   boston: niveles(iaBostonBasica, SIMULABLE_BOSTON),
   crapette: niveles(iaCrapetteBasica, SIMULABLE_CRAPETTE),
   // Sin cartas ocultas: el difícil no simula, busca más hondo (spec niveles-ia).

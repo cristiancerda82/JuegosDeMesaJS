@@ -71,6 +71,7 @@
   import MesaEleusis from '../mesas/MesaEleusis.svelte';
   import MesaGiley from '../mesas/MesaGiley.svelte';
   import MesaTomate from '../mesas/MesaTomate.svelte';
+  import MesaPokerChino from '../mesas/MesaPokerChino.svelte';
   import MesaBourre from '../mesas/MesaBourre.svelte';
   import MesaTresillo from '../mesas/MesaTresillo.svelte';
   import MesaConquian from '../mesas/MesaConquian.svelte';
@@ -314,6 +315,8 @@
     <MesaGiley sesion={partida.sesion} />
   {:else if partida.id === 'tomate'}
     <MesaTomate sesion={partida.sesion} />
+  {:else if partida.id === 'pokerChino'}
+    <MesaPokerChino sesion={partida.sesion} />
   {:else if partida.id === 'bourre'}
     <MesaBourre sesion={partida.sesion} />
   {:else if partida.id === 'tresillo'}

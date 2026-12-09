@@ -1067,6 +1067,54 @@ export const PARTE11 = {
       ],
     },
   ],
+  pokerChino: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'For 2 to 4, each on their own, with the French deck and no betting. Everyone gets 13 cards and arranges them into three poker hands. Then they are compared with each rival’s, and whoever has the most points when the hands are over wins.',
+      ],
+    },
+    {
+      titulo: 'The three rows',
+      texto: [
+        'The cards go into three rows: 3 on top, 5 in the middle and 5 at the bottom. Everyone arranges at the same time, with no turns, and confirms when done.',
+        'The bottom must be worth at least the middle, and the middle at least the top. Otherwise the hand is a foul. On top, with 3 cards, only pairs, three of a kind and high card count: three in a row or of the same suit are neither a straight nor a flush.',
+      ],
+      ejemplo: 'filas',
+    },
+    {
+      titulo: 'Points',
+      texto: [
+        'Each player is compared with each rival, row by row. Each row won is worth +1 and each row lost −1. Whoever wins all three rows against a rival scoops and takes 6 instead of 3. Whoever fouls pays 6 to each rival who doesn’t.',
+      ],
+      ejemplo: 'puntos',
+    },
+    {
+      titulo: 'Naturals',
+      texto: [
+        'With the option on, some hands win without comparing rows: the dragon (2 to Ace, 13 points), six pairs (6 points), three straights (4 points) and three flushes (3 points). With the dragon or six pairs you don’t even arrange.',
+      ],
+    },
+    {
+      titulo: 'At the table',
+      texto: [
+        'Tap a card in your hand and then the row it goes in. To return it to your hand, tap it in its row. Each full row shows the hand it makes, and the table warns you if your rows are a foul.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'Start at the bottom: put your best five-card hand there, then the best of the rest in the middle, and see what is left on top. Sometimes it pays to weaken the bottom a little to put a pair on top, which wins often.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'Chinese poker comes from card games of southern China and Southeast Asia, such as pusoy in the Philippines, where cards are arranged into several hands. It became popular among poker players in the nineties because it has no betting and the best arrangement can be worked out.',
+      ],
+    },
+  ],
   giley: [
     {
       titulo: 'The goal',

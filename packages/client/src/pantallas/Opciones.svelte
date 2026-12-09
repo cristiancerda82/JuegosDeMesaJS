@@ -88,6 +88,7 @@
     ConfigEleusis,
     ConfigGiley,
     ConfigTomate,
+    ConfigPokerChino,
     ConfigOhHell,
     ConfigSpiteMalice,
     ConfigPiramide,
@@ -252,6 +253,7 @@
   let eleusisConfig: Editable<ConfigEleusis> = $state({ ...JUEGOS.eleusis.configPorDefecto });
   let gileyConfig: Editable<ConfigGiley> = $state({ ...JUEGOS.giley.configPorDefecto });
   let tomateConfig: Editable<ConfigTomate> = $state({ ...JUEGOS.tomate.configPorDefecto });
+  let pokerChinoConfig: Editable<ConfigPokerChino> = $state({ ...JUEGOS.pokerChino.configPorDefecto });
   /** Jugadores del Dominó: «4p» en parejas, «4i» cada uno por su cuenta. */
   let dominoModo: '2' | '3' | '4p' | '4i' = $state('4p');
   let bostonConfig: Editable<ConfigBoston> = $state({ ...JUEGOS.boston.configPorDefecto });
@@ -407,6 +409,7 @@
       eleusis: eleusisConfig,
       giley: gileyConfig,
       tomate: tomateConfig,
+      pokerChino: pokerChinoConfig,
       domino: {
         ...dominoConfig,
         jugadores: dominoModo === '2' ? 2 : dominoModo === '3' ? 3 : 4,
@@ -691,6 +694,23 @@
           >
         {/each}
       </Eleccion>
+    {:else if juego === 'pokerChino'}
+      <Eleccion titulo={T.opciones.jugadores}>
+        {#each [2, 3, 4] as const as j (j)}
+          <label
+            ><input type="radio" bind:group={pokerChinoConfig.jugadores} value={j} data-testid="poker-chino-jugadores-{j}" />
+            {T.opciones.jugadoresN(j)}</label
+          >
+        {/each}
+      </Eleccion>
+      <Eleccion titulo={T.opciones.manosJulepe}>
+        {#each [8, 4, 12] as const as m (m)}
+          <label><input type="radio" bind:group={pokerChinoConfig.manos} value={m} /> {T.opciones.manosJulepeN(m)}</label>
+        {/each}
+      </Eleccion>
+      <Interruptor titulo={T.opciones.naturalesPokerChino} descripcion={T.opciones.naturalesPokerChinoDesc}>
+        <input type="checkbox" role="switch" bind:checked={pokerChinoConfig.naturales} data-testid="poker-chino-naturales" />
+      </Interruptor>
     {:else if juego === 'tomate'}
       <Eleccion titulo={T.opciones.jugadores}>
         {#each [3, 4, 5, 6] as const as j (j)}

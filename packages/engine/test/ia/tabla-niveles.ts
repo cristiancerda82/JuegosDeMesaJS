@@ -3,6 +3,7 @@ import { CONFIG_TAMALOU_POR_DEFECTO, tamalou } from '../../src/juegos/tamalou';
 import { CONFIG_ELEUSIS_POR_DEFECTO, eleusis } from '../../src/juegos/eleusis';
 import { CONFIG_GILEY_POR_DEFECTO, giley } from '../../src/juegos/giley';
 import { CONFIG_TOMATE_POR_DEFECTO, tomate } from '../../src/juegos/tomate';
+import { CONFIG_POKER_CHINO_POR_DEFECTO, pokerChino } from '../../src/juegos/poker-chino';
 import { brisca, CONFIG_BRISCA_POR_DEFECTO } from '../../src/juegos/brisca';
 import { burro, CONFIG_BURRO_POR_DEFECTO } from '../../src/juegos/burro';
 import { butifarra, CONFIG_BUTIFARRA_POR_DEFECTO } from '../../src/juegos/butifarra';
@@ -336,6 +337,7 @@ export const JUEGOS_CON_NIVELES: readonly JuegoConNiveles[] = [
   entrada('Eleusis', eleusis, CONFIG_ELEUSIS_POR_DEFECTO, IAS.eleusis, 3),
   entrada('Giley', giley, CONFIG_GILEY_POR_DEFECTO, IAS.giley, 4),
   entrada('Tomate', tomate, CONFIG_TOMATE_POR_DEFECTO, IAS.tomate, 5),
+  entrada('Póker chino', pokerChino, CONFIG_POKER_CHINO_POR_DEFECTO, IAS.pokerChino, 4),
   entrada(
     'Dominó a 2',
     domino,

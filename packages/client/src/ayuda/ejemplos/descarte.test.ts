@@ -21,6 +21,9 @@ import {
   ganadoraBurroBazas,
   descartePokerCinco,
   esGiley,
+  categoriaFila,
+  compararPokerChino,
+  esFaltaPokerChino,
   giley,
   CONFIG_GILEY_POR_DEFECTO,
   puntosGiley,
@@ -69,7 +72,7 @@ import {
   FILA_ELEUSIS,
   SUMAS_TAMALOU,
 } from './descarte';
-import { ENVITE } from './envite';
+import { ENVITE, FILAS_POKER_CHINO_EJEMPLO, FILAS_POKER_CHINO_RIVAL } from './envite';
 
 const descarte = verificador(DESCARTE);
 const envite = verificador(ENVITE);
@@ -460,6 +463,32 @@ test('Giley: los puntos de cada mano y el desempate por la mano son los del moto
   expect(fin.ensenadas.find((m) => m.asiento === 1)!.puntos).toBe(40);
   expect(fin.ensenadas.find((m) => m.asiento === 2)!.puntos).toBe(40);
   expect(fin.botes[0]!.ganadores).toEqual([1]);
+});
+
+test('Póker chino: la colocación del ejemplo es válida y gana con scoop', () => {
+  const filas = envite.ejemplo('pokerChino', 'filas', 'jugadas').filas;
+  for (const f of filas)
+    expect(f.nombre).toContain(T.manosPoker[categoriaFila(f.cartas)].toLowerCase());
+  expect(esFaltaPokerChino(FILAS_POKER_CHINO_EJEMPLO)).toBe(false);
+  expect(esFaltaPokerChino(FILAS_POKER_CHINO_RIVAL)).toBe(false);
+  const puntos = compararPokerChino(
+    FILAS_POKER_CHINO_EJEMPLO,
+    FILAS_POKER_CHINO_RIVAL,
+    false,
+    false,
+    null,
+    null,
+  );
+  const tabla = envite.ejemplo('pokerChino', 'puntos', 'tabla');
+  expect(tabla.filas.at(-1)![1]).toContain(`+${puntos}`);
+  // Con la escalera en medio y la doble pareja abajo sería falta.
+  expect(
+    esFaltaPokerChino({
+      ...FILAS_POKER_CHINO_EJEMPLO,
+      medio: FILAS_POKER_CHINO_EJEMPLO.abajo,
+      abajo: FILAS_POKER_CHINO_EJEMPLO.medio,
+    }),
+  ).toBe(true);
 });
 
 test('todos los ejemplos de envite están comprobados', () => {

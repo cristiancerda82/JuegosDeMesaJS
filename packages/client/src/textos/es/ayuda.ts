@@ -46,6 +46,7 @@ export const AYUDA = {
     tamalou: 'Cómo se juega al Tamalou',
     eleusis: 'Cómo se juega al Eleusis',
     giley: 'Cómo se juega al Giley',
+    pokerChino: 'Cómo se juega al Póker chino',
     spider: 'Cómo se juega al Spider',
     piramide: 'Cómo se juega a la Pirámide',
     golf: 'Cómo se juega al Golf',
@@ -4787,6 +4788,55 @@ export const AYUDA = {
       plegada: true,
       texto: [
         'Es uno de los juegos de tablero más antiguos: se han encontrado tableros grabados en piedra de época romana y en templos de distintas épocas, y fue muy popular en la Europa medieval, donde aparece en el Libro de los juegos de Alfonso X. Se le conoce como molino, alquerque de nueve o tres en raya grande, y en inglés como «nine men’s morris».',
+      ],
+    },
+  ],
+
+  pokerChino: [
+    {
+      titulo: 'El objetivo',
+      texto: [
+        'Se juega de 2 a 4, cada uno por su cuenta, con la baraja francesa y sin apuestas. Cada uno recibe 13 cartas y las ordena en tres manos de póker. Después se comparan con las de cada rival, y gana quien suma más puntos al acabar las manos.',
+      ],
+    },
+    {
+      titulo: 'Las tres filas',
+      texto: [
+        'Las cartas se colocan en tres filas: arriba 3, en medio 5 y abajo 5. Todos colocan a la vez, sin turnos, y cada uno confirma cuando ha terminado.',
+        'Abajo tiene que valer al menos tanto como en medio, y en medio al menos tanto como arriba. Si no, la mano es falta. Arriba, con 3 cartas, solo cuentan la pareja, el trío y la carta alta: tres cartas seguidas o del mismo palo no son escalera ni color.',
+      ],
+      ejemplo: 'filas',
+    },
+    {
+      titulo: 'Los puntos',
+      texto: [
+        'Cada jugador se compara con cada rival, fila por fila. Cada fila ganada vale +1 y cada fila perdida −1. Quien gana las tres filas a un rival le hace scoop y se lleva 6 en vez de 3. Quien hace falta paga 6 a cada rival que no la hace.',
+      ],
+      ejemplo: 'puntos',
+    },
+    {
+      titulo: 'Los naturales',
+      texto: [
+        'Con la opción activada, algunas manos cobran sin comparar filas: el dragón (del 2 al As, 13 puntos), seis parejas (6 puntos), tres escaleras (4 puntos) y tres colores (3 puntos). Con el dragón o las seis parejas no hace falta ni colocar.',
+      ],
+    },
+    {
+      titulo: 'En la mesa',
+      texto: [
+        'Toca una carta de tu mano y después la fila donde va. Para devolverla a la mano, tócala en su fila. Cada fila llena dice la jugada que forma, y la mesa te avisa si tus filas hacen falta.',
+      ],
+    },
+    {
+      titulo: 'Consejos',
+      texto: [
+        'Empieza por abajo: pon ahí tu mejor mano de cinco cartas, después la mejor del resto en medio, y mira qué queda arriba. A veces conviene bajar un poco abajo para poner una pareja arriba, que gana muchas veces.',
+      ],
+    },
+    {
+      titulo: 'Un poco de historia',
+      plegada: true,
+      texto: [
+        'El póker chino viene de juegos de cartas del sur de China y del sudeste asiático, como el pusoy de Filipinas, en los que se ordenan las cartas en varias manos. Se hizo popular entre los jugadores de póker en los años noventa porque no tiene apuestas y se puede calcular la mejor colocación.',
       ],
     },
   ],

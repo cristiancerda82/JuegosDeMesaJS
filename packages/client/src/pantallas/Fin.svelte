@@ -215,6 +215,7 @@
       partida.id !== 'eleusis' &&
       partida.id !== 'giley' &&
       partida.id !== 'tomate' &&
+      partida.id !== 'pokerChino' &&
       partida.sesion.vista.config.jugadores === 4),
   );
 
@@ -1585,6 +1586,20 @@
             <tr>
               <th scope="row">{nombreChinchon(a, n)}</th>
               <td data-testid="fichas-{a}">{T.tuteSubastado.fichas(vista.fichas[a]!)}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    {:else if partida.id === 'pokerChino'}
+      {@const vista = partida.sesion.vista}
+      {@const n = vista.config.jugadores}
+      <table data-testid="clasificacion-poker-chino">
+        <caption>{T.pokerChino.clasificacion}</caption>
+        <tbody>
+          {#each Array.from({ length: n }, (_, a) => a).sort((a, b) => vista.puntos[b]! - vista.puntos[a]!) as a (a)}
+            <tr>
+              <th scope="row">{nombreChinchon(a, n)}</th>
+              <td data-testid="puntos-{a}">{T.pokerChino.puntos(vista.puntos[a]!)}</td>
             </tr>
           {/each}
         </tbody>

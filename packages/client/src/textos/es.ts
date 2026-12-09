@@ -222,6 +222,7 @@ export const ES = {
     remigioDesc: 'Rummy de dos barajas con comodines: baja, añade a la mesa y cierra de golpe.',
     julepe: 'Julepe',
     tomate: 'Tomate',
+    pokerChino: 'Póker chino',
     tuteSubastado: 'Tute subastado',
     cuatrola: 'Cuatrola',
     mentiroso: 'Mentiroso',
@@ -390,6 +391,8 @@ export const ES = {
     tuteSubastadoDesc:
       'De 3 o 4: subasta cuántos puntos harás, elige el triunfo y juega tú solo contra los demás.',
     julepeDesc: 'De 3 a 6: decide si juegas la mano y haz dos bazas, o paga el julepe.',
+    pokerChinoDesc:
+      'Sin apuestas: ordena tus 13 cartas en tres manos de póker, cada una mejor que la de encima, y compáralas fila por fila con cada rival.',
     tomateDesc:
       'El abuelo del Julepe: tres cartas, juega o pasa, y haz al menos una baza para que no te den tomate.',
     truc: 'Truc',
@@ -610,6 +613,9 @@ export const ES = {
       'Bailarla: el que reparte puede jugar sin ver sus cartas; cobra el doble por baza y, si no hace 2, paga julepe doble.',
     defensaJulepeDesc:
       'Defensa del bote: si solo juega uno, el que reparte lo defiende con 6 cartas y no paga julepe si pierde.',
+    naturalesPokerChino: 'Naturales',
+    naturalesPokerChinoDesc:
+      'Dragón, seis parejas, tres escaleras o tres colores cobran sin comparar filas.',
     bacetaTomate: 'La baceta',
     bacetaMesa: 'Para la mesa: quien la toma no cobra ni paga',
     bacetaPropia: 'Para sí: quien la toma juega como uno más',
@@ -2596,6 +2602,32 @@ export const ES = {
     quedan: (n: number) => (n === 1 ? '1 carta' : `${n} cartas`),
     bloqueada: 'La partida se ha bloqueado: gana quien tiene menos cartas.',
     clasificacion: 'Cartas que quedan',
+  },
+
+  pokerChino: {
+    mano: (n: number, total: number) => `Mano ${n} de ${total}`,
+    tusPuntos: (n: number) => `Tus puntos: ${n}`,
+    puntos: (n: number) => (n === 1 || n === -1 ? `${n} punto` : `${n} puntos`),
+    filas: { arriba: 'Arriba', medio: 'En medio', abajo: 'Abajo' },
+    listo: 'Listo',
+    colocando: 'Colocando…',
+    confirmar: 'Confirmar',
+    esperando: 'Esperando a los demás',
+    tocaCarta: 'Toca una carta y después la fila donde va',
+    eligeFila: 'Ahora toca la fila',
+    sinColocar: 'Tienes un natural: no hace falta colocar, confirma',
+    avisoFalta:
+      'Falta: abajo tiene que valer al menos como en medio, y en medio al menos como arriba',
+    tienesNatural: (nombre: string) => `Tienes un natural: ${nombre}`,
+    falta: 'Falta',
+    naturales: {
+      dragon: 'Dragón',
+      seisParejas: 'Seis parejas',
+      tresEscaleras: 'Tres escaleras',
+      tresColores: 'Tres colores',
+    },
+    conTigo: (puntos: string) => `Tú ${puntos}`,
+    clasificacion: 'Puntos',
   },
 
   giley: {

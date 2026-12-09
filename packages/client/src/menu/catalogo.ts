@@ -361,6 +361,7 @@ export const CATALOGO: Readonly<Record<IdJuego, EntradaCatalogo>> = {
   ]),
   rams: entrada('envite', F, T.menu.ramsDesc, ['picas-1', 'picas-13', 'corazones-7']),
   giley: entrada('envite', E, T.menu.gileyDesc, ['oros-1', 'oros-12', 'oros-3']),
+  pokerChino: entrada('envite', F, T.menu.pokerChinoDesc, ['picas-1', 'picas-13', 'picas-12']),
 
   // ── Tablero ──
   cuatroEnRaya: entradaTablero('tablero', T.menu.cuatroEnRayaDesc, 'cuatroEnRaya'),

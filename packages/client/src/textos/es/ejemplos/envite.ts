@@ -66,6 +66,24 @@ export const ENVITE = {
       nota: 'El Rey no cuenta: es de otro palo, y las figuras valen 0.',
     },
   },
+  pokerChino: {
+    filas: {
+      descripcion: 'Una colocación válida: cada fila vale al menos tanto como la de encima.',
+      filas: ['Arriba: pareja', 'En medio: doble pareja', 'Abajo: escalera'],
+      nota: 'Con la escalera en medio y la doble pareja abajo sería falta, y pagarías 6 a cada rival.',
+    },
+    puntos: {
+      descripcion:
+        'Tus filas de antes contra un rival con carta alta arriba, una pareja en medio y doble pareja abajo.',
+      titulo: 'Fila por fila',
+      filas: [
+        ['Arriba: pareja contra carta alta', 'ganas'],
+        ['En medio: doble pareja contra pareja', 'ganas'],
+        ['Abajo: escalera contra doble pareja', 'ganas'],
+        ['Las tres filas', 'scoop: +6'],
+      ],
+    },
+  },
   giley: {
     puntos: {
       descripcion:

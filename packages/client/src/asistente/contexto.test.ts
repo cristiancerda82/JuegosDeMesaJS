@@ -89,7 +89,10 @@ function medir(id: IdJuego, def: Def, semilla: string, parar?: (m: Medida) => bo
   for (let paso = 0; paso < 3_000 && juego.resultado(e) === null; paso++) {
     let asiento = -1;
     let legales: readonly unknown[] = [];
-    for (let i = 0; i < juego.asientos(e) && asiento === -1; i++) {
+    // En los juegos sin turnos pueden jugar varios a la vez: se va rotando entre ellos.
+    const n = juego.asientos(e);
+    for (let k = 0; k < n && asiento === -1; k++) {
+      const i = (paso + k) % n;
       legales = juego.accionesLegales(e, i);
       if (legales.length > 0) asiento = i;
     }
@@ -125,8 +128,8 @@ function medir(id: IdJuego, def: Def, semilla: string, parar?: (m: Medida) => bo
 }
 
 describe('modo asistido en cada juego con IA', () => {
-  it('hay 96 juegos con IA', () => {
-    expect(CON_IA).toHaveLength(96);
+  it('hay 97 juegos con IA', () => {
+    expect(CON_IA).toHaveLength(97);
   });
 
   const tiempos: string[] = [];

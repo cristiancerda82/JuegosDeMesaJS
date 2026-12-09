@@ -673,6 +673,32 @@ export const JUEGOS5 = {
     apunta: (n: number) => `Conta ${n}`,
     siguienteRonda: 'Rodada seguinte',
   },
+  pokerChino: {
+    mano: (n: number, total: number) => `Mão ${n} de ${total}`,
+    tusPuntos: (n: number) => `Seus pontos: ${n}`,
+    puntos: (n: number) => (n === 1 || n === -1 ? `${n} ponto` : `${n} pontos`),
+    filas: { arriba: 'Em cima', medio: 'No meio', abajo: 'Embaixo' },
+    listo: 'Pronto',
+    colocando: 'Arrumando…',
+    confirmar: 'Confirmar',
+    esperando: 'Esperando os outros',
+    tocaCarta: 'Toque numa carta e depois na fila onde vai',
+    eligeFila: 'Agora toque na fila',
+    sinColocar: 'Você tem um natural: não precisa arrumar, confirme',
+    avisoFalta:
+      'Falta: embaixo tem de valer pelo menos como no meio, e no meio pelo menos como em cima',
+    tienesNatural: (nombre: string) => `Você tem um natural: ${nombre}`,
+    falta: 'Falta',
+    naturales: {
+      dragon: 'Dragão',
+      seisParejas: 'Seis pares',
+      tresEscaleras: 'Três sequências',
+      tresColores: 'Três cores',
+    },
+    conTigo: (puntos: string) => `Você ${puntos}`,
+    clasificacion: 'Pontos',
+  },
+
   giley: {
     postura: (n: number) => `Entrada: ${n}`,
     da: 'D',
@@ -780,6 +806,7 @@ export const JUEGOS5 = {
   | 'tamalou'
   | 'eleusis'
   | 'giley'
+  | 'pokerChino'
   | 'boston'
   | 'escaleraCuarenta'
   | 'fiveHundred'

@@ -90,6 +90,11 @@ const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>>
     tomarBaceta: 'take the stock hand',
     dejarBaceta: 'leave the stock hand',
   },
+  pokerChino: {
+    poner: 'put the highlighted card in its row',
+    quitar: 'take the highlighted card out of its row',
+    confirmar: 'confirm your rows',
+  },
   giley: {
     subir: 'bet',
     igualar: 'call the bet',
@@ -530,6 +535,11 @@ const ACCIONES_RIVAL_JUEGO: Partial<
     tomarBaceta: ['takes the stock hand'],
     dejarBaceta: ['leaves the stock hand'],
   },
+  pokerChino: {
+    poner: ['places a card'],
+    quitar: ['moves a card'],
+    confirmar: ['confirms their rows'],
+  },
   giley: {
     subir: ['bets', 'thinks their hand is good'],
     igualar: ['calls the bet'],
@@ -860,6 +870,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Continental: keep your jokers, only buy out of turn what brings you closer to the contract and, once someone has laid down, get rid of high cards you don’t need.',
   tamalou:
     'Tamalou: get rid of the high cards you know, use 7s and 8s to learn your own and only call when you’re sure your total is the lowest.',
+  pokerChino:
+    'Chinese Poker: put your best five-card hand at the bottom, the next in the middle and what is left on top, without fouling: the bottom must beat the middle, and the middle the top.',
   giley:
     'Giley: add up the points of one suit. Bet with two cards of the same suit, keep your best suit when discarding and watch how many cards each rival draws.',
   eleusis:

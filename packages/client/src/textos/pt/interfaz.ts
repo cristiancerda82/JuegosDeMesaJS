@@ -139,6 +139,7 @@ export const INTERFAZ = {
     remigioDesc: 'Rummy de dois baralhos com curingas: baixe, acrescente à mesa e bata de uma vez.',
     julepe: 'Julepe',
     tomate: 'Tomate',
+    pokerChino: 'Pôquer Chinês',
     tuteSubastado: 'Tute Leiloado',
     cuatrola: 'Cuatrola',
     mentiroso: 'Duvido',
@@ -306,6 +307,8 @@ export const INTERFAZ = {
     tuteSubastadoDesc:
       'De 3 ou 4: leiloe quantos pontos fará, escolha o trunfo e jogue sozinho contra os demais.',
     julepeDesc: 'De 3 a 6: decida se joga a mão e faça duas vazas, ou pague o julepe.',
+    pokerChinoDesc:
+      'Sem apostas: arrume as suas 13 cartas em três mãos de pôquer, cada uma melhor que a de cima, e compare-as fila a fila com cada rival.',
     tomateDesc:
       'O avô do Julepe: três cartas, jogue ou passe, e faça pelo menos uma vaza para não levar tomate.',
     truc: 'Truc',
@@ -524,6 +527,9 @@ export const INTERFAZ = {
       'Bailarla: quem dá pode jogar sem ver suas cartas; recebe o dobro por vaza e, se não fizer 2, paga julepe dobrado.',
     defensaJulepeDesc:
       'Defesa do pote: se só um joga, quem dá o defende com 6 cartas e não paga julepe se perder.',
+    naturalesPokerChino: 'Naturais',
+    naturalesPokerChinoDesc:
+      'Dragão, seis pares, três sequências ou três cores cobram sem comparar filas.',
     bacetaTomate: 'A baceta',
     bacetaMesa: 'Para a mesa: quem a pega não cobra nem paga',
     bacetaPropia: 'Para si: quem a pega joga como mais um',

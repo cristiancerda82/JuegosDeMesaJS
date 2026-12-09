@@ -1067,6 +1067,54 @@ export const PARTE11 = {
       ],
     },
   ],
+  pokerChino: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Joga-se de 2 a 4, cada um por si, com o baralho francês e sem apostas. Cada um recebe 13 cartas e arruma-as em três mãos de pôquer. Depois comparam-se com as de cada rival, e ganha quem somar mais pontos no fim das mãos.',
+      ],
+    },
+    {
+      titulo: 'As três filas',
+      texto: [
+        'As cartas vão para três filas: 3 em cima, 5 no meio e 5 embaixo. Todos arrumam ao mesmo tempo, sem turnos, e cada um confirma quando termina.',
+        'Embaixo tem de valer pelo menos como no meio, e no meio pelo menos como em cima. Se não, a mão é falta. Em cima, com 3 cartas, só contam o par, a trinca e a carta alta: três cartas seguidas ou do mesmo naipe não são sequência nem cor.',
+      ],
+      ejemplo: 'filas',
+    },
+    {
+      titulo: 'Os pontos',
+      texto: [
+        'Cada jogador compara-se com cada rival, fila a fila. Cada fila ganha vale +1 e cada fila perdida −1. Quem ganha as três filas a um rival faz scoop e leva 6 em vez de 3. Quem faz falta paga 6 a cada rival que não a faz.',
+      ],
+      ejemplo: 'puntos',
+    },
+    {
+      titulo: 'Os naturais',
+      texto: [
+        'Com a opção ativada, algumas mãos cobram sem comparar filas: o dragão (do 2 ao Ás, 13 pontos), seis pares (6 pontos), três sequências (4 pontos) e três cores (3 pontos). Com o dragão ou os seis pares nem é preciso arrumar.',
+      ],
+    },
+    {
+      titulo: 'Na mesa',
+      texto: [
+        'Toque numa carta da mão e depois na fila onde vai. Para a devolver à mão, toque nela na fila. Cada fila cheia mostra o jogo que forma, e a mesa avisa se as suas filas fazem falta.',
+      ],
+    },
+    {
+      titulo: 'Conselhos',
+      texto: [
+        'Comece por baixo: ponha aí a sua melhor mão de cinco cartas, depois a melhor do resto no meio, e veja o que sobra em cima. Às vezes compensa enfraquecer um pouco embaixo para pôr um par em cima, que ganha muitas vezes.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'O pôquer chinês vem de jogos de cartas do sul da China e do Sudeste Asiático, como o pusoy das Filipinas, em que se arrumam as cartas em várias mãos. Tornou-se popular entre os jogadores de pôquer nos anos noventa porque não tem apostas e a melhor arrumação pode ser calculada.',
+      ],
+    },
+  ],
   giley: [
     {
       titulo: 'O objetivo',

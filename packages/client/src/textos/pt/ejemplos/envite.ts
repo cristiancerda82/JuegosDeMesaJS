@@ -45,6 +45,24 @@ export const ENVITE = {
       nota: 'O Rei não conta: é de outro naipe, e as figuras valem 0.',
     },
   },
+  pokerChino: {
+    filas: {
+      descripcion: 'Uma arrumação válida: cada fila vale pelo menos tanto como a de cima.',
+      filas: ['Em cima: par', 'No meio: dois pares', 'Embaixo: sequência'],
+      nota: 'Com a sequência no meio e os dois pares embaixo seria falta, e pagaria 6 a cada rival.',
+    },
+    puntos: {
+      descripcion:
+        'As suas filas de antes contra um rival com carta alta em cima, um par no meio e dois pares embaixo.',
+      titulo: 'Fila a fila',
+      filas: [
+        ['Em cima: par contra carta alta', 'ganha'],
+        ['No meio: dois pares contra par', 'ganha'],
+        ['Embaixo: sequência contra dois pares', 'ganha'],
+        ['As três filas', 'scoop: +6'],
+      ],
+    },
+  },
   giley: {
     puntos: {
       descripcion: 'Os pontos de algumas mãos de quatro cartas: só conta o naipe que soma mais.',
