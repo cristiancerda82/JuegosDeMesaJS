@@ -536,6 +536,186 @@ describe('partida a varias manos', () => {
   });
 });
 
+// ── Habanero y arrastrado ────────────────────────────────────────────────────
+
+const HABANERO = { modalidad: 'habanero' as const };
+const acciones = (e: EstadoTute, a: number) => tute.accionesLegales(e, a);
+const tiene = (e: EstadoTute, a: number, tipo: AccionTute['tipo']) =>
+  acciones(e, a).some((x) => x.tipo === tipo);
+
+/** Habanero con el mazo recién agotado: 12 bazas jugadas y 8 cartas por mano. */
+function trasBaceta(manos: IdCarta[][], parcial: Parcial = {}): EstadoTute {
+  return mesa({
+    config: HABANERO,
+    mazo: [],
+    muestra: null,
+    manos,
+    bazas: [6, 6],
+    ...parcial,
+  });
+}
+
+describe('Tute habanero', () => {
+  it('con baceta, a salida de triunfo hay que echar triunfo, sin montar', () => {
+    const e = mesa({
+      config: HABANERO,
+      manos: [['oros-11'], ['oros-4', 'copas-1', 'bastos-3']],
+      mesa: [{ asiento: 0, carta: 'oros-11' }],
+      turno: 1,
+    });
+    expect(cartasLegales(e, 1)).toEqual(['oros-4']);
+    const clasico = { ...e, config: { ...e.config, modalidad: 'clasico' as const } };
+    expect(cartasLegales(clasico, 1)).toHaveLength(3);
+  });
+
+  it('con baceta, a otra salida vale cualquier carta', () => {
+    const e = mesa({
+      config: HABANERO,
+      manos: [['copas-2'], ['oros-4', 'copas-1', 'bastos-3']],
+      mesa: [{ asiento: 0, carta: 'copas-2' }],
+      turno: 1,
+    });
+    expect(cartasLegales(e, 1)).toHaveLength(3);
+  });
+
+  it('sin tute', () => {
+    const reyes: IdCarta[] = ['oros-12', 'copas-12', 'espadas-12', 'bastos-12'];
+    const e = mesa({ config: HABANERO, manos: [reyes, []], puedeCantar: 0 });
+    expect(tiene(e, 0, 'cantarTute')).toBe(false);
+    const clasico = mesa({ manos: [reyes, []], puedeCantar: 0 });
+    expect(tiene(clasico, 0, 'cantarTute')).toBe(true);
+  });
+
+  it('solo con 2 jugadores y con una modalidad válida', () => {
+    expect(tute.crear({ ...CONFIG_TUTE_POR_DEFECTO, jugadores: 3, ...HABANERO }, 's').ok).toBe(
+      false,
+    );
+    expect(tute.crear({ ...CONFIG_TUTE_POR_DEFECTO, modalidad: 'otra' as 'clasico' }, 's').ok).toBe(
+      false,
+    );
+    const { modalidad: _, ...sin } = CONFIG_TUTE_POR_DEFECTO;
+    const r = tute.crear(sin, 's');
+    expect(r.ok && r.valor.config.modalidad).toBe('clasico');
+  });
+
+  it('el capote se canta en la primera baza tras la baceta, antes de echar carta', () => {
+    const manos: IdCarta[][] = [
+      ['oros-1', 'oros-3', 'oros-12', 'oros-11', 'copas-1', 'copas-3', 'espadas-1', 'bastos-1'],
+      [
+        'copas-2',
+        'copas-4',
+        'copas-5',
+        'espadas-2',
+        'espadas-4',
+        'bastos-2',
+        'bastos-4',
+        'bastos-5',
+      ],
+    ];
+    const e = trasBaceta(manos);
+    expect(tiene(e, 0, 'cantarCapote')).toBe(true);
+    const sale = jugar(e, 0, carta('oros-1'));
+    expect(tiene(sale, 1, 'cantarCapote')).toBe(true);
+    expect(tute.vistaDe(jugar(e, 0, { tipo: 'cantarCapote' }), 1).capote).toBe(0);
+    // Con la mazo aún en juego o pasada la primera baza, no.
+    expect(tiene(mesa({ config: HABANERO, manos }), 0, 'cantarCapote')).toBe(false);
+    expect(tiene(trasBaceta(manos, { bazas: [7, 6] }), 0, 'cantarCapote')).toBe(false);
+    expect(tiene({ ...e, config: { ...e.config, modalidad: 'clasico' } }, 0, 'cantarCapote')).toBe(
+      false,
+    );
+  });
+
+  it('capote hecho: gana la mano aunque sume menos puntos', () => {
+    const manos: IdCarta[][] = [
+      ['oros-2', 'oros-4', 'oros-5', 'oros-6', 'oros-7', 'copas-2', 'copas-4', 'copas-5'],
+      [
+        'espadas-1',
+        'espadas-3',
+        'bastos-1',
+        'bastos-3',
+        'espadas-12',
+        'bastos-12',
+        'espadas-11',
+        'bastos-11',
+      ],
+    ];
+    // El rival tiene muchos más puntos de las bazas con baceta, pero no tiene ni triunfo ni copas.
+    let e = jugar(trasBaceta(manos, { puntos: [10, 90] }), 0, { tipo: 'cantarCapote' });
+    e = jugarMano(e);
+    const r = e.resultadosManos[0]!;
+    expect(r.capote).toBe('hecho');
+    expect(r.ganador).toBe(0);
+    expect(r.puntos[0]!).toBeLessThan(r.puntos[1]!);
+  });
+
+  it('capote fallido: la mano termina en cuanto el rival gana una baza', () => {
+    const manos: IdCarta[][] = [
+      ['oros-1', 'copas-2', 'copas-4', 'copas-5', 'copas-6', 'copas-7', 'espadas-2', 'espadas-4'],
+      ['copas-1', 'oros-2', 'oros-4', 'bastos-2', 'bastos-4', 'bastos-5', 'bastos-6', 'bastos-7'],
+    ];
+    let e = jugar(trasBaceta(manos), 0, { tipo: 'cantarCapote' });
+    e = jugar(e, 0, carta('oros-1'));
+    e = jugar(e, 1, carta('oros-2'));
+    expect(e.resultadosManos).toHaveLength(0);
+    e = jugar(e, 0, carta('copas-2'));
+    e = jugar(e, 1, carta('copas-1'));
+    const r = e.resultadosManos[0]!;
+    expect(r).toMatchObject({ ganador: 1, capote: 'fallido', tute: false });
+    expect(tute.resultado(e)?.ganadores).toEqual([1]);
+  });
+});
+
+describe('Tute arrastrado (3 jugadores)', () => {
+  const tres = (parcial: Parcial) =>
+    mesa({
+      pinte: 'oros-12',
+      ...parcial,
+      config: { jugadores: 3, cambioSiete: 'libre', ...parcial.config },
+    });
+
+  it('el pinte se cambia por el 7 en la primera baza, antes de echar carta', () => {
+    const e = tres({ manos: [['oros-7', 'copas-2'], ['copas-3'], ['copas-4']] });
+    expect(tiene(e, 0, 'cambiarSiete')).toBe(true);
+    const d = jugar(e, 0, { tipo: 'cambiarSiete' });
+    expect(d.pinte).toBe('oros-7');
+    expect(d.triunfo).toBe('oros');
+    expect(d.manos[0]).toEqual(['copas-2', 'oros-12']);
+    expect(tute.vistaDe(d, 1).pinte).toBe('oros-7');
+  });
+
+  it('con un pinte bajo se cambia el 2; pasada la primera baza o con la opción en no, no', () => {
+    expect(tiene(tres({ pinte: 'oros-5', manos: [['oros-2'], [], []] }), 0, 'cambiarSiete')).toBe(
+      true,
+    );
+    expect(tiene(tres({ manos: [['oros-7'], [], []], bazas: [0, 1, 0] }), 0, 'cambiarSiete')).toBe(
+      false,
+    );
+    expect(
+      tiene(
+        tres({ config: { cambioSiete: 'no' }, manos: [['oros-7'], [], []] }),
+        0,
+        'cambiarSiete',
+      ),
+    ).toBe(false);
+    // El que ya ha echado carta en la primera baza no cambia.
+    const echada = tres({
+      manos: [['oros-7'], ['copas-2'], ['copas-4']],
+      mesa: [{ asiento: 0, carta: 'copas-5' }],
+      turno: 1,
+    });
+    expect(tiene(echada, 0, 'cambiarSiete')).toBe(false);
+  });
+
+  it('las cuarenta antes que las veinte', () => {
+    const mano: IdCarta[] = ['oros-12', 'oros-11', 'espadas-12', 'espadas-11'];
+    const e = tres({ manos: [mano, [], []], puedeCantar: 0, bazas: [1, 0, 0] });
+    const cantes = otrasAcciones(e, 0).filter((a) => a.tipo === 'cantar');
+    expect(cantes).toEqual([{ tipo: 'cantar', palo: 'oros' }]);
+    const dos = mesa({ manos: [mano, []], puedeCantar: 0 });
+    expect(otrasAcciones(dos, 0).filter((a) => a.tipo === 'cantar')).toHaveLength(2);
+  });
+});
+
 // ── Vista y contrato ─────────────────────────────────────────────────────────
 
 describe('vista', () => {
@@ -555,6 +735,13 @@ describirContrato(tute, {
   configs: [
     CONFIG_TUTE_POR_DEFECTO,
     { jugadores: 2, cambioSiete: 'libre', montarSobreCompanero: false, manos: 3 },
+    {
+      jugadores: 2,
+      cambioSiete: 'trasGanarBaza',
+      montarSobreCompanero: false,
+      manos: 3,
+      modalidad: 'habanero',
+    },
     { jugadores: 3, cambioSiete: 'no', montarSobreCompanero: false, manos: 1 },
     { jugadores: 3, cambioSiete: 'libre', montarSobreCompanero: false, manos: 3 },
     { jugadores: 4, cambioSiete: 'no', montarSobreCompanero: false, manos: 1 },

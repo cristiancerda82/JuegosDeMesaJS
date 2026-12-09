@@ -17,6 +17,31 @@ export const valores = (
   ...(nota ? { nota } : {}),
 });
 
+/**
+ * El capote del ejemplo del Tute habanero: tus 8 cartas al acabarse el mazo, con triunfo de oros.
+ * El rival tiene CAPOTE_RIVAL_TUTE: ni oros ni copas.
+ */
+export const CAPOTE_TUTE: readonly IdCarta[] = [
+  'oros-2',
+  'oros-4',
+  'oros-5',
+  'oros-6',
+  'oros-7',
+  'copas-2',
+  'copas-4',
+  'copas-5',
+];
+export const CAPOTE_RIVAL_TUTE: readonly IdCarta[] = [
+  'espadas-1',
+  'espadas-3',
+  'espadas-12',
+  'espadas-11',
+  'bastos-1',
+  'bastos-3',
+  'bastos-12',
+  'bastos-11',
+];
+
 /** Los asientos, por orden de juego desde el tuyo. */
 export const DOS = T.ayuda.asientos.dos;
 export const TRES = T.ayuda.asientos.tres;
@@ -83,6 +108,12 @@ export const BAZAS_PUNTOS: Partial<Record<IdJuego, EjemplosJuego>> = {
       descripcion: E.tute.cante.descripcion,
       cartas: [{ id: 'copas-12' }, { id: 'copas-11' }],
       resultado: E.tute.cante.resultado,
+    },
+    capote: {
+      tipo: 'cartas',
+      descripcion: E.tute.capote.descripcion,
+      cartas: CAPOTE_TUTE.map((id) => ({ id })),
+      resultado: E.tute.capote.resultado,
     },
   },
 

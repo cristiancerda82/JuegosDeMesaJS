@@ -335,11 +335,24 @@ export const PARTE1 = {
       ],
     },
     {
-      titulo: 'With 3 players',
+      titulo: 'With 3 players: Tute arrastrado',
       texto: [
         'Everyone plays for themselves. Each player gets 13 cards and there is no stock. The card left over goes face up on the table: its suit is trumps and nobody plays it.',
         'The rules for following apply from the first trick, and you must always beat the trick, because there is no partner. Whoever scores the most with their tricks, declarations and the 10 for the last trick wins the hand.',
+        'During the first trick, before playing your card, you may exchange the spare trump card for the 7 of trumps (for the 2 if the spare card is a 7 or lower). The 7 stays on the table instead.',
+        'If you can declare 40, it must come before any 20.',
+        'In the books, arrastrado is played with free discards: if you can’t beat the winning trump, you play any card. Turn on the «Free discard» option for it.',
       ],
+    },
+    {
+      titulo: 'Tute habanero',
+      texto: [
+        'The favourite variant for two players (option «Variant: Habanero»). It is played like the 2-player game, with three differences.',
+        'While there is stock, if trumps are led you must play a trump if you have one, even if it doesn’t win. Any other lead lets you play whatever you like.',
+        'The tute of Kings or Knights does not count.',
+        'Capote: when the stock runs out, in the first of the 8 tricks left, you may declare capote before playing your card. If you win all 8 tricks you win the hand whatever the points; if your opponent wins just one, the hand is theirs. Since you know which cards they have left (the ones not yet played), you can tell whether it is safe.',
+      ],
+      ejemplo: 'capote',
     },
     {
       titulo: 'Tips',

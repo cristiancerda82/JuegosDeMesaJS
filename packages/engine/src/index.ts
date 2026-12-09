@@ -127,6 +127,7 @@ export * from './ia/niveles';
 export * from './ia/brisca-basica';
 export * from './ia/butifarra-basica';
 export * from './ia/tute-basica';
+export * from './ia/tute-capote';
 export * from './ia/tute-subastado-basica';
 export * from './ia/cuatrola-basica';
 export * from './ia/mentiroso-basica';

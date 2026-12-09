@@ -11,6 +11,7 @@ import {
   type VistaTute,
 } from '../../src/juegos/tute';
 import { aplicar } from '../../src/motor/aplicar';
+import { cartasFuera, crearBaraja, type IdCarta } from '../../src/baraja/cartas';
 
 type AgenteTute = Agente<VistaTute, AccionTute>;
 const azarDe = aleatorio<VistaTute, AccionTute>();
@@ -122,12 +123,128 @@ describe('IA básica del Tute', () => {
   });
 });
 
+// ── Habanero y arrastrado ────────────────────────────────────────────────────
+
+const HABANERO: ConfigTute = { ...CONFIG_TUTE_POR_DEFECTO, modalidad: 'habanero' };
+
+/** Las 24 cartas jugadas con la baceta: todas las que no están en las dos manos ni en la mesa. */
+function jugadasMenos(...fuera: IdCarta[][]): IdCarta[] {
+  return cartasFuera(crearBaraja('espanola40'), ...fuera);
+}
+
+describe('IA del Tute habanero y arrastrado', () => {
+  const ganadora: IdCarta[] = [
+    'oros-2',
+    'oros-4',
+    'oros-5',
+    'oros-6',
+    'oros-7',
+    'copas-2',
+    'copas-4',
+    'copas-5',
+  ];
+  const sinTriunfo: IdCarta[] = [
+    'espadas-1',
+    'espadas-3',
+    'bastos-1',
+    'bastos-3',
+    'espadas-12',
+    'bastos-12',
+    'espadas-11',
+    'bastos-11',
+  ];
+
+  it('canta capote si lo tiene asegurado', () => {
+    const v = vista({
+      config: HABANERO,
+      miMano: ganadora,
+      mazo: 0,
+      muestra: null,
+      bazas: [6, 6],
+      jugadas: jugadasMenos(ganadora, sinTriunfo),
+    });
+    expect(decide(v, [{ tipo: 'cantarCapote' }, ...jugadas(v)])).toEqual({ tipo: 'cantarCapote' });
+  });
+
+  it('no canta un capote dudoso', () => {
+    const mia: IdCarta[] = [
+      'oros-1',
+      'copas-2',
+      'copas-4',
+      'copas-5',
+      'copas-6',
+      'copas-7',
+      'espadas-2',
+      'espadas-4',
+    ];
+    const rival: IdCarta[] = [
+      'copas-1',
+      'oros-2',
+      'oros-4',
+      'bastos-2',
+      'bastos-4',
+      'bastos-5',
+      'bastos-6',
+      'bastos-7',
+    ];
+    const v = vista({
+      config: HABANERO,
+      miMano: mia,
+      mazo: 0,
+      muestra: null,
+      bazas: [6, 6],
+      jugadas: jugadasMenos(mia, rival),
+    });
+    expect(decide(v, [{ tipo: 'cantarCapote' }, ...jugadas(v)])).not.toEqual({
+      tipo: 'cantarCapote',
+    });
+  });
+
+  it('rompe el capote del rival con la carta más baja que gana la baza', () => {
+    const v = vista({
+      config: HABANERO,
+      miMano: ['copas-1', 'copas-3', 'oros-2', 'bastos-1'],
+      mesa: [{ asiento: 1, carta: 'copas-12' }],
+      mazo: 0,
+      muestra: null,
+      capote: 1,
+    });
+    expect(decide(v, jugadas(v))).toEqual({ tipo: 'jugar', carta: 'copas-3' });
+  });
+
+  it('con 3, cambia el pinte salvo que el 7 sea su único triunfo y el pinte no sea el As', () => {
+    const tres = (miMano: IdCarta[], pinte: IdCarta) =>
+      vista({
+        config: { ...CONFIG_TUTE_POR_DEFECTO, jugadores: 3 },
+        miMano,
+        pinte,
+        muestra: null,
+        mazo: 0,
+        cartasEnMano: [13, 13, 13],
+        bazas: [0, 0, 0],
+      });
+    const cambia = (v: VistaTute) =>
+      decide(v, [{ tipo: 'cambiarSiete' }, ...jugadas(v)]).tipo === 'cambiarSiete';
+    expect(cambia(tres(['oros-7', 'copas-2', 'bastos-4'], 'oros-3'))).toBe(false);
+    expect(cambia(tres(['oros-7', 'copas-2', 'bastos-4'], 'oros-1'))).toBe(true);
+    expect(cambia(tres(['oros-7', 'oros-6', 'bastos-4'], 'oros-3'))).toBe(true);
+  });
+});
+
 // ── Garantías ────────────────────────────────────────────────────────────────
 
 describe('garantías de la IA del Tute', () => {
   const configs: ConfigTute[] = [
     CONFIG_TUTE_POR_DEFECTO,
     { jugadores: 2, cambioSiete: 'libre', montarSobreCompanero: false, manos: 3 },
+    {
+      jugadores: 2,
+      cambioSiete: 'trasGanarBaza',
+      montarSobreCompanero: false,
+      manos: 3,
+      modalidad: 'habanero',
+    },
+    { jugadores: 3, cambioSiete: 'libre', montarSobreCompanero: false, manos: 1 },
     { jugadores: 4, cambioSiete: 'no', montarSobreCompanero: false, manos: 1 },
     { jugadores: 4, cambioSiete: 'libre', montarSobreCompanero: true, manos: 1 },
   ];
@@ -156,6 +273,21 @@ describe('garantías de la IA del Tute', () => {
     }
     expect(ganadas).toBeGreaterThan(600);
     expect(ganadas).toBeGreaterThan(perdidas * 1.5);
+  });
+
+  it('en el habanero y con 3 también gana claramente al azar', () => {
+    for (const config of [HABANERO, { ...CONFIG_TUTE_POR_DEFECTO, jugadores: 3 as const }]) {
+      const n = config.jugadores;
+      let ganadas = 0;
+      for (let i = 0; i < 300; i++) {
+        const ia = i % n;
+        const agentes = Array.from({ length: n }, (_, a) => (a === ia ? iaTuteBasica : azarDe));
+        const { final } = jugarPartida(config, `contra-${n}-${i}`, agentes);
+        if (final.resultadosManos[0]!.ganador === ia) ganadas++;
+      }
+      // Lo que le tocaría si todos fueran iguales es 300 / n.
+      expect(ganadas).toBeGreaterThan((300 / n) * 1.25);
+    }
   });
 
   it('misma vista y misma semilla, misma decisión', () => {

@@ -148,6 +148,13 @@ function entrada<C, E, A, V>(
 export const JUEGOS_CON_NIVELES: readonly JuegoConNiveles[] = [
   entrada('Brisca', brisca, CONFIG_BRISCA_POR_DEFECTO, IAS.brisca, 'bandos'),
   entrada('Tute', tute, CONFIG_TUTE_POR_DEFECTO, IAS.tute, 'bandos'),
+  entrada(
+    'Tute habanero',
+    tute,
+    { ...CONFIG_TUTE_POR_DEFECTO, modalidad: 'habanero' as const },
+    IAS.tute,
+    'bandos',
+  ),
   entrada('Guiñote', guinote, CONFIG_GUINOTE_POR_DEFECTO, IAS.guinote, 'bandos'),
   entrada('Escoba', escoba, CONFIG_ESCOBA_POR_DEFECTO, IAS.escoba, 'bandos'),
   entrada('Chinchón', chinchon, CONFIG_CHINCHON_POR_DEFECTO, IAS.chinchon, 2),

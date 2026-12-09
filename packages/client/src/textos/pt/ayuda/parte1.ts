@@ -334,11 +334,24 @@ export const PARTE1 = {
       ],
     },
     {
-      titulo: 'Com 3 jogadores',
+      titulo: 'Com 3 jogadores: o Tute arrastrado',
       texto: [
         'Cada um joga por si. Cada jogador recebe 13 cartas e não sobra monte. A carta que sobra fica virada para cima na mesa: o naipe dela é o trunfo e ninguém a joga.',
         'As obrigações valem desde a primeira vaza, e sempre é preciso superar a vaza, porque não há parceiro. Ganha a mão quem somar mais com suas vazas, seus cantos e os 10 da última.',
+        'Durante a primeira vaza, antes de jogar a sua carta, você pode trocar a carta de trunfo da mesa pelo 7 de trunfo (pelo 2 se a carta da mesa for um 7 ou menor). O 7 fica na mesa no lugar dela.',
+        'Se você puder cantar 40, eles têm de vir antes de qualquer 20.',
+        'No arrastrado dos livros joga-se com descarte livre: se não puder superar o trunfo que ganha a vaza, você joga qualquer carta. Ative a opção «Descarte livre».',
       ],
+    },
+    {
+      titulo: 'O Tute habanero',
+      texto: [
+        'É a modalidade preferida para dois jogadores (opção «Modalidade: habanero»). Joga-se como o de 2, com três diferenças.',
+        'Enquanto houver monte, se sair trunfo você tem de jogar trunfo se tiver, mesmo sem ganhar a vaza. Com qualquer outra saída você joga o que quiser.',
+        'O tute de Reis ou Cavalos não vale.',
+        'O capote: quando o monte acaba, na primeira das 8 vazas que restam, você pode cantar capote antes de jogar a sua carta. Se ganhar as 8 vazas, ganha a mão sejam quais forem os pontos; se o rival ganhar uma só, a mão é dele. Como você já sabe que cartas lhe restam (as que não saíram), pode saber se é seguro.',
+      ],
+      ejemplo: 'capote',
     },
     {
       titulo: 'Dicas',

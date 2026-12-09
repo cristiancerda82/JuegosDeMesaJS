@@ -505,6 +505,15 @@ export const INTERFAZ = {
       'Three face-up cards on the table: on your turn you exchange one or all three, pass or knock.',
     premiosEscoba: 'Bonuses for coins and sevens',
     premiosEscobaDesc: 'The 10 coins are worth 2 points and the 4 sevens 3, instead of 1.',
+    modalidadTute: 'Variant (with 2 players)',
+    tuteClasico: 'Classic',
+    tuteHabanero: 'Habanero: trump on trump while there is stock, no tute, with capote',
+    tresArrastrado: '3 players: Tute arrastrado',
+    cambioPinte: 'Exchanging the spare trump card for the 7 (or the 2) in the first trick',
+    cambioPinteSi: 'Allowed',
+    contrafallo: 'Free discard',
+    contrafalloDesc:
+      'Without the suit led, if you can’t beat the winning trump you may play any card. It is the arrastrado rule in the books.',
     sobrefallo: 'Free undertrumping',
     sobrefalloDesc:
       'Without the suit led, if you can’t beat the winning trump you may play any card instead of a lower trump.',

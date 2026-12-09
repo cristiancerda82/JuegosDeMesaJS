@@ -317,13 +317,23 @@
 
   let verAyuda = $state(false);
 
+  /**
+   * El habanero solo es con 2 jugadores; con 3, el cambio del pinte es sí (`libre`) o no, y
+   * `trasGanarBaza` no tiene sentido.
+   */
+  function tuteEnviado(): Editable<ConfigTute> {
+    if (tute.jugadores === 2) return tute;
+    const cambioSiete = tute.jugadores === 3 && tute.cambioSiete !== 'no' ? 'libre' : tute.cambioSiete;
+    return { ...tute, modalidad: 'clasico', cambioSiete };
+  }
+
   function enviar(ev: SubmitEvent) {
     ev.preventDefault();
     const partida = freecellModo === 'numero' ? freecellNumero : null;
     const configs = {
       klondike,
       brisca,
-      tute,
+      tute: tuteEnviado(),
       escoba: { ...escoba, ...segunModo(escobaModo) },
       chinchon,
       guinote,
@@ -1457,15 +1467,46 @@
         <label><input type="radio" bind:group={tute.jugadores} value={2} /> {T.opciones.dosJugadores}</label>
         <label
           ><input type="radio" bind:group={tute.jugadores} value={3} data-testid="tute-tres" />
-          {T.opciones.tresJugadores}</label
+          {T.opciones.tresArrastrado}</label
         >
         <label><input type="radio" bind:group={tute.jugadores} value={4} /> {T.opciones.cuatroJugadores}</label>
       </Eleccion>
-      <Eleccion titulo={T.opciones.cambioSiete}>
-        <label><input type="radio" bind:group={tute.cambioSiete} value="trasGanarBaza" /> {T.opciones.cambioSieteTrasBaza}</label>
-        <label><input type="radio" bind:group={tute.cambioSiete} value="libre" /> {T.opciones.cambioSieteLibre}</label>
-        <label><input type="radio" bind:group={tute.cambioSiete} value="no" /> {T.opciones.cambioNo}</label>
-      </Eleccion>
+      {#if tute.jugadores === 2}
+        <Eleccion titulo={T.opciones.modalidadTute}>
+          <label><input type="radio" bind:group={tute.modalidad} value="clasico" data-testid="tute-clasico" /> {T.opciones.tuteClasico}</label>
+          <label><input type="radio" bind:group={tute.modalidad} value="habanero" data-testid="tute-habanero" /> {T.opciones.tuteHabanero}</label>
+        </Eleccion>
+      {/if}
+      {#if tute.jugadores === 3}
+        <Eleccion titulo={T.opciones.cambioPinte}>
+          <label
+            ><input
+              type="radio"
+              checked={tute.cambioSiete !== 'no'}
+              onchange={() => (tute.cambioSiete = 'libre')}
+              name="tute-pinte"
+              data-testid="tute-pinte-si"
+            />
+            {T.opciones.cambioPinteSi}</label
+          >
+          <label
+            ><input
+              type="radio"
+              checked={tute.cambioSiete === 'no'}
+              onchange={() => (tute.cambioSiete = 'no')}
+              name="tute-pinte"
+              data-testid="tute-pinte-no"
+            />
+            {T.opciones.cambioNo}</label
+          >
+        </Eleccion>
+      {:else}
+        <Eleccion titulo={T.opciones.cambioSiete}>
+          <label><input type="radio" bind:group={tute.cambioSiete} value="trasGanarBaza" /> {T.opciones.cambioSieteTrasBaza}</label>
+          <label><input type="radio" bind:group={tute.cambioSiete} value="libre" /> {T.opciones.cambioSieteLibre}</label>
+          <label><input type="radio" bind:group={tute.cambioSiete} value="no" /> {T.opciones.cambioNo}</label>
+        </Eleccion>
+      {/if}
       <Eleccion titulo={T.opciones.manos}>
         {#each [1, 3, 5] as m (m)}
           <label><input type="radio" bind:group={tute.manos} value={m} /> {T.opciones.manosJulepeN(m)}</label>
@@ -1476,7 +1517,10 @@
         <input type="checkbox" role="switch" bind:checked={tute.montarSobreCompanero} />
       </Interruptor>
       {/if}
-      <Interruptor titulo={T.opciones.sobrefallo} descripcion={T.opciones.sobrefalloDesc}>
+      <Interruptor
+        titulo={tute.jugadores === 3 ? T.opciones.contrafallo : T.opciones.sobrefallo}
+        descripcion={tute.jugadores === 3 ? T.opciones.contrafalloDesc : T.opciones.sobrefalloDesc}
+      >
         <input type="checkbox" role="switch" bind:checked={tute.sobrefalloLibre} data-testid="opcion-sobrefallo" />
       </Interruptor>
     {:else}

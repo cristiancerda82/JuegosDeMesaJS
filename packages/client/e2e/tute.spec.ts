@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { abrirJuego, elegir } from './menu';
-import { CONFIG_TUTE_POR_DEFECTO, type IdCarta } from '@juegos/engine';
+import { cartaDeCambio, CONFIG_TUTE_POR_DEFECTO, tute, type IdCarta } from '@juegos/engine';
 import { eleccionHumana, simularTute } from './tute-simulacion';
 
 /** Toca la esquina superior izquierda, que queda a la vista aunque las cartas se solapen. */
@@ -101,6 +101,74 @@ test('el cante de la IA se anuncia con su pareja', async ({ page }) => {
   await expect(aviso).toBeVisible();
   await expect(aviso.locator('svg')).toHaveCount(2);
   await expect(page.getByTestId('cantes')).toContainText('Rival:');
+});
+
+// ── Habanero y arrastrado ────────────────────────────────────────────────────
+
+test('Tute habanero: al acabarse el mazo se canta capote desde la mesa', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.goto('./?rapido&semilla=habanero-e2e');
+  await abrirJuego(page, 'tute');
+  await elegir(page.getByTestId('tute-habanero'));
+  await page.getByTestId('empezar').click();
+  await expect(page.locator('.carta-mano')).toHaveCount(8);
+  const capote = page.getByTestId('cantar-capote');
+  await jugarTute(page, () => capote.isVisible());
+  await expect(page.getByTestId('cartas-mazo')).toHaveCount(0);
+  await capote.click();
+  await expect(page.getByTestId('capote')).toHaveText('Has cantado capote');
+  await expect(capote).toHaveCount(0);
+  await jugarTute(page);
+  await expect(page.getByTestId('fin')).toContainText(/¡Has ganado!|Has perdido|Empate/);
+});
+
+test('la modalidad solo se ofrece con 2 jugadores, y con 3 el cambio es del pinte', async ({
+  page,
+}) => {
+  await page.goto('./?rapido');
+  await abrirJuego(page, 'tute');
+  await expect(page.getByTestId('tute-habanero')).toHaveCount(1);
+  await elegir(page.getByTestId('tute-tres'));
+  await expect(page.getByTestId('tute-habanero')).toHaveCount(0);
+  await expect(page.getByTestId('tute-pinte-si')).toHaveCount(1);
+  await expect(page.getByText('Contrafallo', { exact: true })).toBeVisible();
+});
+
+test('la guía del Tute explica el habanero y el arrastrado', async ({ page }) => {
+  await empezarTute(page, 'rapido&semilla=guia-habanero');
+  await page.getByTestId('ver-ayuda').click();
+  const guia = page.getByTestId('como-se-juega');
+  await expect(guia).toContainText('El Tute habanero');
+  await expect(guia).toContainText('Con 3 jugadores: el Tute arrastrado');
+  await expect(guia).toContainText('Capote seguro');
+});
+
+test('Tute arrastrado: el jugador cambia el pinte por su 7 en la primera baza', async ({
+  page,
+}) => {
+  let semilla = '';
+  for (let i = 0; i < 500 && semilla === ''; i++) {
+    const r = tute.crear(
+      { ...CONFIG_TUTE_POR_DEFECTO, jugadores: 3, cambioSiete: 'libre' },
+      `pinte-${i}`,
+    );
+    if (r.ok && r.valor.manos[0]!.includes(cartaDeCambio(r.valor.pinte!))) semilla = `pinte-${i}`;
+  }
+  const inicial = tute.crear(
+    { ...CONFIG_TUTE_POR_DEFECTO, jugadores: 3, cambioSiete: 'libre' },
+    semilla,
+  );
+  if (!inicial.ok) throw new Error(inicial.error);
+  const cambio = cartaDeCambio(inicial.valor.pinte!);
+  await page.goto(`./?rapido&semilla=${semilla}`);
+  await abrirJuego(page, 'tute');
+  await elegir(page.getByTestId('tute-tres'));
+  await page.getByTestId('empezar').click();
+  await expect(page.getByTestId('muestra')).toHaveAttribute('data-carta', inicial.valor.pinte!);
+  await page.getByTestId('cambiar-pinte').click();
+  await expect(page.getByTestId('muestra')).toHaveAttribute('data-carta', cambio);
+  await expect(page.locator(`[data-testid="mano-${inicial.valor.pinte!}"]`)).toHaveCount(1);
+  await expect(page.getByTestId('cambiar-pinte')).toHaveCount(0);
 });
 
 // ── Guía y pausa de la IA ────────────────────────────────────────────────────

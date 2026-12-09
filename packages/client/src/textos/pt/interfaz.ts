@@ -506,6 +506,15 @@ export const INTERFAZ = {
       'Três cartas viradas para cima na mesa: na sua vez você troca uma ou as três, passa ou para.',
     premiosEscoba: 'Prêmios dos ouros e dos setes',
     premiosEscobaDesc: 'Os 10 ouros valem 2 pontos e os 4 setes 3, em vez de 1.',
+    modalidadTute: 'Modalidade (com 2 jogadores)',
+    tuteClasico: 'Clássica',
+    tuteHabanero: 'Habanero: trunfo a trunfo com monte, sem tute e com capote',
+    tresArrastrado: '3 jogadores: Tute arrastrado',
+    cambioPinte: 'Troca da carta de trunfo da mesa pelo 7 (ou o 2) na primeira vaza',
+    cambioPinteSi: 'É permitida',
+    contrafallo: 'Descarte livre',
+    contrafalloDesc:
+      'Sem o naipe de saída, se não puder superar o trunfo que ganha a vaza, você pode jogar qualquer carta. É a regra do arrastrado dos livros.',
     sobrefallo: 'Sobrecorte livre',
     sobrefalloDesc:
       'Sem o naipe de saída, se não puder superar o trunfo que ganha a vaza, você pode jogar qualquer carta em vez de um trunfo menor.',

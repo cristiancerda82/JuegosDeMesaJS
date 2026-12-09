@@ -590,6 +590,15 @@ export const ES = {
       'Tres cartas boca arriba en la mesa: en tu turno cambias una o las tres, pasas o te plantas.',
     premiosEscoba: 'Premios de los oros y los sietes',
     premiosEscobaDesc: 'Los 10 oros valen 2 puntos y los 4 sietes 3, en lugar de 1.',
+    modalidadTute: 'Modalidad (con 2 jugadores)',
+    tuteClasico: 'Clásica',
+    tuteHabanero: 'Habanero: triunfo a triunfo con baceta, sin tute y con capote',
+    tresArrastrado: '3 jugadores: Tute arrastrado',
+    cambioPinte: 'Cambio del pinte por el 7 (o el 2) en la primera baza',
+    cambioPinteSi: 'Se permite',
+    contrafallo: 'Contrafallo',
+    contrafalloDesc:
+      'Sin el palo de salida, si no puedes pisar el triunfo que gana la baza, puedes echar cualquier carta. Es la regla del arrastrado de los libros.',
     sobrefallo: 'Sobrefallo libre',
     sobrefalloDesc:
       'Sin el palo de salida, si no puedes superar el triunfo que gana la baza, puedes echar cualquier carta en vez de un triunfo menor.',
@@ -764,6 +773,11 @@ export const ES = {
     cante: (quien: string, puntos: number, palo: string) => `${quien}: ${puntos} en ${palo}`,
     cartaTriunfo: 'Carta de triunfo',
     pinte: 'Pinte',
+    cambiarPinte: (carta: string) => `Cambiar el pinte por tu ${carta}`,
+    cantarCapote: '¡Capote!',
+    capoteDe: (quien: string) => (quien === 'Tú' ? 'Has cantado capote' : `${quien} canta capote`),
+    capoteHecho: (quien: string) => `¡Capote hecho! Gana la mano: ${quien}`,
+    capoteFallido: (quien: string) => `Capote fallido. Gana la mano: ${quien}`,
   },
 
   escoba: {

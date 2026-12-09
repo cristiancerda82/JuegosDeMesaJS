@@ -1,4 +1,9 @@
 import {
+  cartaDeCapote,
+  cartasFuera,
+  CONFIG_TUTE_POR_DEFECTO,
+  crearBaraja,
+  tute,
   anotarManilla,
   cartaDeCambio,
   liquidacion,
@@ -58,7 +63,7 @@ import { describe, expect, test } from 'vitest';
 import type { IdJuego } from '../../sesion/juegos';
 import { T } from '../../textos';
 import type { EjemploBaza, EjemploCartas } from '../tipos';
-import { BAZAS_PUNTOS } from './bazas-puntos';
+import { BAZAS_PUNTOS, CAPOTE_RIVAL_TUTE, CAPOTE_TUTE } from './bazas-puntos';
 import { mesaDe, triunfoDe, verificador } from './comprobar';
 
 const v = verificador(BAZAS_PUNTOS);
@@ -324,6 +329,29 @@ test('Cuarenta y tres: la baza, el cambio de la muestra y la liquidación', () =
     const [x, y, z] = valores.map(liquidacion).map(signo);
     expect(cuentas, tantos).toBe(`${x}, ${y} y ${z}`);
   }
+});
+
+test('el capote del Tute habanero es seguro', () => {
+  const ejemplo = v.ejemplo('tute', 'capote', 'cartas');
+  const mia = ejemplo.cartas.map((c) => c.id);
+  expect(mia).toEqual([...CAPOTE_TUTE]);
+  const r = tute.crear({ ...CONFIG_TUTE_POR_DEFECTO, modalidad: 'habanero' }, 'capote');
+  if (!r.ok) throw new Error(r.error);
+  const jugadas = cartasFuera(crearBaraja('espanola40'), CAPOTE_TUTE, CAPOTE_RIVAL_TUTE);
+  const vista = {
+    ...tute.vistaDe(r.valor, 0),
+    miMano: [...CAPOTE_TUTE],
+    mazo: 0,
+    muestra: null,
+    triunfo: 'oros' as const,
+    mesa: [],
+    bazas: [6, 6],
+    jugadas,
+  };
+  expect(cartaDeCapote(vista)).not.toBeNull();
+  // Con un solo oro en la mano del rival ya no es seguro.
+  const conTriunfo = cartasFuera(jugadas, ['oros-1']);
+  expect(cartaDeCapote({ ...vista, jugadas: conTriunfo, miMano: vista.miMano })).toBeNull();
 });
 
 test('todos los ejemplos de las bazas por puntos están comprobados', () => {

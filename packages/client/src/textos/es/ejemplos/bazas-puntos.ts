@@ -27,6 +27,12 @@ export const BAZAS_PUNTOS = {
         'El Rey y el Caballo de copas: un cante de 20, o de 40 si las copas son el triunfo.',
       resultado: '= 20 / 40',
     },
+    capote: {
+      descripcion:
+        'Habanero con triunfo de oros. Al acabarse el mazo tienes estas 8 cartas, y por las que han salido sabes que tu rival no tiene ni oros ni copas: Ases, Treses, Reyes y Caballos de espadas y bastos.',
+      resultado:
+        'Capote seguro: sales con tus oros y tus copas, y el rival no puede ganar ninguna baza.',
+    },
   },
   guinote: {
     valoresGuinote: {

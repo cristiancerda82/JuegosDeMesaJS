@@ -356,11 +356,24 @@ export const AYUDA = {
       ],
     },
     {
-      titulo: 'Con 3 jugadores',
+      titulo: 'Con 3 jugadores: el Tute arrastrado',
       texto: [
         'Cada uno juega por su cuenta. Se reparten 13 cartas a cada uno y no queda mazo. La que sobra se pone boca arriba en la mesa: es el pinte. Su palo es el triunfo y nadie la juega.',
         'Las obligaciones rigen desde la primera baza y siempre hay que montar, porque no hay compañero. Gana la mano quien sume más puntos con sus bazas, sus cantes y el 10 de últimas.',
+        'Durante la primera baza, antes de echar tu carta, puedes cambiar el pinte por el 7 de triunfo (por el 2 si el pinte es un 7 o menor). El 7 queda en la mesa como pinte.',
+        'Si puedes cantar las cuarenta, tienen que ir antes que cualquier veinte.',
+        'En el arrastrado de los libros se juega con contrafallo: si no puedes pisar el triunfo que gana la baza, echas cualquier carta. Actívalo con la opción «Contrafallo».',
       ],
+    },
+    {
+      titulo: 'El Tute habanero',
+      texto: [
+        'Es la modalidad preferida para dos jugadores (opción «Modalidad: habanero»). Se juega como el de 2, con tres diferencias.',
+        'Mientras queda mazo, si sale triunfo tienes que echar triunfo si tienes, aunque no ganes la baza. Con cualquier otra salida puedes echar lo que quieras.',
+        'El tute de Reyes o Caballos no vale.',
+        'El capote: al acabarse el mazo, en la primera de las 8 bazas que quedan, puedes cantar capote antes de echar tu carta. Si ganas las 8 bazas, ganas la mano sean cuales sean los puntos; si tu rival gana una sola, la mano es suya. Como ya sabes qué cartas le quedan (las que no han salido), puedes saber si es seguro.',
+      ],
+      ejemplo: 'capote',
     },
     {
       titulo: 'Consejos',

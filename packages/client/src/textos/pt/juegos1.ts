@@ -42,6 +42,11 @@ export const JUEGOS1 = {
     cante: (quien: string, puntos: number, palo: string) => `${quien}: ${puntos} em ${palo}`,
     cartaTriunfo: 'Carta de trunfo',
     pinte: 'Carta de trunfo da mesa',
+    cambiarPinte: (carta: string) => `Trocar a carta de trunfo da mesa pelo seu ${carta}`,
+    cantarCapote: 'Capote!',
+    capoteDe: (quien: string) => `${quien} canta capote`,
+    capoteHecho: (quien: string) => `Capote feito! ${quien} ganha a mão`,
+    capoteFallido: (quien: string) => `Capote falhado. ${quien} ganha a mão`,
   },
 
   escoba: {

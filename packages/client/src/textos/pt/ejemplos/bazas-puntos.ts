@@ -25,6 +25,12 @@ export const BAZAS_PUNTOS = {
       descripcion: 'O Rei e o Cavalo de copas: um canto de 20, ou de 40 se copas é trunfo.',
       resultado: '= 20 / 40',
     },
+    capote: {
+      descripcion:
+        'Habanero com trunfo de ouros. Quando o monte acaba você tem estas 8 cartas e, pelas que já saíram, sabe que o seu rival não tem ouros nem copas: Ases, Três, Reis e Cavalos de espadas e paus.',
+      resultado:
+        'Capote seguro: você sai com os seus ouros e as suas copas, e o rival não consegue ganhar nenhuma vaza.',
+    },
   },
   guinote: {
     valoresGuinote: {

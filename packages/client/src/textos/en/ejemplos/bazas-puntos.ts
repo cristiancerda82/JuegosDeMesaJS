@@ -26,6 +26,12 @@ export const BAZAS_PUNTOS = {
         'The King and the Knight of cups: a declaration of 20, or of 40 if cups are trumps.',
       resultado: '= 20 / 40',
     },
+    capote: {
+      descripcion:
+        'Habanero with coins as trumps. When the stock runs out you hold these 8 cards, and from the cards already played you know your opponent has no coins and no cups: Aces, Threes, Kings and Knights of swords and clubs.',
+      resultado:
+        'A sure capote: you lead your coins and your cups, and your opponent cannot win a single trick.',
+    },
   },
   guinote: {
     valoresGuinote: {

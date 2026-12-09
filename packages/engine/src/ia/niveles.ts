@@ -67,6 +67,11 @@ export interface Simulable<C, E, A, V> {
    * simula robar y descartar, y lo que baja lo decide la base).
    */
   candidatas?(vista: V, acciones: readonly A[], deLaBase: A): readonly A[];
+  /**
+   * Quién juega las simulaciones; sin él, la base. Sirve cuando la base hace un cálculo caro que
+   * en las simulaciones apenas cambia el valor (el capote seguro del Tute habanero).
+   */
+  readonly enSimulacion?: Agente<V, A>;
 }
 
 /** Menos reconstrucciones que estas por acción no dan información: decide la base. */
@@ -177,7 +182,11 @@ function decidirSimulando<C, E, A, V extends { readonly asiento: Asiento | null 
       valores.push(
         simuladas.map((accion) => {
           const tras = s.juego.transicion(estado, asiento, accion);
-          return s.valorar(estado, simular(s, base, estado, tras, azarSimulacion), asiento);
+          return s.valorar(
+            estado,
+            simular(s, s.enSimulacion ?? base, estado, tras, azarSimulacion),
+            asiento,
+          );
         }),
       );
     } catch {

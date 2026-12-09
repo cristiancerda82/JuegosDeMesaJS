@@ -33,6 +33,7 @@ const ACCIONES: Readonly<Record<string, string>> = {
   cerrar: 'go out',
   cantar: 'declare',
   cantarTute: 'declare the tute',
+  cantarCapote: 'declare capote',
   cambiarSiete: 'exchange the seven of trumps',
   cambiarMuestra: 'exchange the turn-up',
   cambiar: 'exchange cards',
@@ -182,6 +183,7 @@ const RAZONES: Readonly<Record<string, string>> = {
   cerrar: 'with what you have left, going out now gives you the edge',
   cantar: 'you score the declaration',
   cantarTute: 'you score the tute, which wins the game',
+  cantarCapote: 'you take every trick left whatever your opponent plays',
   cambiarSiete: 'you keep the turn-up card, which is worth more',
   cambiarMuestra: 'you keep the turn-up card, which is worth more',
   cambiar: 'with those cards gone you have better chances of improving your hand',
@@ -477,6 +479,7 @@ const ACCIONES_RIVAL: Readonly<Record<string, readonly [string, string?]>> = {
   cerrar: ['goes out', 'they think the hand is already won'],
   cantar: ['declares', 'they score the declaration'],
   cantarTute: ['declares the tute'],
+  cantarCapote: ['declares capote', 'they think they will take every trick left'],
   cambiarSiete: [
     'exchanges the seven of trumps',
     'they keep the turn-up card, which is worth more',

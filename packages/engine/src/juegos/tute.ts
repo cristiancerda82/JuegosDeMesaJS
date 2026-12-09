@@ -41,13 +41,21 @@ export interface ConfigTute {
   readonly sobrefalloLibre?: boolean;
   /** Partida a una mano o al mejor de N (N impar). */
   readonly manos: number;
+  /**
+   * Con 2 jugadores, el Tute clásico o el habanero (triunfo a triunfo con baceta, sin tute y con
+   * capote). Opcional: sin ella, el clásico.
+   */
+  readonly modalidad?: ModalidadTute;
 }
+
+export type ModalidadTute = 'clasico' | 'habanero';
 
 export const CONFIG_TUTE_POR_DEFECTO: ConfigTute = {
   jugadores: 2,
   cambioSiete: 'trasGanarBaza',
   montarSobreCompanero: false,
   manos: 1,
+  modalidad: 'clasico',
 };
 
 export interface Cante {
@@ -63,6 +71,8 @@ export interface ResultadoManoTute {
   readonly ganador: number | null;
   /** La mano se cerró porque ese bando cantó el tute. */
   readonly tute: boolean;
+  /** En el habanero, si la mano la decidió un capote: hecho por el ganador o fallido del rival. */
+  readonly capote?: 'hecho' | 'fallido';
 }
 
 export interface EstadoTute {
@@ -91,6 +101,8 @@ export interface EstadoTute {
   readonly cantes: readonly Cante[];
   /** Quien ganó la última baza y aún puede cantar (un cante por baza ganada). */
   readonly puedeCantar: Asiento | null;
+  /** En el habanero, quien cantó capote en esta mano (solo cuando lo hay). */
+  readonly capote?: Asiento;
   readonly resultadosManos: readonly ResultadoManoTute[];
 }
 
@@ -98,7 +110,8 @@ export type AccionTute =
   | { readonly tipo: 'jugar'; readonly carta: IdCarta }
   | { readonly tipo: 'cambiarSiete' }
   | { readonly tipo: 'cantar'; readonly palo: PaloEspanol }
-  | { readonly tipo: 'cantarTute' };
+  | { readonly tipo: 'cantarTute' }
+  | { readonly tipo: 'cantarCapote' };
 
 export interface VistaTute {
   readonly config: ConfigTute;
@@ -125,6 +138,8 @@ export interface VistaTute {
   readonly cantes: readonly Cante[];
   /** Quien ganó la última baza y aún puede cantar. */
   readonly puedeCantar: Asiento | null;
+  /** En el habanero, quien cantó capote en esta mano (solo cuando lo hay). */
+  readonly capote?: Asiento;
   readonly resultadosManos: readonly ResultadoManoTute[];
   readonly manosGanadas: readonly number[];
 }
@@ -137,6 +152,9 @@ const DIEZ_DE_ULTIMAS = 10;
 const CARTAS_EN_MANO: Readonly<Record<2 | 3 | 4, number>> = { 2: 8, 3: 13, 4: 10 };
 
 const mazoAgotado = (e: EstadoTute) => e.mazo.length === 0 && e.muestra === null;
+const esHabanero = (e: Pick<EstadoTute, 'config'>) => e.config.modalidad === 'habanero';
+/** Bazas del Tute de 2 que se juegan con baceta: 40 cartas, 8 en cada mano y una por baza. */
+const BAZAS_CON_BACETA = 12;
 
 function manosGanadas(e: EstadoTute): number[] {
   const cuenta = new Array<number>(numBandos(e.config)).fill(0);
@@ -152,7 +170,13 @@ function partidaTerminada(e: EstadoTute): boolean {
 /** Con 3 y 4 jugadores las obligaciones rigen siempre; con 2, al agotarse el mazo. */
 function cartasJugables(e: EstadoTute, asiento: Asiento): readonly IdCarta[] {
   const mano = e.manos[asiento]!;
-  if (e.config.jugadores === 2 && !mazoAgotado(e)) return mano;
+  if (e.config.jugadores === 2 && !mazoAgotado(e)) {
+    // En el habanero, con baceta, a salida de triunfo hay que echar triunfo (sin montar).
+    if (!esHabanero(e) || e.mesa.length === 0 || paloDe(e.mesa[0]!.carta) !== e.triunfo)
+      return mano;
+    const triunfos = mano.filter((c) => paloDe(c) === e.triunfo);
+    return triunfos.length > 0 ? triunfos : mano;
+  }
   return cartasObligadas(mano, e.mesa, e.triunfo, {
     asiento,
     // Sin parejas no hay compañero: siempre hay que montar.
@@ -162,7 +186,13 @@ function cartasJugables(e: EstadoTute, asiento: Asiento): readonly IdCarta[] {
 }
 
 function puedeCambiarSiete(e: EstadoTute, asiento: Asiento): boolean {
-  if (e.config.jugadores !== 2 || e.config.cambioSiete === 'no') return false;
+  if (e.config.cambioSiete === 'no') return false;
+  if (e.config.jugadores === 3) {
+    // Tute arrastrado: el pinte se cambia durante la primera baza, antes de echar carta.
+    if (e.pinte === undefined || e.bazas.some((b) => b > 0)) return false;
+    return e.manos[asiento]!.includes(cartaDeCambio(e.pinte));
+  }
+  if (e.config.jugadores !== 2) return false;
   if (e.muestra === null || e.mazo.length === 0) return false;
   if (e.config.cambioSiete === 'trasGanarBaza' && e.bazas[asiento] === 0) return false;
   return e.manos[asiento]!.includes(cartaDeCambio(e.muestra));
@@ -179,6 +209,20 @@ export function palosCantables(
       mano.includes(`${palo}-${REY}`) &&
       mano.includes(`${palo}-${CABALLO}`) &&
       !e.cantes.some((c) => c.palo === palo),
+  );
+}
+
+/**
+ * En el habanero se canta capote durante la primera baza tras acabarse el mazo, antes de echar
+ * carta en ella, si nadie lo ha cantado.
+ */
+function puedeCantarCapote(e: EstadoTute, asiento: Asiento): boolean {
+  return (
+    esHabanero(e) &&
+    e.capote === undefined &&
+    mazoAgotado(e) &&
+    e.bazas.reduce((s, b) => s + b, 0) === BAZAS_CON_BACETA &&
+    !e.mesa.some((j) => j.asiento === asiento)
   );
 }
 
@@ -251,10 +295,21 @@ function nuevaMano(
   };
 }
 
-function cerrarMano(e: EstadoTute, tuteDe: Asiento | null): EstadoTute {
+/** Cierre decidido sin contar puntos: por el tute o por un capote. */
+type Decision =
+  | { readonly por: 'tute'; readonly asiento: Asiento }
+  | { readonly por: 'capote'; readonly asiento: Asiento; readonly capote: 'hecho' | 'fallido' };
+
+function cerrarMano(e: EstadoTute, decision: Decision | null): EstadoTute {
   const puntos = puntosPorBando(e.config, e.puntos, e.cantes);
-  const ganador = tuteDe !== null ? bandoSegun(e.config, tuteDe) : unicoMaximo(puntos);
-  const resultadosManos = [...e.resultadosManos, { puntos, ganador, tute: tuteDe !== null }];
+  const ganador = decision !== null ? bandoSegun(e.config, decision.asiento) : unicoMaximo(puntos);
+  const resultado: ResultadoManoTute = {
+    puntos,
+    ganador,
+    tute: decision?.por === 'tute',
+    ...(decision?.por === 'capote' && { capote: decision.capote }),
+  };
+  const resultadosManos = [...e.resultadosManos, resultado];
   const cerrado: EstadoTute = { ...e, resultadosManos, puedeCantar: null };
   if (partidaTerminada(cerrado)) return cerrado;
   return nuevaMano(e.config, e.azar, siguiente(e.repartidor, e.config.jugadores), resultadosManos);
@@ -278,7 +333,14 @@ function resolverBaza(e: EstadoTute): EstadoTute {
     ultimaBaza: { cartas: e.mesa, ganador },
     puedeCantar: ganador,
   };
-  return ultima ? cerrarMano(resuelto, null) : resuelto;
+  if (e.capote !== undefined && ganador !== e.capote) {
+    return cerrarMano(resuelto, { por: 'capote', asiento: ganador, capote: 'fallido' });
+  }
+  if (!ultima) return resuelto;
+  return cerrarMano(
+    resuelto,
+    e.capote !== undefined ? { por: 'capote', asiento: e.capote, capote: 'hecho' } : null,
+  );
 }
 
 // ── Juego ────────────────────────────────────────────────────────────────────
@@ -302,12 +364,20 @@ export const tute: Juego<ConfigTute, EstadoTute, AccionTute, VistaTute> = {
     if (!Number.isInteger(config.manos) || config.manos < 1 || config.manos % 2 === 0) {
       return error('El número de manos debe ser un entero impar positivo');
     }
+    const modalidad = config.modalidad ?? 'clasico';
+    if (modalidad !== 'clasico' && modalidad !== 'habanero') {
+      return error('Modalidad del Tute inválida');
+    }
+    if (modalidad === 'habanero' && config.jugadores !== 2) {
+      return error('El Tute habanero se juega con 2 jugadores');
+    }
     const limpia: ConfigTute = {
       jugadores: config.jugadores,
       cambioSiete: config.cambioSiete,
       montarSobreCompanero: config.montarSobreCompanero,
       manos: config.manos,
       sobrefalloLibre: config.sobrefalloLibre === true,
+      modalidad,
     };
     // Empieza repartiendo el último asiento, así sale el asiento 0.
     return ok(nuevaMano(limpia, crearAzar(semilla), limpia.jugadores - 1, []));
@@ -319,9 +389,13 @@ export const tute: Juego<ConfigTute, EstadoTute, AccionTute, VistaTute> = {
     if (partidaTerminada(e) || asiento !== e.turno) return [];
     const acciones: AccionTute[] = [];
     if (e.puedeCantar === asiento && e.mesa.length === 0) {
-      if (tieneTute(e.manos[asiento]!)) acciones.push({ tipo: 'cantarTute' });
-      for (const palo of palosCantables(e, asiento)) acciones.push({ tipo: 'cantar', palo });
+      if (!esHabanero(e) && tieneTute(e.manos[asiento]!)) acciones.push({ tipo: 'cantarTute' });
+      let palos = palosCantables(e, asiento);
+      // En el arrastrado, las cuarenta antes que las veinte.
+      if (e.config.jugadores === 3 && palos.includes(e.triunfo)) palos = [e.triunfo];
+      for (const palo of palos) acciones.push({ tipo: 'cantar', palo });
     }
+    if (puedeCantarCapote(e, asiento)) acciones.push({ tipo: 'cantarCapote' });
     if (puedeCambiarSiete(e, asiento)) acciones.push({ tipo: 'cambiarSiete' });
     for (const carta of cartasJugables(e, asiento)) acciones.push({ tipo: 'jugar', carta });
     return acciones;
@@ -330,6 +404,13 @@ export const tute: Juego<ConfigTute, EstadoTute, AccionTute, VistaTute> = {
   transicion(e, asiento, accion) {
     switch (accion.tipo) {
       case 'cambiarSiete': {
+        if (e.pinte !== undefined) {
+          const cambio = cartaDeCambio(e.pinte);
+          const manos = e.manos.map((m, a) =>
+            a === asiento ? [...m.filter((c) => c !== cambio), e.pinte!] : m,
+          );
+          return { ...e, manos, pinte: cambio };
+        }
         const cambio = cartaDeCambio(e.muestra!);
         const manos = e.manos.map((m, a) =>
           a === asiento ? [...m.filter((c) => c !== cambio), e.muestra!] : m,
@@ -345,7 +426,9 @@ export const tute: Juego<ConfigTute, EstadoTute, AccionTute, VistaTute> = {
         };
       }
       case 'cantarTute':
-        return cerrarMano(e, asiento);
+        return cerrarMano(e, { por: 'tute', asiento });
+      case 'cantarCapote':
+        return { ...e, capote: asiento };
       case 'jugar': {
         const manos = e.manos.map((m, a) =>
           a === asiento ? m.filter((c) => c !== accion.carta) : m,
@@ -392,6 +475,7 @@ export const tute: Juego<ConfigTute, EstadoTute, AccionTute, VistaTute> = {
       ultimaBaza: e.ultimaBaza,
       cantes: [...e.cantes],
       puedeCantar: e.puedeCantar,
+      ...(e.capote !== undefined && { capote: e.capote }),
       resultadosManos: [...e.resultadosManos],
       manosGanadas: manosGanadas(e),
     };

@@ -10,6 +10,7 @@ import {
   type VistaTute,
 } from '../../juegos/tute';
 import type { Simulable } from '../niveles';
+import { iaTuteBasicaEnSimulacion } from '../tute-basica';
 import { bonoPartida, Ocultas } from './comun';
 
 /** Ganar la mano vale más que los puntos: el Tute se juega a manos ganadas. */
@@ -58,6 +59,7 @@ export function reconstruirTute(vista: VistaTute, azar: EstadoAzar): EstadoTute 
     ultimaBaza: vista.ultimaBaza,
     cantes: [...vista.cantes],
     puedeCantar: vista.puedeCantar,
+    ...(vista.capote !== undefined && { capote: vista.capote }),
     resultadosManos: [...vista.resultadosManos],
   };
 }
@@ -83,6 +85,12 @@ export const SIMULABLE_TUTE: Simulable<ConfigTute, EstadoTute, AccionTute, Vista
     const media = otros.reduce((s, p) => s + p, 0) / otros.length;
     return puntos[mio]! - media + premio + bonoPartida(tute.resultado(final), asiento);
   },
+  // El capote solo se canta si es seguro (lo decide la base): un capote de farol pierde la mano.
+  candidatas: (_vista, acciones, deLaBase) =>
+    acciones.filter((a) => a.tipo !== 'cantarCapote' || deLaBase.tipo === 'cantarCapote'),
+  // Quien cantó capote juega la línea que lo asegura, calculada con exactitud por la base.
+  decideLaBase: (vista) => vista.capote !== undefined && vista.capote === vista.asiento,
+  enSimulacion: iaTuteBasicaEnSimulacion,
   reconstrucciones: 24,
   presupuesto: 200,
 };

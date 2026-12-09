@@ -35,6 +35,9 @@
   );
   const tute = $derived(legales.find((a) => a.tipo === 'cantarTute'));
   const cambio = $derived(legales.find((a) => a.tipo === 'cambiarSiete'));
+  const capote = $derived(legales.find((a) => a.tipo === 'cantarCapote'));
+  /** La carta que cambia por la muestra (con 2) o por el pinte (con 3). */
+  const cartaCambiada = $derived(vista.pinte ?? vista.muestra);
 
   const puntosCante = (palo: string) => (palo === vista.triunfo ? 40 : 20);
   const nombre = (asiento: Asiento) => nombreAsiento(asiento, n, sesion.asiento, sesion.red);
@@ -67,13 +70,16 @@
   const tuteCerrado = $derived.by(() => {
     const ultima = vista.resultadosManos.at(-1);
     const manoNueva = vista.bazas.every((b) => b === 0) && vista.mesa.length === 0;
-    return ultima?.tute && (manoNueva || sesion.fin !== null) ? ultima : null;
+    return (ultima?.tute || ultima?.capote) && (manoNueva || sesion.fin !== null) ? ultima : null;
   });
 
   const aviso = $derived.by(() => {
     if (!enPausa) return null;
     if (tuteCerrado && tuteCerrado.ganador !== null) {
-      return T.tute.tuteGana(nombreBando(tuteCerrado.ganador));
+      const quien = nombreBando(tuteCerrado.ganador);
+      if (tuteCerrado.capote === 'hecho') return T.tute.capoteHecho(quien);
+      if (tuteCerrado.capote === 'fallido') return T.tute.capoteFallido(quien);
+      return T.tute.tuteGana(quien);
     }
     if (anunciado && vista.mesa.length === 0) {
       return T.tute.canta(nombre(anunciado.asiento), anunciado.puntos, T.cartas.palos[anunciado.palo] ?? anunciado.palo);
@@ -94,6 +100,9 @@
     <span>{T.brisca.triunfo}: <b class="triunfo">{T.cartas.palos[vista.triunfo] ?? vista.triunfo}</b></span>
     {#if vista.config.manos > 1}
       <span>{T.brisca.manosGanadas(enOrden(vista.config, vista.manosGanadas, sesion.asiento))}</span>
+    {/if}
+    {#if vista.capote !== undefined}
+      <b class="capote" data-testid="capote">{T.tute.capoteDe(nombre(vista.capote))}</b>
     {/if}
     {#if vista.cantes.length > 0}
       <span class="cantes" data-testid="cantes">
@@ -135,16 +144,28 @@
         }}>{T.tute.cantar(puntosCante(c.palo), T.cartas.palos[c.palo] ?? c.palo)}</button
       >
     {/each}
-    {#if cambio && vista.muestra}
+    {#if capote}
+      <button data-accion={capote.tipo} data-jugada={JSON.stringify(capote)}
+        class="principal"
+        data-testid="cantar-capote"
+        onclick={() => {
+          cancelar();
+          sesion.jugar(capote);
+        }}>{T.tute.cantarCapote}</button
+      >
+    {/if}
+    {#if cambio && cartaCambiada}
       <button data-accion={cambio.tipo} data-jugada={JSON.stringify(cambio)}
         class="principal"
-        data-testid="cambiar-muestra"
+        data-testid={vista.pinte === undefined ? 'cambiar-muestra' : 'cambiar-pinte'}
         onclick={() => {
           cancelar();
           sesion.jugar(cambio);
         }}
       >
-        {T.tute.cambiarSiete(nombreCarta(cartaDeCambio(vista.muestra)).toLowerCase())}
+        {(vista.pinte === undefined ? T.tute.cambiarSiete : T.tute.cambiarPinte)(
+          nombreCarta(cartaDeCambio(cartaCambiada)).toLowerCase(),
+        )}
       </button>
     {/if}
   {/snippet}
@@ -158,6 +179,10 @@
 
   .cantes {
     color: var(--texto);
+  }
+
+  .capote {
+    color: var(--acento);
   }
 
   .pareja {
