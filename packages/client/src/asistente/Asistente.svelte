@@ -49,7 +49,7 @@
   );
   /** El rival como lo nombra la mesa: «Compañero» en los juegos por parejas, «Rival 2»… */
   const nombre = ({ asiento, jugadores }: Lectura) =>
-    porParejas(juego, jugadores)
+    porParejas(juego, jugadores, sesion.config)
       ? nombreAsiento(asiento, jugadores, sesion.asiento, sesion.red)
       : nombreNumerado(asiento, jugadores, sesion.asiento, sesion.red, T.brisca.rivalN, T.brisca.rival);
   const lecturas = $derived(

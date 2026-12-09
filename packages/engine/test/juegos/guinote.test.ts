@@ -3,7 +3,7 @@ import { crearAzar } from '../../src/baraja/azar';
 import type { IdCarta } from '../../src/baraja/cartas';
 import {
   CONFIG_GUINOTE_POR_DEFECTO,
-  guinote,
+  guinoteClasico as guinote,
   type AccionGuinote,
   type ConfigGuinote,
   type EstadoGuinote,

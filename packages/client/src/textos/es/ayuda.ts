@@ -582,6 +582,16 @@ export const AYUDA = {
       ],
     },
     {
+      titulo: 'Variante: el Guiñote arrastrado',
+      texto: [
+        'Con la modalidad arrastrado se juega de 3, 4 o 5, cada uno por su cuenta, y no hay mazo. Con 3 se reparten 13 cartas a cada uno y la que sobra queda boca arriba (el pinte): marca el triunfo y nadie la juega. Con 4 se reparten 10 y con 5, 8: la última carta del que da se enseña, marca el triunfo y es suya.',
+        'Desde la primera baza hay que asistir y montar; sin el palo hay que fallar, y pisar el fallo de otro si se puede. Con la opción «Contrafallo», quien no puede pisar el fallo echa la carta que quiera. Con 3, durante la primera baza, quien tiene el 7 de triunfo puede cambiarlo por el pinte (por el 2 si el pinte es un 7 o menos).',
+        'Quien gana una baza puede cantar una pareja de Rey y Sota que tenga: un cante por baza ganada, y las cuarenta antes que las veinte. Quien reúne los cuatro Reyes o las cuatro Sotas canta el tute y gana la partida.',
+        'Cada uno suma sus tantos de mano en mano y gana quien llega a la meta con más que nadie; si hay empate en lo más alto, se juega otra mano.',
+      ],
+      ejemplo: 'arrastrado',
+    },
+    {
       titulo: 'Cómo jugar una carta',
       texto: [
         'Arrastra la carta a la mesa, o tócala y toca la mesa. Con un doble toque también se juega.',

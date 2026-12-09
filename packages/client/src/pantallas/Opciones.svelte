@@ -166,6 +166,9 @@
   });
   let chinchon: Editable<ConfigChinchon> = $state({ ...JUEGOS.chinchon.configPorDefecto });
   let guinote: Editable<ConfigGuinote> = $state({ ...JUEGOS.guinote.configPorDefecto });
+  /** Modalidad del Guiñote y jugadores del arrastrado, que no son los del clásico (2 o 4). */
+  let guinoteModalidad: 'clasico' | 'arrastrado' = $state('clasico');
+  let guinoteArrastradoJugadores: 3 | 4 | 5 = $state(3);
   let sieteYMedia: Editable<ConfigSieteYMedia> = $state({ ...JUEGOS.sieteYMedia.configPorDefecto });
   let freecell: Editable<ConfigFreeCell> = $state({ ...JUEGOS.freecell.configPorDefecto });
   let cinquillo: Editable<ConfigCinquillo> = $state({ ...JUEGOS.cinquillo.configPorDefecto });
@@ -321,6 +324,11 @@
    * El habanero solo es con 2 jugadores; con 3, el cambio del pinte es sí (`libre`) o no, y
    * `trasGanarBaza` no tiene sentido.
    */
+  function guinoteEnviado(): Editable<ConfigGuinote> {
+    if (guinoteModalidad === 'clasico') return { ...guinote, modalidad: 'clasico' };
+    return { ...guinote, modalidad: 'arrastrado', jugadores: guinoteArrastradoJugadores };
+  }
+
   function tuteEnviado(): Editable<ConfigTute> {
     if (tute.jugadores === 2) return tute;
     const cambioSiete = tute.jugadores === 3 && tute.cambioSiete !== 'no' ? 'libre' : tute.cambioSiete;
@@ -336,7 +344,7 @@
       tute: tuteEnviado(),
       escoba: { ...escoba, ...segunModo(escobaModo) },
       chinchon,
-      guinote,
+      guinote: guinoteEnviado(),
       sieteYMedia,
       freecell: { ...freecell, partida },
       cinquillo,
@@ -1481,24 +1489,50 @@
         {/each}
       </Eleccion>
     {:else if juego === 'guinote'}
-      <Eleccion titulo={T.opciones.jugadores}>
-        <label><input type="radio" bind:group={guinote.jugadores} value={2} /> {T.opciones.dosJugadores}</label>
-        <label><input type="radio" bind:group={guinote.jugadores} value={4} /> {T.opciones.cuatroJugadores}</label>
+      <Eleccion titulo={T.opciones.modalidadGuinote}>
+        <label
+          ><input type="radio" bind:group={guinoteModalidad} value="clasico" data-testid="guinote-clasico" />
+          {T.opciones.guinoteClasico}</label
+        >
+        <label
+          ><input type="radio" bind:group={guinoteModalidad} value="arrastrado" data-testid="guinote-arrastrado" />
+          {T.opciones.guinoteArrastrado}</label
+        >
       </Eleccion>
+      {#if guinoteModalidad === 'arrastrado'}
+        <Eleccion titulo={T.opciones.jugadores}>
+          {#each [3, 4, 5] as const as n (n)}
+            <label
+              ><input type="radio" bind:group={guinoteArrastradoJugadores} value={n} data-testid="guinote-jugadores-{n}" />
+              {T.opciones.jugadoresCadaUno(n)}</label
+            >
+          {/each}
+        </Eleccion>
+      {:else}
+        <Eleccion titulo={T.opciones.jugadores}>
+          <label><input type="radio" bind:group={guinote.jugadores} value={2} /> {T.opciones.dosJugadores}</label>
+          <label><input type="radio" bind:group={guinote.jugadores} value={4} /> {T.opciones.cuatroJugadores}</label>
+        </Eleccion>
+      {/if}
       <Eleccion titulo={T.opciones.puntosPartida}>
         {#each [101, 51, 151] as p (p)}
           <label><input type="radio" bind:group={guinote.meta} value={p} /> {T.opciones.puntosN(p)}</label>
         {/each}
       </Eleccion>
-      <Eleccion titulo={T.opciones.cambioSieteGuinote}>
-        <label><input type="radio" bind:group={guinote.cambioSiete} value="trasGanarBaza" /> {T.opciones.cambioSieteTrasBaza}</label>
-        <label><input type="radio" bind:group={guinote.cambioSiete} value="libre" /> {T.opciones.cambioSieteLibre}</label>
-        <label><input type="radio" bind:group={guinote.cambioSiete} value="no" /> {T.opciones.cambioNo}</label>
-      </Eleccion>
-      <Interruptor titulo={T.opciones.montar} descripcion={T.opciones.montarArrastreDesc}>
-        <input type="checkbox" role="switch" bind:checked={guinote.montarSobreCompanero} />
-      </Interruptor>
-      <Interruptor titulo={T.opciones.sobrefallo} descripcion={T.opciones.sobrefalloDesc}>
+      {#if guinoteModalidad === 'clasico'}
+        <Eleccion titulo={T.opciones.cambioSieteGuinote}>
+          <label><input type="radio" bind:group={guinote.cambioSiete} value="trasGanarBaza" /> {T.opciones.cambioSieteTrasBaza}</label>
+          <label><input type="radio" bind:group={guinote.cambioSiete} value="libre" /> {T.opciones.cambioSieteLibre}</label>
+          <label><input type="radio" bind:group={guinote.cambioSiete} value="no" /> {T.opciones.cambioNo}</label>
+        </Eleccion>
+        <Interruptor titulo={T.opciones.montar} descripcion={T.opciones.montarArrastreDesc}>
+          <input type="checkbox" role="switch" bind:checked={guinote.montarSobreCompanero} />
+        </Interruptor>
+      {/if}
+      <Interruptor
+        titulo={guinoteModalidad === 'arrastrado' ? T.opciones.contrafallo : T.opciones.sobrefallo}
+        descripcion={guinoteModalidad === 'arrastrado' ? T.opciones.contrafalloDesc : T.opciones.sobrefalloDesc}
+      >
         <input type="checkbox" role="switch" bind:checked={guinote.sobrefalloLibre} data-testid="opcion-sobrefallo" />
       </Interruptor>
     {:else if juego === 'tute'}

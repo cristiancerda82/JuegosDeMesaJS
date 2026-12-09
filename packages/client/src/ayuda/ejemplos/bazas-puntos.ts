@@ -133,6 +133,14 @@ export const BAZAS_PUNTOS: Partial<Record<IdJuego, EjemplosJuego>> = {
       0,
       E.guinote.baza.porque,
     ),
+    arrastrado: baza(
+      E.guinote.arrastrado.descripcion,
+      TRES,
+      ['espadas-1', 'oros-2', 'oros-4'],
+      'oros-6',
+      2,
+      E.guinote.arrastrado.porque,
+    ),
     canteGuinote: {
       tipo: 'cartas',
       descripcion: E.guinote.canteGuinote.descripcion,

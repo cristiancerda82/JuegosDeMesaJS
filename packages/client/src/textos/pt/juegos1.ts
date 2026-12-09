@@ -123,6 +123,12 @@ export const JUEGOS1 = {
     totalPartida: 'Total da partida',
     deVueltas: (meta: number) => `Ninguém chega a ${meta}: joga-se outra rodada.`,
     siguienteMano: 'Próxima mão',
+    tusTantos: (tantos: number, meta: number) => `Seus pontos: ${tantos} (a ${meta})`,
+    tuteGanaPartida: (quien: string) =>
+      quien === TU ? 'Tute! Você ganha a partida' : `Tute! ${quien} ganha a partida`,
+    manoCol: 'Mão',
+    totalCol: 'Total',
+    clasificacion: 'Classificação por pontos',
   },
 
   remigio: {

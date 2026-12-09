@@ -2,6 +2,9 @@ import {
   cartaDeCapote,
   cartasFuera,
   CONFIG_TUTE_POR_DEFECTO,
+  CONFIG_GUINOTE_POR_DEFECTO,
+  estadoArrastrado,
+  guinote,
   crearBaraja,
   tute,
   anotarManilla,
@@ -329,6 +332,35 @@ test('Cuarenta y tres: la baza, el cambio de la muestra y la liquidación', () =
     const [x, y, z] = valores.map(liquidacion).map(signo);
     expect(cuentas, tantos).toBe(`${x}, ${y} y ${z}`);
   }
+});
+
+test('Guiñote arrastrado: sin el palo hay que pisar el fallo, y gana quien lo pisa', () => {
+  const ejemplo = v.ejemplo('guinote', 'arrastrado', 'baza');
+  expect(triunfoDe(ejemplo)).toBe('oros');
+  gana(ejemplo, (e) => cartaGanadora(mesaDe(e), 'oros', VALORES_GUINOTE).asiento);
+  const r = guinote.crear(
+    { ...CONFIG_GUINOTE_POR_DEFECTO, jugadores: 3, modalidad: 'arrastrado' },
+    'ej',
+  );
+  if (!r.ok) throw new Error(r.error);
+  if (!estadoArrastrado(r.valor)) throw new Error('no es el arrastrado');
+  const [as, dos, cuatro] = ejemplo.jugadas.map((j) => j.id);
+  // Izquierda (asiento 2) no tiene espadas: el 4 de oros, que pisa el 2, y otras de bastos.
+  const estado = {
+    ...r.valor,
+    triunfo: 'oros' as const,
+    turno: 2,
+    mesa: [
+      { asiento: 0, carta: as! },
+      { asiento: 1, carta: dos! },
+    ],
+    manos: [['copas-5'], ['copas-6'], [cuatro!, 'bastos-1', 'bastos-12']] as IdCarta[][],
+  };
+  const legales = guinote.accionesLegales(estado, 2);
+  expect(legales).toEqual([{ tipo: 'jugar', carta: cuatro }]);
+  // El contrafallo solo libra a quien no puede pisar: aquí el 4 sigue siendo obligado.
+  const libre = { ...estado, config: { ...estado.config, sobrefalloLibre: true } };
+  expect(guinote.accionesLegales(libre, 2)).toEqual(legales);
 });
 
 test('el capote del Tute habanero es seguro', () => {

@@ -558,6 +558,16 @@ export const PARTE1 = {
       ],
     },
     {
+      titulo: 'Variante: o Guiñote arrastrado',
+      texto: [
+        'Na modalidade arrastrado jogam 3, 4 ou 5, cada um por si, e não há monte. Com 3, cada um recebe 13 cartas e a que sobra fica virada para cima (o pinte): marca o trunfo e ninguém a joga. Com 4 cada um recebe 10 e com 5, 8: a última carta de quem dá é mostrada, marca o trunfo e fica com ele.',
+        'Desde a primeira vaza é preciso seguir o naipe e superar a vaza; sem o naipe é preciso cortar, e sobrecortar o corte de outro se puder. Com a opção «Descarte livre», quem não pode sobrecortar joga qualquer carta. Com 3, durante a primeira vaza, quem tem o 7 de trunfo pode trocá-lo pelo pinte (pelo 2 se o pinte for um 7 ou menor).',
+        'Quem ganha uma vaza pode cantar um par de Rei e Valete que tenha: um canto por vaza ganha, e os 40 antes de qualquer 20. Quem junta os quatro Reis ou os quatro Valetes canta o tute e ganha a partida.',
+        'Cada um soma seus pontos de mão em mão e ganha quem chega à meta com mais que todos; se houver empate no topo, joga-se outra mão.',
+      ],
+      ejemplo: 'arrastrado',
+    },
+    {
       titulo: 'Como jogar uma carta',
       texto: [
         'Arraste a carta até a mesa, ou toque nela e toque na mesa. Com um toque duplo também se joga.',

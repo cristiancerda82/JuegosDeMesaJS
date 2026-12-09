@@ -1,7 +1,7 @@
 import type { EstadoAzar } from '../../baraja/azar';
 import { cartasFuera, crearBaraja } from '../../baraja/cartas';
 import {
-  guinote,
+  guinoteClasico as guinote,
   type AccionGuinote,
   type ConfigGuinote,
   type EstadoGuinote,

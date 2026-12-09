@@ -4,7 +4,7 @@ import { aleatorio, type Agente } from '../../src/ia/agente';
 import { iaGuinoteBasica } from '../../src/ia/guinote-basica';
 import {
   CONFIG_GUINOTE_POR_DEFECTO,
-  guinote,
+  guinoteClasico as guinote,
   type AccionGuinote,
   type ConfigGuinote,
   type EstadoGuinote,

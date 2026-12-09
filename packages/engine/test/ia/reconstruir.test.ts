@@ -7,7 +7,7 @@ import { brisca, CONFIG_BRISCA_POR_DEFECTO } from '../../src/juegos/brisca';
 import { CONFIG_TUTE_POR_DEFECTO, tute } from '../../src/juegos/tute';
 import { iaGuinoteBasica } from '../../src/ia/guinote-basica';
 import { reconstruirGuinote } from '../../src/ia/reconstruir/guinote';
-import { CONFIG_GUINOTE_POR_DEFECTO, guinote } from '../../src/juegos/guinote';
+import { CONFIG_GUINOTE_POR_DEFECTO, guinoteClasico as guinote } from '../../src/juegos/guinote';
 import { iaEscobaBasica } from '../../src/ia/escoba-basica';
 import { reconstruirEscoba } from '../../src/ia/reconstruir/escoba';
 import { CONFIG_ESCOBA_POR_DEFECTO, escoba } from '../../src/juegos/escoba';

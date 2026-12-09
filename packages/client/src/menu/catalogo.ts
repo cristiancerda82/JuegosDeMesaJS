@@ -404,6 +404,8 @@ export function normalizar(texto: string): string {
 /** Otros nombres con los que se busca un juego: sus variantes conocidas por otro nombre. */
 const OTROS_NOMBRES: Partial<Record<IdJuego, readonly string[]>> = {
   tuteGanaPierde: ['Tute cabrón'],
+  tute: ['Tute arrastrado', 'Tute habanero'],
+  guinote: ['Guiñote arrastrado'],
 };
 
 /**

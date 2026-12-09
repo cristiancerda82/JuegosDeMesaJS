@@ -381,7 +381,9 @@ import {
   type ConfigPinacle,
   type EstadoPinacle,
   type VistaPinacle,
+  type AccionJuegoGuinote,
   type AccionGuinote,
+  type AccionGuinoteArrastrado,
   type AccionSieteYMedia,
   type ConfigSieteYMedia,
   type AccionFreeCell,
@@ -411,8 +413,12 @@ import {
   type EstadoSieteYMedia,
   type VistaSieteYMedia,
   type ConfigGuinote,
+  type EstadoJuegoGuinote,
+  type VistaJuegoGuinote,
   type EstadoGuinote,
   type VistaGuinote,
+  type EstadoGuinoteArrastrado,
+  type VistaGuinoteArrastrado,
   type ConfigChinchon,
   type EstadoChinchon,
   type VistaChinchon,
@@ -570,7 +576,25 @@ export type SesionChinchon = SesionMesa<
   AccionChinchon,
   VistaChinchon
 >;
-export type SesionGuinote = SesionMesa<ConfigGuinote, EstadoGuinote, AccionGuinote, VistaGuinote>;
+export type SesionGuinote = SesionMesa<
+  ConfigGuinote,
+  EstadoJuegoGuinote,
+  AccionJuegoGuinote,
+  VistaJuegoGuinote
+>;
+/** La sesión del Guiñote vista según su modalidad, que no cambia durante la partida. */
+export type SesionGuinoteClasico = SesionMesa<
+  ConfigGuinote,
+  EstadoGuinote,
+  AccionGuinote,
+  VistaGuinote
+>;
+export type SesionGuinoteArrastrado = SesionMesa<
+  ConfigGuinote,
+  EstadoGuinoteArrastrado,
+  AccionGuinoteArrastrado,
+  VistaGuinoteArrastrado
+>;
 export type SesionCinquillo = SesionMesa<
   ConfigCinquillo,
   EstadoCinquillo,

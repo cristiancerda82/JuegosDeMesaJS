@@ -42,6 +42,12 @@ export const BAZAS_PUNTOS = {
       descripcion: 'Juegas la Sota de oros y el rival el Caballo de oros: gana tu Sota.',
       porque: 'En el Guiñote la Sota es más fuerte que el Caballo, al revés que en el Tute.',
     },
+    arrastrado: {
+      descripcion:
+        'Arrastrado de 3 con pinte de oros. Sales con el As de espadas; Derecha no tiene espadas y falla con el 2 de oros; Izquierda tampoco tiene espadas y tiene el 4 de oros.',
+      porque:
+        'Sin el palo de salida hay que fallar y pisar el fallo de otro si se puede: Izquierda tiene que echar el 4 de oros, y gana la baza.',
+    },
     canteGuinote: {
       descripcion:
         'El Rey y la Sota de copas: un cante de 20, o de 40 si las copas son el triunfo.',

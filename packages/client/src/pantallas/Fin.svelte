@@ -6,6 +6,8 @@
     notacionAjedrez,
     OBJETIVO_GIN_RUMMY,
     totalGenerala,
+    esArrastrado,
+    vistaArrastrada,
   } from '@juegos/engine';
   import { columnasBandos, nombresBandos } from '../mesas/bandos';
   import { nombreAsiento, nombreNumerado } from '../mesas/bazas/asientos';
@@ -15,6 +17,7 @@
   import ConteoMus from '../mesas/ConteoMus.svelte';
   import ResultadoChinchon from '../mesas/ResultadoChinchon.svelte';
   import ResumenGuinote from '../mesas/ResumenGuinote.svelte';
+  import ResumenGuinoteArrastrado from '../mesas/ResumenGuinoteArrastrado.svelte';
   import ResumenHoldem from '../mesas/ResumenHoldem.svelte';
   import ResumenCulo from '../mesas/ResumenCulo.svelte';
   import ResumenCanasta from '../mesas/ResumenCanasta.svelte';
@@ -217,6 +220,7 @@
       partida.id !== 'tomate' &&
       partida.id !== 'pokerChino' &&
       partida.id !== 'omaha' &&
+      !(partida.id === 'guinote' && esArrastrado(partida.sesion.vista.config)) &&
       partida.sesion.vista.config.jugadores === 4),
   );
 
@@ -318,13 +322,34 @@
         <ResumenTressette resultado={ultima} lados={[lados[0]!, lados[1]!]} bando={mio} />
       {/if}
     {:else if partida.id === 'guinote'}
-      {@const ultima = partida.sesion.vista.resultadosManos.at(-1)}
-      {#if ultima}
-        <ResumenGuinote resultado={ultima} lados={[lados[0]!, lados[1]!]} bando={mio} />
+      {@const vista = partida.sesion.vista}
+      {#if vistaArrastrada(vista)}
+        {@const ultima = vista.resultadosManos.at(-1)}
+        {@const n = vista.config.jugadores}
+        {@const nombre = (a: number) => nombreNumerado(a, n, yo, partida.sesion.red, T.brisca.rivalN)}
+        {#if ultima}
+          <ResumenGuinoteArrastrado resultado={ultima} {yo} {nombre} />
+        {/if}
+        <table data-testid="clasificacion-guinote-arrastrado">
+          <caption>{T.guinote.clasificacion}</caption>
+          <tbody>
+            {#each Array.from({ length: n }, (_, a) => a).sort((a, b) => vista.totales[b]! - vista.totales[a]!) as a, i (a)}
+              <tr><th scope="row">{nombre(a)}</th><td data-testid="tantos-fin-{i}">{vista.totales[a]}</td></tr>
+            {/each}
+          </tbody>
+        </table>
+        <p class="nota" data-testid="fin-guinote">
+          {T.fin.manosJugadasDeVueltas(vista.resultadosManos.length)}
+        </p>
+      {:else}
+        {@const ultima = vista.resultadosManos.at(-1)}
+        {#if ultima}
+          <ResumenGuinote resultado={ultima} lados={[lados[0]!, lados[1]!]} bando={mio} />
+        {/if}
+        <p class="nota" data-testid="fin-guinote">
+          {T.fin.manosJugadasDeVueltas(vista.resultadosManos.length)}
+        </p>
       {/if}
-      <p class="nota" data-testid="fin-guinote">
-        {T.fin.manosJugadasDeVueltas(partida.sesion.vista.resultadosManos.length)}
-      </p>
     {:else if partida.id === 'mus'}
       {@const vista = partida.sesion.vista}
       {@const ultima = vista.resultadosManos.at(-1)}

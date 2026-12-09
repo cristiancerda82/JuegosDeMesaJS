@@ -93,6 +93,13 @@ describe('catálogo del menú', () => {
     expect(coincideBusqueda(JUEGOS.tute.nombre, normalizar('cabrón'), 'tute')).toBe(false);
   });
 
+  it('encuentra el Guiñote y el Tute por sus variantes arrastradas', () => {
+    const arrastrado = normalizar('arrastrado');
+    expect(coincideBusqueda(JUEGOS.guinote.nombre, arrastrado, 'guinote')).toBe(true);
+    expect(coincideBusqueda(JUEGOS.tute.nombre, arrastrado, 'tute')).toBe(true);
+    expect(coincideBusqueda(JUEGOS.brisca.nombre, arrastrado, 'brisca')).toBe(false);
+  });
+
   it('normaliza sin tildes ni mayúsculas', () => {
     expect(normalizar(JUEGOS.guinote.nombre)).toContain('guinote');
     expect(normalizar('  ÉCARTÉ ')).toBe('ecarte');

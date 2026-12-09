@@ -41,6 +41,12 @@ export const BAZAS_PUNTOS = {
         'Você joga o Valete de ouros e o adversário o Cavalo de ouros: ganha o seu Valete.',
       porque: 'No Guiñote o Valete é mais forte que o Cavalo, ao contrário do Tute.',
     },
+    arrastrado: {
+      descripcion:
+        'Arrastrado a 3 com pinte de ouros. Você sai com o Ás de espadas; Direita não tem espadas e corta com o 2 de ouros; Esquerda também não tem espadas e tem o 4 de ouros.',
+      porque:
+        'Sem o naipe de saída é preciso cortar, e sobrecortar o corte de outro se puder: Esquerda tem de jogar o 4 de ouros, e ganha a vaza.',
+    },
     canteGuinote: {
       descripcion: 'O Rei e o Valete de copas: um canto de 20, ou de 40 se copas é trunfo.',
       resultado: '= 20 / 40',

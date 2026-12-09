@@ -92,6 +92,7 @@
   import MesaEscoba from '../mesas/MesaEscoba.svelte';
   import MesaFreeCell from '../mesas/MesaFreeCell.svelte';
   import MesaGuinote from '../mesas/MesaGuinote.svelte';
+  import MesaGuinoteArrastrado from '../mesas/MesaGuinoteArrastrado.svelte';
   import MesaKlondike from '../mesas/MesaKlondike.svelte';
   import MesaMus from '../mesas/MesaMus.svelte';
   import MesaPocha from '../mesas/MesaPocha.svelte';
@@ -106,7 +107,8 @@
   import MesaScorpion from '../mesas/MesaScorpion.svelte';
   import MesaBelleLucie from '../mesas/MesaBelleLucie.svelte';
   import MesaTute from '../mesas/MesaTute.svelte';
-  import type { Partida } from '../sesion/partida';
+  import type { Partida, SesionGuinoteArrastrado, SesionGuinoteClasico } from '../sesion/partida';
+  import { esArrastrado } from '@juegos/engine';
   import { T } from '../textos';
   import ComoSeJuega from './ComoSeJuega.svelte';
   import Fin from './Fin.svelte';
@@ -380,7 +382,11 @@
   {:else if partida.id === 'tute'}
     <MesaTute sesion={partida.sesion} />
   {:else if partida.id === 'guinote'}
-    <MesaGuinote sesion={partida.sesion} />
+    {#if esArrastrado(partida.sesion.vista.config)}
+      <MesaGuinoteArrastrado sesion={partida.sesion as unknown as SesionGuinoteArrastrado} />
+    {:else}
+      <MesaGuinote sesion={partida.sesion as unknown as SesionGuinoteClasico} />
+    {/if}
   {:else if partida.id === 'sieteYMedia'}
     <MesaSieteYMedia sesion={partida.sesion} />
   {:else}

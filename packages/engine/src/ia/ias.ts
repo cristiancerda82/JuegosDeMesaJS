@@ -9,7 +9,7 @@ import { iaChinchonBasica } from './chinchon-basica';
 import { iaCinquilloBasica } from './cinquillo-basica';
 import { iaCorazonesBasica } from './corazones-basica';
 import { iaEscobaBasica } from './escoba-basica';
-import { iaGuinoteBasica } from './guinote-basica';
+import { iaGuinoteJuegoBasica, SIMULABLE_JUEGO_GUINOTE } from './guinote-juego';
 import { iaMusBasica } from './mus-basica';
 import { conErrores, porSimulacion, type NivelIA, type Simulable } from './niveles';
 import { iaPinacleBasica } from './pinacle-basica';
@@ -20,7 +20,6 @@ import { SIMULABLE_CHINCHON } from './reconstruir/chinchon';
 import { SIMULABLE_CINQUILLO } from './reconstruir/cinquillo';
 import { SIMULABLE_CORAZONES } from './reconstruir/corazones';
 import { SIMULABLE_ESCOBA } from './reconstruir/escoba';
-import { SIMULABLE_GUINOTE } from './reconstruir/guinote';
 import { SIMULABLE_PINACLE } from './reconstruir/pinacle';
 import { SIMULABLE_POCHA } from './reconstruir/pocha';
 import { SIMULABLE_SIETE_Y_MEDIA } from './reconstruir/siete-y-media';
@@ -211,7 +210,8 @@ function niveles<C, E, A, V extends { readonly asiento: Asiento | null }>(
 export const IAS = {
   brisca: niveles(iaBriscaBasica, SIMULABLE_BRISCA),
   tute: niveles(iaTuteBasica, SIMULABLE_TUTE),
-  guinote: niveles(iaGuinoteBasica, SIMULABLE_GUINOTE),
+  // El clásico o el arrastrado, según la modalidad de la vista.
+  guinote: niveles(iaGuinoteJuegoBasica, SIMULABLE_JUEGO_GUINOTE),
   escoba: niveles(iaEscobaBasica, SIMULABLE_ESCOBA),
   chinchon: niveles(iaChinchonBasica, SIMULABLE_CHINCHON),
   sieteYMedia: niveles(iaSieteYMediaBasica, SIMULABLE_SIETE_Y_MEDIA),

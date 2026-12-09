@@ -559,6 +559,16 @@ export const PARTE1 = {
       ],
     },
     {
+      titulo: 'Variant: Guiñote arrastrado',
+      texto: [
+        'In the arrastrado mode 3, 4 or 5 play, each on their own, and there is no stock. With 3, each player gets 13 cards and the one left over goes face up (the pinte): it sets trumps and nobody plays it. With 4 each gets 10 and with 5, 8: the dealer’s last card is shown, sets trumps and stays in their hand.',
+        'From the first trick you must follow suit and beat the trick; without the suit you must trump, and overtrump someone else’s trump if you can. With the «Free discard» option, if you can’t overtrump you play any card. With 3, during the first trick, whoever holds the 7 of trumps may exchange it for the pinte (the 2 if the pinte is a 7 or lower).',
+        'Whoever wins a trick may declare a King and Jack pair they hold: one declaration per trick won, and 40 before any 20. Whoever holds all four Kings or all four Jacks declares tute and wins the game.',
+        'Everyone adds up their points hand after hand, and whoever reaches the target with more than anyone else wins; if there is a tie at the top, another hand is played.',
+      ],
+      ejemplo: 'arrastrado',
+    },
+    {
       titulo: 'How to play a card',
       texto: [
         'Drag the card to the table, or tap it and tap the table. A double tap also plays it.',

@@ -43,6 +43,12 @@ export const BAZAS_PUNTOS = {
         'You play the Jack of coins and your opponent the Knight of coins: your Jack wins.',
       porque: 'In Guiñote the Jack is stronger than the Knight, the other way round from Tute.',
     },
+    arrastrado: {
+      descripcion:
+        'Arrastrado with 3 and a coins pinte. You lead the Ace of swords; Right has no swords and trumps with the 2 of coins; Left has no swords either and holds the 4 of coins.',
+      porque:
+        'Without the suit led you must trump, and overtrump if you can: Left has to play the 4 of coins, and wins the trick.',
+    },
     canteGuinote: {
       descripcion:
         'The King and the Jack of cups: a declaration of 20, or of 40 if cups are trumps.',

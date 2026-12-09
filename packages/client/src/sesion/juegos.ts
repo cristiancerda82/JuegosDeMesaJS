@@ -633,10 +633,10 @@ import {
   type VistaSieteYMedia,
   CONFIG_GUINOTE_POR_DEFECTO,
   guinote,
-  type AccionGuinote,
+  type AccionJuegoGuinote,
   type ConfigGuinote,
-  type EstadoGuinote,
-  type VistaGuinote,
+  type EstadoJuegoGuinote,
+  type VistaJuegoGuinote,
   klondike,
   tute,
   escoba,
@@ -934,7 +934,12 @@ export type DefBrisca = DefJuego<ConfigBrisca, EstadoBrisca, AccionBrisca, Vista
 export type DefTute = DefJuego<ConfigTute, EstadoTute, AccionTute, VistaTute>;
 export type DefEscoba = DefJuego<ConfigEscoba, EstadoEscoba, AccionEscoba, VistaEscoba>;
 export type DefChinchon = DefJuego<ConfigChinchon, EstadoChinchon, AccionChinchon, VistaChinchon>;
-export type DefGuinote = DefJuego<ConfigGuinote, EstadoGuinote, AccionGuinote, VistaGuinote>;
+export type DefGuinote = DefJuego<
+  ConfigGuinote,
+  EstadoJuegoGuinote,
+  AccionJuegoGuinote,
+  VistaJuegoGuinote
+>;
 export type DefSieteYMedia = DefJuego<
   ConfigSieteYMedia,
   EstadoSieteYMedia,

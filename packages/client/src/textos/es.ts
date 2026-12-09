@@ -134,7 +134,8 @@ export const ES = {
     chinchon: 'Chinchón',
     chinchonDesc: 'Roba, descarta y liga escaleras y tríos para cerrar antes que nadie.',
     guinote: 'Guiñote',
-    guinoteDesc: 'Bazas, cantes con rey y sota y arrastre, en partidas a 101.',
+    guinoteDesc:
+      'Bazas, cantes con rey y sota y arrastre, en partidas a 101. Con la modalidad arrastrada, de 3 a 5 cada uno por su cuenta.',
     corazones: 'Corazones',
     corazonesDesc: 'Bazas con baraja francesa: evita los corazones y la Q de picas.',
     burro: 'Burro',
@@ -596,6 +597,10 @@ export const ES = {
     tuteClasico: 'Clásica',
     tuteHabanero: 'Habanero: triunfo a triunfo con baceta, sin tute y con capote',
     tresArrastrado: '3 jugadores: Tute arrastrado',
+    modalidadGuinote: 'Modalidad',
+    guinoteClasico: 'Clásico: de 2, o de 4 en parejas',
+    guinoteArrastrado: 'Arrastrado: de 3 a 5, cada uno por su cuenta',
+    jugadoresCadaUno: (n: number) => `${n} jugadores`,
     cambioPinte: 'Cambio del pinte por el 7 (o el 2) en la primera baza',
     cambioPinteSi: 'Se permite',
     contrafallo: 'Contrafallo',
@@ -860,6 +865,12 @@ export const ES = {
     totalPartida: 'Total de la partida',
     deVueltas: (meta: number) => `Nadie llega a ${meta}: se juega de vueltas.`,
     siguienteMano: 'Siguiente mano',
+    tusTantos: (tantos: number, meta: number) => `Tus tantos: ${tantos} (a ${meta})`,
+    tuteGanaPartida: (quien: string) =>
+      quien === 'Tú' ? '¡Tute! Ganas la partida' : `¡Tute! Gana la partida: ${quien}`,
+    manoCol: 'Mano',
+    totalCol: 'Total',
+    clasificacion: 'Clasificación por tantos',
   },
 
   remigio: {

@@ -26,9 +26,11 @@ const PAREJAS: ReadonlySet<IdJuego> = new Set<IdJuego>([
   'fiveHundred',
 ]);
 
-/** Con 4 jugadores, el de enfrente es el compañero. */
-export const porParejas = (juego: IdJuego, jugadores: number) =>
-  PAREJAS.has(juego) && jugadores === 4;
+/** Con 4 jugadores, el de enfrente es el compañero; en el Guiñote arrastrado, cada uno va solo. */
+export const porParejas = (juego: IdJuego, jugadores: number, config?: unknown) =>
+  PAREJAS.has(juego) &&
+  jugadores === 4 &&
+  (config as { readonly modalidad?: string } | undefined)?.modalidad !== 'arrastrado';
 
 /** Contratos del Barbu y del Rentz en los que se quieren las bazas (o no hay bazas). */
 const CONTRATOS_POSITIVOS: ReadonlySet<string> = new Set(['triunfo', 'positivo', 'domino']);
@@ -58,6 +60,6 @@ export function contextoAsistente<C, E, A, V>(
         ? // Con el general en juego, todos quieren bazas: él, todas; los demás, una.
           (vista: V) => (vista as { readonly general?: number | null }).general == null
         : familia === 'bazasEvitar',
-    parejas: porParejas(def.id, jugadores ?? 0),
+    parejas: porParejas(def.id, jugadores ?? 0, config),
   };
 }

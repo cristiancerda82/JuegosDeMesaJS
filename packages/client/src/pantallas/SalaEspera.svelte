@@ -47,7 +47,11 @@
     'pishti',
   ];
   const porParejas = $derived(
-    sala !== null && sala.asientos.length === 4 && PAREJAS.includes(sala.juego),
+    sala !== null &&
+      sala.asientos.length === 4 &&
+      PAREJAS.includes(sala.juego) &&
+      // El Guiñote arrastrado de 4 se juega cada uno por su cuenta.
+      (sala.config as { readonly modalidad?: string } | null)?.modalidad !== 'arrastrado',
   );
 
   // ── Invitar con un enlace (spec partidas-en-red, «Invitar con un enlace») ──

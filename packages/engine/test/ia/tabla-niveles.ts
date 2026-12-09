@@ -156,6 +156,13 @@ export const JUEGOS_CON_NIVELES: readonly JuegoConNiveles[] = [
     'bandos',
   ),
   entrada('Guiñote', guinote, CONFIG_GUINOTE_POR_DEFECTO, IAS.guinote, 'bandos'),
+  entrada(
+    'Guiñote arrastrado',
+    guinote,
+    { ...CONFIG_GUINOTE_POR_DEFECTO, modalidad: 'arrastrado' as const, jugadores: 3 as const },
+    IAS.guinote,
+    3,
+  ),
   entrada('Escoba', escoba, CONFIG_ESCOBA_POR_DEFECTO, IAS.escoba, 'bandos'),
   entrada('Chinchón', chinchon, CONFIG_CHINCHON_POR_DEFECTO, IAS.chinchon, 2),
   entrada('Siete y media', sieteYMedia, CONFIG_SIETE_Y_MEDIA_POR_DEFECTO, IAS.sieteYMedia, 2),

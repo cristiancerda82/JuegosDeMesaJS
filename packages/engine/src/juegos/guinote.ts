@@ -23,14 +23,23 @@ import {
 import type { Asiento, Fin, Juego } from '../motor/contrato';
 import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
+import {
+  guinoteArrastrado,
+  type AccionGuinoteArrastrado,
+  type EstadoGuinoteArrastrado,
+  type VistaGuinoteArrastrado,
+} from './guinote-arrastrado';
 
 export { VALORES_GUINOTE, type ValoresBazas } from '../motor/bazas';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
 
 export interface ConfigGuinote {
-  /** 2 jugadores, o 4 en parejas (asientos 0 y 2 contra 1 y 3). */
-  readonly jugadores: 2 | 4;
+  /**
+   * En el clásico, 2 jugadores, o 4 en parejas (asientos 0 y 2 contra 1 y 3); en el arrastrado,
+   * de 3 a 5, cada uno por su cuenta.
+   */
+  readonly jugadores: 2 | 3 | 4 | 5;
   /** Cambio del 7 (o el 2) de triunfo por la muestra. */
   readonly cambioSiete: 'no' | 'libre' | 'trasGanarBaza';
   /** Con 4 jugadores, si en el arrastre hay que superar la baza que ya gana el compañero. */
@@ -39,7 +48,15 @@ export interface ConfigGuinote {
   readonly meta: number;
   /** Sobrefallo libre: sin poder superar el fallo, se puede echar cualquier carta (opcional, por defecto no). */
   readonly sobrefalloLibre?: boolean;
+  /**
+   * El clásico (de 2 con robo, o de 4 en parejas) o el arrastrado (de 3 a 5, sin mazo). Opcional:
+   * sin ella, el clásico. En el arrastrado, el sobrefallo libre es el contrafallo, y el cambio del
+   * 7 y montar sobre el compañero no se aplican.
+   */
+  readonly modalidad?: ModalidadGuinote;
 }
+
+export type ModalidadGuinote = 'clasico' | 'arrastrado';
 
 export const CONFIG_GUINOTE_POR_DEFECTO: ConfigGuinote = {
   jugadores: 2,
@@ -258,7 +275,8 @@ function resolverBaza(e: EstadoGuinote): EstadoGuinote {
 
 // ── Juego ────────────────────────────────────────────────────────────────────
 
-export const guinote: Juego<ConfigGuinote, EstadoGuinote, AccionGuinote, VistaGuinote> = {
+/** El Guiñote clásico, de 2 o de 4 en parejas. */
+export const guinoteClasico: Juego<ConfigGuinote, EstadoGuinote, AccionGuinote, VistaGuinote> = {
   id: 'guinote',
 
   crear(config, semilla) {
@@ -370,9 +388,64 @@ export const guinote: Juego<ConfigGuinote, EstadoGuinote, AccionGuinote, VistaGu
   },
   finAnticipado: (e) =>
     anticipado(
-      guinote.resultado(e),
+      guinoteClasico.resultado(e),
       e.resultadosManos.at(-1)?.totalesTras,
       'mas',
-      guinote.asientos(e),
+      guinoteClasico.asientos(e),
     ),
+};
+
+// ── El juego con sus dos modalidades ─────────────────────────────────────────
+
+export type EstadoJuegoGuinote = EstadoGuinote | EstadoGuinoteArrastrado;
+export type VistaJuegoGuinote = VistaGuinote | VistaGuinoteArrastrado;
+/** Las acciones del arrastrado incluyen las del clásico. */
+export type AccionJuegoGuinote = AccionGuinoteArrastrado;
+
+export const esArrastrado = (config: Pick<ConfigGuinote, 'modalidad'>) =>
+  config.modalidad === 'arrastrado';
+export const estadoArrastrado = (e: EstadoJuegoGuinote): e is EstadoGuinoteArrastrado =>
+  esArrastrado(e.config);
+export const vistaArrastrada = (v: VistaJuegoGuinote): v is VistaGuinoteArrastrado =>
+  esArrastrado(v.config);
+
+/**
+ * El Guiñote: el clásico o, con la modalidad `arrastrado`, el de 3 a 5 jugadores, que tiene su
+ * propio motor. La modalidad viaja en la config del estado y de la vista.
+ */
+export const guinote: Juego<
+  ConfigGuinote,
+  EstadoJuegoGuinote,
+  AccionJuegoGuinote,
+  VistaJuegoGuinote
+> = {
+  id: 'guinote',
+  crear(config, semilla) {
+    const modalidad = config.modalidad ?? 'clasico';
+    if (modalidad !== 'clasico' && modalidad !== 'arrastrado') {
+      return error('Modalidad del Guiñote inválida');
+    }
+    if (modalidad === 'arrastrado') return guinoteArrastrado.crear(config, semilla);
+    // El clásico guarda su config de siempre, sin la modalidad.
+    const { modalidad: _, ...clasica } = config;
+    return guinoteClasico.crear(clasica, semilla);
+  },
+  asientos: (e) => e.config.jugadores,
+  accionesLegales: (e, asiento) =>
+    estadoArrastrado(e)
+      ? guinoteArrastrado.accionesLegales(e, asiento)
+      : guinoteClasico.accionesLegales(e, asiento),
+  transicion(e, asiento, accion) {
+    if (estadoArrastrado(e)) return guinoteArrastrado.transicion(e, asiento, accion);
+    if (accion.tipo === 'cantarTute') throw new Error('En el Guiñote clásico no se canta el tute');
+    return guinoteClasico.transicion(e, asiento, accion);
+  },
+  vistaDe: (e, asiento) =>
+    estadoArrastrado(e)
+      ? guinoteArrastrado.vistaDe(e, asiento)
+      : guinoteClasico.vistaDe(e, asiento),
+  resultado: (e) =>
+    estadoArrastrado(e) ? guinoteArrastrado.resultado(e) : guinoteClasico.resultado(e),
+  finAnticipado: (e) =>
+    estadoArrastrado(e) ? guinoteArrastrado.finAnticipado!(e) : guinoteClasico.finAnticipado!(e),
 };
