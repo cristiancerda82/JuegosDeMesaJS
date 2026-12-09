@@ -4,7 +4,7 @@ import { crearBaraja, type IdCarta } from '../baraja/cartas';
 import type { Asiento, Fin, Juego } from '../motor/contrato';
 import { anticipado } from '../motor/fin-anticipado';
 import { error, ok } from '../resultado';
-import { mejorManoPoker, type CategoriaPoker } from './holdem-manos';
+import { mejorManoPoker, type CategoriaPoker, type ManoPoker } from './holdem-manos';
 
 export * from './holdem-manos';
 
@@ -80,8 +80,8 @@ export interface ResultadoManoHoldem {
   readonly eliminadosTras: readonly boolean[];
 }
 
-export interface EstadoHoldem {
-  readonly config: ConfigHoldem;
+export interface EstadoComunes<C extends ConfigHoldem = ConfigHoldem> {
+  readonly config: C;
   readonly azar: EstadoAzar;
   readonly numeroMano: number;
   readonly boton: Asiento;
@@ -117,8 +117,8 @@ export interface EstadoHoldem {
   readonly resultadosManos: readonly ResultadoManoHoldem[];
 }
 
-export interface VistaHoldem {
-  readonly config: ConfigHoldem;
+export interface VistaComunes<C extends ConfigHoldem = ConfigHoldem> {
+  readonly config: C;
   readonly asiento: Asiento | null;
   readonly miMano: readonly IdCarta[] | null;
   readonly numeroMano: number;
@@ -140,11 +140,32 @@ export interface VistaHoldem {
   readonly ultimaSubida: number;
   /** Los botes con lo apostado hasta ahora, también en la ronda. */
   readonly botes: readonly BoteHoldem[];
-  readonly ultimaAccion: EstadoHoldem['ultimaAccion'];
+  readonly ultimaAccion: EstadoComunes<C>['ultimaAccion'];
   readonly resultadosManos: readonly ResultadoManoHoldem[];
 }
 
+export type EstadoHoldem = EstadoComunes<ConfigHoldem>;
+export type VistaHoldem = VistaComunes<ConfigHoldem>;
+
 // ── Reglas ───────────────────────────────────────────────────────────────────
+
+/**
+ * Lo que cambia entre los pókeres de cartas comunes (spec juego-omaha, design del Omaha,
+ * decisión 1): el Texas Hold'em y el Omaha comparten todo lo demás.
+ */
+export interface ReglasComunes {
+  readonly cartasPropias: 2 | 4;
+  /** La mejor mano con las cartas propias y las comunes. */
+  mejorMano(propias: readonly IdCarta[], comunes: readonly IdCarta[]): ManoPoker;
+  /** Si nadie puede subir más que el bote. */
+  readonly limiteBote: boolean;
+}
+
+export const REGLAS_HOLDEM: ReglasComunes = {
+  cartasPropias: 2,
+  mejorMano: (propias, comunes) => mejorManoPoker([...propias, ...comunes]),
+  limiteBote: false,
+};
 
 const FASES: readonly FaseHoldem[] = ['preflop', 'flop', 'turn', 'river'];
 
@@ -210,6 +231,7 @@ export function botesEnJuegoHoldem(
 }
 
 function nuevaMano(
+  r: ReglasComunes,
   config: ConfigHoldem,
   azar: EstadoAzar,
   numeroMano: number,
@@ -223,7 +245,7 @@ function nuevaMano(
   const { cartas, azar: azarSiguiente } = barajar(crearBaraja('francesa52'), azar);
   const mazo = [...cartas];
   const manos: IdCarta[][] = Array.from({ length: n }, () => []);
-  for (let ronda = 0; ronda < 2; ronda++) {
+  for (let ronda = 0; ronda < r.cartasPropias; ronda++) {
     for (let k = 1; k <= n; k++) {
       const a = (boton + k) % n;
       if (!eliminados[a]) manos[a]!.push(mazo.shift()!);
@@ -269,7 +291,7 @@ function nuevaMano(
     resultadosManos,
   };
   // Antes del flop empieza el de después de la ciega grande (con 2, el botón).
-  return continuar(base, dos ? boton : siguienteVivo(eliminados, bb));
+  return continuar(r, base, dos ? boton : siguienteVivo(eliminados, bb));
 }
 
 /** El primer asiento pendiente que puede actuar, empezando por `desde`. */
@@ -283,16 +305,16 @@ function primerPendiente(e: EstadoHoldem, desde: Asiento): Asiento | null {
 }
 
 /** Tras una acción: el siguiente en hablar, la siguiente calle o el final de la mano. */
-function continuar(e: EstadoHoldem, desde: Asiento): EstadoHoldem {
+function continuar(r: ReglasComunes, e: EstadoHoldem, desde: Asiento): EstadoHoldem {
   const n = e.config.jugadores;
   const quedan = Array.from({ length: n }, (_, a) => a).filter((a) => enLaMano(e, a));
-  if (quedan.length === 1) return ganaSinShowdown(e, quedan[0]!);
+  if (quedan.length === 1) return ganaSinShowdown(r, e, quedan[0]!);
   const siguiente = primerPendiente(e, desde);
   if (siguiente !== null) return { ...e, turno: siguiente };
 
   // Fin de la ronda.
   const capaces = quedan.filter((a) => !e.allIn[a]).length;
-  if (e.fase === 'river' || capaces <= 1) return showdown(e);
+  if (e.fase === 'river' || capaces <= 1) return showdown(r, e);
   const fase = FASES[FASES.indexOf(e.fase) + 1]!;
   const descubre = e.fase === 'preflop' ? 3 : 1;
   const nueva: EstadoHoldem = {
@@ -306,19 +328,19 @@ function continuar(e: EstadoHoldem, desde: Asiento): EstadoHoldem {
     pendientes: Array.from({ length: n }, (_, a) => puedeActuar(e, a)),
     puedeSubir: new Array<boolean>(n).fill(true),
   };
-  return continuar(nueva, siguienteVivo(e.eliminados, e.boton));
+  return continuar(r, nueva, siguienteVivo(e.eliminados, e.boton));
 }
 
-function ganaSinShowdown(e: EstadoHoldem, ganador: Asiento): EstadoHoldem {
+function ganaSinShowdown(r: ReglasComunes, e: EstadoHoldem, ganador: Asiento): EstadoHoldem {
   const total = e.aportado.reduce((s, x) => s + x, 0);
   const fichas = e.fichas.map((f, a) => (a === ganador ? f + total : f));
   const botes: BoteRepartidoHoldem[] = [
     { cantidad: total, participantes: [ganador], ganadores: [ganador], porGanador: [total] },
   ];
-  return cerrarMano(e, fichas, botes, [], ganador, e.comunes);
+  return cerrarMano(r, e, fichas, botes, [], ganador, e.comunes);
 }
 
-function showdown(e: EstadoHoldem): EstadoHoldem {
+function showdown(r: ReglasComunes, e: EstadoHoldem): EstadoHoldem {
   const n = e.config.jugadores;
   const faltan = 5 - e.comunes.length;
   const comunes = [...e.comunes, ...e.mazo.slice(0, faltan)];
@@ -326,7 +348,7 @@ function showdown(e: EstadoHoldem): EstadoHoldem {
   const manos = new Map(
     Array.from({ length: n }, (_, a) => a)
       .filter((a) => enMano[a])
-      .map((a) => [a, mejorManoPoker([...e.manos[a]!, ...comunes])]),
+      .map((a) => [a, r.mejorMano(e.manos[a]!, comunes)]),
   );
   const fichas = [...e.fichas];
   const orden = (a: Asiento) => (a - e.boton - 1 + n) % n;
@@ -347,11 +369,12 @@ function showdown(e: EstadoHoldem): EstadoHoldem {
     categoria: m.categoria,
     jugada: m.cartas,
   }));
-  return cerrarMano(e, fichas, botes, ensenadas, null, comunes);
+  return cerrarMano(r, e, fichas, botes, ensenadas, null, comunes);
 }
 
 /** Apunta el resultado, elimina a quien se quedó sin fichas y reparte otra mano o termina. */
 function cerrarMano(
+  r: ReglasComunes,
   e: EstadoHoldem,
   fichas: readonly number[],
   botes: readonly BoteRepartidoHoldem[],
@@ -392,6 +415,7 @@ function cerrarMano(
   };
   if (terminada(cerrada)) return cerrada;
   return nuevaMano(
+    r,
     e.config,
     e.azar,
     e.numeroMano + 1,
@@ -405,154 +429,180 @@ function cerrarMano(
 
 // ── Juego ────────────────────────────────────────────────────────────────────
 
-export const holdem: Juego<ConfigHoldem, EstadoHoldem, AccionHoldem, VistaHoldem> = {
-  id: 'holdem',
+/**
+ * Un póker de cartas comunes con sus reglas: el Texas Hold'em y el Omaha. `limpiar` valida la
+ * configuración y la deja solo con sus campos (o da el error). El estado, las acciones y la
+ * vista son los del Texas Hold'em, con la configuración de cada juego.
+ */
+export function juegoDeComunes<C extends ConfigHoldem>(
+  id: string,
+  limpiar: (config: C) => C | string,
+  reglasDe: (config: C) => ReglasComunes,
+): Juego<C, EstadoComunes<C>, AccionHoldem, VistaComunes<C>> {
+  const reglas = (e: EstadoHoldem) => reglasDe(e.config as C);
+  const juego: Juego<C, EstadoComunes<C>, AccionHoldem, VistaComunes<C>> = {
+    id,
 
-  crear(config, semilla) {
-    if (![2, 3, 4, 5, 6].includes(config.jugadores)) {
-      return error('El Texas Hold’em se juega de 2 a 6 jugadores');
-    }
-    const limpia: ConfigHoldem = { jugadores: config.jugadores };
-    const n = limpia.jugadores;
-    return ok(
-      nuevaMano(
-        limpia,
-        crearAzar(semilla),
-        1,
-        0,
-        new Array<number>(n).fill(FICHAS_INICIALES_HOLDEM),
-        new Array<boolean>(n).fill(false),
-        [],
-        [],
-      ),
-    );
-  },
+    crear(config, semilla) {
+      const limpia = limpiar(config);
+      if (typeof limpia === 'string') return error(limpia);
+      const n = limpia.jugadores;
+      return ok(
+        nuevaMano(
+          reglasDe(limpia),
+          limpia,
+          crearAzar(semilla),
+          1,
+          0,
+          new Array<number>(n).fill(FICHAS_INICIALES_HOLDEM),
+          new Array<boolean>(n).fill(false),
+          [],
+          [],
+        ) as EstadoComunes<C>,
+      );
+    },
 
-  asientos: (e) => e.config.jugadores,
+    asientos: (e) => e.config.jugadores,
 
-  accionesLegales(e, asiento) {
-    if (terminada(e) || asiento !== e.turno || !puedeActuar(e, asiento)) return [];
-    const acciones: AccionHoldem[] = [{ tipo: 'retirarse' }];
-    const aIgualar = e.apuestaMaxima - e.apuestas[asiento]!;
-    acciones.push(aIgualar === 0 ? { tipo: 'pasar' } : { tipo: 'igualar' });
-    const maximo = e.apuestas[asiento]! + e.fichas[asiento]!;
-    if (e.puedeSubir[asiento] && maximo > e.apuestaMaxima) {
-      const minimo = Math.min(e.apuestaMaxima + e.ultimaSubida, maximo);
-      for (let hasta = minimo; hasta <= maximo; hasta++) acciones.push({ tipo: 'subir', hasta });
-    }
-    return acciones;
-  },
-
-  transicion(e, asiento, accion) {
-    const n = e.config.jugadores;
-    const fichas = [...e.fichas];
-    const apuestas = [...e.apuestas];
-    const aportado = [...e.aportado];
-    const allIn = [...e.allIn];
-    const retirados = [...e.retirados];
-    const pendientes = [...e.pendientes];
-    const puedeSubir = [...e.puedeSubir];
-    let { apuestaMaxima, ultimaSubida } = e;
-    const pagar = (x: number) => {
-      const pago = Math.min(x, fichas[asiento]!);
-      fichas[asiento]! -= pago;
-      apuestas[asiento]! += pago;
-      aportado[asiento]! += pago;
-      if (fichas[asiento] === 0) allIn[asiento] = true;
-      return pago;
-    };
-    let cantidad = 0;
-    switch (accion.tipo) {
-      case 'retirarse':
-        retirados[asiento] = true;
-        break;
-      case 'pasar':
-        break;
-      case 'igualar':
-        cantidad = pagar(apuestaMaxima - apuestas[asiento]!);
-        break;
-      case 'subir': {
-        pagar(accion.hasta - apuestas[asiento]!);
-        cantidad = accion.hasta;
-        const subida = accion.hasta - apuestaMaxima;
-        const completa = subida >= ultimaSubida;
-        for (let a = 0; a < n; a++) {
-          if (a === asiento || e.eliminados[a] || retirados[a] || allIn[a]) continue;
-          if (completa) {
-            pendientes[a] = true;
-            puedeSubir[a] = true;
-          } else if (!pendientes[a]) {
-            // Un all-in corto no reabre las apuestas a quien ya había actuado.
-            pendientes[a] = true;
-            puedeSubir[a] = false;
-          }
-        }
-        if (completa) ultimaSubida = subida;
-        apuestaMaxima = accion.hasta;
-        break;
+    accionesLegales(e, asiento) {
+      if (terminada(e) || asiento !== e.turno || !puedeActuar(e, asiento)) return [];
+      const acciones: AccionHoldem[] = [{ tipo: 'retirarse' }];
+      const aIgualar = e.apuestaMaxima - e.apuestas[asiento]!;
+      acciones.push(aIgualar === 0 ? { tipo: 'pasar' } : { tipo: 'igualar' });
+      let maximo = e.apuestas[asiento]! + e.fichas[asiento]!;
+      if (reglas(e).limiteBote) {
+        // Límite del bote: igualar y subir lo que hay en la mesa tras igualar.
+        const bote = e.aportado.reduce((s, x) => s + x, 0) + aIgualar;
+        maximo = Math.min(maximo, e.apuestaMaxima + bote);
       }
-    }
-    pendientes[asiento] = false;
-    const tras: EstadoHoldem = {
-      ...e,
-      fichas,
-      apuestas,
-      aportado,
-      allIn,
-      retirados,
-      pendientes,
-      puedeSubir,
-      apuestaMaxima,
-      ultimaSubida,
-      ultimaAccion: { asiento, tipo: accion.tipo, cantidad },
-    };
-    return continuar(tras, (asiento + 1) % n);
-  },
+      if (e.puedeSubir[asiento] && maximo > e.apuestaMaxima) {
+        const minimo = Math.min(e.apuestaMaxima + e.ultimaSubida, maximo);
+        for (let hasta = minimo; hasta <= maximo; hasta++) acciones.push({ tipo: 'subir', hasta });
+      }
+      return acciones;
+    },
 
-  vistaDe(e, asiento) {
-    const n = e.config.jugadores;
-    const enMano = Array.from({ length: n }, (_, a) => enLaMano(e, a));
-    return {
-      config: e.config,
-      asiento,
-      miMano: asiento === null ? null : [...e.manos[asiento]!],
-      numeroMano: e.numeroMano,
-      ciegas: ciegasHoldem(e.numeroMano),
-      boton: e.boton,
-      fichas: [...e.fichas],
-      eliminados: [...e.eliminados],
-      eliminacion: [...e.eliminacion],
-      cartasEnMano: e.manos.map((m, a) => (enMano[a] ? m.length : 0)),
-      comunes: [...e.comunes],
-      fase: e.fase,
-      turno: terminada(e) ? null : e.turno,
-      apuestas: [...e.apuestas],
-      aportado: [...e.aportado],
-      retirados: [...e.retirados],
-      allIn: [...e.allIn],
-      apuestaMaxima: e.apuestaMaxima,
-      ultimaSubida: e.ultimaSubida,
-      botes: botesEnJuegoHoldem(e.aportado, enMano, e.allIn),
-      ultimaAccion: e.ultimaAccion,
-      resultadosManos: [...e.resultadosManos],
-    };
-  },
+    transicion(e, asiento, accion) {
+      const n = e.config.jugadores;
+      const fichas = [...e.fichas];
+      const apuestas = [...e.apuestas];
+      const aportado = [...e.aportado];
+      const allIn = [...e.allIn];
+      const retirados = [...e.retirados];
+      const pendientes = [...e.pendientes];
+      const puedeSubir = [...e.puedeSubir];
+      let { apuestaMaxima, ultimaSubida } = e;
+      const pagar = (x: number) => {
+        const pago = Math.min(x, fichas[asiento]!);
+        fichas[asiento]! -= pago;
+        apuestas[asiento]! += pago;
+        aportado[asiento]! += pago;
+        if (fichas[asiento] === 0) allIn[asiento] = true;
+        return pago;
+      };
+      let cantidad = 0;
+      switch (accion.tipo) {
+        case 'retirarse':
+          retirados[asiento] = true;
+          break;
+        case 'pasar':
+          break;
+        case 'igualar':
+          cantidad = pagar(apuestaMaxima - apuestas[asiento]!);
+          break;
+        case 'subir': {
+          pagar(accion.hasta - apuestas[asiento]!);
+          cantidad = accion.hasta;
+          const subida = accion.hasta - apuestaMaxima;
+          const completa = subida >= ultimaSubida;
+          for (let a = 0; a < n; a++) {
+            if (a === asiento || e.eliminados[a] || retirados[a] || allIn[a]) continue;
+            if (completa) {
+              pendientes[a] = true;
+              puedeSubir[a] = true;
+            } else if (!pendientes[a]) {
+              // Un all-in corto no reabre las apuestas a quien ya había actuado.
+              pendientes[a] = true;
+              puedeSubir[a] = false;
+            }
+          }
+          if (completa) ultimaSubida = subida;
+          apuestaMaxima = accion.hasta;
+          break;
+        }
+      }
+      pendientes[asiento] = false;
+      const tras: EstadoHoldem = {
+        ...e,
+        fichas,
+        apuestas,
+        aportado,
+        allIn,
+        retirados,
+        pendientes,
+        puedeSubir,
+        apuestaMaxima,
+        ultimaSubida,
+        ultimaAccion: { asiento, tipo: accion.tipo, cantidad },
+      };
+      return continuar(reglas(e), tras, (asiento + 1) % n) as EstadoComunes<C>;
+    },
 
-  resultado(e): Fin | null {
-    if (!terminada(e)) return null;
-    const n = e.config.jugadores;
-    const ganador = e.eliminados.findIndex((x) => !x);
-    // Posición de cada uno: el ganador 1, el último eliminado 2…
-    const puntos = new Array<number>(n).fill(0);
-    puntos[ganador] = 1;
-    [...e.eliminacion].reverse().forEach((a, i) => (puntos[a] = i + 2));
-    return { ganadores: [ganador], empate: false, puntos };
-  },
-  finAnticipado: (e) =>
-    anticipado(
-      holdem.resultado(e),
-      e.resultadosManos.at(-1)?.fichasTras,
-      'mas',
-      holdem.asientos(e),
-    ),
-};
+    vistaDe(e, asiento) {
+      const n = e.config.jugadores;
+      const enMano = Array.from({ length: n }, (_, a) => enLaMano(e, a));
+      return {
+        config: e.config,
+        asiento,
+        miMano: asiento === null ? null : [...e.manos[asiento]!],
+        numeroMano: e.numeroMano,
+        ciegas: ciegasHoldem(e.numeroMano),
+        boton: e.boton,
+        fichas: [...e.fichas],
+        eliminados: [...e.eliminados],
+        eliminacion: [...e.eliminacion],
+        cartasEnMano: e.manos.map((m, a) => (enMano[a] ? m.length : 0)),
+        comunes: [...e.comunes],
+        fase: e.fase,
+        turno: terminada(e) ? null : e.turno,
+        apuestas: [...e.apuestas],
+        aportado: [...e.aportado],
+        retirados: [...e.retirados],
+        allIn: [...e.allIn],
+        apuestaMaxima: e.apuestaMaxima,
+        ultimaSubida: e.ultimaSubida,
+        botes: botesEnJuegoHoldem(e.aportado, enMano, e.allIn),
+        ultimaAccion: e.ultimaAccion,
+        resultadosManos: [...e.resultadosManos],
+      };
+    },
+
+    resultado(e): Fin | null {
+      if (!terminada(e)) return null;
+      const n = e.config.jugadores;
+      const ganador = e.eliminados.findIndex((x) => !x);
+      // Posición de cada uno: el ganador 1, el último eliminado 2…
+      const puntos = new Array<number>(n).fill(0);
+      puntos[ganador] = 1;
+      [...e.eliminacion].reverse().forEach((a, i) => (puntos[a] = i + 2));
+      return { ganadores: [ganador], empate: false, puntos };
+    },
+    finAnticipado: (e) =>
+      anticipado(
+        juego.resultado(e),
+        e.resultadosManos.at(-1)?.fichasTras,
+        'mas',
+        juego.asientos(e),
+      ),
+  };
+  return juego;
+}
+
+export const holdem = juegoDeComunes<ConfigHoldem>(
+  'holdem',
+  (config) =>
+    [2, 3, 4, 5, 6].includes(config.jugadores)
+      ? { jugadores: config.jugadores }
+      : 'El Texas Hold’em se juega de 2 a 6 jugadores',
+  () => REGLAS_HOLDEM,
+);

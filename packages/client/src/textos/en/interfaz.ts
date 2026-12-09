@@ -140,6 +140,7 @@ export const INTERFAZ = {
     julepe: 'Julepe',
     tomate: 'Tomate',
     pokerChino: 'Chinese Poker',
+    omaha: 'Omaha',
     tuteSubastado: 'Auction Tute',
     cuatrola: 'Cuatrola',
     mentiroso: 'Cheat',
@@ -306,6 +307,8 @@ export const INTERFAZ = {
       'For 3 or 4: bid how many points you will make, choose trumps and play alone against the rest.',
     julepeDesc:
       'For 3 to 6: decide whether to play the hand and take two tricks, or pay the julepe.',
+    omahaDesc:
+      'Hold’em’s cousin: four hole cards, of which you use exactly two with three from the board, and pot-limit betting.',
     pokerChinoDesc:
       'No betting: arrange your 13 cards into three poker hands, each better than the one above, and compare them row by row with each rival.',
     tomateDesc:
@@ -527,6 +530,9 @@ export const INTERFAZ = {
       'Bailarla: the dealer may play without looking at their cards; they collect double per trick and, if they don’t take 2, pay a double julepe.',
     defensaJulepeDesc:
       'Defending the pot: if only one player plays, the dealer defends it with 6 cards and doesn’t pay julepe if they lose.',
+    apuestasOmaha: 'Betting',
+    limiteBote: 'Pot limit: nobody raises more than the pot',
+    sinLimite: 'No limit: up to all your chips',
     naturalesPokerChino: 'Naturals',
     naturalesPokerChinoDesc:
       'Dragon, six pairs, three straights or three flushes win without comparing rows.',

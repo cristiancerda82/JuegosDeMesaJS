@@ -47,6 +47,7 @@ export const AYUDA = {
     eleusis: 'Cómo se juega al Eleusis',
     giley: 'Cómo se juega al Giley',
     pokerChino: 'Cómo se juega al Póker chino',
+    omaha: 'Cómo se juega al Omaha',
     spider: 'Cómo se juega al Spider',
     piramide: 'Cómo se juega a la Pirámide',
     golf: 'Cómo se juega al Golf',
@@ -4788,6 +4789,49 @@ export const AYUDA = {
       plegada: true,
       texto: [
         'Es uno de los juegos de tablero más antiguos: se han encontrado tableros grabados en piedra de época romana y en templos de distintas épocas, y fue muy popular en la Europa medieval, donde aparece en el Libro de los juegos de Alfonso X. Se le conoce como molino, alquerque de nueve o tres en raya grande, y en inglés como «nine men’s morris».',
+      ],
+    },
+  ],
+
+  omaha: [
+    {
+      titulo: 'El objetivo',
+      texto: [
+        'Un torneo de póker de 2 a 6 jugadores, como el Texas Hold’em: cada uno empieza con 100 fichas, quien se queda sin ellas queda eliminado y gana el último. Las ciegas empiezan en 1/2 y suben cada 10 manos.',
+      ],
+    },
+    {
+      titulo: 'Dos propias y tres comunes',
+      texto: [
+        'Cada jugador recibe 4 cartas tapadas, y en la mesa salen 5 comunes: 3 en el flop, 1 en el turn y 1 en el river, con una ronda de apuestas antes y después de cada una.',
+        'Tu jugada es la mejor mano de póker con exactamente dos de tus cartas y exactamente tres de la mesa. Ni una más ni una menos: con cuatro corazones en la mano y uno solo en la mesa no tienes color.',
+      ],
+      ejemplo: 'color',
+    },
+    {
+      titulo: 'El límite del bote',
+      texto: [
+        'Con el límite del bote, que es como más se juega, nadie puede subir más que el bote. La subida más alta es igualar y añadir todo lo que haya en la mesa después de igualar. También se puede jugar sin límite, en las opciones.',
+      ],
+      ejemplo: 'limite',
+    },
+    {
+      titulo: 'El showdown',
+      texto: [
+        'Si todos se retiran menos uno, ese se lleva el bote. Si no, se enseñan las cartas y gana la mejor jugada de dos propias y tres comunes. En el resumen se ven atenuadas las dos cartas de cada mano que no se usan.',
+      ],
+    },
+    {
+      titulo: 'Consejos',
+      texto: [
+        'Antes del flop busca cartas que trabajen juntas: parejas altas, cartas seguidas y dos de un mismo palo. Después, recuerda que con cuatro cartas todos tienen más opciones: una pareja o una doble pareja ganan menos que en el Hold’em, y un color sin el As puede perder contra otro más alto.',
+      ],
+    },
+    {
+      titulo: 'Un poco de historia',
+      plegada: true,
+      texto: [
+        'El Omaha apareció en los casinos de Las Vegas en los años ochenta como una variante del Texas Hold’em con más cartas, y se hizo popular sobre todo en Europa con las apuestas con límite del bote. Hoy es el segundo póker más jugado del mundo.',
       ],
     },
   ],

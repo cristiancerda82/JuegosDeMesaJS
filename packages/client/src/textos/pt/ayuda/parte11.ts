@@ -1067,6 +1067,48 @@ export const PARTE11 = {
       ],
     },
   ],
+  omaha: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Um torneio de pôquer de 2 a 6 jogadores, como o Texas Hold’em: cada um começa com 100 fichas, quem fica sem elas é eliminado e ganha o último. As blinds começam em 1/2 e sobem a cada 10 mãos.',
+      ],
+    },
+    {
+      titulo: 'Duas próprias e três comunitárias',
+      texto: [
+        'Cada jogador recebe 4 cartas viradas para baixo, e saem 5 cartas comunitárias: 3 no flop, 1 no turn e 1 no river, com uma ronda de apostas antes e depois de cada uma.',
+        'O seu jogo é a melhor mão de pôquer com exatamente duas das suas cartas e exatamente três da mesa. Nem mais nem menos: com quatro copas na mão e só uma na mesa não tem cor.',
+      ],
+      ejemplo: 'color',
+    },
+    {
+      titulo: 'O limite do pote',
+      texto: [
+        'Com limite do pote, como mais se joga, ninguém pode aumentar mais que o pote. O aumento mais alto é pagar e somar tudo o que houver na mesa depois de pagar. Também se pode jogar sem limite, nas opções.',
+      ],
+      ejemplo: 'limite',
+    },
+    {
+      titulo: 'O showdown',
+      texto: [
+        'Se todos desistem menos um, esse leva o pote. Se não, mostram-se as cartas e ganha o melhor jogo de duas próprias e três comunitárias. No resumo aparecem esbatidas as duas cartas de cada mão que não se usam.',
+      ],
+    },
+    {
+      titulo: 'Conselhos',
+      texto: [
+        'Antes do flop procure cartas que trabalhem juntas: pares altos, cartas seguidas e duas do mesmo naipe. Depois, lembre-se de que com quatro cartas todos têm mais opções: um par ou dois pares ganham menos que no Hold’em, e uma cor sem o Ás pode perder para outra mais alta.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'O Omaha apareceu nos casinos de Las Vegas nos anos oitenta como uma variante do Texas Hold’em com mais cartas, e tornou-se popular sobretudo na Europa com as apostas com limite do pote. Hoje é o segundo pôquer mais jogado do mundo.',
+      ],
+    },
+  ],
   pokerChino: [
     {
       titulo: 'O objetivo',

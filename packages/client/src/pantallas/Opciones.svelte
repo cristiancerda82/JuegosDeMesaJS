@@ -89,6 +89,7 @@
     ConfigGiley,
     ConfigTomate,
     ConfigPokerChino,
+    ConfigOmaha,
     ConfigOhHell,
     ConfigSpiteMalice,
     ConfigPiramide,
@@ -254,6 +255,7 @@
   let gileyConfig: Editable<ConfigGiley> = $state({ ...JUEGOS.giley.configPorDefecto });
   let tomateConfig: Editable<ConfigTomate> = $state({ ...JUEGOS.tomate.configPorDefecto });
   let pokerChinoConfig: Editable<ConfigPokerChino> = $state({ ...JUEGOS.pokerChino.configPorDefecto });
+  let omahaConfig: Editable<ConfigOmaha> = $state({ ...JUEGOS.omaha.configPorDefecto });
   /** Jugadores del Dominó: «4p» en parejas, «4i» cada uno por su cuenta. */
   let dominoModo: '2' | '3' | '4p' | '4i' = $state('4p');
   let bostonConfig: Editable<ConfigBoston> = $state({ ...JUEGOS.boston.configPorDefecto });
@@ -410,6 +412,7 @@
       giley: gileyConfig,
       tomate: tomateConfig,
       pokerChino: pokerChinoConfig,
+      omaha: omahaConfig,
       domino: {
         ...dominoConfig,
         jugadores: dominoModo === '2' ? 2 : dominoModo === '3' ? 3 : 4,
@@ -693,6 +696,25 @@
                   : T.opciones.empiezaIA}</label
           >
         {/each}
+      </Eleccion>
+    {:else if juego === 'omaha'}
+      <Eleccion titulo={T.opciones.jugadores}>
+        {#each [2, 3, 4, 5, 6] as const as j (j)}
+          <label
+            ><input type="radio" bind:group={omahaConfig.jugadores} value={j} data-testid="omaha-jugadores-{j}" />
+            {T.opciones.jugadoresN(j)}</label
+          >
+        {/each}
+      </Eleccion>
+      <Eleccion titulo={T.opciones.apuestasOmaha}>
+        <label
+          ><input type="radio" bind:group={omahaConfig.limite} value="bote" data-testid="omaha-limite-bote" />
+          {T.opciones.limiteBote}</label
+        >
+        <label
+          ><input type="radio" bind:group={omahaConfig.limite} value="sin" data-testid="omaha-limite-sin" />
+          {T.opciones.sinLimite}</label
+        >
       </Eleccion>
     {:else if juego === 'pokerChino'}
       <Eleccion titulo={T.opciones.jugadores}>

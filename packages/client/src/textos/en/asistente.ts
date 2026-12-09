@@ -870,6 +870,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Continental: keep your jokers, only buy out of turn what brings you closer to the contract and, once someone has laid down, get rid of high cards you don’t need.',
   tamalou:
     'Tamalou: get rid of the high cards you know, use 7s and 8s to learn your own and only call when you’re sure your total is the lowest.',
+  omaha:
+    'Omaha: your hand uses exactly two of your four cards and three from the board. Play cards that work together and don’t trust a pair: winning hands are higher here.',
   pokerChino:
     'Chinese Poker: put your best five-card hand at the bottom, the next in the middle and what is left on top, without fouling: the bottom must beat the middle, and the middle the top.',
   giley:

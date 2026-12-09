@@ -140,6 +140,7 @@ export const INTERFAZ = {
     julepe: 'Julepe',
     tomate: 'Tomate',
     pokerChino: 'Pôquer Chinês',
+    omaha: 'Omaha',
     tuteSubastado: 'Tute Leiloado',
     cuatrola: 'Cuatrola',
     mentiroso: 'Duvido',
@@ -307,6 +308,8 @@ export const INTERFAZ = {
     tuteSubastadoDesc:
       'De 3 ou 4: leiloe quantos pontos fará, escolha o trunfo e jogue sozinho contra os demais.',
     julepeDesc: 'De 3 a 6: decida se joga a mão e faça duas vazas, ou pague o julepe.',
+    omahaDesc:
+      'O primo do Hold’em: quatro cartas próprias, das quais usa exatamente duas com três da mesa, e apostas com limite do pote.',
     pokerChinoDesc:
       'Sem apostas: arrume as suas 13 cartas em três mãos de pôquer, cada uma melhor que a de cima, e compare-as fila a fila com cada rival.',
     tomateDesc:
@@ -527,6 +530,9 @@ export const INTERFAZ = {
       'Bailarla: quem dá pode jogar sem ver suas cartas; recebe o dobro por vaza e, se não fizer 2, paga julepe dobrado.',
     defensaJulepeDesc:
       'Defesa do pote: se só um joga, quem dá o defende com 6 cartas e não paga julepe se perder.',
+    apuestasOmaha: 'Apostas',
+    limiteBote: 'Com limite do pote: ninguém aumenta mais que o pote',
+    sinLimite: 'Sem limite: até todas as suas fichas',
     naturalesPokerChino: 'Naturais',
     naturalesPokerChinoDesc:
       'Dragão, seis pares, três sequências ou três cores cobram sem comparar filas.',

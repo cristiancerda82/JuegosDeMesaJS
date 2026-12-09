@@ -37,6 +37,7 @@ export const PARTE1 = {
     eleusis: 'Como jogar Eleusis',
     giley: 'Como jogar Giley',
     pokerChino: 'Como jogar Pôquer Chinês',
+    omaha: 'Como jogar Omaha',
     spider: 'Como jogar Spider',
     piramide: 'Como jogar Pirâmide',
     golf: 'Como jogar Golf',

@@ -862,6 +862,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Continental: guarda los comodines, compra de contra solo lo que te acerca al contrato y, cuando otro se haya bajado, suelta las cartas altas que no te sirvan.',
   tamalou:
     'Tamalou: quítate las cartas altas que conoces, usa el 7 y el 8 para conocer las tuyas y canta solo cuando estés seguro de sumar menos que nadie.',
+  omaha:
+    'Omaha: tu jugada usa exactamente dos de tus cuatro cartas y tres de la mesa. Juega cartas que trabajen juntas y no te fíes de una pareja: aquí las manos ganadoras son más altas.',
   pokerChino:
     'Póker chino: pon tu mejor mano de cinco cartas abajo, la siguiente en medio y lo que quede arriba, sin hacer falta: abajo tiene que valer más que en medio, y en medio más que arriba.',
   giley:

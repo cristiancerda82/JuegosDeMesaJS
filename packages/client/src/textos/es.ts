@@ -223,6 +223,7 @@ export const ES = {
     julepe: 'Julepe',
     tomate: 'Tomate',
     pokerChino: 'Póker chino',
+    omaha: 'Omaha',
     tuteSubastado: 'Tute subastado',
     cuatrola: 'Cuatrola',
     mentiroso: 'Mentiroso',
@@ -391,6 +392,8 @@ export const ES = {
     tuteSubastadoDesc:
       'De 3 o 4: subasta cuántos puntos harás, elige el triunfo y juega tú solo contra los demás.',
     julepeDesc: 'De 3 a 6: decide si juegas la mano y haz dos bazas, o paga el julepe.',
+    omahaDesc:
+      'El primo del Hold’em: cuatro cartas propias, de las que usas exactamente dos con tres de la mesa, y apuestas con límite del bote.',
     pokerChinoDesc:
       'Sin apuestas: ordena tus 13 cartas en tres manos de póker, cada una mejor que la de encima, y compáralas fila por fila con cada rival.',
     tomateDesc:
@@ -613,6 +616,9 @@ export const ES = {
       'Bailarla: el que reparte puede jugar sin ver sus cartas; cobra el doble por baza y, si no hace 2, paga julepe doble.',
     defensaJulepeDesc:
       'Defensa del bote: si solo juega uno, el que reparte lo defiende con 6 cartas y no paga julepe si pierde.',
+    apuestasOmaha: 'Apuestas',
+    limiteBote: 'Con límite del bote: nadie sube más que el bote',
+    sinLimite: 'Sin límite: hasta todas tus fichas',
     naturalesPokerChino: 'Naturales',
     naturalesPokerChinoDesc:
       'Dragón, seis parejas, tres escaleras o tres colores cobran sin comparar filas.',
@@ -2602,6 +2608,10 @@ export const ES = {
     quedan: (n: number) => (n === 1 ? '1 carta' : `${n} cartas`),
     bloqueada: 'La partida se ha bloqueado: gana quien tiene menos cartas.',
     clasificacion: 'Cartas que quedan',
+  },
+
+  omaha: {
+    limiteBote: 'Límite del bote',
   },
 
   pokerChino: {

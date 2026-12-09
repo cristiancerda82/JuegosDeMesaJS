@@ -66,6 +66,22 @@ export const ENVITE = {
       nota: 'El Rey no cuenta: es de otro palo, y las figuras valen 0.',
     },
   },
+  omaha: {
+    color: {
+      descripcion: 'Tienes cuatro corazones, pero en la mesa solo hay uno.',
+      filas: ['Tus cartas', 'La mesa'],
+      nota: 'Para el color harían falta tres corazones en la mesa: solo cuentan dos de tus cartas. Tu jugada es carta alta.',
+    },
+    limite: {
+      descripcion: 'En el flop hay 100 en el bote, un rival apuesta 100 y te toca.',
+      titulo: 'Tu subida máxima',
+      filas: [
+        ['Para igualar', '100'],
+        ['En la mesa tras igualar', '100 + 100 + 100 = 300'],
+        ['Subida máxima', 'hasta 400 en total'],
+      ],
+    },
+  },
   pokerChino: {
     filas: {
       descripcion: 'Una colocación válida: cada fila vale al menos tanto como la de encima.',

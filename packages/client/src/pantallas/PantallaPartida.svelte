@@ -343,6 +343,8 @@
     <MesaCulo sesion={partida.sesion} />
   {:else if partida.id === 'holdem'}
     <MesaHoldem sesion={partida.sesion} />
+  {:else if partida.id === 'omaha'}
+    <MesaHoldem sesion={partida.sesion} />
   {:else if partida.id === 'rummy500'}
     <MesaRummy500 sesion={partida.sesion} />
   {:else if partida.id === 'ginRummy'}

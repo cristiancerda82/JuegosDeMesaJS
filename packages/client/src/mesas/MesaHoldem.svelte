@@ -3,8 +3,11 @@
     AccionHoldem,
     Asiento,
     ConfigHoldem,
+    ConfigOmaha,
     EstadoHoldem,
+    EstadoOmaha,
     VistaHoldem,
+    VistaOmaha,
   } from '@juegos/engine';
   import Carta from '../cartas/Carta.svelte';
   import { FACTOR_PAUSAS } from '../ajustes';
@@ -14,7 +17,10 @@
   import ResumenHoldem from './ResumenHoldem.svelte';
 
   interface Props {
-    sesion: SesionMesa<ConfigHoldem, EstadoHoldem, AccionHoldem, VistaHoldem>;
+    /** El Texas Hold'em o el Omaha, que comparten la mesa (design del Omaha, decisión 5). */
+    sesion:
+      | SesionMesa<ConfigHoldem, EstadoHoldem, AccionHoldem, VistaHoldem>
+      | SesionMesa<ConfigOmaha, EstadoOmaha, AccionHoldem, VistaOmaha>;
   }
 
   let { sesion }: Props = $props();
@@ -110,6 +116,9 @@
 <div class="holdem" class:muchos={n >= 5}>
   <p class="info" data-testid="info-mano">
     {T.holdem.mano(vista.numeroMano)} · {T.holdem.ciegas(vista.ciegas[0], vista.ciegas[1])}
+    {#if 'limite' in vista.config && vista.config.limite === 'bote'}
+      · <span data-testid="limite-bote">{T.omaha.limiteBote}</span>
+    {/if}
   </p>
 
   <div class="rivales">

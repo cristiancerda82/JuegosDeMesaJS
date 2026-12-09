@@ -21,6 +21,8 @@ import {
   ganadoraBurroBazas,
   descartePokerCinco,
   esGiley,
+  mejorManoOmaha,
+  omaha,
   categoriaFila,
   compararPokerChino,
   esFaltaPokerChino,
@@ -72,7 +74,13 @@ import {
   FILA_ELEUSIS,
   SUMAS_TAMALOU,
 } from './descarte';
-import { ENVITE, FILAS_POKER_CHINO_EJEMPLO, FILAS_POKER_CHINO_RIVAL } from './envite';
+import {
+  CARTAS_OMAHA_EJEMPLO,
+  ENVITE,
+  FILAS_POKER_CHINO_EJEMPLO,
+  FILAS_POKER_CHINO_RIVAL,
+  MESA_OMAHA_EJEMPLO,
+} from './envite';
 
 const descarte = verificador(DESCARTE);
 const envite = verificador(ENVITE);
@@ -489,6 +497,36 @@ test('Póker chino: la colocación del ejemplo es válida y gana con scoop', () 
       abajo: FILAS_POKER_CHINO_EJEMPLO.medio,
     }),
   ).toBe(true);
+});
+
+test('Omaha: no hay color con un solo corazón en la mesa, y el límite del bote es 400', () => {
+  const e = envite.ejemplo('omaha', 'color', 'jugadas');
+  expect(e.filas[0]!.cartas).toEqual(CARTAS_OMAHA_EJEMPLO);
+  expect(mejorManoOmaha(CARTAS_OMAHA_EJEMPLO, MESA_OMAHA_EJEMPLO).categoria).toBe('cartaAlta');
+  // Hay cinco corazones entre todas: en el Omaha no bastan.
+  expect(
+    [...CARTAS_OMAHA_EJEMPLO, ...MESA_OMAHA_EJEMPLO].filter((c) => c.startsWith('corazones')),
+  ).toHaveLength(5);
+  const r = omaha.crear({ jugadores: 2, limite: 'bote' }, 'ejemplo');
+  if (!r.ok) throw new Error(r.error);
+  let estado = r.valor;
+  while (estado.fase === 'preflop') {
+    const l = omaha.accionesLegales(estado, estado.turno);
+    estado = omaha.transicion(
+      estado,
+      estado.turno,
+      l.find((a) => a.tipo === 'igualar' || a.tipo === 'pasar')!,
+    );
+  }
+  estado = { ...estado, aportado: [50, 50], fichas: [500, 500] };
+  estado = omaha.transicion(estado, estado.turno, { tipo: 'subir', hasta: 100 });
+  const maximo = Math.max(
+    ...omaha
+      .accionesLegales(estado, estado.turno)
+      .flatMap((a) => (a.tipo === 'subir' ? [a.hasta] : [])),
+  );
+  const tabla = envite.ejemplo('omaha', 'limite', 'tabla');
+  expect(tabla.filas.at(-1)![1]).toContain(String(maximo));
 });
 
 test('todos los ejemplos de envite están comprobados', () => {

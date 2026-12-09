@@ -113,3 +113,30 @@ export function mejorManoPoker(cartas: readonly IdCarta[]): ManoPoker {
 export function valorMejorMano(cartas: readonly IdCarta[]): number {
   return mejorManoPoker(cartas).valor;
 }
+
+/**
+ * La mejor mano del Omaha (spec juego-omaha): exactamente dos cartas propias y tres comunes.
+ * Con 4 propias y 5 comunes son 6 × 10 = 60 manos de cinco; con menos comunes (para la IA y la
+ * vista antes del river), los tríos que haya.
+ */
+export function mejorManoOmaha(
+  propias: readonly IdCarta[],
+  comunes: readonly IdCarta[],
+): ManoPoker {
+  let mejor: ManoPoker | null = null;
+  for (let a = 0; a < propias.length; a++) {
+    for (let b = a + 1; b < propias.length; b++) {
+      for (let x = 0; x < comunes.length; x++) {
+        for (let y = x + 1; y < comunes.length; y++) {
+          for (let z = y + 1; z < comunes.length; z++) {
+            const cinco = [propias[a]!, propias[b]!, comunes[x]!, comunes[y]!, comunes[z]!];
+            const { valor, categoria } = valorMano5(cinco);
+            if (mejor === null || valor > mejor.valor) mejor = { valor, categoria, cartas: cinco };
+          }
+        }
+      }
+    }
+  }
+  if (mejor === null) throw new Error('El Omaha necesita al menos dos propias y tres comunes');
+  return mejor;
+}

@@ -179,6 +179,7 @@ import { iaBackgammonBasica, iaBackgammonDificil } from './backgammon-basica';
 import { iaAjedrezBasica, iaAjedrezDificil } from './ajedrez-basica';
 import { iaPokerCincoBasica, iaPokerCincoExperta } from './poker-cinco-basica';
 import { iaHoldemBasica, iaHoldemExperta } from './holdem-basica';
+import { iaOmahaBasica, iaOmahaExperta } from './omaha-basica';
 import { iaTrucBasica } from './truc-basica';
 import { iaTuteBasica } from './tute-basica';
 
@@ -359,6 +360,11 @@ export const IAS = {
     facil: iaPokerChinoFacil,
     normal: iaPokerChinoBasica,
     dificil: iaPokerChinoDificil,
+  },
+  omaha: {
+    facil: conErrores(iaOmahaBasica, ERRORES_FACIL),
+    normal: iaOmahaBasica,
+    dificil: iaOmahaExperta,
   },
   boston: niveles(iaBostonBasica, SIMULABLE_BOSTON),
   crapette: niveles(iaCrapetteBasica, SIMULABLE_CRAPETTE),

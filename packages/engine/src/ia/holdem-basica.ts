@@ -18,7 +18,7 @@ import type { Agente } from './agente';
 type Subir = Extract<AccionHoldem, { tipo: 'subir' }>;
 
 /** Lo que tiene que poner para igualar, el bote entero y sus datos. */
-function situacion(vista: VistaHoldem) {
+export function situacionHoldem(vista: VistaHoldem) {
   const yo = vista.asiento ?? 0;
   const aIgualar = vista.apuestaMaxima - vista.apuestas[yo]!;
   const bote = vista.aportado.reduce((s, x) => s + x, 0);
@@ -28,7 +28,7 @@ function situacion(vista: VistaHoldem) {
 }
 
 /** La subida legal más cercana a `hasta` (la mínima si se pide menos, el all-in si más). */
-function subirA(acciones: readonly AccionHoldem[], hasta: number): Subir | null {
+export function subirA(acciones: readonly AccionHoldem[], hasta: number): Subir | null {
   const subidas = acciones.filter((a): a is Subir => a.tipo === 'subir');
   if (subidas.length === 0) return null;
   const objetivo = Math.round(hasta);
@@ -38,10 +38,10 @@ function subirA(acciones: readonly AccionHoldem[], hasta: number): Subir | null 
   );
 }
 
-const pasarORetirarse = (acciones: readonly AccionHoldem[]): AccionHoldem =>
+export const pasarORetirarse = (acciones: readonly AccionHoldem[]): AccionHoldem =>
   acciones.find((a) => a.tipo === 'pasar') ?? { tipo: 'retirarse' };
 
-const igualarOPasar = (acciones: readonly AccionHoldem[]): AccionHoldem =>
+export const igualarOPasar = (acciones: readonly AccionHoldem[]): AccionHoldem =>
   acciones.find((a) => a.tipo === 'pasar' || a.tipo === 'igualar')!;
 
 /** Puntuación de las dos cartas antes del flop, al estilo de la fórmula de Chen. */
@@ -102,7 +102,7 @@ export function elegirHoldemBasica(
   acciones: readonly AccionHoldem[],
 ): AccionHoldem {
   const mano = vista.miMano ?? [];
-  const { aIgualar, bote, grande, pila } = situacion(vista);
+  const { aIgualar, bote, grande, pila } = situacionHoldem(vista);
   const rivales = vista.cartasEnMano.filter((n, a) => n > 0 && !vista.retirados[a]).length - 1;
   // Lo que cuesta seguir frente a lo que hay en juego (las probabilidades del bote).
   const precio = aIgualar === 0 ? 0 : aIgualar / (bote + aIgualar);
@@ -222,7 +222,7 @@ export function elegirHoldemExperta(
   acciones: readonly AccionHoldem[],
   g: Generador,
 ): AccionHoldem {
-  const { aIgualar, bote } = situacion(vista);
+  const { aIgualar, bote } = situacionHoldem(vista);
   const enMano = vista.cartasEnMano.filter((n, a) => n > 0 && !vista.retirados[a]).length;
   const equity = equityHoldem(
     vista,

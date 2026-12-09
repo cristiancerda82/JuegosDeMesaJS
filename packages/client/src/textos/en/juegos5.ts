@@ -695,6 +695,10 @@ export const JUEGOS5 = {
     apunta: (n: number) => `Scores ${n}`,
     siguienteRonda: 'Next round',
   },
+  omaha: {
+    limiteBote: 'Pot limit',
+  },
+
   pokerChino: {
     mano: (n: number, total: number) => `Hand ${n} of ${total}`,
     tusPuntos: (n: number) => `Your points: ${n}`,
@@ -836,6 +840,7 @@ export const JUEGOS5 = {
   | 'eleusis'
   | 'giley'
   | 'pokerChino'
+  | 'omaha'
   | 'boston'
   | 'escaleraCuarenta'
   | 'fiveHundred'

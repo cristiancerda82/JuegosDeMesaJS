@@ -273,6 +273,11 @@ import {
   type ConfigPokerChino,
   type EstadoPokerChino,
   type VistaPokerChino,
+  omaha,
+  CONFIG_OMAHA_POR_DEFECTO,
+  type ConfigOmaha,
+  type EstadoOmaha,
+  type VistaOmaha,
   type AccionManilla,
   type ConfigManilla,
   type EstadoManilla,
@@ -809,7 +814,8 @@ export type IdJuego =
   | 'eleusis'
   | 'giley'
   | 'tomate'
-  | 'pokerChino';
+  | 'pokerChino'
+  | 'omaha';
 
 export const ID_JUEGOS: readonly IdJuego[] = [
   'klondike',
@@ -920,6 +926,7 @@ export const ID_JUEGOS: readonly IdJuego[] = [
   'giley',
   'tomate',
   'pokerChino',
+  'omaha',
 ];
 
 export type DefKlondike = DefJuego<ConfigKlondike, EstadoKlondike, AccionKlondike, VistaKlondike>;
@@ -3040,6 +3047,23 @@ export const DEF_POKER_CHINO: DefPokerChino = {
   simultaneo: { esperaIA: retrasoPokerChino },
 };
 
+export type DefOmaha = DefJuego<ConfigOmaha, EstadoOmaha, AccionHoldem, VistaOmaha>;
+
+export const DEF_OMAHA: DefOmaha = {
+  id: 'omaha',
+  nombre: T.menu.omaha,
+  juego: omaha,
+  configPorDefecto: CONFIG_OMAHA_POR_DEFECTO,
+  ia: IAS.omaha,
+  // Como en el Texas Hold'em: el cierre de la mano lo detiene la propia mesa con el resumen.
+  pausaTras(antes, despues) {
+    if (despues.resultadosManos.length > antes.resultadosManos.length) return 0;
+    const accion = despues.ultimaAccion;
+    if (accion === null || accion === antes.ultimaAccion) return 0;
+    return accion.asiento !== despues.asiento ? PAUSA_HOLDEM_MS : 0;
+  },
+};
+
 export const JUEGOS = {
   klondike: DEF_KLONDIKE,
   brisca: DEF_BRISCA,
@@ -3149,6 +3173,7 @@ export const JUEGOS = {
   giley: DEF_GILEY,
   tomate: DEF_TOMATE,
   pokerChino: DEF_POKER_CHINO,
+  omaha: DEF_OMAHA,
 } as const;
 
 /** Semilla nueva para una partida; el cliente sí puede usar azar del sistema. */

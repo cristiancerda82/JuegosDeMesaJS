@@ -6,6 +6,21 @@ import { baza, CUATRO } from './bazas-puntos';
 
 const E = T.ayuda.ejemplos;
 
+/** El ejemplo del Omaha: cuatro corazones en la mano y uno solo en la mesa. */
+export const CARTAS_OMAHA_EJEMPLO: readonly IdCarta[] = [
+  'corazones-2',
+  'corazones-5',
+  'corazones-9',
+  'corazones-11',
+];
+export const MESA_OMAHA_EJEMPLO: readonly IdCarta[] = [
+  'corazones-13',
+  'picas-3',
+  'diamantes-7',
+  'treboles-8',
+  'picas-12',
+];
+
 /** Las filas del ejemplo del Póker chino: pareja, doble pareja y escalera. */
 export const FILAS_POKER_CHINO_EJEMPLO: FilasPokerChino = {
   arriba: ['picas-5', 'corazones-5', 'diamantes-13'],
@@ -145,6 +160,24 @@ export const ENVITE: Partial<Record<IdJuego, EjemplosJuego>> = {
   },
 
   holdem: { manos: MANOS_POKER },
+
+  omaha: {
+    color: {
+      tipo: 'jugadas',
+      descripcion: E.omaha.color.descripcion,
+      filas: [
+        { nombre: E.omaha.color.filas[0], cartas: CARTAS_OMAHA_EJEMPLO },
+        { nombre: E.omaha.color.filas[1], cartas: MESA_OMAHA_EJEMPLO },
+      ],
+      nota: E.omaha.color.nota,
+    },
+    limite: {
+      tipo: 'tabla',
+      descripcion: E.omaha.limite.descripcion,
+      titulo: E.omaha.limite.titulo,
+      filas: E.omaha.limite.filas.map(([a, b]) => [a, b] as const),
+    },
+  },
 
   pokerChino: {
     filas: {

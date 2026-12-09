@@ -45,6 +45,22 @@ export const ENVITE = {
       nota: 'O Rei não conta: é de outro naipe, e as figuras valem 0.',
     },
   },
+  omaha: {
+    color: {
+      descripcion: 'Tem quatro copas, mas na mesa só há uma.',
+      filas: ['As suas cartas', 'A mesa'],
+      nota: 'Para a cor seriam precisas três copas na mesa: só contam duas das suas cartas. O seu jogo é carta alta.',
+    },
+    limite: {
+      descripcion: 'No flop há 100 no pote, um rival aposta 100 e é a sua vez.',
+      titulo: 'O seu aumento máximo',
+      filas: [
+        ['Para pagar', '100'],
+        ['Na mesa depois de pagar', '100 + 100 + 100 = 300'],
+        ['Aumento máximo', 'até 400 no total'],
+      ],
+    },
+  },
   pokerChino: {
     filas: {
       descripcion: 'Uma arrumação válida: cada fila vale pelo menos tanto como a de cima.',

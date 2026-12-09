@@ -33,7 +33,11 @@
           <b>{nombre(m.asiento)}</b>
           <span class="cartas">
             {#each m.cartas as id (id)}
-              <span class="mini"><Carta {id} /></span>
+              <!-- En el Omaha (4 propias) se atenúan las que no forman la jugada. -->
+              {@const usada = m.cartas.length <= 2 || m.jugada.includes(id)}
+              <span class="mini" class:sin-usar={!usada} data-carta={id} data-usada={usada}
+                ><Carta {id} /></span
+              >
             {/each}
           </span>
           <span class="jugada" data-testid="jugada-{m.asiento}">{T.manosPoker[m.categoria]}</span>
@@ -92,6 +96,10 @@
   .cartas {
     display: flex;
     gap: 2px;
+  }
+
+  .mini.sin-usar {
+    opacity: 0.4;
   }
 
   .jugada {

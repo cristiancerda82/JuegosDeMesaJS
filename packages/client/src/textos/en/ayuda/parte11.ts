@@ -1067,6 +1067,48 @@ export const PARTE11 = {
       ],
     },
   ],
+  omaha: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'A poker tournament for 2 to 6 players, like Texas Hold’em: everyone starts with 100 chips, whoever runs out is eliminated and the last one standing wins. The blinds start at 1/2 and go up every 10 hands.',
+      ],
+    },
+    {
+      titulo: 'Two hole cards and three from the board',
+      texto: [
+        'Each player gets 4 face-down cards, and 5 community cards come out: 3 on the flop, 1 on the turn and 1 on the river, with a betting round before and after each.',
+        'Your hand is the best poker hand with exactly two of your cards and exactly three from the board. No more and no fewer: with four hearts in hand and only one on the board you don’t have a flush.',
+      ],
+      ejemplo: 'color',
+    },
+    {
+      titulo: 'Pot limit',
+      texto: [
+        'With pot limit, the most common way to play, nobody can raise more than the pot. The biggest raise is to call and add everything on the table after calling. You can also play no limit, in the options.',
+      ],
+      ejemplo: 'limite',
+    },
+    {
+      titulo: 'The showdown',
+      texto: [
+        'If everyone but one folds, that player takes the pot. Otherwise the cards are shown and the best hand of two hole cards and three from the board wins. In the summary, the two cards of each hand that are not used are dimmed.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'Before the flop, look for cards that work together: high pairs, connected cards and two of the same suit. Afterwards, remember that with four cards everyone has more options: a pair or two pair win less than in Hold’em, and a flush without the Ace can lose to a higher one.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'Omaha appeared in the casinos of Las Vegas in the eighties as a Texas Hold’em variant with more cards, and became popular above all in Europe with pot-limit betting. Today it is the second most played poker in the world.',
+      ],
+    },
+  ],
   pokerChino: [
     {
       titulo: 'The goal',

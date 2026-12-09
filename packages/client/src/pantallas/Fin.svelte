@@ -216,6 +216,7 @@
       partida.id !== 'giley' &&
       partida.id !== 'tomate' &&
       partida.id !== 'pokerChino' &&
+      partida.id !== 'omaha' &&
       partida.sesion.vista.config.jugadores === 4),
   );
 
@@ -1412,6 +1413,25 @@
         <ResumenHoldem resultado={{ ...ultima, comunes: [] }} nombre={(a) => nombreChinchon(a, n)} />
       {/if}
       <table data-testid="clasificacion-poker-cinco">
+        <caption>{T.holdem.clasificacion}</caption>
+        <tbody>
+          {#each [ganador, ...[...vista.eliminacion].reverse()] as a, i (a)}
+            <tr>
+              <th scope="row">{i + 1}.º</th>
+              <td data-testid="posicion-{a}">{nombreChinchon(a, n)}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    {:else if partida.id === 'omaha'}
+      {@const vista = partida.sesion.vista}
+      {@const n = vista.config.jugadores}
+      {@const ultima = vista.resultadosManos.at(-1)}
+      {@const ganador = vista.eliminados.findIndex((x) => !x)}
+      {#if ultima}
+        <ResumenHoldem resultado={ultima} nombre={(a) => nombreChinchon(a, n)} />
+      {/if}
+      <table data-testid="clasificacion-omaha">
         <caption>{T.holdem.clasificacion}</caption>
         <tbody>
           {#each [ganador, ...[...vista.eliminacion].reverse()] as a, i (a)}

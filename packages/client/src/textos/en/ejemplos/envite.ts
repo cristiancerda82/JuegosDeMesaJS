@@ -50,6 +50,22 @@ export const ENVITE = {
       nota: 'The King doesn’t count: it is of another suit, and court cards are worth 0.',
     },
   },
+  omaha: {
+    color: {
+      descripcion: 'You have four hearts, but there is only one on the board.',
+      filas: ['Your cards', 'The board'],
+      nota: 'A flush would need three hearts on the board: only two of your cards count. Your hand is high card.',
+    },
+    limite: {
+      descripcion: 'On the flop there are 100 in the pot, a rival bets 100 and it is your turn.',
+      titulo: 'Your maximum raise',
+      filas: [
+        ['To call', '100'],
+        ['On the table after calling', '100 + 100 + 100 = 300'],
+        ['Maximum raise', 'up to 400 in total'],
+      ],
+    },
+  },
   pokerChino: {
     filas: {
       descripcion: 'A valid arrangement: each row is worth at least as much as the one above.',
