@@ -347,6 +347,14 @@ export const PARTE11 = {
       ],
     },
     {
+      titulo: 'Mus de 2 ou de 3',
+      texto: [
+        'Nas opções se pode jogar com 2 ou 3 jogadores, cada um por conta própria. As cartas, o mus, os lances e a contagem são os mesmos, mas as pedras e os jogos são de cada um, e em Pares e Jogo cada um cobra só pela sua mão.',
+        'Com 3, a uma aposta respondem por turno os outros dois. Quem não quer desiste do lance: já não fala nele nem cobra a sua aposta, mesmo com a melhor jogada. Se ninguém quer, quem apostou cobra o que já se tinha aceitado ou 1 pedra; se alguém quer, a aposta fica para o melhor dos que continuam. Um órdago aceito se decide entre quem o lançou e os que o aceitaram.',
+      ],
+      ejemplo: 'tresJugadores',
+    },
+    {
       titulo: 'Na mesa',
       texto: [
         'Aperte «Mus» ou «Corto». Para descartar, toque nas cartas que quer trocar e aperte «Descartar». Nos lances, os botões mostram só o que você pode dizer. No centro você verá como vai cada lance e ao lado de cada jogador o último que ele disse.',

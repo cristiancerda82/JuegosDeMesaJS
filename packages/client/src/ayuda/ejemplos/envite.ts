@@ -126,6 +126,25 @@ export const ENVITE: Partial<Record<IdJuego, EjemplosJuego>> = {
         },
       ],
     },
+    tresJugadores: {
+      tipo: 'jugadas',
+      descripcion: E.mus.tresJugadores.descripcion,
+      filas: [
+        {
+          nombre: E.mus.tresJugadores.filas[0].nombre,
+          cartas: ['copas-11', 'copas-7', 'copas-6', 'copas-1'],
+        },
+        {
+          nombre: E.mus.tresJugadores.filas[1].nombre,
+          cartas: ['espadas-10', 'espadas-6', 'espadas-5', 'espadas-1'],
+        },
+        {
+          nombre: E.mus.tresJugadores.filas[2].nombre,
+          cartas: ['oros-12', 'oros-7', 'oros-5', 'oros-4'],
+        },
+      ],
+      nota: E.mus.tresJugadores.nota,
+    },
   },
 
   truco: {

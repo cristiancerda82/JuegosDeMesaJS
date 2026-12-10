@@ -5895,6 +5895,14 @@ export const AYUDA = {
       ],
     },
     {
+      titulo: 'Mus de 2 o de 3',
+      texto: [
+        'En las opciones se puede jugar con 2 o 3 jugadores, cada uno por su cuenta. Las cartas, el mus, los lances y el conteo son los mismos, pero las piedras y los juegos son de cada uno, y en Pares y Juego cada uno cobra solo por su mano.',
+        'Con 3, a un envite contestan por turno los otros dos. Quien no lo quiere se retira del lance: ya no habla en él ni cobra su apuesta, aunque tenga la mejor jugada. Si nadie lo quiere, el que envidó cobra lo aceptado antes o 1 piedra; si alguno lo quiere, la apuesta la cobra el mejor de los que siguen. Un órdago querido se decide entre el que lo echó y los que lo quisieron.',
+      ],
+      ejemplo: 'tresJugadores',
+    },
+    {
       titulo: 'En la mesa',
       texto: [
         'Pulsa «Mus» o «Corto». Para descartar, toca las cartas que quieres cambiar y pulsa «Descartar». En los lances, los botones muestran solo lo que puedes decir. En el centro verás cómo va cada lance y junto a cada jugador lo último que ha dicho.',

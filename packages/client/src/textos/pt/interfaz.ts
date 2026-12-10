@@ -127,7 +127,7 @@ export const INTERFAZ = {
     escaleraCuarentaDesc:
       'O rummy italiano de dois baralhos: abra com 40 pontos, acrescente a qualquer combinação e não passe de 101.',
     mus: 'Mus',
-    musDesc: 'Em duplas: grande, pequena, pares e jogo, com apostas e órdagos.',
+    musDesc: 'Em duplas ou com 2 ou 3: grande, pequena, pares e jogo, com apostas e órdagos.',
     pocha: 'Pocha',
     pochaDesc: 'Aposte quantas vazas fará em cada mão e acerte exatamente.',
     pinacle: 'Pinacle',

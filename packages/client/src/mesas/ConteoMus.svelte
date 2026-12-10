@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { ConfigMus, ResultadoManoMus } from '@juegos/engine';
+  import { bandoMus, jugadoresMus, type ConfigMus, type ResultadoManoMus } from '@juegos/engine';
   import Carta from '../cartas/Carta.svelte';
   import { T } from '../textos';
   import type { InfoRed } from '../sesion/sesion-mesa';
@@ -8,20 +8,27 @@
   interface Props {
     resultado: ResultadoManoMus;
     config: ConfigMus;
-    /** Enseñar las cartas de los cuatro jugadores. */
+    /** Enseñar las cartas de todos los jugadores. */
     conCartas?: boolean;
-    /** Asiento del jugador: su pareja va primero. */
+    /** Asiento del jugador: su pareja (o él, sin parejas) va primero. */
     yo?: number;
     red?: InfoRed | null;
   }
 
   let { resultado, config, conCartas = true, yo = 0, red = null }: Props = $props();
 
-  const mia = $derived(yo % 2);
-  /** Parejas en el orden de las columnas: la del jugador primero. */
-  const orden = $derived(mia === 0 ? ([0, 1] as const) : ([1, 0] as const));
-  const pareja = (p: number) => (p === mia ? T.mus.nosotros : T.mus.ellos);
-  const parejaEn = (p: number) => (p === mia ? T.mus.nosotrosEn : T.mus.ellosEn);
+  const n = $derived(jugadoresMus(config));
+  const parejas = $derived(n === 4);
+  const mia = $derived(bandoMus(config, yo));
+  /** Bandos en el orden de las columnas: el del jugador primero (con 2 o 3, cada jugador es un bando). */
+  const orden = $derived(
+    parejas ? [mia, 1 - mia] : Array.from({ length: n }, (_, i) => (yo + i) % n),
+  );
+  const pareja = (b: number) =>
+    parejas ? (b === mia ? T.mus.nosotros : T.mus.ellos) : nombreAsiento(b, n, yo, red);
+  const parejaEn = (b: number) =>
+    parejas ? (b === mia ? T.mus.nosotrosEn : T.mus.ellosEn) : nombreAsiento(b, n, yo, red);
+  const suma = (valores: readonly number[]) => valores.reduce((a, b) => a + b, 0);
   const celda = (n: number) => (n === 0 ? '–' : `${n}`);
 
   function estado(l: ResultadoManoMus['lances'][number]): string {
@@ -29,11 +36,11 @@
       case 'paso':
         return T.mus.estadoLance.paso;
       case 'querido':
-        return T.mus.estadoLance.querido(l.apuesta[0] + l.apuesta[1]);
+        return T.mus.estadoLance.querido(suma(l.apuesta));
       case 'noQuerido':
         return T.mus.estadoLance.noQuerido(
-          l.apuesta[0] + l.apuesta[1],
-          parejaEn(l.apuesta[0] > 0 ? 0 : 1),
+          suma(l.apuesta),
+          parejaEn(l.apuesta.findIndex((p) => p > 0)),
         );
       case 'ordago':
         return T.mus.estadoLance.ordago;
@@ -51,7 +58,7 @@
       {#each resultado.manos as cartas, a (a)}
         <li data-testid="cartas-{a}">
           <span class="quien">
-            {nombreAsiento(a, 4, yo, red)}{#if a === resultado.mano}<small>{' · '}{T.mus.mano}</small>{/if}
+            {nombreAsiento(a, n, yo, red)}{#if a === resultado.mano}<small>{' · '}{T.mus.mano}</small>{/if}
           </span>
           <span class="cartas">
             {#each cartas as id (id)}
@@ -72,8 +79,9 @@
       <tr>
         <th scope="col">{T.mus.lance}</th>
         <th scope="col">{T.mus.gana}</th>
-        <th scope="col">{pareja(orden[0])}</th>
-        <th scope="col">{pareja(orden[1])}</th>
+        {#each orden as b (b)}
+          <th scope="col">{pareja(b)}</th>
+        {/each}
       </tr>
     </thead>
     <tbody>
@@ -84,24 +92,34 @@
             <small>{estado(l)}</small>
           </th>
           <td>{l.ganador === null ? '–' : pareja(l.ganador)}</td>
-          <td>{celda(l.apuesta[orden[0]] + l.jugadas[orden[0]])}</td>
-          <td>{celda(l.apuesta[orden[1]] + l.jugadas[orden[1]])}</td>
+          {#each orden as b (b)}
+            <td>{celda(l.apuesta[b]! + l.jugadas[b]!)}</td>
+          {/each}
         </tr>
       {/each}
     </tbody>
     <tfoot>
       <tr>
         <th scope="row" colspan="2">{T.mus.total} · {T.opciones.piedrasN(config.puntos).toLowerCase()}</th>
-        <td data-testid="piedras-0">{resultado.piedrasTras[orden[0]]}</td>
-        <td data-testid="piedras-1">{resultado.piedrasTras[orden[1]]}</td>
+        {#each orden as b, i (b)}
+          <td data-testid="piedras-{i}">{resultado.piedrasTras[b]}</td>
+        {/each}
       </tr>
     </tfoot>
   </table>
 
   {#if resultado.juegoGanado !== null}
-    <p class="juego" data-testid="juego-ganado">{T.mus.ganaJuego(pareja(resultado.juegoGanado))}</p>
+    <p class="juego" data-testid="juego-ganado">
+      {parejas
+        ? T.mus.ganaJuego(pareja(resultado.juegoGanado))
+        : T.mus.ganaJuegoJugador(pareja(resultado.juegoGanado))}
+    </p>
   {/if}
-  <p class="nota">{T.mus.juegos(resultado.juegosTras[orden[0]], resultado.juegosTras[orden[1]])}</p>
+  <p class="nota">
+    {parejas
+      ? T.mus.juegos(resultado.juegosTras[orden[0]!]!, resultado.juegosTras[orden[1]!]!)
+      : T.mus.juegosLista(orden.map((b) => resultado.juegosTras[b]!))}
+  </p>
 </div>
 
 <style>

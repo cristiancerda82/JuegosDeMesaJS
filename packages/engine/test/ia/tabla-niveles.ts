@@ -176,6 +176,8 @@ export const JUEGOS_CON_NIVELES: readonly JuegoConNiveles[] = [
   entrada('Cinquillo', cinquillo, CONFIG_CINQUILLO_POR_DEFECTO, IAS.cinquillo, 4),
   entrada('Pocha', pocha, CONFIG_POCHA_POR_DEFECTO, IAS.pocha, 4),
   entrada('Mus', mus, CONFIG_MUS_POR_DEFECTO, IAS.mus, 'bandos', false),
+  entrada('Mus de 2', mus, { ...CONFIG_MUS_POR_DEFECTO, jugadores: 2 as const }, IAS.mus, 2, false),
+  entrada('Mus de 3', mus, { ...CONFIG_MUS_POR_DEFECTO, jugadores: 3 as const }, IAS.mus, 3, false),
   entrada('Corazones', corazones, CONFIG_CORAZONES_POR_DEFECTO, IAS.corazones, 4),
   entrada('Corazones de 3', corazones, { pase: false, fin: 100, jugadores: 3 }, IAS.corazones, 3),
   entrada('Corazones de 6', corazones, { pase: false, fin: 100, jugadores: 6 }, IAS.corazones, 6),

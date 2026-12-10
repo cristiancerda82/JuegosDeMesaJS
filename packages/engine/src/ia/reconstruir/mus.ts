@@ -3,7 +3,8 @@ import { cartasFuera, crearBaraja, type IdCarta } from '../../baraja/cartas';
 import {
   mus,
   pares,
-  parejaDe,
+  bandoMus,
+  bandosMus,
   tieneJuego,
   type AccionMus,
   type ConfigMus,
@@ -60,6 +61,9 @@ export function reconstruirMus(vista: VistaMus, azar: EstadoAzar): EstadoMus {
     lance: vista.lance,
     hablados: [...vista.hablados],
     envite: vista.envite,
+    ...((vista.retirados.length > 0 || vista.config.jugadores !== undefined) && {
+      retirados: [...vista.retirados],
+    }),
     lances: [...vista.lances],
     declaraciones: vista.declaraciones,
     piedras: vista.piedras,
@@ -84,11 +88,15 @@ export const SIMULABLE_MUS: Simulable<ConfigMus, EstadoMus, AccionMus, VistaMus>
   reconstruir: reconstruirMus,
   manoTerminada: (inicio, e) => e.resultadosManos.length > inicio.resultadosManos.length,
   valorar(inicio, final, asiento) {
-    const mia = parejaDe(asiento);
-    const otra = 1 - mia;
+    const mia = bandoMus(inicio.config, asiento);
     const cerrada = final.resultadosManos[inicio.resultadosManos.length];
     const tras = cerrada ? cerrada.piedrasTras : final.piedras;
-    const piedras = tras[mia] - inicio.piedras[mia] - (tras[otra]! - inicio.piedras[otra]!);
+    const ganado = (b: number) => tras[b]! - inicio.piedras[b]!;
+    // Lo que gana el bando propio menos lo que gana, de media, cada uno de los otros.
+    const otros = Array.from({ length: bandosMus(inicio.config) }, (_, b) => b).filter(
+      (b) => b !== mia,
+    );
+    const piedras = ganado(mia) - otros.reduce((s, b) => s + ganado(b), 0) / otros.length;
     const juego =
       cerrada?.juegoGanado == null ? 0 : cerrada.juegoGanado === mia ? PREMIO_JUEGO : -PREMIO_JUEGO;
     return piedras + juego + bonoPartida(mus.resultado(final), asiento);

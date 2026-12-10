@@ -317,6 +317,137 @@ describe('partida', () => {
   });
 });
 
+// ── Sin parejas ──────────────────────────────────────────────────────────────
+
+describe('Mus sin parejas', () => {
+  /** Con 3: el 2 tiene la mejor Grande; entre el 0 y el 1, el 0 (Caballo contra Sota). */
+  const TRES: IdCarta[][] = [SIN_NADA[1]!, SIN_NADA[2]!, SIN_NADA[0]!];
+  const de3 = (parcial: Parcial = {}) =>
+    mesa({
+      manos: TRES,
+      piedras: [0, 0, 0],
+      juegos: [0, 0, 0],
+      ...parcial,
+      config: { jugadores: 3 },
+    });
+
+  it('de 3: 4 cartas a cada uno, reparte el 2 y es mano el 0', () => {
+    const e = nueva({ jugadores: 3 });
+    expect(e.manos.map((m) => m.length)).toEqual([4, 4, 4]);
+    expect(e.repartidor).toBe(2);
+    expect(e.turno).toBe(0);
+    expect(mus.asientos(e)).toBe(3);
+    expect(e.piedras).toEqual([0, 0, 0]);
+  });
+
+  it('rechaza otro número de jugadores y sin la opción es de 4 en parejas', () => {
+    expect(mus.crear({ ...CONFIG_MUS_POR_DEFECTO, jugadores: 5 as 4 }, 'x').ok).toBe(false);
+    const e = nueva();
+    expect(mus.asientos(e)).toBe(4);
+    expect(e.config).toEqual(CONFIG_MUS_POR_DEFECTO);
+    expect(e.retirados).toBeUndefined();
+  });
+
+  it('uno quiere y otro no: cobra el mejor de los que siguen, aunque el retirado sea mejor', () => {
+    let e = secuencia(de3(), [CORTAR, envidar(2), QUIERO, NO_QUIERO]);
+    expect(e.lances[0]).toEqual({
+      lance: 'grande',
+      estado: 'querido',
+      piedras: 2,
+      pareja: null,
+      retirados: [2],
+    });
+    e = secuencia(e, [PASO, PASO, PASO, PASO, PASO, PASO]); // Chica y Punto en paso
+    const r = e.resultadosManos[0]!;
+    // Grande: la mejor es la del 2, pero cobra el 0. Chica: el 1. Punto: el 2 (26).
+    expect(r.lances.map((l) => [l.lance, l.ganador, l.apuesta, l.jugadas])).toEqual([
+      ['grande', 2, [2, 0, 0], [0, 0, 0]],
+      ['chica', 1, [0, 1, 0], [0, 0, 0]],
+      ['pares', null, [0, 0, 0], [0, 0, 0]],
+      ['punto', 2, [0, 0, 0], [0, 0, 1]],
+    ]);
+    expect(e.piedras).toEqual([2, 1, 1]);
+  });
+
+  it('nadie quiere: cobra 1 el que envidó', () => {
+    const e = secuencia(de3(), [CORTAR, envidar(2), NO_QUIERO, NO_QUIERO]);
+    expect(e.lances[0]).toMatchObject({ estado: 'noQuerido', piedras: 1, pareja: 0 });
+    expect(e.lance).toBe('chica');
+    expect(e.retirados).toEqual([]);
+  });
+
+  it('una subida tras un quiero la contestan el que envidó y el que quiso', () => {
+    let e = secuencia(de3(), [CORTAR, envidar(2), QUIERO, subir(5)]);
+    expect(e.envite).toMatchObject({ pareja: 2, total: 7, previo: 2, responde: [0, 1] });
+    expect(e.turno).toBe(0);
+    e = secuencia(e, [NO_QUIERO, NO_QUIERO]);
+    expect(e.lances[0]).toMatchObject({ estado: 'noQuerido', piedras: 2, pareja: 2 });
+  });
+
+  it('el retirado se ve en la vista y no vuelve a hablar en el lance', () => {
+    const e = secuencia(de3(), [CORTAR, envidar(2), NO_QUIERO]);
+    expect(mus.vistaDe(e, 0).retirados).toEqual([1]);
+    expect(e.turno).toBe(2);
+    const cerrado = secuencia(e, [QUIERO]);
+    expect(cerrado.lances[0]).toMatchObject({ estado: 'querido', retirados: [1] });
+    expect(mus.vistaDe(cerrado, 0).retirados).toEqual([]);
+  });
+
+  it('órdago de 3: se comparan solo el que lo echó y el que lo quiso', () => {
+    const e = secuencia(de3(), [CORTAR, ORDAGO, QUIERO, NO_QUIERO]);
+    const r = e.resultadosManos[0]!;
+    expect(r.ordago).toBe('grande');
+    expect(r.juegoGanado).toBe(0);
+    expect(e.juegos).toEqual([1, 0, 0]);
+  });
+
+  it('solo uno tiene pares: no se apuesta y cobra sus pares', () => {
+    const manos: IdCarta[][] = [
+      SIN_NADA[0]!,
+      ['copas-11', 'oros-11', 'copas-7', 'copas-1'],
+      SIN_NADA[2]!,
+    ];
+    let e = secuencia(de3({ manos }), [CORTAR, PASO, PASO, PASO, PASO, PASO, PASO]);
+    expect(e.lances.at(-1)).toMatchObject({ lance: 'pares', estado: 'sinApuesta' });
+    e = secuencia(e, [PASO, PASO, PASO]); // Punto
+    const pares = e.resultadosManos[0]!.lances.find((l) => l.lance === 'pares')!;
+    expect(pares).toMatchObject({ ganador: 1, jugadas: [0, 1, 0] });
+  });
+
+  it('gana la partida solo el jugador que gana su segundo juego', () => {
+    const e = secuencia(de3({ manos: SIN_NADA.slice(0, 3), juegos: [1, 1, 0] }), [
+      CORTAR,
+      ORDAGO,
+      QUIERO,
+      QUIERO,
+    ]);
+    expect(mus.resultado(e)).toEqual({ ganadores: [0], empate: false, puntos: [2, 1, 0] });
+  });
+
+  it('de 2: el envite no querido lo cobra el que envidó', () => {
+    const base = mesa({
+      manos: SIN_NADA.slice(0, 2),
+      piedras: [0, 0],
+      juegos: [0, 0],
+      config: { jugadores: 2 },
+    });
+    const e = secuencia(base, [CORTAR, PASO, PASO, envidar(2), NO_QUIERO]);
+    expect(e.lances[1]).toMatchObject({
+      lance: 'chica',
+      estado: 'noQuerido',
+      pareja: 0,
+      piedras: 1,
+    });
+  });
+
+  it('partidas de 2 y de 3 terminan', () => {
+    for (const jugadores of [2, 3] as const) {
+      const e = avanzar(nueva({ jugadores, juegos: 1, puntos: 30 }));
+      expect(mus.resultado(e)!.ganadores).toHaveLength(1);
+    }
+  });
+});
+
 // ── Vista ────────────────────────────────────────────────────────────────────
 
 describe('vista', () => {
@@ -337,6 +468,8 @@ describirContrato(mus, {
     CONFIG_MUS_POR_DEFECTO,
     { reyes: 4, puntos: 30, juegos: 1 },
     { reyes: 8, puntos: 30, juegos: 5 },
+    { reyes: 8, puntos: 40, juegos: 3, jugadores: 2 },
+    { reyes: 4, puntos: 30, juegos: 1, jugadores: 3 },
   ],
   // Las cartas enseñadas en los conteos ya se vieron, aunque tras barajar estén en otra mano.
   cartasOcultas: (e, asiento) => {

@@ -347,6 +347,14 @@ export const PARTE11 = {
       ],
     },
     {
+      titulo: 'Mus with 2 or 3',
+      texto: [
+        'In the options you can play with 2 or 3 players, each on their own. The cards, the mus, the rounds and the count are the same, but the stones and the games belong to each player, and in Pairs and Game each one collects only for their own hand.',
+        'With 3, the other two answer a bet in turn. Whoever refuses drops out of the round: they no longer speak in it or collect its bet, even with the best hand. If nobody accepts, the bettor collects what had been accepted before, or 1 stone; if someone accepts, the bet goes to the best of those still in. An accepted órdago is decided between whoever made it and those who accepted it.',
+      ],
+      ejemplo: 'tresJugadores',
+    },
+    {
       titulo: 'At the table',
       texto: [
         'Press “Mus” or “Cut”. To discard, tap the cards you want to exchange and press “Discard”. In the rounds, the buttons show only what you can say. In the centre you’ll see how each round is going and next to each player the last thing they said.',

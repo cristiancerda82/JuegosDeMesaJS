@@ -330,6 +330,7 @@ export const JUEGOS7 = {
     marcador: (nuestras: number, suyas: number, puntos: number) =>
       `${nuestras} – ${suyas} (a ${puntos})`,
     juegos: (nuestros: number, suyos: number) => `Jogos ${nuestros} – ${suyos}`,
+    juegosLista: (valores: readonly number[]) => `Jogos ${valores.join(' – ')}`,
     mano: 'Mão',
     lances: { grande: 'Grande', chica: 'Pequena', pares: 'Pares', juego: 'Jogo', punto: 'Ponto' },
     faseMus: 'Mus ou corta?',
@@ -354,13 +355,16 @@ export const JUEGOS7 = {
     estadoLance: {
       paso: 'Em passe',
       querido: (n: number) => `${n} aceitas`,
-      noQuerido: (n: number, quien: string) => `Não quis: ${n} para ${quien}`,
+      noQuerido: (n: number, quien: string) =>
+        quien === TU ? `Não quis: ${n} para você` : `Não quis: ${n} para ${quien}`,
       ordago: 'Órdago aceito',
-      sinApuesta: (quien: string) => `Só ${quien}`,
+      sinApuesta: (quien: string) => (quien === TU ? 'Só você' : `Só ${quien}`),
       noSeJuega: 'Ninguém tem',
     },
-    envite: (quien: string, n: number) => `Aposta de ${quien}: ${n}`,
-    enviteOrdago: (quien: string) => `Órdago de ${quien}`,
+    envite: (quien: string, n: number) =>
+      quien === TU ? `Aposta sua: ${n}` : `Aposta de ${quien}: ${n}`,
+    enviteOrdago: (quien: string) => (quien === TU ? 'Órdago seu' : `Órdago de ${quien}`),
+    seRetira: 'Desiste',
     tienen: (quienes: string) => `Têm: ${quienes}`,
     nadie: 'ninguém',
     dice: (quien: string, que: string) => (quien === TU ? `Você diz: ${que}` : `${quien}: ${que}`),
@@ -370,6 +374,8 @@ export const JUEGOS7 = {
     gana: 'Ganha',
     ganaJuego: (quien: string) =>
       quien === 'Sua dupla' ? 'Sua dupla ganha o jogo!' : 'Os adversários ganham o jogo',
+    ganaJuegoJugador: (quien: string) =>
+      quien === TU ? 'Você ganha o jogo!' : `${quien} ganha o jogo`,
     siguienteMano: 'Próxima mão',
     total: 'Total',
     clasificacion: 'Jogos ganhos',

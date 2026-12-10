@@ -26,6 +26,21 @@ export const ENVITE = {
         { nombre: 'Pair' },
       ],
     },
+    tresJugadores: {
+      descripcion: 'Mus with 3, on Big: you bet 2, Opponent 1 accepts and Opponent 2 refuses.',
+      filas: [
+        {
+          nombre: 'You: bet 2',
+        },
+        {
+          nombre: 'Opponent 1: accepts',
+        },
+        {
+          nombre: 'Opponent 2: refuses',
+        },
+      ],
+      nota: 'Opponent 2 has the best Big (the King), but has dropped out: of those still in, your Knight wins, and the 2 stones are yours.',
+    },
   },
   truco: {
     jerarquia: {

@@ -1,4 +1,9 @@
 import {
+  aplicar,
+  CONFIG_MUS_POR_DEFECTO,
+  mus,
+  type AccionMus,
+  type EstadoMus,
   cargaA,
   cumpleEleusis,
   REGLAS_SENCILLAS_ELEUSIS,
@@ -364,6 +369,43 @@ test('Mus: los ocho reyes y las jugadas', () => {
     expect(pares(f.cartas)?.tipo, f.nombre).toBe(tipos[i]);
     expect(f.nombre.toLowerCase()).toBe(tipos[i]);
   });
+});
+
+test('Mus de 3: el que se retira no cobra aunque tenga la mejor jugada', () => {
+  const filas = envite.ejemplo('mus', 'tresJugadores', 'jugadas').filas;
+  const manos = filas.map((f) => [...f.cartas]);
+  const creado = mus.crear({ ...CONFIG_MUS_POR_DEFECTO, jugadores: 3 }, 'guia');
+  if (!creado.ok) throw new Error(creado.error);
+  const enMano = new Set(manos.flat());
+  let e: EstadoMus = {
+    ...creado.valor,
+    manos,
+    mazo: creado.valor.mazo.filter((c) => !enMano.has(c)),
+  };
+  const PASO: AccionMus = { tipo: 'paso' };
+  const acciones: AccionMus[] = [
+    { tipo: 'cortar' },
+    { tipo: 'envidar', piedras: 2 },
+    { tipo: 'quiero' },
+    { tipo: 'noQuiero' },
+    PASO,
+    PASO,
+    PASO,
+    PASO,
+    PASO,
+    PASO,
+  ];
+  // Empieza el 0 (tú); el envite lo contestan el Rival 1 y luego el Rival 2.
+  expect(e.turno).toBe(0);
+  for (const accion of acciones) {
+    const r = aplicar(mus, e, e.turno, accion);
+    if (!r.ok) throw new Error(r.error);
+    e = r.valor;
+  }
+  const grande = e.resultadosManos[0]!.lances[0]!;
+  expect(grande.lance).toBe('grande');
+  expect(grande.ganador).toBe(2);
+  expect(grande.apuesta).toEqual([2, 0, 0]);
 });
 
 test('Truco y Truc: la jerarquía y los puntos de envido', () => {

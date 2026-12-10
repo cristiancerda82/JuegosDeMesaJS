@@ -127,7 +127,8 @@ export const INTERFAZ = {
     escaleraCuarentaDesc:
       'The two-deck Italian rummy: open with 40 points, add to any meld and don’t go over 101.',
     mus: 'Mus',
-    musDesc: 'In partnerships: big, small, pairs and game, with bets and all-in órdagos.',
+    musDesc:
+      'In partnerships or with 2 or 3: big, small, pairs and game, with bets and all-in órdagos.',
     pocha: 'Pocha',
     pochaDesc: 'Bid how many tricks you will take each hand and hit it exactly.',
     pinacle: 'Pinacle',

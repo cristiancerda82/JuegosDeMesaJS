@@ -1,6 +1,8 @@
 import type { IdCarta } from '../baraja/cartas';
 import {
+  jugadoresMus,
   pares,
+  porParejasMus,
   puntosJuego,
   rango,
   type AccionMus,
@@ -34,11 +36,37 @@ const EXTRA_MANO = 0.05;
 /** Echar un órdago pide una jugada casi imbatible; quererlo, solo una jugada fuerte. */
 const UMBRAL_ORDAGO = 0.95;
 const UMBRAL_QUERER_ORDAGO = 0.7;
+/**
+ * Sin parejas, si otro ya ha querido el órdago el juego se decide sin uno: no quererlo es
+ * perderlo seguro, así que basta una jugada regular para entrar.
+ */
+const UMBRAL_UNIRSE_ORDAGO = 0.4;
 const UMBRAL_ENVITE_ALTO = 0.8;
 const UMBRAL_ENVITE = 0.6;
 const UMBRAL_SUBIR = 0.85;
 /** Por encima de este total ya no se sube, solo se quiere o no. */
 const TOPE_SUBIDA = 10;
+/** Sin parejas: fuerza que se resta por cada rival de más que sigue en el lance. */
+const PRUDENCIA_POR_RIVAL = 0.08;
+
+/**
+ * Sin parejas, rivales que siguen en el lance: los que tienen la jugada (según lo declarado) y no
+ * se han retirado. En parejas, uno (la pareja rival cuenta como un solo rival).
+ */
+export function rivalesEnLance(vista: VistaMus): number {
+  if (porParejasMus(vista.config)) return 1;
+  const lance = vista.lance;
+  const { pares: conPares, juego: conJuego } = vista.declaraciones;
+  const tiene = (a: number) =>
+    lance === 'pares' && conPares
+      ? conPares[a]!
+      : lance === 'juego' && conJuego
+        ? conJuego[a]!
+        : true;
+  return Array.from({ length: jugadoresMus(vista.config) }, (_, a) => a).filter(
+    (a) => a !== vista.asiento && tiene(a) && !vista.retirados.includes(a),
+  ).length;
+}
 
 /** Fuerza de la mano en un lance, de 0 a 1, sin contar la ventaja de ser mano. */
 export function fuerzaLance(lance: LanceMus, mano: readonly IdCarta[], reyes: Reyes): number {
@@ -82,7 +110,11 @@ function elegir(vista: VistaMus, acciones: readonly AccionMus[]): AccionMus {
 
   const lance = vista.lance!;
   const esMano = vista.asiento === vista.mano;
-  const fuerza = Math.min(1, fuerzaLance(lance, mano, reyes) + (esMano ? EXTRA_MANO : 0));
+  const prudencia = PRUDENCIA_POR_RIVAL * Math.max(0, rivalesEnLance(vista) - 1);
+  const fuerza = Math.min(
+    1,
+    fuerzaLance(lance, mano, reyes) + (esMano ? EXTRA_MANO : 0) - prudencia,
+  );
   const envite = vista.envite;
 
   if (envite === null) {
@@ -91,7 +123,13 @@ function elegir(vista: VistaMus, acciones: readonly AccionMus[]): AccionMus {
     if (fuerza >= UMBRAL_ENVITE) return { tipo: 'envidar', piedras: 2 };
     return tiene('paso')!;
   }
-  if (envite.ordago) return fuerza >= UMBRAL_QUERER_ORDAGO ? tiene('quiero')! : tiene('noQuiero')!;
+  if (envite.ordago) {
+    // Sin parejas, si otro lo ha querido o aún puede quererlo, el juego puede irse sin uno.
+    const otros = (envite.quisieron ?? []).length + envite.responde.length - 1;
+    const umbral =
+      !porParejasMus(vista.config) && otros > 0 ? UMBRAL_UNIRSE_ORDAGO : UMBRAL_QUERER_ORDAGO;
+    return fuerza >= umbral ? tiene('quiero')! : tiene('noQuiero')!;
+  }
   if (fuerza >= UMBRAL_SUBIR && envite.total < TOPE_SUBIDA) return { tipo: 'subir', piedras: 2 };
   // Cuanto más hay en juego, más fuerza hace falta para quererlo.
   const umbralQuerer = 0.5 + 0.02 * Math.min(envite.total, 15);

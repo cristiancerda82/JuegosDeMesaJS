@@ -174,6 +174,7 @@
   let cinquillo: Editable<ConfigCinquillo> = $state({ ...JUEGOS.cinquillo.configPorDefecto });
   let pocha: Editable<ConfigPocha> = $state({ ...JUEGOS.pocha.configPorDefecto });
   let musConfig: Editable<ConfigMus> = $state({ ...JUEGOS.mus.configPorDefecto });
+  let musJugadores: 2 | 3 | 4 = $state(4);
   let spider: Editable<ConfigSpider> = $state({ ...JUEGOS.spider.configPorDefecto });
   let piramideConfig: Editable<ConfigPiramide> = $state({ ...JUEGOS.piramide.configPorDefecto });
   let golfConfig: Editable<ConfigGolf> = $state({ ...JUEGOS.golf.configPorDefecto });
@@ -324,6 +325,11 @@
    * El habanero solo es con 2 jugadores; con 3, el cambio del pinte es sí (`libre`) o no, y
    * `trasGanarBaza` no tiene sentido.
    */
+  /** El Mus de 4 (en parejas) no lleva `jugadores`: así siguen las partidas y salas de antes. */
+  function musEnviado(): Editable<ConfigMus> {
+    return musJugadores === 4 ? musConfig : { ...musConfig, jugadores: musJugadores };
+  }
+
   function guinoteEnviado(): Editable<ConfigGuinote> {
     if (guinoteModalidad === 'clasico') return { ...guinote, modalidad: 'clasico' };
     return { ...guinote, modalidad: 'arrastrado', jugadores: guinoteArrastradoJugadores };
@@ -349,7 +355,7 @@
       freecell: { ...freecell, partida },
       cinquillo,
       pocha,
-      mus: musConfig,
+      mus: musEnviado(),
       spider,
       piramide: piramideConfig,
       golf: golfConfig,
@@ -1343,6 +1349,14 @@
         <input type="checkbox" role="switch" bind:checked={spider.repartirConVacias} />
       </Interruptor>
     {:else if juego === 'mus'}
+      <Eleccion titulo={T.opciones.jugadores}>
+        {#each [4, 2, 3] as const as n (n)}
+          <label
+            ><input type="radio" bind:group={musJugadores} value={n} data-testid="mus-jugadores-{n}" />
+            {n === 4 ? T.opciones.cuatroParejas : T.opciones.jugadoresCadaUno(n)}</label
+          >
+        {/each}
+      </Eleccion>
       <Eleccion titulo={T.opciones.reyesMus}>
         <label><input type="radio" bind:group={musConfig.reyes} value={8} /> {T.opciones.ochoReyes}</label>
         <label><input type="radio" bind:group={musConfig.reyes} value={4} /> {T.opciones.cuatroReyes}</label>

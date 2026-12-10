@@ -8,6 +8,7 @@
     totalGenerala,
     esArrastrado,
     vistaArrastrada,
+    jugadoresMus,
   } from '@juegos/engine';
   import { columnasBandos, nombresBandos } from '../mesas/bandos';
   import { nombreAsiento, nombreNumerado } from '../mesas/bazas/asientos';
@@ -356,13 +357,29 @@
       {#if ultima}
         <ConteoMus resultado={ultima} config={vista.config} conCartas={false} {yo} red={partida.sesion.red} />
       {/if}
-      <table>
-        <caption>{T.mus.clasificacion}</caption>
-        <tbody>
-          <tr><th scope="row">{T.mus.nosotros}</th><td data-testid="juegos-0">{vista.juegos[mio]}</td></tr>
-          <tr><th scope="row">{T.mus.ellos}</th><td data-testid="juegos-1">{vista.juegos[1 - mio]}</td></tr>
-        </tbody>
-      </table>
+      {#if jugadoresMus(vista.config) === 4}
+        <table>
+          <caption>{T.mus.clasificacion}</caption>
+          <tbody>
+            <tr><th scope="row">{T.mus.nosotros}</th><td data-testid="juegos-0">{vista.juegos[mio]}</td></tr>
+            <tr><th scope="row">{T.mus.ellos}</th><td data-testid="juegos-1">{vista.juegos[1 - mio]}</td></tr>
+          </tbody>
+        </table>
+      {:else}
+        {@const n = jugadoresMus(vista.config)}
+        <table data-testid="clasificacion-mus">
+          <caption>{T.mus.clasificacion}</caption>
+          <tbody>
+            {#each Array.from({ length: n }, (_, a) => a).sort((a, b) => vista.juegos[b]! - vista.juegos[a]!) as a, i (a)}
+              <tr
+                ><th scope="row">{nombreAsiento(a, n, yo, partida.sesion.red)}</th><td data-testid="juegos-{i}"
+                  >{vista.juegos[a]}</td
+                ></tr
+              >
+            {/each}
+          </tbody>
+        </table>
+      {/if}
     {:else if partida.id === 'pocha'}
       {@const vista = partida.sesion.vista}
       {@const n = vista.config.jugadores}

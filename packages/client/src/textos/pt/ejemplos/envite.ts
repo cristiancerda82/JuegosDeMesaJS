@@ -21,6 +21,22 @@ export const ENVITE = {
         { nombre: 'Par' },
       ],
     },
+    tresJugadores: {
+      descripcion:
+        'Mus de 3, na Grande: você aposta 2, o Adversário 1 aceita e o Adversário 2 não.',
+      filas: [
+        {
+          nombre: 'Você: aposta 2',
+        },
+        {
+          nombre: 'Adversário 1: quer',
+        },
+        {
+          nombre: 'Adversário 2: não quer',
+        },
+      ],
+      nota: 'A melhor Grande é a do Adversário 2 (o Rei), mas ele desistiu: entre os que continuam ganha o seu Cavalo, e as 2 pedras são suas.',
+    },
   },
   truco: {
     jerarquia: {

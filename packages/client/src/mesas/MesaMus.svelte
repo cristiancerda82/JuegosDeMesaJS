@@ -1,6 +1,7 @@
 <script lang="ts">
   import {
-    parejaDe,
+    bandoMus,
+    jugadoresMus,
     type AccionMus,
     type AccionVisibleMus,
     type Asiento,
@@ -27,9 +28,14 @@
   const vista = $derived(sesion.vista);
   const legales = $derived(sesion.legales);
   const yo = $derived(sesion.asiento);
-  const nombre = (asiento: Asiento) => nombreAsiento(asiento, 4, yo, sesion.red);
-  /** Nombre de la pareja dentro de una frase. */
-  const pareja = (p: 0 | 1) => (p === parejaDe(yo) ? T.mus.nosotrosEn : T.mus.ellosEn);
+  const n = $derived(jugadoresMus(vista.config));
+  const parejas = $derived(n === 4);
+  const nombre = (asiento: Asiento) => nombreAsiento(asiento, n, yo, sesion.red);
+  /** Nombre del bando dentro de una frase: la pareja con 4, el jugador con 2 o 3. */
+  const pareja = (b: number) =>
+    parejas ? (b === bandoMus(vista.config, yo) ? T.mus.nosotrosEn : T.mus.ellosEn) : nombre(b);
+  /** Los asientos empezando por el tuyo (con 2 o 3, el orden de los marcadores). */
+  const desdeMi = $derived(Array.from({ length: n }, (_, i) => (yo + i) % n));
   const activo = (asiento: Asiento) => vista.turno === asiento && sesion.fin === null;
 
   // ── Lo que dice cada uno ───────────────────────────────────────────────────
@@ -67,7 +73,7 @@
     const clave = `${manos}/${vista.fase === 'lance' ? vista.lance : 'mus'}`;
     if (clave !== ronda) {
       ronda = clave;
-      dichos = [null, null, null, null];
+      dichos = Array.from({ length: n }, () => null);
     }
     // La última acción de la mano anterior no es de esta mano.
     const manoNueva = manos !== manosRonda;
@@ -80,8 +86,15 @@
     ultimaVista = marca;
   });
 
+  const retirado = (asiento: Asiento) => vista.fase === 'lance' && vista.retirados.includes(asiento);
   const detalle = (asiento: Asiento) =>
-    [asiento === vista.mano ? T.mus.mano : null, dichos[asiento]].filter(Boolean).join(' · ');
+    [
+      asiento === vista.mano ? T.mus.mano : null,
+      dichos[asiento],
+      retirado(asiento) ? T.mus.seRetira : null,
+    ]
+      .filter(Boolean)
+      .join(' · ');
 
   // ── Lances ─────────────────────────────────────────────────────────────────
 
@@ -112,7 +125,7 @@
         case 'sinApuesta': {
           const decl = lance === 'pares' ? vista.declaraciones.pares : vista.declaraciones.juego;
           const quien = decl?.findIndex(Boolean) ?? -1;
-          return T.mus.estadoLance.sinApuesta(quien === -1 ? '' : pareja(parejaDe(quien)));
+          return T.mus.estadoLance.sinApuesta(quien === -1 ? '' : pareja(bandoMus(vista.config, quien)));
         }
         case 'noSeJuega':
           return T.mus.estadoLance.noSeJuega;
@@ -216,18 +229,27 @@
 <div class="mus">
   <div class="info">
     <span data-testid="marcador-mus">
-      {T.mus.nosotros} <b>{vista.piedras[parejaDe(yo)]}</b> · {T.mus.ellos} <b>{vista.piedras[1 - parejaDe(yo)]}</b>
+      {#if parejas}
+        {@const mia = bandoMus(vista.config, yo)}
+        {T.mus.nosotros} <b>{vista.piedras[mia]}</b> · {T.mus.ellos} <b>{vista.piedras[1 - mia]}</b>
+      {:else}
+        {#each desdeMi as a, i (a)}{i > 0 ? ' · ' : ''}{nombre(a)} <b data-testid="piedras-mus-{a}">{vista.piedras[a]}</b>{/each}
+      {/if}
       <small>({T.opciones.piedrasN(vista.config.puntos).toLowerCase()})</small>
     </span>
     {#if vista.config.juegos > 1}
-      <span data-testid="juegos-mus">{T.mus.juegos(vista.juegos[parejaDe(yo)]!, vista.juegos[1 - parejaDe(yo)]!)}</span>
+      <span data-testid="juegos-mus">
+        {parejas
+          ? T.mus.juegos(vista.juegos[bandoMus(vista.config, yo)]!, vista.juegos[1 - bandoMus(vista.config, yo)]!)
+          : T.mus.juegosLista(desdeMi.map((a) => vista.juegos[a]!))}
+      </span>
     {/if}
   </div>
 
-  {#each [0, 1, 2, 3].filter((a) => a !== yo) as asiento (asiento)}
+  {#each desdeMi.filter((a) => a !== yo) as asiento (asiento)}
     <AsientoRival
       {asiento}
-      lado={lado(asiento, 4, yo)}
+      lado={lado(asiento, n, yo)}
       nombre={nombre(asiento)}
       detalle={detalle(asiento)}
       cartas={vista.cartasEnMano[asiento] ?? 0}

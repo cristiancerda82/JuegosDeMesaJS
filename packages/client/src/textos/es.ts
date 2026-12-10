@@ -209,7 +209,7 @@ export const ES = {
     escaleraCuarentaDesc:
       'El rummy italiano de dos barajas: tira con 40 puntos, añade a cualquier combinación y no pases de 101.',
     mus: 'Mus',
-    musDesc: 'En parejas: grande, chica, pares y juego, con envites y órdagos.',
+    musDesc: 'En parejas o de 2 o 3: grande, chica, pares y juego, con envites y órdagos.',
     pocha: 'Pocha',
     pochaDesc: 'Apuesta cuántas bazas harás en cada mano y acierta exactamente.',
     pinacle: 'Pinacle',
@@ -3892,6 +3892,8 @@ export const ES = {
     marcador: (nuestras: number, suyas: number, puntos: number) =>
       `${nuestras} – ${suyas} (a ${puntos})`,
     juegos: (nuestros: number, suyos: number) => `Juegos ${nuestros} – ${suyos}`,
+    /** Los juegos de cada jugador en el Mus de 2 o de 3, empezando por los tuyos. */
+    juegosLista: (valores: readonly number[]) => `Juegos ${valores.join(' – ')}`,
     mano: 'Mano',
     lances: { grande: 'Grande', chica: 'Chica', pares: 'Pares', juego: 'Juego', punto: 'Punto' },
     faseMus: '¿Mus o se corta?',
@@ -3916,13 +3918,17 @@ export const ES = {
     estadoLance: {
       paso: 'En paso',
       querido: (n: number) => `${n} queridas`,
-      noQuerido: (n: number, quien: string) => `No quiso: ${n} para ${quien}`,
+      noQuerido: (n: number, quien: string) =>
+        quien === 'Tú' ? `No quiso: ${n} para ti` : `No quiso: ${n} para ${quien}`,
       ordago: 'Órdago querido',
-      sinApuesta: (quien: string) => `Solo ${quien}`,
+      sinApuesta: (quien: string) => (quien === 'Tú' ? 'Solo tú' : `Solo ${quien}`),
       noSeJuega: 'Nadie tiene',
     },
-    envite: (quien: string, n: number) => `Envite de ${quien}: ${n}`,
-    enviteOrdago: (quien: string) => `Órdago de ${quien}`,
+    envite: (quien: string, n: number) =>
+      quien === 'Tú' ? `Envite tuyo: ${n}` : `Envite de ${quien}: ${n}`,
+    enviteOrdago: (quien: string) => (quien === 'Tú' ? 'Órdago tuyo' : `Órdago de ${quien}`),
+    /** Quien dijo «no quiero» en el lance del Mus de 2 o de 3 y ya no juega por él. */
+    seRetira: 'Se retira',
     tienen: (quienes: string) => `Tienen: ${quienes}`,
     nadie: 'nadie',
     dice: (quien: string, que: string) => (quien === 'Tú' ? `Dices: ${que}` : `${quien}: ${que}`),
@@ -3932,6 +3938,8 @@ export const ES = {
     gana: 'Gana',
     ganaJuego: (quien: string) =>
       quien === 'Tu pareja' ? '¡Tu pareja gana el juego!' : 'Los rivales ganan el juego',
+    ganaJuegoJugador: (quien: string) =>
+      quien === 'Tú' ? '¡Ganas el juego!' : `${quien} gana el juego`,
     siguienteMano: 'Siguiente mano',
     total: 'Total',
     clasificacion: 'Juegos ganados',

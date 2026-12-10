@@ -25,6 +25,11 @@ export interface ConfigMus {
   readonly puntos: 30 | 40;
   /** La partida es al mejor de este número de juegos. */
   readonly juegos: 1 | 3 | 5;
+  /**
+   * 4 en dos parejas (asientos 0 y 2 contra 1 y 3), o 2 o 3 cada uno por su cuenta. Opcional:
+   * sin ella, 4 en parejas.
+   */
+  readonly jugadores?: 2 | 3 | 4;
 }
 
 export const CONFIG_MUS_POR_DEFECTO: ConfigMus = { reyes: 8, puntos: 40, juegos: 3 };
@@ -33,16 +38,29 @@ export const CONFIG_MUS_POR_DEFECTO: ConfigMus = { reyes: 8, puntos: 40, juegos:
 export type ParejaMus = 0 | 1;
 export const parejaDe = (asiento: Asiento): ParejaMus => (asiento % 2) as ParejaMus;
 
+/** Jugadores de la partida: 4 si la configuración no dice otra cosa. */
+export const jugadoresMus = (config: Pick<ConfigMus, 'jugadores'>): number => config.jugadores ?? 4;
+/** ¿Se juega por parejas (con 4)? */
+export const porParejasMus = (config: Pick<ConfigMus, 'jugadores'>) => jugadoresMus(config) === 4;
+/** El bando de un asiento: su pareja con 4 jugadores, o él mismo sin parejas. */
+export const bandoMus = (config: Pick<ConfigMus, 'jugadores'>, asiento: Asiento): number =>
+  porParejasMus(config) ? parejaDe(asiento) : asiento;
+/** Cuántos bandos hay: las dos parejas, o un bando por jugador. */
+export const bandosMus = (config: Pick<ConfigMus, 'jugadores'>): number =>
+  porParejasMus(config) ? 2 : jugadoresMus(config);
+
 export interface EnviteMus {
-  /** Pareja que envidó (o subió, o echó el órdago). */
-  readonly pareja: ParejaMus;
+  /** Bando (la pareja, o el jugador sin parejas) que envidó, subió o echó el órdago. */
+  readonly pareja: number;
   /** Piedras en juego si se quiere; en un órdago, las del envite al que responde. */
   readonly total: number;
-  /** Lo aceptado antes de este envite: lo que cobra la pareja que envidó si no se quiere. */
+  /** Lo aceptado antes de este envite: lo que cobra el bando que envidó si no se quiere. */
   readonly previo: number;
   readonly ordago: boolean;
   /** Rivales que aún pueden contestar, en orden; contesta el primero. */
   readonly responde: readonly Asiento[];
+  /** Sin parejas: quienes ya lo han querido (contestan todos antes de cerrar el lance). */
+  readonly quisieron?: readonly Asiento[];
 }
 
 export type EstadoLanceMus =
@@ -58,32 +76,35 @@ export type EstadoLanceMus =
 export interface RegistroLanceMus {
   readonly lance: LanceMus;
   readonly estado: EstadoLanceMus;
-  /** Piedras aceptadas, o las que cobra la pareja que envidó si no se quiso. */
+  /** Piedras aceptadas, o las que cobra el bando que envidó si no se quiso. */
   readonly piedras: number;
-  /** Pareja que envidó en un envite no querido. */
-  readonly pareja: ParejaMus | null;
+  /** Bando que envidó en un envite no querido. */
+  readonly pareja: number | null;
+  /** Sin parejas: quienes se retiraron del lance por no querer un envite que otro quiso. */
+  readonly retirados?: readonly Asiento[];
 }
 
 export interface ConteoLanceMus {
   readonly lance: LanceMus;
   readonly estado: EstadoLanceMus;
-  /** Pareja con la mejor jugada del lance; `null` si no se jugó. */
-  readonly ganador: ParejaMus | null;
-  readonly apuesta: readonly [number, number];
-  readonly jugadas: readonly [number, number];
+  /** Bando con la mejor jugada del lance; `null` si no se jugó. */
+  readonly ganador: number | null;
+  /** Lo que cobra cada bando por la apuesta y por las jugadas. */
+  readonly apuesta: readonly number[];
+  readonly jugadas: readonly number[];
 }
 
 export interface ResultadoManoMus {
-  /** Las cartas de los cuatro al terminar la mano. */
+  /** Las cartas de todos al terminar la mano. */
   readonly manos: readonly (readonly IdCarta[])[];
   readonly mano: Asiento;
   /** Lance en el que se quiso un órdago, si la mano terminó así. */
   readonly ordago: LanceMus | null;
   readonly lances: readonly ConteoLanceMus[];
-  /** Piedras de cada pareja al terminar el conteo (antes de volver a 0 si se ganó el juego). */
-  readonly piedrasTras: readonly [number, number];
-  readonly juegoGanado: ParejaMus | null;
-  readonly juegosTras: readonly [number, number];
+  /** Piedras de cada bando al terminar el conteo (antes de volver a 0 si se ganó el juego). */
+  readonly piedrasTras: readonly number[];
+  readonly juegoGanado: number | null;
+  readonly juegosTras: readonly number[];
 }
 
 export type AccionMus =
@@ -126,10 +147,13 @@ export interface EstadoMus {
   /** Quién ya habló en el lance en curso sin que hubiera envite. */
   readonly hablados: readonly Asiento[];
   readonly envite: EnviteMus | null;
+  /** Sin parejas: quienes se han retirado del lance en curso por no querer un envite. */
+  readonly retirados?: readonly Asiento[];
   readonly lances: readonly RegistroLanceMus[];
   readonly declaraciones: DeclaracionesMus;
-  readonly piedras: readonly [number, number];
-  readonly juegos: readonly [number, number];
+  /** Piedras y juegos de cada bando. */
+  readonly piedras: readonly number[];
+  readonly juegos: readonly number[];
   readonly resultadosManos: readonly ResultadoManoMus[];
   readonly ultimaAccion: { readonly asiento: Asiento; readonly accion: AccionMus } | null;
 }
@@ -151,12 +175,15 @@ export interface VistaMus {
   /** Quién ya ha pasado en el lance en curso, sin que haya envite. */
   readonly hablados: readonly Asiento[];
   readonly envite: EnviteMus | null;
+  /** Quienes se han retirado del lance en curso (solo sin parejas). */
+  readonly retirados: readonly Asiento[];
   readonly lances: readonly RegistroLanceMus[];
   readonly declaraciones: DeclaracionesMus;
   /** Cuántas cartas hay en el montón de descartes (cuáles, no se ve). */
   readonly cartasDescartadas: number;
-  readonly piedras: readonly [number, number];
-  readonly juegos: readonly [number, number];
+  /** Piedras y juegos de cada bando (pareja, o jugador sin parejas). */
+  readonly piedras: readonly number[];
+  readonly juegos: readonly number[];
   readonly resultadosManos: readonly ResultadoManoMus[];
   readonly ultimaAccion: {
     readonly asiento: Asiento;
@@ -166,25 +193,37 @@ export interface VistaMus {
 
 // ── Reglas ───────────────────────────────────────────────────────────────────
 
-const JUGADORES = 4;
 const CARTAS_EN_MANO = 4;
 
-const siguiente = (a: Asiento) => (a + 1) % JUGADORES;
-const manoDe = (e: { repartidor: Asiento }) => siguiente(e.repartidor);
-/** Los cuatro asientos en orden de habla, empezando por la mano. */
-const ordenDesde = (inicio: Asiento) =>
-  Array.from({ length: JUGADORES }, (_, i) => (inicio + i) % JUGADORES);
+const n = (e: { readonly config: ConfigMus }) => jugadoresMus(e.config);
+const siguienteDe = (a: Asiento, jugadores: number) => (a + 1) % jugadores;
+const siguiente = (e: { readonly config: ConfigMus }, a: Asiento) => siguienteDe(a, n(e));
+const manoDe = (e: { readonly config: ConfigMus; readonly repartidor: Asiento }) =>
+  siguiente(e, e.repartidor);
+/** Todos los asientos en orden de habla, empezando por `inicio`. */
+const ordenDesde = (e: { readonly config: ConfigMus }, inicio: Asiento) =>
+  Array.from({ length: n(e) }, (_, i) => (inicio + i) % n(e));
+const bando = (e: { readonly config: ConfigMus }, a: Asiento) => bandoMus(e.config, a);
+/** Los asientos de un bando: los dos de la pareja, o el propio jugador. */
+const asientosDe = (e: { readonly config: ConfigMus }, b: number): Asiento[] =>
+  Array.from({ length: n(e) }, (_, a) => a).filter((a) => bando(e, a) === b);
 
 export const juegosParaGanar = (config: ConfigMus) => Math.ceil(config.juegos / 2);
 
 const partidaTerminada = (e: EstadoMus) => Math.max(...e.juegos) >= juegosParaGanar(e.config);
 
-/** Jugadores que apuestan en un lance. */
+/** Jugadores que tienen la jugada de un lance (todos en Grande, Chica y Punto). */
 function participantes(e: EstadoMus, lance: LanceMus): Asiento[] {
-  const orden = ordenDesde(manoDe(e));
+  const orden = ordenDesde(e, manoDe(e));
   if (lance === 'pares') return orden.filter((a) => pares(e.manos[a]!, e.config.reyes) !== null);
   if (lance === 'juego') return orden.filter((a) => tieneJuego(e.manos[a]!, e.config.reyes));
   return orden;
+}
+
+/** Los que siguen en el lance en curso: los que tienen la jugada y no se han retirado. */
+function enLance(e: EstadoMus): Asiento[] {
+  const retirados = e.retirados ?? [];
+  return participantes(e, e.lance!).filter((a) => !retirados.includes(a));
 }
 
 /** Reparte una mano nueva: sale el siguiente al repartidor. */
@@ -192,17 +231,18 @@ function nuevaMano(
   config: ConfigMus,
   azar: EstadoAzar,
   repartidor: Asiento,
-  piedras: readonly [number, number],
-  juegos: readonly [number, number],
+  piedras: readonly number[],
+  juegos: readonly number[],
   resultadosManos: readonly ResultadoManoMus[],
 ): EstadoMus {
+  const jugadores = jugadoresMus(config);
   const { cartas, azar: azarSiguiente } = barajar(crearBaraja('espanola40'), azar);
-  const mano = siguiente(repartidor);
-  const reparto = repartir(cartas, new Array<number>(JUGADORES).fill(CARTAS_EN_MANO));
+  const mano = siguienteDe(repartidor, jugadores);
+  const reparto = repartir(cartas, new Array<number>(jugadores).fill(CARTAS_EN_MANO));
   if (!reparto.ok) throw new Error(reparto.error);
   const manos = Array.from(
-    { length: JUGADORES },
-    (_, a) => reparto.valor.manos[(a - mano + JUGADORES) % JUGADORES]!,
+    { length: jugadores },
+    (_, a) => reparto.valor.manos[(a - mano + jugadores) % jugadores]!,
   );
   return {
     config,
@@ -212,12 +252,13 @@ function nuevaMano(
     mazo: reparto.valor.mazo,
     descartes: [],
     fase: 'mus',
-    musPedido: new Array<boolean>(JUGADORES).fill(false),
-    descartados: new Array<number | null>(JUGADORES).fill(null),
+    musPedido: new Array<boolean>(jugadores).fill(false),
+    descartados: new Array<number | null>(jugadores).fill(null),
     turno: mano,
     lance: null,
     hablados: [],
     envite: null,
+    ...(!porParejasMus(config) && { retirados: [] }),
     lances: [],
     declaraciones: { pares: null, juego: null },
     piedras,
@@ -248,11 +289,15 @@ function empezarLance(e: EstadoMus, lance: LanceMus | undefined): EstadoMus {
     declaraciones = { ...declaraciones, juego };
     if (!juego.some(Boolean)) lance = 'punto';
   }
-  const conDeclaraciones: EstadoMus = { ...e, declaraciones };
+  const conDeclaraciones: EstadoMus = {
+    ...e,
+    declaraciones,
+    ...(e.retirados !== undefined && { retirados: [] }),
+  };
   const quienes = participantes(conDeclaraciones, lance);
-  const parejas = new Set(quienes.map(parejaDe));
-  if (parejas.size < 2) {
-    const estado: EstadoLanceMus = parejas.size === 0 ? 'noSeJuega' : 'sinApuesta';
+  const bandos = new Set(quienes.map((a) => bando(e, a)));
+  if (bandos.size < 2) {
+    const estado: EstadoLanceMus = bandos.size === 0 ? 'noSeJuega' : 'sinApuesta';
     return empezarLance(
       {
         ...conDeclaraciones,
@@ -272,29 +317,36 @@ function empezarLance(e: EstadoMus, lance: LanceMus | undefined): EstadoMus {
 }
 
 /** Cierra el lance en curso y empieza el siguiente. */
-function cerrarLance(e: EstadoMus, registro: Omit<RegistroLanceMus, 'lance'>): EstadoMus {
+function cerrarLance(
+  e: EstadoMus,
+  registro: Omit<RegistroLanceMus, 'lance' | 'retirados'>,
+): EstadoMus {
   const lance = e.lance!;
+  const retirados = e.retirados ?? [];
   const cerrado: EstadoMus = {
     ...e,
-    lances: [...e.lances, { lance, ...registro }],
+    lances: [...e.lances, { lance, ...registro, ...(retirados.length > 0 && { retirados }) }],
     envite: null,
     hablados: [],
   };
   return empezarLance(cerrado, LANCE_SIGUIENTE[lance]);
 }
 
-/** Rivales de `asiento` que participan en el lance, en orden de habla a partir de él. */
-function rivalesQueResponden(e: EstadoMus, asiento: Asiento): Asiento[] {
-  const quienes = participantes(e, e.lance!);
-  return ordenDesde(siguiente(asiento)).filter(
-    (a) => parejaDe(a) !== parejaDe(asiento) && quienes.includes(a),
+/**
+ * Quienes contestan un envite de `asiento`, en orden de habla a partir de él: en parejas, los
+ * rivales que tienen la jugada; sin parejas, todos los demás que siguen en el lance.
+ */
+function quienesResponden(e: EstadoMus, asiento: Asiento): Asiento[] {
+  const quienes = enLance(e);
+  return ordenDesde(e, siguiente(e, asiento)).filter(
+    (a) => bando(e, a) !== bando(e, asiento) && quienes.includes(a),
   );
 }
 
 // ── Conteo ───────────────────────────────────────────────────────────────────
 
-function sumar(p: readonly [number, number], pareja: ParejaMus, n: number): [number, number] {
-  return pareja === 0 ? [p[0] + n, p[1]] : [p[0], p[1] + n];
+function sumar(p: readonly number[], b: number, cuanto: number): number[] {
+  return p.map((v, i) => (i === b ? v + cuanto : v));
 }
 
 /**
@@ -304,44 +356,56 @@ function sumar(p: readonly [number, number], pareja: ParejaMus, n: number): [num
 function contar(e: EstadoMus, ordago: LanceMus | null): EstadoMus {
   const { reyes, puntos } = e.config;
   const mano = manoDe(e);
-  let piedras = e.piedras;
-  let juegoGanado: ParejaMus | null = null;
+  const ceros = new Array<number>(bandosMus(e.config)).fill(0);
+  let piedras: readonly number[] = e.piedras;
+  let juegoGanado: number | null = null;
   const lances: ConteoLanceMus[] = [];
 
-  const ganadorDe = (lance: LanceMus): ParejaMus =>
-    parejaDe(ganadorLance(lance, e.manos, mano, reyes, participantes(e, lance)));
+  /** El bando que gana el lance entre los que tienen la jugada, salvo los retirados. */
+  const ganadorDe = (lance: LanceMus, retirados: readonly Asiento[] = []): number =>
+    bando(
+      e,
+      ganadorLance(
+        lance,
+        e.manos,
+        mano,
+        reyes,
+        participantes(e, lance).filter((a) => !retirados.includes(a)),
+      ),
+    );
 
   if (ordago !== null) {
-    const ganador = ganadorDe(ordago);
+    const ganador = ganadorDe(ordago, e.retirados ?? []);
     lances.push(
       ...e.lances.map((r) => ({
         lance: r.lance,
         estado: r.estado,
         ganador: null,
-        apuesta: [0, 0] as const,
-        jugadas: [0, 0] as const,
+        apuesta: ceros,
+        jugadas: ceros,
       })),
-      { lance: ordago, estado: 'ordago', ganador, apuesta: [0, 0], jugadas: [0, 0] },
+      { lance: ordago, estado: 'ordago', ganador, apuesta: ceros, jugadas: ceros },
     );
     juegoGanado = ganador;
-    piedras = ganador === 0 ? [puntos, piedras[1]] : [piedras[0], puntos];
+    piedras = piedras.map((p, b) => (b === ganador ? puntos : p));
   } else {
     for (const r of e.lances) {
       if (r.estado === 'noSeJuega') {
-        lances.push({ ...r, ganador: null, apuesta: [0, 0], jugadas: [0, 0] });
+        lances.push({ ...r, ganador: null, apuesta: ceros, jugadas: ceros });
         continue;
       }
       const ganador = ganadorDe(r.lance);
-      let apuesta: [number, number] = [0, 0];
-      if (r.estado === 'querido') apuesta = sumar(apuesta, ganador, r.piedras);
+      let apuesta: readonly number[] = ceros;
+      if (r.estado === 'querido')
+        apuesta = sumar(apuesta, ganadorDe(r.lance, r.retirados), r.piedras);
       if (r.estado === 'noQuerido') apuesta = sumar(apuesta, r.pareja!, r.piedras);
       if (r.estado === 'paso' && (r.lance === 'grande' || r.lance === 'chica')) {
         apuesta = sumar(apuesta, ganador, 1);
       }
-      let jugadas: [number, number] = [0, 0];
+      let jugadas: readonly number[] = ceros;
       if (r.lance === 'punto') jugadas = sumar(jugadas, ganador, 1);
       else {
-        for (const a of [ganador, ganador + 2] as Asiento[]) {
+        for (const a of asientosDe(e, ganador)) {
           jugadas = sumar(jugadas, ganador, piedrasJugada(r.lance, e.manos[a]!, reyes));
         }
       }
@@ -349,14 +413,11 @@ function contar(e: EstadoMus, ordago: LanceMus | null): EstadoMus {
         // Se apunta primero la apuesta y luego las jugadas; al llegar a los puntos se para.
         for (const parte of [apuesta, jugadas]) {
           if (juegoGanado !== null) break;
-          piedras = [piedras[0] + parte[0], piedras[1] + parte[1]];
-          const llega = ([0, 1] as const).find((p) => piedras[p] >= puntos);
-          if (llega !== undefined) {
+          piedras = piedras.map((p, b) => p + parte[b]!);
+          const llega = piedras.findIndex((p) => p >= puntos);
+          if (llega !== -1) {
             juegoGanado = llega;
-            piedras =
-              llega === 0
-                ? [puntos, Math.min(piedras[1], puntos)]
-                : [Math.min(piedras[0], puntos), puntos];
+            piedras = piedras.map((p, b) => (b === llega ? puntos : Math.min(p, puntos)));
           }
         }
       }
@@ -380,12 +441,19 @@ function contar(e: EstadoMus, ordago: LanceMus | null): EstadoMus {
   const final: EstadoMus = {
     ...e,
     juegos,
-    piedras: juegoGanado === null ? piedras : [0, 0],
+    piedras: juegoGanado === null ? piedras : ceros,
     resultadosManos,
   };
   if (partidaTerminada(final)) return { ...final, envite: null };
   return {
-    ...nuevaMano(e.config, e.azar, siguiente(e.repartidor), final.piedras, juegos, resultadosManos),
+    ...nuevaMano(
+      e.config,
+      e.azar,
+      siguiente(e, e.repartidor),
+      final.piedras,
+      juegos,
+      resultadosManos,
+    ),
     ultimaAccion: e.ultimaAccion,
   };
 }
@@ -444,50 +512,85 @@ function descartar(e: EstadoMus, asiento: Asiento, cartas: readonly IdCarta[]): 
     descartes: [...descartes, ...cartas],
     descartados,
   };
-  const sigue = siguiente(asiento);
+  const sigue = siguiente(e, asiento);
   if (sigue !== manoDe(e)) return { ...despues, turno: sigue };
-  // Descartaron los cuatro: se vuelve a preguntar el mus.
+  // Descartaron todos: se vuelve a preguntar el mus.
   return {
     ...despues,
     fase: 'mus',
-    musPedido: new Array<boolean>(JUGADORES).fill(false),
+    musPedido: new Array<boolean>(n(e)).fill(false),
     turno: manoDe(e),
   };
 }
 
+/**
+ * Sin parejas, cuando ya han contestado todos al envite: si alguien lo quiso, se acepta (y un
+ * órdago se resuelve en el acto); si no, cobra el que envidó.
+ */
+function cerrarEnviteSinParejas(e: EstadoMus, envite: EnviteMus): EstadoMus {
+  if ((envite.quisieron ?? []).length > 0) {
+    if (envite.ordago) return contar(cerrarLanceSinSeguir(e), e.lance!);
+    return cerrarLance(e, { estado: 'querido', piedras: envite.total, pareja: null });
+  }
+  return cerrarLance(e, {
+    estado: 'noQuerido',
+    piedras: Math.max(1, envite.previo),
+    pareja: envite.pareja,
+  });
+}
+
 function hablarEnLance(e: EstadoMus, asiento: Asiento, accion: AccionMus): EstadoMus {
   const envite = e.envite;
+  const parejas = porParejasMus(e.config);
   switch (accion.tipo) {
     case 'paso': {
       const hablados = [...e.hablados, asiento];
-      const quedan = participantes(e, e.lance!).filter((a) => !hablados.includes(a));
+      const quedan = enLance(e).filter((a) => !hablados.includes(a));
       if (quedan.length === 0) return cerrarLance(e, { estado: 'paso', piedras: 0, pareja: null });
       return { ...e, hablados, turno: quedan[0]! };
     }
     case 'envidar':
     case 'subir':
     case 'ordago': {
-      const responde = rivalesQueResponden(e, asiento);
+      const responde = quienesResponden(e, asiento);
       const total =
         accion.tipo === 'ordago' ? (envite?.total ?? 0) : (envite?.total ?? 0) + accion.piedras;
       return {
         ...e,
         envite: {
-          pareja: parejaDe(asiento),
+          pareja: bando(e, asiento),
           total,
           previo: envite?.total ?? 0,
           ordago: accion.tipo === 'ordago',
           responde,
+          ...(!parejas && { quisieron: [] }),
         },
         turno: responde[0]!,
       };
     }
     case 'quiero': {
+      if (!parejas) {
+        const conQuiero: EnviteMus = {
+          ...envite!,
+          responde: envite!.responde.slice(1),
+          quisieron: [...(envite!.quisieron ?? []), asiento],
+        };
+        if (conQuiero.responde.length > 0) {
+          return { ...e, envite: conQuiero, turno: conQuiero.responde[0]! };
+        }
+        return cerrarEnviteSinParejas({ ...e, envite: conQuiero }, conQuiero);
+      }
       if (envite!.ordago) return contar(cerrarLanceSinSeguir(e), e.lance!);
       return cerrarLance(e, { estado: 'querido', piedras: envite!.total, pareja: null });
     }
     case 'noQuiero': {
       const responde = envite!.responde.slice(1);
+      if (!parejas) {
+        const retirados = [...(e.retirados ?? []), asiento];
+        const sigue: EstadoMus = { ...e, retirados, envite: { ...envite!, responde } };
+        if (responde.length > 0) return { ...sigue, turno: responde[0]! };
+        return cerrarEnviteSinParejas(sigue, sigue.envite!);
+      }
       if (responde.length > 0)
         return { ...e, envite: { ...envite!, responde }, turno: responde[0]! };
       return cerrarLance(e, {
@@ -517,12 +620,22 @@ export const mus: Juego<ConfigMus, EstadoMus, AccionMus, VistaMus> = {
     if (![1, 3, 5].includes(config.juegos)) {
       return error('La partida es a 1 juego o al mejor de 3 o de 5');
     }
-    const limpia: ConfigMus = { reyes: config.reyes, puntos: config.puntos, juegos: config.juegos };
-    // Empieza repartiendo el asiento 3, así es mano el asiento 0.
-    return ok(nuevaMano(limpia, crearAzar(semilla), JUGADORES - 1, [0, 0], [0, 0], []));
+    const jugadores = jugadoresMus(config);
+    if (![2, 3, 4].includes(jugadores)) {
+      return error('El Mus es de 4 en parejas, o de 2 o 3 cada uno por su cuenta');
+    }
+    const limpia: ConfigMus = {
+      reyes: config.reyes,
+      puntos: config.puntos,
+      juegos: config.juegos,
+      ...(jugadores !== 4 && { jugadores: jugadores as 2 | 3 }),
+    };
+    const ceros = new Array<number>(bandosMus(limpia)).fill(0);
+    // Empieza repartiendo el último asiento, así es mano el asiento 0.
+    return ok(nuevaMano(limpia, crearAzar(semilla), jugadores - 1, ceros, ceros, []));
   },
 
-  asientos: () => JUGADORES,
+  asientos: (e) => n(e),
 
   accionesLegales(e, asiento) {
     if (partidaTerminada(e) || asiento !== e.turno) return [];
@@ -549,11 +662,11 @@ export const mus: Juego<ConfigMus, EstadoMus, AccionMus, VistaMus> = {
             ...conAccion,
             musPedido,
             fase: 'descarte',
-            descartados: new Array<number | null>(JUGADORES).fill(null),
+            descartados: new Array<number | null>(n(e)).fill(null),
             turno: manoDe(e),
           };
         }
-        return { ...conAccion, musPedido, turno: siguiente(asiento) };
+        return { ...conAccion, musPedido, turno: siguiente(e, asiento) };
       }
       case 'cortar':
         return empezarLance(conAccion, 'grande');
@@ -580,6 +693,7 @@ export const mus: Juego<ConfigMus, EstadoMus, AccionMus, VistaMus> = {
       lance: e.lance,
       hablados: [...e.hablados],
       envite: e.envite,
+      retirados: [...(e.retirados ?? [])],
       lances: [...e.lances],
       declaraciones: e.declaraciones,
       cartasDescartadas: e.descartes.length,
@@ -601,12 +715,13 @@ export const mus: Juego<ConfigMus, EstadoMus, AccionMus, VistaMus> = {
 
   resultado(e): Fin | null {
     if (!partidaTerminada(e)) return null;
-    const pareja: ParejaMus = e.juegos[0] > e.juegos[1] ? 0 : 1;
-    const puntos = Array.from({ length: JUGADORES }, (_, a) => e.juegos[parejaDe(a)]);
+    const maximo = Math.max(...e.juegos);
+    const ganador = e.juegos.findIndex((j) => j === maximo);
+    const asientos = Array.from({ length: n(e) }, (_, a) => a);
     return {
-      ganadores: [0, 1, 2, 3].filter((a) => parejaDe(a) === pareja),
+      ganadores: asientos.filter((a) => bando(e, a) === ganador),
       empate: false,
-      puntos,
+      puntos: asientos.map((a) => e.juegos[bando(e, a)]!),
     };
   },
   finAnticipado: (e) =>

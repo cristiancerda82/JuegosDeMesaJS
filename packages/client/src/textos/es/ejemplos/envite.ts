@@ -42,6 +42,21 @@ export const ENVITE = {
         },
       ],
     },
+    tresJugadores: {
+      descripcion: 'Mus de 3, a Grande: envidas 2, el Rival 1 lo quiere y el Rival 2 no lo quiere.',
+      filas: [
+        {
+          nombre: 'Tú: envidas 2',
+        },
+        {
+          nombre: 'Rival 1: quiere',
+        },
+        {
+          nombre: 'Rival 2: no quiere',
+        },
+      ],
+      nota: 'La mejor Grande es la del Rival 2 (el Rey), pero se ha retirado: entre los que siguen gana tu Caballo, y las 2 piedras son para ti.',
+    },
   },
   truco: {
     jerarquia: {
