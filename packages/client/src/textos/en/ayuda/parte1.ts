@@ -251,6 +251,14 @@ export const PARTE1 = {
       ],
     },
     {
+      titulo: 'Variants: upside down and blind',
+      texto: [
+        'Fournier describes them as whims that make for hilarious hands, and they can be combined. Upside down, the hand is won by whoever takes the fewest points: you give your high cards away to the opponent and avoid tricks. With two players, whoever scores under 60 wins.',
+        'Blind, nobody sees their cards: your hand is face down and you tap one without knowing which; it is revealed as you play it. The turn-up, the table and the tricks are visible. Since you cannot choose, there is no turn-up exchange, no forced play and no signals.',
+      ],
+      ejemplo: 'alReves',
+    },
+    {
       titulo: 'Tips',
       texto: [
         'Don’t spend a trump on a trick with no points.',

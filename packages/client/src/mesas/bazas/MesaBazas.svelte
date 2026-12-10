@@ -14,6 +14,7 @@
     type EstadoSesion,
     type VistaBazas,
   } from './asientos';
+  import ManoCiega from './ManoCiega.svelte';
   import ManoPropia from './ManoPropia.svelte';
   import MazoYMuestra from './MazoYMuestra.svelte';
   import Tapete from './Tapete.svelte';
@@ -47,6 +48,8 @@
     nombre?: (asiento: Asiento) => string;
     /** Texto junto al nombre de cada asiento; por defecto, las bazas ganadas. */
     detalle?: (asiento: Asiento) => string;
+    /** A ciegas (la Brisca): la mano propia boca abajo, y se juega por posición. */
+    ciegas?: { readonly puede: boolean; readonly jugar: (posicion: number) => void } | null;
   }
 
   let {
@@ -66,6 +69,7 @@
     nombre = (asiento: Asiento) =>
       nombreAsiento(asiento, vista.config.jugadores, sesion.asiento, sesion.red),
     detalle = (asiento: Asiento) => T.brisca.bazas(vista.bazas[asiento] ?? 0),
+    ciegas = null,
   }: Props = $props();
 
   const n = $derived(vista.config.jugadores);
@@ -228,7 +232,11 @@
       {/if}
       {@render acciones?.(() => interaccion.cancelar())}
     </div>
-    <ManoPropia cartas={vista.miMano ?? []} {jugable} {interaccion} {marcadas} />
+    {#if ciegas !== null && yo !== null}
+      <ManoCiega cartas={vista.cartasEnMano[yo] ?? 0} puede={ciegas.puede} jugar={ciegas.jugar} />
+    {:else}
+      <ManoPropia cartas={vista.miMano ?? []} {jugable} {interaccion} {marcadas} />
+    {/if}
   </div>
 </div>
 

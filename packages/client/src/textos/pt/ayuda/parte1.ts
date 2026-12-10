@@ -250,6 +250,14 @@ export const PARTE1 = {
       ],
     },
     {
+      titulo: 'Variantes: ao contrário e às cegas',
+      texto: [
+        'Fournier as conta como caprichos que dão lances divertidíssimos, e podem ser combinadas. Ao contrário, ganha a mão quem leva menos pontos: é preciso dar as briscas ao adversário e evitar as vazas. Com dois, ganha quem faz menos de 60.',
+        'Às cegas, ninguém vê as suas cartas: a sua mão está virada para baixo e você toca uma sem saber qual é; ela se revela ao ser jogada. Veem-se a vira, a mesa e as vazas. Como não se pode escolher, não há troca da vira, nem arrasto, nem sinais.',
+      ],
+      ejemplo: 'alReves',
+    },
+    {
       titulo: 'Dicas',
       texto: [
         'Não gaste um trunfo numa vaza sem pontos.',

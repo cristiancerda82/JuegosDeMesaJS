@@ -272,6 +272,14 @@ export const AYUDA = {
       ],
     },
     {
+      titulo: 'Variantes: al revés y a ciegas',
+      texto: [
+        'Fournier las cuenta como caprichos que dan lances divertidísimos, y se pueden combinar. Al revés, la mano la gana quien menos tantos se lleva: hay que regalar las briscas al rival y evitar las bazas. Con dos, gana quien hace menos de 60.',
+        'A ciegas, nadie ve sus cartas: tu mano está boca abajo y tocas una sin saber cuál es; se descubre al echarla. Se ven la muestra, la mesa y las bazas. Como no se puede elegir, no hay cambio de la muestra, ni arrastre, ni señas.',
+      ],
+      ejemplo: 'alReves',
+    },
+    {
       titulo: 'Consejos',
       texto: [
         'No gastes un triunfo en una baza que no tiene puntos.',

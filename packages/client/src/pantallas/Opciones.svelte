@@ -1619,20 +1619,30 @@
         >
         <label><input type="radio" bind:group={brisca.jugadores} value={4} /> {T.opciones.cuatroJugadores}</label>
       </Eleccion>
-      <Eleccion titulo={T.opciones.cambioMuestra}>
-        <label><input type="radio" bind:group={brisca.cambioMuestra} value="libre" /> {T.opciones.cambioLibre}</label>
-        <label><input type="radio" bind:group={brisca.cambioMuestra} value="trasGanarBaza" /> {T.opciones.cambioTrasBaza}</label>
-        <label><input type="radio" bind:group={brisca.cambioMuestra} value="no" /> {T.opciones.cambioNo}</label>
-      </Eleccion>
+      <Interruptor titulo={T.opciones.briscaAlReves} descripcion={T.opciones.briscaAlRevesDesc}>
+        <input type="checkbox" role="switch" bind:checked={brisca.alReves} data-testid="brisca-al-reves" />
+      </Interruptor>
+      <Interruptor titulo={T.opciones.briscaCiegas} descripcion={T.opciones.briscaCiegasDesc}>
+        <input type="checkbox" role="switch" bind:checked={brisca.ciegas} data-testid="brisca-ciegas" />
+      </Interruptor>
+      {#if !brisca.ciegas}
+        <Eleccion titulo={T.opciones.cambioMuestra}>
+          <label><input type="radio" bind:group={brisca.cambioMuestra} value="libre" /> {T.opciones.cambioLibre}</label>
+          <label><input type="radio" bind:group={brisca.cambioMuestra} value="trasGanarBaza" /> {T.opciones.cambioTrasBaza}</label>
+          <label><input type="radio" bind:group={brisca.cambioMuestra} value="no" /> {T.opciones.cambioNo}</label>
+        </Eleccion>
+      {/if}
       <Eleccion titulo={T.opciones.manos}>
         {#each [1, 3, 5] as m (m)}
           <label><input type="radio" bind:group={brisca.manos} value={m} /> {T.opciones.manosJulepeN(m)}</label>
         {/each}
       </Eleccion>
-      <Interruptor titulo={T.opciones.arrastre} descripcion={T.opciones.arrastreDesc}>
-        <input type="checkbox" role="switch" bind:checked={brisca.arrastreFinal} />
-      </Interruptor>
-      {#if brisca.jugadores === 4}
+      {#if !brisca.ciegas}
+        <Interruptor titulo={T.opciones.arrastre} descripcion={T.opciones.arrastreDesc}>
+          <input type="checkbox" role="switch" bind:checked={brisca.arrastreFinal} />
+        </Interruptor>
+      {/if}
+      {#if brisca.jugadores === 4 && !brisca.ciegas}
         <Interruptor titulo={T.opciones.senasBrisca} descripcion={T.opciones.senasBriscaDesc}>
         <input type="checkbox" role="switch" bind:checked={brisca.senas} data-testid="opcion-senas" />
       </Interruptor>

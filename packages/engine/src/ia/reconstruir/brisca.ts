@@ -29,8 +29,10 @@ export function reconstruirBrisca(vista: VistaBrisca, azar: EstadoAzar): EstadoB
   const companero = vista.senas ? (vista.asiento! + 2) % 4 : -1;
   // Con señas, el compañero recibe primero sus cartas señaladas y luego otras que no las contradigan.
   const manoCompanero = vista.senas ? manoSegunSenas(vista, ocultas) : null;
+  // A ciegas la mano propia tampoco se ve: se reconstruye como las demás.
+  const ciegas = vista.config.ciegas === true;
   const manos = vista.cartasEnMano.map((n, a) =>
-    a === vista.asiento && vista.miMano
+    a === vista.asiento && vista.miMano && !ciegas
       ? [...vista.miMano]
       : a === companero
         ? manoCompanero!
@@ -84,10 +86,11 @@ export const SIMULABLE_BRISCA: Simulable<ConfigBrisca, EstadoBrisca, AccionBrisc
   valorar(inicio, final, asiento) {
     const puntos = puntosMano(inicio, final);
     const mio = bandoSegun(final.config, asiento);
-    // Lo propio frente a la media de los demás bandos.
+    // Lo propio frente a la media de los demás bandos (al revés, cuanto menos, mejor).
     const otros = puntos.filter((_, b) => b !== mio);
     const media = otros.reduce((s, p) => s + p, 0) / otros.length;
-    return puntos[mio]! - media + bonoPartida(brisca.resultado(final), asiento);
+    const diferencia = final.config.alReves === true ? media - puntos[mio]! : puntos[mio]! - media;
+    return diferencia + bonoPartida(brisca.resultado(final), asiento);
   },
   reconstrucciones: 40,
   presupuesto: 160,

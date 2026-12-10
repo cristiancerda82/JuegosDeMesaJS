@@ -46,6 +46,13 @@ export interface ConfigBrisca {
   readonly manos: number;
   /** Con 4 jugadores, cada uno ve las señas de su compañero. Ausente en partidas antiguas. */
   readonly senas?: boolean;
+  /** Al revés: gana la mano el bando que menos tantos se lleva. Solo se guarda si es `true`. */
+  readonly alReves?: boolean;
+  /**
+   * A ciegas: nadie ve sus cartas y se juegan por su posición en la mano. Sin cambio de la
+   * muestra, arrastre ni señas. Solo se guarda si es `true`.
+   */
+  readonly ciegas?: boolean;
 }
 
 export const CONFIG_BRISCA_POR_DEFECTO: ConfigBrisca = {
@@ -58,7 +65,7 @@ export const CONFIG_BRISCA_POR_DEFECTO: ConfigBrisca = {
 export interface ResultadoMano {
   /** Puntos de cada bando: el asiento, o su pareja (asiento % 2) con 4. */
   readonly puntos: readonly number[];
-  /** Bando con más puntos, o `null` si dos o más empataron arriba. */
+  /** Bando con más puntos (con menos, al revés), o `null` si dos o más empataron. */
   readonly ganador: number | null;
 }
 
@@ -94,12 +101,15 @@ export interface EstadoBrisca {
 }
 
 export type AccionBrisca =
-  { readonly tipo: 'jugar'; readonly carta: IdCarta } | { readonly tipo: 'cambiarMuestra' };
+  | { readonly tipo: 'jugar'; readonly carta: IdCarta }
+  | { readonly tipo: 'cambiarMuestra' }
+  /** A ciegas: echar la carta de esa posición de la mano, sin verla. */
+  | { readonly tipo: 'jugarCiega'; readonly posicion: number };
 
 export interface VistaBrisca {
   readonly config: ConfigBrisca;
   readonly asiento: Asiento | null;
-  /** Mano propia; `null` para un espectador. */
+  /** Mano propia; `null` para un espectador, y vacía a ciegas (ni su dueño la ve). */
   readonly miMano: readonly IdCarta[] | null;
   readonly cartasEnMano: readonly number[];
   /** Cartas boca abajo que quedan en el mazo (sin contar la muestra). */
@@ -150,6 +160,11 @@ function manosGanadas(e: EstadoBrisca): number[] {
   const cuenta = new Array<number>(numBandos(e.config)).fill(0);
   for (const r of e.resultadosManos) if (r.ganador !== null) cuenta[r.ganador]!++;
   return cuenta;
+}
+
+/** El único mínimo de la lista, o `null` si está empatado. */
+function unicoMinimo(valores: readonly number[]): number | null {
+  return unicoMaximo(valores.map((v) => -v));
 }
 
 function partidaTerminada(e: EstadoBrisca): boolean {
@@ -209,7 +224,7 @@ function cerrarMano(e: EstadoBrisca): EstadoBrisca {
   const puntos = new Array<number>(numBandos(e.config)).fill(0);
   e.puntos.forEach((p, asiento) => (puntos[bandoSegun(e.config, asiento)]! += p));
   // Con 2 bandos es «más de 60»: los 120 puntos se reparten entre los dos.
-  const ganador = unicoMaximo(puntos);
+  const ganador = e.config.alReves === true ? unicoMinimo(puntos) : unicoMaximo(puntos);
   const cerrado: EstadoBrisca = {
     ...e,
     resultadosManos: [...e.resultadosManos, { puntos, ganador }],
@@ -252,12 +267,16 @@ export const brisca: Juego<ConfigBrisca, EstadoBrisca, AccionBrisca, VistaBrisca
     if (!Number.isInteger(config.manos) || config.manos < 1 || config.manos % 2 === 0) {
       return error('El número de manos debe ser un entero impar positivo');
     }
+    const ciegas = config.ciegas === true;
+    // A ciegas no se puede elegir el 7, ni obedecer el arrastre, ni hacer señas de lo que no se ve.
     const limpia: ConfigBrisca = {
       jugadores: config.jugadores,
-      cambioMuestra: config.cambioMuestra,
-      arrastreFinal: config.arrastreFinal,
+      cambioMuestra: ciegas ? 'no' : config.cambioMuestra,
+      arrastreFinal: ciegas ? false : config.arrastreFinal,
       manos: config.manos,
-      ...(config.senas === true && config.jugadores === 4 && { senas: true }),
+      ...(config.senas === true && config.jugadores === 4 && !ciegas && { senas: true }),
+      ...(config.alReves === true && { alReves: true }),
+      ...(ciegas && { ciegas: true }),
     };
     // Empieza repartiendo el último asiento, así sale el asiento 0.
     return ok(nuevaMano(limpia, crearAzar(semilla), limpia.jugadores - 1, []));
@@ -267,6 +286,9 @@ export const brisca: Juego<ConfigBrisca, EstadoBrisca, AccionBrisca, VistaBrisca
 
   accionesLegales(e, asiento) {
     if (partidaTerminada(e) || asiento !== e.turno) return [];
+    if (e.config.ciegas === true) {
+      return e.manos[asiento]!.map((_, posicion) => ({ tipo: 'jugarCiega', posicion }));
+    }
     const acciones: AccionBrisca[] = cartasJugables(e, asiento).map((carta) => ({
       tipo: 'jugar',
       carta,
@@ -283,8 +305,9 @@ export const brisca: Juego<ConfigBrisca, EstadoBrisca, AccionBrisca, VistaBrisca
       );
       return { ...e, manos, muestra: cambio };
     }
-    const manos = e.manos.map((m, a) => (a === asiento ? m.filter((c) => c !== accion.carta) : m));
-    const mesa = [...e.mesa, { asiento, carta: accion.carta }];
+    const carta = accion.tipo === 'jugar' ? accion.carta : e.manos[asiento]![accion.posicion]!;
+    const manos = e.manos.map((m, a) => (a === asiento ? m.filter((c) => c !== carta) : m));
+    const mesa = [...e.mesa, { asiento, carta }];
     const jugado = { ...e, manos, mesa };
     return mesa.length < e.config.jugadores
       ? { ...jugado, turno: siguiente(e, asiento) }
@@ -295,7 +318,7 @@ export const brisca: Juego<ConfigBrisca, EstadoBrisca, AccionBrisca, VistaBrisca
     return {
       config: e.config,
       asiento,
-      miMano: asiento === null ? null : [...e.manos[asiento]!],
+      miMano: asiento === null ? null : e.config.ciegas === true ? [] : [...e.manos[asiento]!],
       cartasEnMano: e.manos.map((m) => m.length),
       mazo: e.mazo.length,
       muestra: e.muestra,

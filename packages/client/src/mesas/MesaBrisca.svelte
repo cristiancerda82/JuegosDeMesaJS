@@ -36,6 +36,19 @@
 
   const jugable = (carta: IdCarta) =>
     legales.some((a) => a.tipo === 'jugar' && a.carta === carta);
+
+  /** A ciegas se juega por posición: las acciones legales no llevan cartas. */
+  const ciegas = $derived(
+    vista.config.ciegas === true
+      ? {
+          puede: legales.some((a) => a.tipo === 'jugarCiega'),
+          jugar: (posicion: number) => {
+            const accion = legales.find((a) => a.tipo === 'jugarCiega' && a.posicion === posicion);
+            if (accion) sesion.jugar(accion);
+          },
+        }
+      : null,
+  );
 </script>
 
 <MesaBazas
@@ -43,9 +56,16 @@
   {sesion}
   {jugable}
   jugar={(carta) => sesion.jugar({ tipo: 'jugar', carta })}
+  {ciegas}
 >
   {#snippet info()}
     <span>{T.brisca.triunfo}: <b class="triunfo">{T.cartas.palos[vista.triunfo] ?? vista.triunfo}</b></span>
+    {#if vista.config.alReves}
+      <span data-testid="brisca-al-reves-aviso"><b>{T.brisca.alReves}</b></span>
+    {/if}
+    {#if vista.config.ciegas}
+      <span data-testid="brisca-ciegas-aviso"><b>{T.brisca.aCiegas}</b></span>
+    {/if}
     {#if senas !== null}
       <span data-testid="senas" title={T.brisca.senasTitulo}>{T.brisca.senas}: <b>{senas}</b></span>
     {/if}

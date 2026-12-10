@@ -10,6 +10,12 @@ export const BAZAS_PUNTOS = {
       porque:
         'The 2 of cups is a trump: it wins even though it is the lowest card, and takes the Ace’s 11 points.',
     },
+    alReves: {
+      descripcion:
+        'Upside-down Brisca with cups as trumps: the opponent leads the 3 of coins and you hold the Ace of coins, the Jack of cups and the 4 of swords. You play the 4.',
+      porque:
+        'The Ace of coins would beat the 3 and the Jack of cups is a trump: the 4 of swords is the only card that loses, and the opponent takes the 10 points of the 3.',
+    },
   },
   tute: {
     valores: {

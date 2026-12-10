@@ -414,6 +414,11 @@ export const INTERFAZ = {
     senasBrisca: 'Signals (only with 4 players)',
     senasBriscaDesc:
       'With signals: you see which scoring trumps your partner holds, or whether they have no trumps.',
+    briscaAlReves: 'Upside down',
+    briscaAlRevesDesc: 'The hand is won by whoever takes the fewest points.',
+    briscaCiegas: 'Blind',
+    briscaCiegasDesc:
+      'Nobody sees their cards: each player plays one face down without knowing which. No trump exchange, no forced play and no signals.',
     manos: 'Game',
     manosN: (n: number) => (n === 1 ? 'One hand' : `Best of ${n} hands`),
     cambioSiete: 'Exchanging the 7 of trumps (only with 2 players)',

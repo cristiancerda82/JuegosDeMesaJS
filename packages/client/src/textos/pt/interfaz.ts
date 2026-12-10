@@ -414,6 +414,11 @@ export const INTERFAZ = {
     senasBrisca: 'Sinais (só com 4 jogadores)',
     senasBriscaDesc:
       'Com sinais: você vê quais trunfos com pontos seu parceiro tem, ou se não tem trunfo.',
+    briscaAlReves: 'Ao contrário',
+    briscaAlRevesDesc: 'Ganha a mão quem leva menos pontos.',
+    briscaCiegas: 'Às cegas',
+    briscaCiegasDesc:
+      'Ninguém vê as suas cartas: cada um joga uma virada para baixo, sem saber qual. Sem troca da vira, arrasto nem sinais.',
     manos: 'Partida',
     manosN: (n: number) => (n === 1 ? 'Uma mão' : `Melhor de ${n} mãos`),
     cambioSiete: 'Troca do 7 de trunfo (só com 2 jogadores)',

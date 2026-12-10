@@ -407,6 +407,7 @@ const OTROS_NOMBRES: Partial<Record<IdJuego, readonly string[]>> = {
   tute: ['Tute arrastrado', 'Tute habanero'],
   guinote: ['Guiñote arrastrado'],
   mus: ['Mus individual'],
+  brisca: ['Brisca al revés', 'Brisca a ciegas'],
 };
 
 /**

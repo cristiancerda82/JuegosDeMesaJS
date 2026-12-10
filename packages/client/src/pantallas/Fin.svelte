@@ -1802,6 +1802,9 @@
           {/each}
         </ol>
       {/if}
+      {#if partida.id === 'brisca' && partida.sesion.vista.config.alReves}
+        <p class="nota" data-testid="fin-al-reves">{T.brisca.alReves}</p>
+      {/if}
       {#if partida.id === 'tute'}
         {#if tuteFinal}
           <p class="nota" data-testid="fin-tute">{T.fin.porTute(tuteFinal)}</p>

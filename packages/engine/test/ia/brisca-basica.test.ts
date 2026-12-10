@@ -16,6 +16,7 @@ import {
   type VistaBrisca,
 } from '../../src/juegos/brisca';
 import { aplicar } from '../../src/motor/aplicar';
+import { IAS } from '../../src/ia/ias';
 
 type AgenteBrisca = Agente<VistaBrisca, AccionBrisca>;
 const azarDe = aleatorio<VistaBrisca, AccionBrisca>();
@@ -297,6 +298,103 @@ describe('garantías de la IA', () => {
       const agentes = Array.from({ length: config.jugadores }, () => iaBriscaBasica);
       const { maxMs } = jugarPartida(config, 'tiempo', agentes);
       expect(maxMs).toBeLessThan(500);
+    }
+  });
+});
+
+// ── Al revés y a ciegas ──────────────────────────────────────────────────────
+
+describe('IA de la Brisca al revés', () => {
+  const alReves = { ...CONFIG_BRISCA_POR_DEFECTO, alReves: true };
+
+  it('regala la brisca: responde con la única carta que no gana', () => {
+    const v = vista({
+      config: alReves,
+      miMano: ['copas-1', 'oros-10', 'espadas-4'],
+      mesa: [{ asiento: 0, carta: 'copas-3' }],
+    });
+    expect(decide(v)).toEqual(jugada('espadas-4'));
+  });
+
+  it('entre las que no ganan, la que más tantos regala', () => {
+    const v = vista({
+      config: alReves,
+      miMano: ['bastos-1', 'espadas-12', 'bastos-5'],
+      mesa: [{ asiento: 0, carta: 'copas-1' }],
+    });
+    expect(decide(v)).toEqual(jugada('bastos-1'));
+  });
+
+  it('si todas ganan, la que menos tantos suma', () => {
+    const v = vista({
+      config: alReves,
+      miMano: ['copas-1', 'copas-3', 'oros-5'],
+      mesa: [{ asiento: 0, carta: 'copas-2' }],
+    });
+    expect(decide(v)).toEqual(jugada('oros-5'));
+  });
+
+  it('sale con la carta que menos puede ganar y no cambia la muestra', () => {
+    const v = vista({
+      config: alReves,
+      miMano: ['oros-7', 'copas-1', 'bastos-4'],
+      muestra: 'oros-1',
+    });
+    const acciones: AccionBrisca[] = [...v.miMano!.map(jugada), { tipo: 'cambiarMuestra' }];
+    expect(iaBriscaBasica.decidir(v, acciones, crearAzar('x')).accion).toEqual(jugada('bastos-4'));
+  });
+
+  it('en la normal decide igual que siempre', () => {
+    const v = vista({
+      miMano: ['copas-1', 'oros-10', 'espadas-4'],
+      mesa: [{ asiento: 0, carta: 'copas-3' }],
+    });
+    expect(decide(v)).toEqual(jugada('copas-1'));
+  });
+
+  it('la básica gana claramente a la azar en 600 manos al revés', () => {
+    let ganadas = 0;
+    let perdidas = 0;
+    for (let i = 0; i < 600; i++) {
+      const ia = i % 2;
+      const agentes = ia === 0 ? [iaBriscaBasica, azarDe] : [azarDe, iaBriscaBasica];
+      const { final } = jugarPartida(alReves, `reves-${i}`, agentes);
+      const ganador = final.resultadosManos[0]!.ganador;
+      if (ganador === ia) ganadas++;
+      else if (ganador !== null) perdidas++;
+    }
+    expect(ganadas, `${ganadas} contra ${perdidas}`).toBeGreaterThan(perdidas * 1.5);
+  });
+});
+
+describe('IA de la Brisca a ciegas', () => {
+  it('todos los niveles echan una posición legal sin ver la mano', () => {
+    const creado = brisca.crear({ ...CONFIG_BRISCA_POR_DEFECTO, ciegas: true }, 'ia-ciega');
+    if (!creado.ok) throw new Error(creado.error);
+    const e = creado.valor;
+    const acciones = brisca.accionesLegales(e, 0);
+    for (const nivel of ['facil', 'normal', 'dificil'] as const) {
+      const { accion } = IAS.brisca[nivel].decidir(brisca.vistaDe(e, 0), acciones, crearAzar('x'));
+      expect(acciones).toContainEqual(accion);
+    }
+  });
+
+  it('partidas a ciegas de 2, 3 y 4 entre niveles terminan sin acciones ilegales', () => {
+    for (let i = 0; i < 90; i++) {
+      const jugadores = ([2, 3, 4] as const)[i % 3]!;
+      const config: ConfigBrisca = {
+        ...CONFIG_BRISCA_POR_DEFECTO,
+        jugadores,
+        ciegas: true,
+        ...(i % 2 === 0 && { alReves: true }),
+      };
+      const agentes = Array.from(
+        { length: jugadores },
+        (_, a) => [IAS.brisca.facil, IAS.brisca.normal, IAS.brisca.dificil][(i + a) % 3]!,
+      );
+      const { final, maxMs } = jugarPartida(config, `ciega-${i}`, agentes);
+      expect(brisca.resultado(final)).not.toBeNull();
+      expect(maxMs).toBeLessThan(100);
     }
   });
 });

@@ -1,7 +1,7 @@
 import type { AccionBlackjack, VistaBlackjack } from '../juegos/blackjack';
 import type { AccionOchoLoco, VistaOchoLoco } from '../juegos/ocho-loco';
 import type { Asiento } from '../motor/contrato';
-import type { Agente } from './agente';
+import { aleatorio, type Agente } from './agente';
 import { iaBriscaBasica } from './brisca-basica';
 import { iaBurroBasica } from './burro-basica';
 import { iaButifarraBasica } from './butifarra-basica';
@@ -15,6 +15,7 @@ import { conErrores, porSimulacion, type NivelIA, type Simulable } from './nivel
 import { iaPinacleBasica } from './pinacle-basica';
 import { iaPochaBasica } from './pocha-basica';
 import { SIMULABLE_BRISCA } from './reconstruir/brisca';
+import type { AccionBrisca, VistaBrisca } from '../juegos/brisca';
 import { SIMULABLE_BUTIFARRA } from './reconstruir/butifarra';
 import { SIMULABLE_CHINCHON } from './reconstruir/chinchon';
 import { SIMULABLE_CINQUILLO } from './reconstruir/cinquillo';
@@ -206,9 +207,24 @@ function niveles<C, E, A, V extends { readonly asiento: Asiento | null }>(
   };
 }
 
+/** A ciegas no hay nada que simular: la Brisca difícil echa al azar, como las demás. */
+function briscaAlAzarACiegas(
+  agente: Agente<VistaBrisca, AccionBrisca>,
+): Agente<VistaBrisca, AccionBrisca> {
+  return {
+    id: agente.id,
+    decidir: (vista, acciones, azar) =>
+      vista.config.ciegas === true
+        ? aleatorio<VistaBrisca, AccionBrisca>().decidir(vista, acciones, azar)
+        : agente.decidir(vista, acciones, azar),
+  };
+}
+
+const NIVELES_BRISCA = niveles(iaBriscaBasica, SIMULABLE_BRISCA);
+
 /** Las IAs de cada juego por nivel (spec niveles-ia). */
 export const IAS = {
-  brisca: niveles(iaBriscaBasica, SIMULABLE_BRISCA),
+  brisca: { ...NIVELES_BRISCA, dificil: briscaAlAzarACiegas(NIVELES_BRISCA.dificil) },
   tute: niveles(iaTuteBasica, SIMULABLE_TUTE),
   // El clásico o el arrastrado, según la modalidad de la vista.
   guinote: niveles(iaGuinoteJuegoBasica, SIMULABLE_JUEGO_GUINOTE),

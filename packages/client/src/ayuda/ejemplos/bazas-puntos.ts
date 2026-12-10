@@ -85,6 +85,14 @@ export const BAZAS_PUNTOS: Partial<Record<IdJuego, EjemplosJuego>> = {
       1,
       E.brisca.baza.porque,
     ),
+    alReves: baza(
+      E.brisca.alReves.descripcion,
+      [DOS[1]!, DOS[0]!],
+      ['oros-3', 'espadas-4'],
+      'copas-4',
+      0,
+      E.brisca.alReves.porque,
+    ),
   },
 
   tute: {

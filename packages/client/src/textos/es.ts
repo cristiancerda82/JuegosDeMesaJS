@@ -498,6 +498,11 @@ export const ES = {
     senasBrisca: 'Señas (solo con 4 jugadores)',
     senasBriscaDesc:
       'Con señas: ves qué triunfos con puntos tiene tu compañero, o si no tiene triunfo.',
+    briscaAlReves: 'Al revés',
+    briscaAlRevesDesc: 'Gana la mano quien menos tantos se lleva.',
+    briscaCiegas: 'A ciegas',
+    briscaCiegasDesc:
+      'Nadie ve sus cartas: cada uno echa una boca abajo, sin saber cuál. Sin cambio de la muestra, arrastre ni señas.',
     manos: 'Partida',
     manosN: (n: number) => (n === 1 ? 'Una mano' : `Al mejor de ${n} manos`),
     cambioSiete: 'Cambio del 7 de triunfo (solo con 2 jugadores)',
@@ -755,6 +760,10 @@ export const ES = {
     mesa: 'Mesa',
     manosGanadas: (manos: readonly number[]) => `Manos: ${manos.join(' – ')}`,
     finMano: (puntos: readonly number[]) => `Fin de la mano: ${puntos.join(' a ')}`,
+    /** Brisca al revés y a ciegas. */
+    alReves: 'Al revés: gana quien menos se lleva',
+    aCiegas: 'A ciegas',
+    cartaCiega: (n: number) => `Echar la carta ${n}, sin verla`,
     nosotros: 'Tu pareja',
     ellos: 'Rivales',
     senas: 'Señas',

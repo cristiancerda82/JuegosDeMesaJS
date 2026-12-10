@@ -542,12 +542,24 @@ describirContrato(brisca, {
     { jugadores: 2, cambioMuestra: 'libre', arrastreFinal: true, manos: 3 },
     { jugadores: 3, cambioMuestra: 'libre', arrastreFinal: true, manos: 3 },
     { jugadores: 4, cambioMuestra: 'libre', arrastreFinal: false, manos: 3, senas: true },
+    { jugadores: 2, cambioMuestra: 'libre', arrastreFinal: true, manos: 3, alReves: true },
+    { jugadores: 4, cambioMuestra: 'libre', arrastreFinal: false, manos: 1, alReves: true },
+    { jugadores: 3, cambioMuestra: 'libre', arrastreFinal: true, manos: 3, ciegas: true },
+    {
+      jugadores: 4,
+      cambioMuestra: 'no',
+      arrastreFinal: false,
+      manos: 1,
+      ciegas: true,
+      alReves: true,
+    },
   ],
   // Con señas, las cartas señaladas del compañero se ven; el resto de su mano, no.
+  // A ciegas, ni la propia.
   cartasOcultas: (e, asiento) => [
     ...e.mazo,
     ...e.manos.flatMap((m, a) =>
-      a === asiento
+      a === asiento && e.config.ciegas !== true
         ? []
         : e.config.senas && asiento !== null && a === (asiento + 2) % 4
           ? m.filter((c) => !senasDe(m, e.triunfo).cartas.includes(c))
@@ -556,4 +568,103 @@ describirContrato(brisca, {
   ],
   pasosMaximos: 120,
   ejecuciones: 40,
+});
+
+// ── Al revés y a ciegas ──────────────────────────────────────────────────────
+
+describe('Brisca al revés', () => {
+  const ultimaBaza = (puntos: number[], manos: IdCarta[][]) =>
+    mesa({
+      manos,
+      mazo: [],
+      muestra: null,
+      puntos,
+      bazas: puntos.map(() => 0),
+      config: { jugadores: manos.length as 2 | 3, alReves: true },
+    });
+
+  it('gana la mano quien menos tantos se lleva', () => {
+    // 34 + 11 (el As) = 45 para el 0; el 1 se queda con 75.
+    const fin = jugar(
+      jugar(ultimaBaza([34, 75], [['copas-1'], ['copas-2']]), 0, carta('copas-1')),
+      1,
+      carta('copas-2'),
+    );
+    expect(fin.resultadosManos).toEqual([{ puntos: [45, 75], ganador: 0 }]);
+    expect(brisca.resultado(fin)).toEqual({ ganadores: [0], empate: false, puntos: [45, 75] });
+  });
+
+  it('con el mínimo empatado no hay ganador', () => {
+    let e = ultimaBaza([30, 30, 60], [['copas-2'], ['copas-4'], ['copas-5']]);
+    e = jugar(jugar(jugar(e, 0, carta('copas-2')), 1, carta('copas-4')), 2, carta('copas-5'));
+    expect(fin3(e)).toEqual({ puntos: [30, 30, 60], ganador: null });
+  });
+
+  it('lo demás es igual: la muestra se puede cambiar y se guarda la opción', () => {
+    const e = nueva({ alReves: true });
+    expect(e.config).toEqual({ ...CONFIG_BRISCA_POR_DEFECTO, alReves: true });
+    expect(nueva({ alReves: false }).config).toEqual(CONFIG_BRISCA_POR_DEFECTO);
+    const conSiete = mesa({
+      manos: [['oros-7'], []],
+      muestra: 'oros-12',
+      config: { alReves: true },
+    });
+    expect(puedeCambiar(conSiete, 0)).toBe(true);
+  });
+});
+
+function fin3(e: EstadoBrisca) {
+  return e.resultadosManos[0];
+}
+
+describe('Brisca a ciegas', () => {
+  it('se juega por posición, sin cartas en las acciones ni en la vista propia', () => {
+    const e = nueva({ ciegas: true });
+    expect(brisca.accionesLegales(e, 0)).toEqual([
+      { tipo: 'jugarCiega', posicion: 0 },
+      { tipo: 'jugarCiega', posicion: 1 },
+      { tipo: 'jugarCiega', posicion: 2 },
+    ]);
+    const vista = brisca.vistaDe(e, 0);
+    expect(vista.miMano).toEqual([]);
+    expect(vista.cartasEnMano).toEqual([3, 3]);
+    expect(vista.muestra).toBe(e.muestra);
+    const segunda = e.manos[0]![1]!;
+    const tras = jugar(e, 0, { tipo: 'jugarCiega', posicion: 1 });
+    expect(tras.mesa).toEqual([{ asiento: 0, carta: segunda }]);
+    expect(tras.manos[0]).not.toContain(segunda);
+    expect(brisca.vistaDe(tras, 1).mesa).toEqual([{ asiento: 0, carta: segunda }]);
+  });
+
+  it('no deja jugar una carta por su nombre', () => {
+    const e = nueva({ ciegas: true });
+    expect(aplicar(brisca, e, 0, carta(e.manos[0]![0]!)).ok).toBe(false);
+  });
+
+  it('quita el cambio de la muestra, el arrastre y las señas', () => {
+    const e = nueva({
+      jugadores: 4,
+      ciegas: true,
+      cambioMuestra: 'libre',
+      arrastreFinal: true,
+      senas: true,
+    });
+    expect(e.config).toEqual({
+      jugadores: 4,
+      cambioMuestra: 'no',
+      arrastreFinal: false,
+      manos: 1,
+      ciegas: true,
+    });
+    expect(brisca.vistaDe(e, 0).senas).toBeNull();
+  });
+
+  it('una mano entera a ciegas reparte los 120 puntos', () => {
+    let e = nueva({ ciegas: true, alReves: true }, 'ciega');
+    while (brisca.resultado(e) === null) {
+      e = jugar(e, e.turno, brisca.accionesLegales(e, e.turno)[0]!);
+    }
+    const [r] = e.resultadosManos;
+    expect(r!.puntos[0]! + r!.puntos[1]!).toBe(120);
+  });
 });

@@ -10,6 +10,12 @@ export const BAZAS_PUNTOS = {
       porque:
         'O 2 de copas é trunfo: ganha mesmo sendo a carta mais baixa, e leva os 11 pontos do Ás.',
     },
+    alReves: {
+      descripcion:
+        'Brisca ao contrário com trunfo de copas: o adversário sai com o 3 de ouros e você tem o Ás de ouros, o Valete de copas e o 4 de espadas. Você joga o 4.',
+      porque:
+        'O Ás de ouros ganharia do 3 e o Valete de copas é trunfo: o 4 de espadas é a única que perde, e os 10 pontos do 3 ficam com o adversário.',
+    },
   },
   tute: {
     valores: {

@@ -1,4 +1,10 @@
 import {
+  aplicar,
+  crearAzar,
+  brisca,
+  CONFIG_BRISCA_POR_DEFECTO,
+  IAS,
+  type EstadoBrisca,
   cartaDeCapote,
   cartasFuera,
   CONFIG_TUTE_POR_DEFECTO,
@@ -121,6 +127,41 @@ describe.each([
       return cartaGanadora(mesaDe(e), triunfo, tabla).asiento;
     });
   });
+});
+
+test('Brisca al revés: la IA echa la única carta que pierde y la baza es del rival', () => {
+  const e = v.ejemplo('brisca', 'alReves', 'baza');
+  gana(e, (b) => cartaGanadora(mesaDe(b), triunfoDe(b) as 'copas').asiento);
+  // La mano del ejemplo, con el rival saliendo, y la decisión de la IA normal.
+  const creado = brisca.crear({ ...CONFIG_BRISCA_POR_DEFECTO, alReves: true }, 'guia');
+  if (!creado.ok) throw new Error(creado.error);
+  const manos = [
+    ['oros-3', 'bastos-2', 'bastos-4'],
+    ['oros-1', 'copas-10', 'espadas-4'],
+  ] as IdCarta[][];
+  const fuera = new Set<IdCarta>([...manos.flat(), 'copas-4']);
+  let estado: EstadoBrisca = {
+    ...creado.valor,
+    manos,
+    muestra: 'copas-4',
+    triunfo: 'copas',
+    mazo: creado.valor.mazo.filter((c) => !fuera.has(c)).slice(0, 4),
+    turno: 0,
+  };
+  const paso = (asiento: number, accion: Parameters<typeof brisca.transicion>[2]) => {
+    const r = aplicar(brisca, estado, asiento, accion);
+    if (!r.ok) throw new Error(r.error);
+    estado = r.valor;
+  };
+  paso(0, { tipo: 'jugar', carta: e.jugadas[0]!.id });
+  const { accion } = IAS.brisca.normal.decidir(
+    brisca.vistaDe(estado, 1),
+    brisca.accionesLegales(estado, 1),
+    crearAzar('x'),
+  );
+  expect(accion).toEqual({ tipo: 'jugar', carta: e.jugadas[1]!.id });
+  paso(1, accion);
+  expect(estado.ultimaBaza!.ganador).toBe(e.gana);
 });
 
 test('cantes de Rey y Caballo, Rey y Sota, K y Q', () => {

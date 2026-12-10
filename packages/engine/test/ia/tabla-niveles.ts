@@ -147,6 +147,13 @@ function entrada<C, E, A, V>(
 /** Las configuraciones son las de por defecto: las que más se juegan. */
 export const JUEGOS_CON_NIVELES: readonly JuegoConNiveles[] = [
   entrada('Brisca', brisca, CONFIG_BRISCA_POR_DEFECTO, IAS.brisca, 'bandos'),
+  entrada(
+    'Brisca al revés',
+    brisca,
+    { ...CONFIG_BRISCA_POR_DEFECTO, alReves: true },
+    IAS.brisca,
+    'bandos',
+  ),
   entrada('Tute', tute, CONFIG_TUTE_POR_DEFECTO, IAS.tute, 'bandos'),
   entrada(
     'Tute habanero',

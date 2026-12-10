@@ -10,6 +10,12 @@ export const BAZAS_PUNTOS = {
       porque:
         'El 2 de copas es triunfo: gana aunque sea la carta más baja, y se lleva los 11 puntos del As.',
     },
+    alReves: {
+      descripcion:
+        'Brisca al revés con triunfo de copas: el rival sale con el 3 de oros y tú tienes el As de oros, la Sota de copas y el 4 de espadas. Echas el 4.',
+      porque:
+        'El As de oros ganaría al 3 y la Sota de copas es triunfo: el 4 de espadas es la única que pierde, y los 10 tantos del 3 se los lleva el rival.',
+    },
   },
   tute: {
     valores: {
