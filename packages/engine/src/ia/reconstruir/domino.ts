@@ -3,7 +3,8 @@ import { barajar } from '../../baraja/barajar';
 import {
   bandoDomino,
   domino,
-  FICHAS_DOMINO,
+  fichasDe,
+  fichasDomino,
   numerosFicha,
   puntosMano,
   type AccionDomino,
@@ -31,7 +32,7 @@ export function reconstruirDomino(vista: VistaDomino, azar: EstadoAzar): EstadoD
     ...(vista.miMano ?? []),
     ...vista.linea.map((l) => l.ficha),
   ]);
-  const ocultas = FICHAS_DOMINO.filter((f) => !vistas.has(f));
+  const ocultas = fichasDomino(fichasDe(vista.config)).filter((f) => !vistas.has(f));
   let a = azar;
   let manos: FichaDomino[][] | null = null;
   let pozo: FichaDomino[] = [];
@@ -53,6 +54,8 @@ export function reconstruirDomino(vista: VistaDomino, azar: EstadoAzar): EstadoD
     salida: vista.salida,
     // La ficha de salida solo la ve quien sale; si sale otro, su mano ya la tendrá por azar.
     salidaObligada: vista.salidaObligada,
+    // Solo la ve quien la robó: desde otra vista, la ficha está en su mano y no se sabe cuál es.
+    robada: vista.robada,
     noTiene: vista.noTiene,
     marcador: vista.marcador,
     resultadosManos: vista.resultadosManos,

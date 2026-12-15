@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { crearAzar } from '../../src/baraja/azar';
+import { crearAzar, Generador } from '../../src/baraja/azar';
 import { aleatorio } from '../../src/ia/agente';
 import { iaDominoBasica } from '../../src/ia/domino-basica';
 import { IAS } from '../../src/ia/ias';
@@ -10,6 +10,7 @@ import {
   numerosFicha,
   ponerFicha,
   type AccionDomino,
+  type ConfigDomino,
   type EnLinea,
   type EstadoDomino,
   type FichaDomino,
@@ -71,6 +72,65 @@ describe('IA del Dominó', () => {
     );
     expect(r.ganadas).toBeGreaterThan(130);
   });
+
+  it('con «robar una», pone la ficha robada que casa', () => {
+    const base = estado({});
+    const e: EstadoDomino = {
+      ...base,
+      config: { ...base.config, jugadores: 2, parejas: false, robo: 'una' },
+      manos: [f('0-0 0-1 6-5'), f('1-1')],
+      noTiene: [[], []],
+      linea: linea('6-6'),
+      robada: '6-5',
+    };
+    expect(decide(e)).toEqual({ tipo: 'poner', ficha: '6-5', lado: 'izq' });
+  });
+
+  it.each([
+    // A 200 puntos: con doble 9 una mano pasa a menudo de 50 y la partida sería casi solo suerte.
+    ['doble 9 a 6', { jugadores: 6, parejas: false, puntosPartida: 200, fichas: 9 }, 6, 55],
+    ['doble 9 a 2', { jugadores: 2, parejas: false, puntosPartida: 200, fichas: 9 }, 2, 130],
+  ] as const)('con %s gana claramente al azar', (_, config, n, minimo) => {
+    const r = duelo(
+      domino,
+      config,
+      IAS.domino.normal,
+      aleatorio<VistaDomino, AccionDomino>(),
+      200,
+      unoContraTodos(n),
+      `azar-cubano-${n}`,
+    );
+    expect(r.ganadas).toBeGreaterThan(minimo);
+  });
+
+  it('las partidas terminan con todas las opciones y niveles', () => {
+    const configs: ConfigDomino[] = [];
+    for (const fichas of [6, 9] as const)
+      for (const robo of ['hastaPoder', 'una', 'sinRobo'] as const)
+        for (const jugadores of fichas === 6 ? ([2, 3, 4] as const) : ([2, 4, 5, 6] as const))
+          configs.push({
+            jugadores,
+            parejas: jugadores === 4,
+            puntosPartida: 50,
+            fichas,
+            robo,
+            capicua: robo !== 'sinRobo',
+          });
+    for (const config of configs) {
+      for (const ia of [IAS.domino.facil, IAS.domino.normal]) {
+        const r = duelo(
+          domino,
+          config,
+          ia,
+          IAS.domino.normal,
+          2,
+          unoContraTodos(config.jugadores),
+          `fin-${JSON.stringify(config)}`,
+        );
+        expect(r.partidas).toBe(2);
+      }
+    }
+  });
 });
 
 describe('Reconstrucción del Dominó', () => {
@@ -87,5 +147,36 @@ describe('Reconstrucción del Dominó', () => {
       expect(rec.manos.map((m) => m.length)).toEqual([7, 7, 7, 7]);
       expect(domino.vistaDe(rec, 0)).toEqual(vista);
     }
+  });
+
+  it.each([
+    ['doble 9 a 6', { jugadores: 6, parejas: false, puntosPartida: 50, fichas: 9 }],
+    ['robar una', { jugadores: 2, parejas: false, puntosPartida: 50, fichas: 9, robo: 'una' }],
+    ['sin robar', { jugadores: 3, parejas: false, puntosPartida: 50, robo: 'sinRobo' }],
+  ] as const)('con %s da la misma vista en mitad de la mano y se puede acabar', (_, config) => {
+    const r = domino.crear(config, `rec-${config.jugadores}`);
+    if (!r.ok) throw new Error(r.error);
+    let e = r.valor;
+    const g = new Generador(crearAzar('mitad'));
+    let vistas = 0;
+    for (let paso = 0; paso < 300 && domino.resultado(e) === null; paso++) {
+      // Cada pocas jugadas, se reconstruye desde quien tiene el turno y se juega hasta el final.
+      if (paso % 7 === 3) {
+        const vista = domino.vistaDe(e, e.turno);
+        const rec = reconstruirDomino(vista, crearAzar(`p${paso}`));
+        expect(domino.vistaDe(rec, e.turno)).toEqual(vista);
+        expect(domino.accionesLegales(rec, e.turno)).toEqual(domino.accionesLegales(e, e.turno));
+        let s = rec;
+        for (let k = 0; k < 2000 && domino.resultado(s) === null; k++) {
+          const acciones = domino.accionesLegales(s, s.turno);
+          s = domino.transicion(s, s.turno, acciones[k % acciones.length]!);
+        }
+        expect(domino.resultado(s)).not.toBeNull();
+        vistas++;
+      }
+      const acciones = domino.accionesLegales(e, e.turno);
+      e = domino.transicion(e, e.turno, acciones[g.enteroHasta(acciones.length)]!);
+    }
+    expect(vistas).toBeGreaterThan(3);
   });
 });

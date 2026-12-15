@@ -565,6 +565,18 @@ export const INTERFAZ = {
     dominoElegidoBarbu: 'Dominó: escolha o número',
     dominoElegidoBarbuDesc:
       'Quem dá e escolhe o dominó decide com que número as filas se abrem, em vez dos Valetes.',
+    fichasDomino: 'Peças',
+    dobleSeis: 'Duplo 6 (28 peças)',
+    dobleNueve: 'Duplo 9, dominó cubano (55 peças)',
+    cincoCadaUno: '5 jogadores, cada um por si',
+    seisCadaUno: '6 jogadores, cada um por si',
+    roboDomino: 'Sem peça que encaixe',
+    roboHastaPoder: 'Compra até poder jogar',
+    roboUna: 'Compra uma: se encaixar, joga; se não, passa',
+    sinRobo: 'Passa sem comprar',
+    capicua: 'Capicua',
+    capicuaDesc:
+      'Bater com uma peça que encaixa nas duas pontas, se forem diferentes, vale o dobro de pontos.',
     blackLady:
       'Com 3, 5 ou 6 jogadores (Black Lady) tiram-se alguns dois para distribuir por igual e não há passe.',
     baraja: 'Baralho',

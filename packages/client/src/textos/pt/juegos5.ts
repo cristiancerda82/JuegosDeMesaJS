@@ -433,6 +433,8 @@ export const JUEGOS5 = {
     ganaCierre: (quien: string, puntos: number) =>
       `Jogo fechado: ganha ${quien}, com ${puntos === 1 ? '1 ponto' : `${puntos} pontos`}`,
     cierreEmpatado: 'Jogo fechado e empatado: ninguém marca',
+    capicua: 'Capicua! Os pontos valem o dobro',
+    debesPonerRobada: 'A peça que você comprou encaixa: jogue-a',
     sinFichas: 'Nenhuma',
     siguienteMano: 'Próxima mão',
     clasificacion: 'Pontos',

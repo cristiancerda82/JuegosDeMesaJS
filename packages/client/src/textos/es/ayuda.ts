@@ -4662,6 +4662,14 @@ export const AYUDA = {
       ejemplos: ['puntos', 'cierre'],
     },
     {
+      titulo: 'Las opciones',
+      texto: [
+        'Con doble 9, el dominó cubano, se juega con 55 fichas, del blanco al nueve doble, y de 2 a 6 jugadores: 10 fichas a cada uno (9 si son 6) y el resto al pozo. Con 4 se puede jugar en parejas; con 5 y 6, cada uno por su cuenta.',
+        'Si no tienes ficha que case, según la opción robas hasta poder (lo normal), robas una sola (si casa, la pones; si no, pasas con ella) o pasas sin robar. Sin robar, el pozo se queda apartado, y la mano se cierra en cuanto nadie puede poner.',
+        'Con la capicúa, si dominas con una ficha que casa en los dos extremos de la línea, y esos extremos son distintos, la mano vale el doble: por ejemplo, con los extremos en 3 y 5, dominar con el 3-5.',
+      ],
+    },
+    {
       titulo: 'En la mesa',
       texto: [
         'Cuando te toca, tus fichas que casan se marcan: toca una para ponerla. Si casa con los dos extremos, elige junto a cuál la pones. Si no tienes ninguna, pulsa «Robar» o «Pasar». La línea se dobla en filas cuando no cabe.',

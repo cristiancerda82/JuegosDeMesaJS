@@ -7,13 +7,37 @@ import { error, ok } from '../resultado';
 // ── Tipos ────────────────────────────────────────────────────────────────────
 
 export const PUNTOS_DOMINO = [50, 100, 200] as const;
+/** Fichas por mano con el doble 6. */
 export const FICHAS_MANO_DOMINO = 7;
 
+/** El número más alto del juego de fichas: doble 6 o doble 9 (el dominó cubano). */
+export type JuegoFichasDomino = 6 | 9;
+/** Qué hace quien no puede poner (change opciones-domino). */
+export type RoboDomino = 'hastaPoder' | 'una' | 'sinRobo';
+export const ROBOS_DOMINO: readonly RoboDomino[] = ['hastaPoder', 'una', 'sinRobo'];
+
 export interface ConfigDomino {
-  readonly jugadores: 2 | 3 | 4;
+  /** De 2 a 4 con doble 6; hasta 6 con doble 9. */
+  readonly jugadores: 2 | 3 | 4 | 5 | 6;
   /** Solo con 4 jugadores: 0 y 2 contra 1 y 3. */
   readonly parejas: boolean;
   readonly puntosPartida: (typeof PUNTOS_DOMINO)[number];
+  /** Sin el campo (partidas y salas de antes), doble 6. */
+  readonly fichas?: JuegoFichasDomino;
+  /** Sin el campo, robar hasta poder. */
+  readonly robo?: RoboDomino;
+  /** Sin el campo, sin capicúa. */
+  readonly capicua?: boolean;
+}
+
+export const fichasDe = (c: ConfigDomino): JuegoFichasDomino => c.fichas ?? 6;
+export const roboDe = (c: ConfigDomino): RoboDomino => c.robo ?? 'hastaPoder';
+export const capicuaDe = (c: ConfigDomino): boolean => c.capicua ?? false;
+
+/** Fichas que recibe cada jugador: 7 con doble 6; 10 con doble 9, o 9 si son 6 jugadores. */
+export function fichasPorMano(c: Pick<ConfigDomino, 'jugadores' | 'fichas'>): number {
+  if ((c.fichas ?? 6) === 6) return FICHAS_MANO_DOMINO;
+  return c.jugadores === 6 ? 9 : 10;
 }
 
 export const CONFIG_DOMINO_POR_DEFECTO: ConfigDomino = {
@@ -51,6 +75,8 @@ export interface ResultadoManoDomino {
   /** Quien puso la última ficha (dominó) o `null` (cierre). */
   readonly quien: Asiento | null;
   readonly puntos: number;
+  /** Con la opción de capicúa, si la mano valió doble (falta en los resultados de antes). */
+  readonly capicua?: boolean;
   /** Las fichas que le quedaban a cada asiento. */
   readonly manos: readonly (readonly FichaDomino[])[];
   readonly marcadorTras: readonly number[];
@@ -67,7 +93,12 @@ export interface EstadoDomino {
   readonly salida: Asiento;
   /** La única ficha con la que se puede salir (primera mano), o `null`. */
   readonly salidaObligada: FichaDomino | null;
-  /** Números que se sabe que no tiene cada asiento (por robar o pasar). */
+  /**
+   * Con «robar una», la ficha que acaba de robar quien tiene el turno y que tiene que poner.
+   * Falta en los estados guardados de antes: se lee como `null`.
+   */
+  readonly robada?: FichaDomino | null;
+  /** Números que se sabe que no tiene cada asiento (por pasar). */
   readonly noTiene: readonly (readonly number[])[];
   /** Puntos por bando. */
   readonly marcador: readonly number[];
@@ -85,6 +116,8 @@ export interface VistaDomino {
   readonly turno: Asiento | null;
   readonly salida: Asiento;
   readonly salidaObligada: FichaDomino | null;
+  /** La ficha robada que hay que poner; solo en la vista de quien la robó. */
+  readonly robada: FichaDomino | null;
   readonly noTiene: readonly (readonly number[])[];
   readonly marcador: readonly number[];
   readonly resultadosManos: readonly ResultadoManoDomino[];
@@ -93,12 +126,20 @@ export interface VistaDomino {
 
 // ── Fichas ───────────────────────────────────────────────────────────────────
 
-/** Las 28 fichas del doble seis. */
-export const FICHAS_DOMINO: readonly FichaDomino[] = (() => {
+/** Todas las fichas del juego hasta el doble `max`: 28 con el 6 y 55 con el 9. */
+export function fichasDomino(max: JuegoFichasDomino): readonly FichaDomino[] {
+  return max === 6 ? FICHAS_DOMINO : FICHAS_DOBLE_NUEVE;
+}
+
+function generarFichas(max: number): readonly FichaDomino[] {
   const fichas: FichaDomino[] = [];
-  for (let a = 0; a <= 6; a++) for (let b = a; b <= 6; b++) fichas.push(`${a}-${b}`);
+  for (let a = 0; a <= max; a++) for (let b = a; b <= max; b++) fichas.push(`${a}-${b}`);
   return fichas;
-})();
+}
+
+/** Las 28 fichas del doble seis. */
+export const FICHAS_DOMINO: readonly FichaDomino[] = generarFichas(6);
+const FICHAS_DOBLE_NUEVE: readonly FichaDomino[] = generarFichas(9);
 
 export const numerosFicha = (f: FichaDomino): [number, number] => {
   const [a, b] = f.split('-');
@@ -194,11 +235,12 @@ function nuevaMano(
   sale: Asiento | null,
 ): EstadoDomino {
   const { config } = base;
-  const { cartas: fichas, azar: sig } = barajar(FICHAS_DOMINO, azar);
+  const { cartas: fichas, azar: sig } = barajar(fichasDomino(fichasDe(config)), azar);
+  const porMano = fichasPorMano(config);
   const manos = Array.from({ length: config.jugadores }, (_, a) =>
-    fichas.slice(a * FICHAS_MANO_DOMINO, (a + 1) * FICHAS_MANO_DOMINO),
+    fichas.slice(a * porMano, (a + 1) * porMano),
   );
-  const pozo = fichas.slice(config.jugadores * FICHAS_MANO_DOMINO);
+  const pozo = fichas.slice(config.jugadores * porMano);
   const primera = sale === null ? primeraSalida(manos) : null;
   const salida = primera ? primera.asiento : sale!;
   return {
@@ -210,6 +252,7 @@ function nuevaMano(
     turno: salida,
     salida,
     salidaObligada: primera ? primera.ficha : null,
+    robada: null,
     noTiene: manos.map(() => []),
     ultimaAccion: null,
   };
@@ -219,14 +262,30 @@ function nuevaMano(
 
 const terminada = (e: EstadoDomino) => e.marcador.some((p) => p >= e.config.puntosPartida);
 
-/** ¿Puede poner alguien? Si no queda pozo y nadie puede, la mano se cierra. */
+/** ¿Puede poner alguien? */
 const alguienPuede = (e: Pick<EstadoDomino, 'manos' | 'linea'>) =>
   e.manos.some((m) => puestasDomino(m, e.linea, null).length > 0);
+
+/** ¿Se puede robar? Con «sin robar», nunca; si no, mientras quede pozo. */
+const sePuedeRobar = (e: Pick<EstadoDomino, 'config' | 'pozo'>) =>
+  roboDe(e.config) !== 'sinRobo' && e.pozo.length > 0;
+
+/** Si nadie puede poner ni robar, la mano se cierra (si no, se pasaría sin fin). */
+const nadiePuedeSeguir = (e: EstadoDomino) => !sePuedeRobar(e) && !alguienPuede(e);
+
+/** Apunta que el asiento no tiene los números de los extremos. */
+function apuntarExtremos(e: EstadoDomino, asiento: Asiento): EstadoDomino['noTiene'] {
+  const ext = extremosDomino(e.linea) ?? [];
+  return e.noTiene.map((ns, a) =>
+    a === asiento ? [...new Set([...ns, ...ext])].sort((x, y) => x - y) : ns,
+  );
+}
 
 function cerrarMano(
   e: EstadoDomino,
   motivo: ResultadoManoDomino['motivo'],
   quien: Asiento | null,
+  capicua = false,
 ): EstadoDomino {
   const { config } = e;
   const n = bandosDomino(config);
@@ -239,14 +298,16 @@ function cerrarMano(
     const con = puntosBando.flatMap((p, b) => (p === menor ? [b] : []));
     ganador = con.length === 1 ? con[0]! : null;
   }
-  const puntos =
+  const sencillos =
     ganador === null ? 0 : puntosBando.reduce((s, p, b) => (b === ganador ? s : s + p), 0);
+  const puntos = capicua ? sencillos * 2 : sencillos;
   const marcador = e.marcador.map((m, b) => (b === ganador ? m + puntos : m));
   const resultado: ResultadoManoDomino = {
     ganador,
     motivo,
     quien,
     puntos,
+    ...(capicua ? { capicua: true } : {}),
     manos: e.manos.map((m) => [...m]),
     marcadorTras: marcador,
   };
@@ -273,11 +334,18 @@ export const domino: Juego<ConfigDomino, EstadoDomino, AccionDomino, VistaDomino
   id: 'domino',
 
   crear(config, semilla) {
-    if (![2, 3, 4].includes(config.jugadores)) return error('El Dominó es de 2 a 4 jugadores');
+    const fichas = fichasDe(config);
+    if (fichas !== 6 && fichas !== 9) return error('El Dominó es de doble 6 o de doble 9');
+    const maximo = fichas === 6 ? 4 : 6;
+    if (!Number.isInteger(config.jugadores) || config.jugadores < 2 || config.jugadores > maximo) {
+      return error(`El Dominó de doble ${fichas} es de 2 a ${maximo} jugadores`);
+    }
     if (config.parejas && config.jugadores !== 4) return error('Las parejas son con 4 jugadores');
     if (!PUNTOS_DOMINO.includes(config.puntosPartida)) {
       return error('La partida es a 50, 100 o 200 puntos');
     }
+    if (!ROBOS_DOMINO.includes(roboDe(config))) return error('Modo de robo desconocido');
+    if (typeof capicuaDe(config) !== 'boolean') return error('La capicúa es sí o no');
     const n = config.parejas ? 2 : config.jugadores;
     return ok(
       nuevaMano(
@@ -292,48 +360,68 @@ export const domino: Juego<ConfigDomino, EstadoDomino, AccionDomino, VistaDomino
 
   accionesLegales(e, asiento) {
     if (terminada(e) || asiento !== e.turno) return [];
+    // Con «robar una», la ficha robada que casa es la única que se puede poner.
+    const robada = e.robada ?? null;
+    if (robada !== null) return puestasDomino([robada], e.linea, null);
     const puestas = puestasDomino(e.manos[asiento]!, e.linea, e.salidaObligada);
     if (puestas.length > 0) return puestas;
-    return e.pozo.length > 0 ? [{ tipo: 'robar' }] : [{ tipo: 'pasar' }];
+    return sePuedeRobar(e) ? [{ tipo: 'robar' }] : [{ tipo: 'pasar' }];
   },
 
   transicion(e, asiento, accion) {
     const ultimaAccion: AccionDominoHecha = { asiento, accion };
-    if (accion.tipo === 'robar' || accion.tipo === 'pasar') {
-      // Quien pasa no tiene ninguno de los dos números de los extremos. Quien roba tampoco los
-      // tenía, pero la ficha robada puede tenerlos: no se apunta nada.
-      const ext = accion.tipo === 'pasar' ? (extremosDomino(e.linea) ?? []) : [];
-      const noTiene = e.noTiene.map((ns, a) =>
-        a === asiento ? [...new Set([...ns, ...ext])].sort((x, y) => x - y) : ns,
-      );
-      let tras: EstadoDomino;
-      if (accion.tipo === 'robar') {
-        const [robada, ...pozo] = e.pozo;
-        const manos = e.manos.map((m, a) => (a === asiento ? [...m, robada!] : m));
-        tras = { ...e, manos, pozo, noTiene, ultimaAccion };
-      } else {
-        tras = { ...e, noTiene, turno: (asiento + 1) % e.config.jugadores, ultimaAccion };
-      }
-      // Sin pozo y sin que nadie pueda poner, la mano se cierra (si no, se pasaría sin fin).
-      return tras.pozo.length === 0 && !alguienPuede(tras)
-        ? cerrarMano(tras, 'cierre', null)
-        : tras;
+    const siguiente = (asiento + 1) % e.config.jugadores;
+    if (accion.tipo === 'pasar') {
+      // Quien pasa no tiene ninguno de los dos números de los extremos.
+      const tras: EstadoDomino = {
+        ...e,
+        noTiene: apuntarExtremos(e, asiento),
+        turno: siguiente,
+        ultimaAccion,
+      };
+      return nadiePuedeSeguir(tras) ? cerrarMano(tras, 'cierre', null) : tras;
     }
+    if (accion.tipo === 'robar') {
+      const [robada, ...pozo] = e.pozo;
+      const manos = e.manos.map((m, a) => (a === asiento ? [...m, robada!] : m));
+      // La ficha robada puede tener cualquier número: lo que se sabía de él deja de valer.
+      const noTiene = e.noTiene.map((ns, a) => (a === asiento ? [] : ns));
+      let tras: EstadoDomino = { ...e, manos, pozo, noTiene, ultimaAccion };
+      if (roboDe(e.config) === 'una') {
+        if (puestasDomino([robada!], e.linea, null).length > 0) {
+          tras = { ...tras, robada: robada! };
+        } else {
+          // No casa: se queda con ella y pasa, sin ninguna ficha con los números de los extremos.
+          tras = { ...tras, noTiene: apuntarExtremos(tras, asiento), turno: siguiente };
+        }
+      }
+      return nadiePuedeSeguir(tras) ? cerrarMano(tras, 'cierre', null) : tras;
+    }
+    // La capicúa se mira antes de poner: la última ficha casa con los dos extremos, distintos.
+    const ext = extremosDomino(e.linea);
+    const ns = numerosFicha(accion.ficha);
+    const capicua =
+      capicuaDe(e.config) &&
+      ext !== null &&
+      ext[0] !== ext[1] &&
+      ns.includes(ext[0]) &&
+      ns.includes(ext[1]);
     const manos = e.manos.map((m, a) => (a === asiento ? m.filter((f) => f !== accion.ficha) : m));
     const linea = ponerFicha(e.linea, accion.ficha, accion.lado);
     // Tras robar puede tener cualquier cosa: lo que se sabía de él deja de valer al poner.
-    const noTiene = e.noTiene.map((ns, a) => (a === asiento ? [] : ns));
+    const noTiene = e.noTiene.map((n, a) => (a === asiento ? [] : n));
     const tras: EstadoDomino = {
       ...e,
       manos,
       linea,
       noTiene,
       salidaObligada: null,
-      turno: (asiento + 1) % e.config.jugadores,
+      robada: null,
+      turno: siguiente,
       ultimaAccion,
     };
-    if (manos[asiento]!.length === 0) return cerrarMano(tras, 'domino', asiento);
-    if (tras.pozo.length === 0 && !alguienPuede(tras)) return cerrarMano(tras, 'cierre', null);
+    if (manos[asiento]!.length === 0) return cerrarMano(tras, 'domino', asiento, capicua);
+    if (nadiePuedeSeguir(tras)) return cerrarMano(tras, 'cierre', null);
     return tras;
   },
 
@@ -349,6 +437,8 @@ export const domino: Juego<ConfigDomino, EstadoDomino, AccionDomino, VistaDomino
       salida: e.salida,
       // La ficha de salida solo la sabe quien sale: es suya.
       salidaObligada: asiento === e.turno ? e.salidaObligada : null,
+      // La ficha robada que hay que poner solo la ve quien la robó.
+      robada: asiento !== null && asiento === e.turno ? (e.robada ?? null) : null,
       noTiene: e.noTiene,
       marcador: e.marcador,
       resultadosManos: e.resultadosManos,

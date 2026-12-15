@@ -107,6 +107,8 @@
     if (sesion.fin !== null || vista.turno === null) return '';
     if (vista.turno !== yo) return T.domino.turnoDe(nombre(vista.turno));
     if (eleccion !== null) return T.domino.eligeExtremo;
+    // Con «robar una», la ficha robada que casa es la única marcada (change opciones-domino).
+    if (vista.robada) return T.domino.debesPonerRobada;
     if (robarOPasar?.tipo === 'robar') return T.domino.debesRobar;
     if (robarOPasar?.tipo === 'pasar') return T.domino.debesPasar;
     return vista.linea.length === 0 ? T.domino.sales : T.domino.tuTurno;
@@ -266,6 +268,7 @@
     <div class="dialogo" role="dialog" aria-modal="true" aria-labelledby="fin-mano" data-testid="panel-mano">
       <h2 id="fin-mano">{T.domino.finMano(resumen + 1)}</h2>
       <p class="motivo" data-testid="motivo-mano">{motivoResumen(r)}</p>
+      {#if r.capicua}<p class="capicua" data-testid="capicua">{T.domino.capicua}</p>{/if}
       <table class="manos">
         <tbody>
           {#each r.manos as mano, a (a)}
@@ -481,6 +484,12 @@
 
   .motivo {
     font-weight: 600;
+  }
+
+  .capicua {
+    margin: 0;
+    color: var(--acento);
+    font-weight: 700;
   }
 
   .manos {

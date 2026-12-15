@@ -110,6 +110,11 @@ describe('catálogo del menú', () => {
     expect(coincideBusqueda(JUEGOS.tute.nombre, normalizar('cabrón'), 'tute')).toBe(false);
   });
 
+  it('encuentra el Dominó por «cubano» y por «capicúa»', () => {
+    for (const texto of ['cubano', 'capicua'])
+      expect(coincideBusqueda(JUEGOS.domino.nombre, normalizar(texto), 'domino')).toBe(true);
+  });
+
   it('encuentra el Guiñote y el Tute por sus variantes arrastradas', () => {
     const arrastrado = normalizar('arrastrado');
     expect(coincideBusqueda(JUEGOS.guinote.nombre, arrastrado, 'guinote')).toBe(true);

@@ -34,6 +34,11 @@ describirContrato(domino, {
     { jugadores: 2, parejas: false, puntosPartida: 50 },
     { jugadores: 3, parejas: false, puntosPartida: 50 },
     { jugadores: 4, parejas: false, puntosPartida: 50 },
+    // Change opciones-domino: el dominó cubano, los modos de robo y la capicúa.
+    { jugadores: 6, parejas: false, puntosPartida: 50, fichas: 9 },
+    { jugadores: 2, parejas: false, puntosPartida: 50, fichas: 9, robo: 'una', capicua: true },
+    { jugadores: 3, parejas: false, puntosPartida: 50, robo: 'sinRobo', capicua: true },
+    { jugadores: 4, parejas: true, puntosPartida: 50, fichas: 9, robo: 'una' },
   ],
   // Las manos terminadas se enseñan en su resumen: esas fichas ya no son un secreto en la vista,
   // aunque en el reparto nuevo vuelvan a estar ocultas.

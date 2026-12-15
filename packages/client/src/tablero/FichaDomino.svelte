@@ -35,8 +35,11 @@
     {:else}
       <line class="raya" x1="100" y1="14" x2="100" y2="86" />
     {/if}
-    {#each [...puntos(a, 0), ...puntos(b, 1)] as [x, y], i (i)}
-      <circle class="punto" cx={x} cy={y} r="9" />
+    {#each puntos(a, 0) as [x, y], i (i)}
+      <circle class="punto" cx={x} cy={y} r={a > 6 ? 8 : 9} />
+    {/each}
+    {#each puntos(b, 1) as [x, y], i (i)}
+      <circle class="punto" cx={x} cy={y} r={b > 6 ? 8 : 9} />
     {/each}
   {/if}
 </svg>

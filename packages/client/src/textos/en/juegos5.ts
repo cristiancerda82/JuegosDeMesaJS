@@ -450,6 +450,8 @@ export const JUEGOS5 = {
     ganaCierre: (quien: string, puntos: number) =>
       `Blocked: ${quien} wins, with ${plural(puntos, 'point', 'points')}`,
     cierreEmpatado: 'Blocked and tied: nobody scores',
+    capicua: 'Capicúa! The points count double',
+    debesPonerRobada: 'The tile you drew matches: play it',
     sinFichas: 'None',
     siguienteMano: 'Next hand',
     clasificacion: 'Points',

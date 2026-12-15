@@ -1,5 +1,7 @@
 <script lang="ts">
   import {
+    fichasDomino,
+    fichasPorMano,
     JUGADORES_CUATRO_SEISES,
     NIVELES_IA,
     type NivelIA,
@@ -246,7 +248,12 @@
   let ramsConfig: Editable<ConfigRams> = $state({ ...JUEGOS.rams.configPorDefecto });
   let crapetteConfig: Editable<ConfigCrapette> = $state({ ...JUEGOS.crapette.configPorDefecto });
   let cuatroConfig: Editable<ConfigCuatroEnRaya> = $state({ ...JUEGOS.cuatroEnRaya.configPorDefecto });
-  let dominoConfig: Editable<ConfigDomino> = $state({ ...JUEGOS.domino.configPorDefecto });
+  let dominoConfig: Editable<ConfigDomino> = $state({
+    ...JUEGOS.domino.configPorDefecto,
+    fichas: 6,
+    robo: 'hastaPoder',
+    capicua: false,
+  });
   let generalaConfig: Editable<ConfigGenerala> = $state({ ...JUEGOS.generala.configPorDefecto });
   let reversiConfig: Editable<ConfigReversi> = $state({ ...JUEGOS.reversi.configPorDefecto });
   let molinoConfig: Editable<ConfigMolino> = $state({ ...JUEGOS.molino.configPorDefecto });
@@ -260,8 +267,20 @@
   let tomateConfig: Editable<ConfigTomate> = $state({ ...JUEGOS.tomate.configPorDefecto });
   let pokerChinoConfig: Editable<ConfigPokerChino> = $state({ ...JUEGOS.pokerChino.configPorDefecto });
   let omahaConfig: Editable<ConfigOmaha> = $state({ ...JUEGOS.omaha.configPorDefecto });
-  /** Jugadores del Dominó: «4p» en parejas, «4i» cada uno por su cuenta. */
-  let dominoModo: '2' | '3' | '4p' | '4i' = $state('4p');
+  /** Jugadores del Dominó: «4p» en parejas, «4i» cada uno por su cuenta; «5» y «6», con doble 9. */
+  let dominoModo: '2' | '3' | '4p' | '4i' | '5' | '6' = $state('4p');
+  /** Con doble 6 no se puede jugar de 5 o 6: se vuelve a 4 en parejas (change opciones-domino). */
+  $effect(() => {
+    if ((dominoConfig.fichas ?? 6) === 6 && (dominoModo === '5' || dominoModo === '6')) dominoModo = '4p';
+  });
+  const dominoJugadores = $derived(
+    (dominoModo === '4p' || dominoModo === '4i' ? 4 : Number(dominoModo)) as ConfigDomino['jugadores'],
+  );
+  /** El modo de robo solo importa si queda pozo tras el reparto. */
+  const dominoHayPozo = $derived(
+    fichasPorMano({ jugadores: dominoJugadores, fichas: dominoConfig.fichas ?? 6 }) * dominoJugadores <
+      fichasDomino(dominoConfig.fichas ?? 6).length,
+  );
   let bostonConfig: Editable<ConfigBoston> = $state({ ...JUEGOS.boston.configPorDefecto });
   let escaleraCuarentaConfig: Editable<ConfigEscaleraCuarenta> = $state({
     ...JUEGOS.escaleraCuarenta.configPorDefecto,
@@ -443,7 +462,7 @@
       omaha: omahaConfig,
       domino: {
         ...dominoConfig,
-        jugadores: dominoModo === '2' ? 2 : dominoModo === '3' ? 3 : 4,
+        jugadores: dominoJugadores,
         parejas: dominoModo === '4p',
       },
       ecarte: ecarteConfig,
@@ -952,12 +971,30 @@
         <input type="checkbox" role="switch" bind:checked={generalaConfig.servidaGana} data-testid="opcion-servida" />
       </Interruptor>
     {:else if juego === 'domino'}
+      <Eleccion titulo={T.opciones.fichasDomino} testid="domino-fichas">
+        <label><input type="radio" bind:group={dominoConfig.fichas} value={6} data-testid="domino-fichas-6" /> {T.opciones.dobleSeis}</label>
+        <label><input type="radio" bind:group={dominoConfig.fichas} value={9} data-testid="domino-fichas-9" /> {T.opciones.dobleNueve}</label>
+      </Eleccion>
       <Eleccion titulo={T.opciones.jugadores} testid="domino-jugadores">
         <label><input type="radio" bind:group={dominoModo} value="4p" data-testid="domino-4p" /> {T.opciones.cuatroJugadores}</label>
         <label><input type="radio" bind:group={dominoModo} value="2" data-testid="domino-2" /> {T.opciones.dosJugadores}</label>
         <label><input type="radio" bind:group={dominoModo} value="3" data-testid="domino-3" /> {T.opciones.tresJugadores}</label>
         <label><input type="radio" bind:group={dominoModo} value="4i" data-testid="domino-4i" /> {T.opciones.cuatroSinParejas}</label>
+        {#if (dominoConfig.fichas ?? 6) === 9}
+          <label><input type="radio" bind:group={dominoModo} value="5" data-testid="domino-5" /> {T.opciones.cincoCadaUno}</label>
+          <label><input type="radio" bind:group={dominoModo} value="6" data-testid="domino-6" /> {T.opciones.seisCadaUno}</label>
+        {/if}
       </Eleccion>
+      {#if dominoHayPozo}
+        <Eleccion titulo={T.opciones.roboDomino} testid="domino-robo">
+          <label><input type="radio" bind:group={dominoConfig.robo} value="hastaPoder" data-testid="domino-robo-hastaPoder" /> {T.opciones.roboHastaPoder}</label>
+          <label><input type="radio" bind:group={dominoConfig.robo} value="una" data-testid="domino-robo-una" /> {T.opciones.roboUna}</label>
+          <label><input type="radio" bind:group={dominoConfig.robo} value="sinRobo" data-testid="domino-robo-sinRobo" /> {T.opciones.sinRobo}</label>
+        </Eleccion>
+      {/if}
+      <Interruptor titulo={T.opciones.capicua} descripcion={T.opciones.capicuaDesc}>
+        <input type="checkbox" role="switch" bind:checked={dominoConfig.capicua} data-testid="domino-capicua" />
+      </Interruptor>
       <Eleccion titulo={T.opciones.puntosPartida}>
         {#each [50, 100, 200] as const as p (p)}
           <label><input type="radio" bind:group={dominoConfig.puntosPartida} value={p} data-testid="domino-puntos-{p}" /> {T.opciones.puntosN(p)}</label>

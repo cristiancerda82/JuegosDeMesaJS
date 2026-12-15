@@ -652,6 +652,18 @@ export const ES = {
     dominoElegidoBarbu: 'Dominó: elige el número',
     dominoElegidoBarbuDesc:
       'Quien reparte y elige el dominó decide con qué número se abren las filas, en lugar de las Jotas.',
+    fichasDomino: 'Fichas',
+    dobleSeis: 'Doble 6 (28 fichas)',
+    dobleNueve: 'Doble 9, dominó cubano (55 fichas)',
+    cincoCadaUno: '5 jugadores, cada uno por su cuenta',
+    seisCadaUno: '6 jugadores, cada uno por su cuenta',
+    roboDomino: 'Si no tiene ficha que case',
+    roboHastaPoder: 'Roba hasta poder poner',
+    roboUna: 'Roba una: si casa, la pone; si no, pasa',
+    sinRobo: 'Pasa sin robar',
+    capicua: 'Capicúa',
+    capicuaDesc:
+      'Dominar con una ficha que casa en los dos extremos, si son distintos, vale el doble de puntos.',
     blackLady:
       'Con 3, 5 o 6 jugadores (Black Lady) se quitan algunos doses para repartir igual y no hay pase.',
     baraja: 'Baraja',
@@ -3039,6 +3051,8 @@ export const ES = {
     ganaCierre: (quien: string, puntos: number) =>
       `Cierre: gana ${quien}, con ${puntos === 1 ? '1 punto' : `${puntos} puntos`}`,
     cierreEmpatado: 'Cierre empatado: nadie suma',
+    capicua: '¡Capicúa! Los puntos valen el doble',
+    debesPonerRobada: 'La ficha que has robado casa: ponla',
     sinFichas: 'Ninguna',
     siguienteMano: 'Siguiente mano',
     clasificacion: 'Puntos',

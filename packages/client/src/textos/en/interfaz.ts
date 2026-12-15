@@ -566,6 +566,18 @@ export const INTERFAZ = {
     dominoElegidoBarbu: 'Dominoes: choose the rank',
     dominoElegidoBarbuDesc:
       'The dealer who chooses dominoes decides which rank opens the rows, instead of the Jacks.',
+    fichasDomino: 'Tiles',
+    dobleSeis: 'Double six (28 tiles)',
+    dobleNueve: 'Double nine, Cuban dominoes (55 tiles)',
+    cincoCadaUno: '5 players, each on their own',
+    seisCadaUno: '6 players, each on their own',
+    roboDomino: 'With no tile that matches',
+    roboHastaPoder: 'Draw until you can play',
+    roboUna: 'Draw one: play it if it matches, otherwise pass',
+    sinRobo: 'Pass without drawing',
+    capicua: 'Capicúa',
+    capicuaDesc:
+      'Going out with a tile that matches both ends, when they are different, scores double.',
     blackLady:
       'With 3, 5 or 6 players (Black Lady) some twos are removed to deal evenly and there is no pass.',
     baraja: 'Deck',

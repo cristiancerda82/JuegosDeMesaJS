@@ -1,5 +1,16 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
-import { CONFIG_DOMINO_POR_DEFECTO, domino } from '@juegos/engine';
+import {
+  CONFIG_DOMINO_POR_DEFECTO,
+  crearAzar,
+  domino,
+  Generador,
+  numerosFicha,
+  VERSION_MOTOR,
+  type AccionDomino,
+  type ConfigDomino,
+  type EstadoDomino,
+  type Jugada,
+} from '@juegos/engine';
 import { abrirJuego, elegir, elegirJuegoDeSala, empezarRed } from './menu';
 
 // Dominó (spec juego-domino y mesa-cliente).
@@ -203,4 +214,146 @@ test('Dominó en red: los dos ven su mano y la línea', async ({ browser }) => {
   }
   for (const p of [ana, luis])
     await expect(p.getByTestId('linea-6-6')).toBeVisible({ timeout: 30_000 });
+});
+
+// ── Change opciones-domino: doble 9, modos de robo y capicúa ─────────────────
+
+/**
+ * Busca una partida que llegue a un estado en el que le toca al jugador (asiento 0) y `parar` se
+ * cumple, jugando al azar con la semilla; devuelve lo necesario para dejarla guardada.
+ */
+function partidaHasta(config: ConfigDomino, parar: (e: EstadoDomino) => boolean) {
+  for (let s = 0; s < 3000; s++) {
+    const semilla = `e2e-dom-${s}`;
+    const r = domino.crear(config, semilla);
+    if (!r.ok) throw new Error(r.error);
+    let e = r.valor;
+    const g = new Generador(crearAzar(semilla));
+    const jugadas: Jugada<AccionDomino>[] = [];
+    for (let paso = 0; paso < 200 && e.resultadosManos.length === 0; paso++) {
+      if (e.turno === 0 && parar(e)) return { config, semilla, jugadas };
+      const acciones = domino.accionesLegales(e, e.turno);
+      const accion = acciones[g.enteroHasta(acciones.length)]!;
+      jugadas.push({ asiento: e.turno, accion });
+      e = domino.transicion(e, e.turno, accion);
+    }
+  }
+  throw new Error('No se llegó al estado buscado');
+}
+
+async function retomar(page: Page, guardada: ReturnType<typeof partidaHasta>) {
+  await page.goto('./?rapido');
+  await page.evaluate((g) => localStorage.setItem('juegos-de-mesa/partida', JSON.stringify(g)), {
+    version: 1,
+    motor: VERSION_MOTOR,
+    juego: 'domino',
+    config: guardada.config,
+    semilla: guardada.semilla,
+    jugadas: guardada.jugadas,
+    tiempoMs: 0,
+    nivel: 'normal',
+  });
+  await page.reload();
+  await page.getByRole('button', { name: 'Continuar' }).click();
+  await expect(page.getByTestId('linea-domino')).toBeVisible();
+}
+
+test('dominó cubano de 6: 9 fichas, cinco rivales y una en el pozo', async ({ page }) => {
+  await empezar(page, 'rapido&semilla=cubano-6', async (p) => {
+    await elegir(p.getByTestId('domino-fichas-9'));
+    await elegir(p.getByTestId('domino-6'));
+  });
+  await expect(mano(page)).toHaveCount(9);
+  await expect(page.locator('[data-testid^="fichas-"]')).toHaveCount(5);
+  await expect(page.getByTestId('pozo')).toContainText('1');
+  const anchos = await page.evaluate(() => ({
+    pagina: document.documentElement.scrollWidth,
+    ventana: window.innerWidth,
+  }));
+  expect(anchos.pagina).toBeLessThanOrEqual(anchos.ventana);
+  await page.screenshot({ path: `test-results/domino-cubano-${page.viewportSize()!.width}.png` });
+});
+
+test('el modo de robo solo sale si hay pozo, y con doble 6 se vuelve a 4 en parejas', async ({
+  page,
+}) => {
+  await page.goto('./?rapido');
+  await abrirJuego(page, 'domino');
+  await expect(page.getByTestId('fila-domino-robo')).toHaveCount(0);
+  await elegir(page.getByTestId('domino-fichas-9'));
+  await expect(page.getByTestId('fila-domino-robo')).toBeVisible();
+  await elegir(page.getByTestId('domino-6'));
+  await elegir(page.getByTestId('domino-fichas-6'));
+  await expect(page.getByTestId('fila-domino-jugadores')).toContainText('4 jugadores en parejas');
+  await expect(page.getByTestId('fila-domino-robo')).toHaveCount(0);
+});
+
+test('con «robar una», la ficha robada que casa es la única que se puede poner', async ({
+  page,
+}) => {
+  const config: ConfigDomino = { jugadores: 2, parejas: false, puntosPartida: 100, robo: 'una' };
+  const guardada = partidaHasta(config, (e) => {
+    const acciones = domino.accionesLegales(e, 0);
+    const arriba = e.pozo[0];
+    if (acciones[0]?.tipo !== 'robar' || arriba === undefined) return false;
+    const ext = [e.linea[0]!.izq, e.linea.at(-1)!.der];
+    return numerosFicha(arriba).some((n) => ext.includes(n));
+  });
+  await retomar(page, guardada);
+  await page.getByTestId('robar').click();
+  await expect(page.getByTestId('turno')).toContainText('La ficha que has robado casa');
+  await expect(page.locator('.ficha-mano.jugable')).toHaveCount(1);
+  await page.locator('.ficha-mano.jugable').click();
+  const izq = page.getByTestId('extremo-izq');
+  if (await izq.isVisible()) await izq.click();
+  await expect(page.getByTestId('turno')).not.toContainText('La ficha que has robado casa');
+});
+
+test('dominar con capicúa: el resumen lo avisa y los puntos valen el doble', async ({ page }) => {
+  const config: ConfigDomino = {
+    jugadores: 2,
+    parejas: false,
+    puntosPartida: 200,
+    capicua: true,
+  };
+  const guardada = partidaHasta(config, (e) => {
+    const mia = e.manos[0]!;
+    if (mia.length !== 1 || e.linea.length === 0) return false;
+    const ext = [e.linea[0]!.izq, e.linea.at(-1)!.der];
+    const ns = numerosFicha(mia[0]!);
+    return ext[0] !== ext[1] && ns.includes(ext[0]!) && ns.includes(ext[1]!);
+  });
+  await retomar(page, guardada);
+  await page.locator('.ficha-mano.jugable').click();
+  await page.getByTestId('extremo-izq').click();
+  await expect(page.getByTestId('panel-mano')).toBeVisible();
+  await expect(page.getByTestId('capicua')).toContainText('Capicúa');
+});
+
+test('Dominó cubano en red: los dos tienen 10 fichas y ven la misma línea', async ({ browser }) => {
+  const ana = await jugador(browser, 'Ana');
+  const luis = await jugador(browser, 'Luis');
+  await ana.getByTestId('crear-sala').click();
+  await elegirJuegoDeSala(ana, 'domino');
+  await elegir(ana.getByTestId('domino-fichas-9'));
+  await ana.getByTestId('empezar').click();
+  const codigo = (await ana.getByTestId('codigo-sala').textContent())!;
+  await luis.getByTestId('codigo').fill(codigo.toLowerCase());
+  await luis.getByTestId('unirse').click();
+  await expect(luis.getByTestId('sala-espera')).toBeVisible();
+  await empezarRed(ana);
+  for (const p of [ana, luis]) {
+    await expect(p.getByTestId('linea-domino')).toBeVisible();
+    await expect(p.getByTestId('pozo')).toContainText('15');
+  }
+  // Con 4 y doble 9 sale el doble más alto repartido; si le toca a uno de los dos, lo pone.
+  for (const p of [ana, luis]) {
+    const sale = p.locator('.ficha-mano.jugable');
+    if ((await sale.count()) > 0) await sale.first().click();
+  }
+  await expect(ana.locator('[data-testid^="linea-"].en-linea').first()).toBeVisible({
+    timeout: 30_000,
+  });
+  const primera = await ana.locator('.en-linea').first().getAttribute('data-testid');
+  await expect(luis.getByTestId(primera!)).toBeVisible();
 });

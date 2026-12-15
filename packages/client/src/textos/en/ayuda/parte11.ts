@@ -636,6 +636,14 @@ export const PARTE11 = {
       ejemplos: ['puntos', 'cierre'],
     },
     {
+      titulo: 'The options',
+      texto: [
+        'With double nine, Cuban dominoes, you play with 55 tiles, from double blank to double nine, and with 2 to 6 players: 10 tiles each (9 with 6 players) and the rest go to the boneyard. With 4 you can play in partnerships; with 5 or 6, everyone plays for themselves.',
+        'If no tile matches, depending on the option you draw until you can play (the usual way), draw just one (if it matches you play it; if not, you pass and keep it) or pass without drawing. Without drawing, the boneyard stays aside, and the hand is blocked as soon as nobody can play.',
+        'With capicúa, if you go out with a tile that matches both ends of the line, and those ends are different, the hand scores double: for example, with the ends on 3 and 5, going out with the 3-5.',
+      ],
+    },
+    {
       titulo: 'At the table',
       texto: [
         'On your turn, your tiles that match are highlighted: tap one to play it. If it matches both ends, choose which one to play it next to. If you have none, press “Draw” or “Pass”. The line bends into rows when it doesn’t fit.',

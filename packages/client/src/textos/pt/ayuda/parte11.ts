@@ -636,6 +636,14 @@ export const PARTE11 = {
       ejemplos: ['puntos', 'cierre'],
     },
     {
+      titulo: 'As opções',
+      texto: [
+        'Com duplo 9, o dominó cubano, joga-se com 55 peças, do branco ao nove duplo, e de 2 a 6 jogadores: 10 peças para cada um (9 com 6) e o resto vai para o monte. Com 4 dá para jogar em duplas; com 5 e 6, cada um por si.',
+        'Se você não tem peça que encaixe, conforme a opção compra até poder jogar (o normal), compra só uma (se encaixar, joga; se não, passa com ela) ou passa sem comprar. Sem comprar, o monte fica de lado, e a mão se fecha assim que ninguém pode jogar.',
+        'Com a capicua, se você bate com uma peça que encaixa nas duas pontas da linha, e essas pontas são diferentes, a mão vale o dobro: por exemplo, com as pontas em 3 e 5, bater com o 3-5.',
+      ],
+    },
+    {
       titulo: 'Na mesa',
       texto: [
         'Na sua vez, as suas peças que encaixam ficam destacadas: toque numa para jogá-la. Se encaixar nas duas pontas, escolha junto a qual a coloca. Se não tiver nenhuma, toque em «Comprar» ou «Passar». A linha dobra em filas quando não cabe.',
