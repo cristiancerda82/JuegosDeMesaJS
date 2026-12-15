@@ -62,6 +62,29 @@ test.describe('filtro por baraja', () => {
     await expect(page.getByTestId('juego-remigio')).toBeVisible();
     await expect(page.getByTestId('juego-chinchon')).toHaveCount(0);
   });
+
+  test('«Otros» muestra solo los juegos sin baraja, con la magia, y se recuerda', async ({
+    page,
+  }) => {
+    await page.getByTestId('filtro-otros').click();
+    const familias = page.locator('[data-testid^="familia-"]');
+    await expect(familias).toHaveCount(3);
+    for (const id of ['tablero', 'dados', 'magia'])
+      await expect(page.getByTestId(`familia-${id}`)).toBeVisible();
+    await expect(page.getByTestId('familia-tablero')).toContainText(T.menu.juegosN(7));
+
+    await page.reload();
+    await expect(page.getByTestId('filtro-otros')).toHaveAttribute('aria-pressed', 'true');
+    await expect(familias).toHaveCount(3);
+  });
+
+  test('con «Otros» la búsqueda encuentra el Dominó y no el Tute', async ({ page }) => {
+    await page.getByTestId('filtro-otros').click();
+    await page.getByTestId('buscar').fill('domin');
+    await expect(page.getByTestId('juego-domino')).toBeVisible();
+    await page.getByTestId('buscar').fill('tute');
+    await expect(page.getByTestId('sin-resultados')).toBeVisible();
+  });
 });
 
 test.describe('buscador', () => {

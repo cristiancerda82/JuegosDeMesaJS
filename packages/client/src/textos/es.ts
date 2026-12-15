@@ -441,7 +441,7 @@ export const ES = {
     buscarEjemplo: 'Buscar un juego…',
     borrarBusqueda: 'Borrar la búsqueda',
     baraja: 'Baraja',
-    filtros: { todas: 'Todas', espanola: 'Española', francesa: 'Francesa' },
+    filtros: { todas: 'Todas', espanola: 'Española', francesa: 'Francesa', otros: 'Otros' },
     resultados: (n: number) => (n === 1 ? '1 juego encontrado' : `${n} juegos encontrados`),
     sinResultados: (texto: string) => `No hay ningún juego que se llame «${texto}».`,
     favoritos: 'Favoritos',

@@ -357,7 +357,7 @@ export const INTERFAZ = {
     buscarEjemplo: 'Search for a game…',
     borrarBusqueda: 'Clear the search',
     baraja: 'Deck',
-    filtros: { todas: 'All', espanola: 'Spanish', francesa: 'French' },
+    filtros: { todas: 'All', espanola: 'Spanish', francesa: 'French', otros: 'Other' },
     resultados: (n: number) => (n === 1 ? '1 game found' : `${n} games found`),
     sinResultados: (texto: string) => `No game is called “${texto}”.`,
     favoritos: 'Favourites',

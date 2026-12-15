@@ -41,6 +41,19 @@ test('el interruptor del modo asistido lo activa y la explicación sale con «i�
 test.describe('en el móvil', () => {
   test.use({ viewport: { width: 360, height: 640 } });
 
+  test('los cuatro botones del filtro caben en una fila sin cortar el texto', async ({ page }) => {
+    await page.goto('./?rapido');
+    await expect(page.locator('.filtros .filtro')).toHaveCount(4);
+    const botones = await page.locator('.filtros .filtro').all();
+    const cajas = await Promise.all(botones.map(async (b) => (await b.boundingBox())!));
+    for (const caja of cajas) {
+      expect(Math.abs(caja.y - cajas[0]!.y)).toBeLessThan(2);
+      expect(caja.x + caja.width).toBeLessThanOrEqual(360);
+    }
+    for (const b of botones)
+      expect(await b.evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(true);
+  });
+
   test('las opciones de la Escoba se ven enteras, con «Empezar partida»', async ({ page }) => {
     await page.goto('./?rapido');
     await abrirJuego(page, 'escoba');

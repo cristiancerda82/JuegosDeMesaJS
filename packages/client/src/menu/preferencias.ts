@@ -1,5 +1,5 @@
 import { ID_JUEGOS, type IdJuego } from '../sesion/juegos';
-import type { Baraja } from './catalogo';
+import type { FiltroBaraja } from './catalogo';
 
 /**
  * Favoritos y últimos jugados (spec menu-juegos; design, decisión 2): funciones puras sobre
@@ -35,11 +35,11 @@ export function leerLista(texto: string | null): IdJuego[] {
   return [...new Set(validos)];
 }
 
-export type FiltroBaraja = Baraja | 'todas';
+export type { FiltroBaraja };
 
 /** El filtro guardado, o `'todas'` si no hay o no es válido. */
 export function leerFiltro(texto: string | null): FiltroBaraja {
-  return texto === 'espanola' || texto === 'francesa' ? texto : 'todas';
+  return texto === 'espanola' || texto === 'francesa' || texto === 'otros' ? texto : 'todas';
 }
 
 // ── Almacenamiento ───────────────────────────────────────────────────────────

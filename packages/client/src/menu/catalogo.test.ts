@@ -68,10 +68,27 @@ describe('catálogo del menú', () => {
     }
   });
 
-  it('los juegos sin baraja solo pasan el filtro «Todas»', () => {
+  it('los juegos sin baraja pasan «Todas» y «Otros», y no las barajas', () => {
     expect(pasaFiltro('cuatroEnRaya', 'todas')).toBe(true);
+    expect(pasaFiltro('cuatroEnRaya', 'otros')).toBe(true);
     expect(pasaFiltro('cuatroEnRaya', 'espanola')).toBe(false);
     expect(pasaFiltro('cuatroEnRaya', 'francesa')).toBe(false);
+    expect(pasaFiltro('generala', 'otros')).toBe(true);
+    expect(pasaFiltro('brisca', 'otros')).toBe(false);
+  });
+
+  it('con «Otros» quedan exactamente las familias Tablero y Dados', () => {
+    const familias = new Set(
+      ID_JUEGOS.filter((id) => pasaFiltro(id, 'otros')).map((id) => CATALOGO[id].familia),
+    );
+    expect([...familias].sort()).toEqual(['dados', 'tablero']);
+  });
+
+  it('todo juego pasa «Otros» o alguna baraja, nunca los dos', () => {
+    for (const id of ID_JUEGOS) {
+      const conBaraja = pasaFiltro(id, 'espanola') || pasaFiltro(id, 'francesa');
+      expect(pasaFiltro(id, 'otros'), id).toBe(!conBaraja);
+    }
   });
 
   it('filtra por baraja como los ejemplos del spec', () => {

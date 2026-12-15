@@ -395,9 +395,18 @@ export function juegosEnOrden(): IdJuego[] {
   return FAMILIAS.flatMap((f) => juegosDeFamilia(f.id));
 }
 
-/** ¿Se juega `id` con la baraja del filtro? `'todas'` deja pasar cualquier juego. */
-export function pasaFiltro(id: IdJuego, filtro: Baraja | 'todas'): boolean {
-  return filtro === 'todas' || CATALOGO[id].barajas.includes(filtro);
+/** Los valores del filtro del menú: una baraja, todas, o los juegos sin baraja (`'otros'`). */
+export type FiltroBaraja = Baraja | 'todas' | 'otros';
+
+/**
+ * ¿Pasa `id` el filtro? `'todas'` deja pasar cualquier juego; `'otros'`, solo los que no usan
+ * baraja (change filtro-otros, design, decisión 1); una baraja, los que se juegan con ella.
+ */
+export function pasaFiltro(id: IdJuego, filtro: FiltroBaraja): boolean {
+  const barajas = CATALOGO[id].barajas;
+  if (filtro === 'todas') return true;
+  if (filtro === 'otros') return barajas.length === 0;
+  return barajas.includes(filtro);
 }
 
 /** Texto sin mayúsculas ni tildes, para buscar «guinote» y encontrar «Guiñote». */

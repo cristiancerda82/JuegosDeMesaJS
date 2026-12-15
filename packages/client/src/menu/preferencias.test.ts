@@ -51,6 +51,7 @@ describe('datos guardados', () => {
   it('el filtro inválido vuelve a «Todas»', () => {
     expect(leerFiltro('espanola')).toBe('espanola');
     expect(leerFiltro('francesa')).toBe('francesa');
+    expect(leerFiltro('otros')).toBe('otros');
     expect(leerFiltro('otra')).toBe('todas');
     expect(leerFiltro(null)).toBe('todas');
   });

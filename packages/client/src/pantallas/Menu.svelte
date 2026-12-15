@@ -57,7 +57,7 @@ ull. */
     volverSala,
   }: Props = $props();
 
-  const filtros = ['todas', 'espanola', 'francesa'] as const;
+  const filtros = ['todas', 'espanola', 'francesa', 'otros'] as const;
 
   /** Juegos de cada familia que pasan el filtro; las familias vacías no se muestran. */
   const familias = $derived(

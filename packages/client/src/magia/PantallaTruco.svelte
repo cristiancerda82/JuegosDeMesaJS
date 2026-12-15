@@ -41,7 +41,7 @@
   const Truco = $derived(COMPONENTES[truco]);
 
   let modo = $state<'inicio' | 'magia' | 'aprende'>('inicio');
-  // La baraja del filtro del menú, si es una; si no, la española.
+  // La baraja del filtro del menú, si es una; con «Todas» u «Otros», la española.
   let baraja = $state<magia.BarajaMagia>(preferencias.filtro === 'francesa' ? 'francesa' : 'espanola');
   /** Cuántas veces se ha empezado: cada una monta el truco de nuevo, con otra baraja. */
   let vez = $state(0);
