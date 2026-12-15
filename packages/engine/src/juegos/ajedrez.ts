@@ -10,11 +10,27 @@ export const RELOJES_AJEDREZ = [0, 5, 10, 15] as const;
 export interface ConfigAjedrez {
   /** Quién lleva las blancas, que empiezan. */
   readonly blancas: Asiento | 'azar';
-  /** Minutos por jugador; 0, sin reloj. El tiempo lo mide el cliente. */
+  /**
+   * Minutos por jugador; 0, sin reloj. El tiempo lo mide la sesión local contra la IA y el
+   * servidor en red.
+   */
   readonly reloj: (typeof RELOJES_AJEDREZ)[number];
 }
 
 export const CONFIG_AJEDREZ_POR_DEFECTO: ConfigAjedrez = { blancas: 0, reloj: 0 };
+
+/**
+ * El reloj del Ajedrez, para quien mida el tiempo (spec juego-ajedrez): los milisegundos de cada
+ * jugador con esta configuración (`null` sin reloj) y la acción que se juega por quien se queda
+ * sin tiempo.
+ */
+export const RELOJ_AJEDREZ: {
+  ms(config: ConfigAjedrez): number | null;
+  readonly agotado: AccionAjedrez;
+} = {
+  ms: (config) => (config.reloj > 0 ? config.reloj * 60_000 : null),
+  agotado: { tipo: 'sinTiempo' },
+};
 
 /** Códigos de las piezas: positivos los de las blancas y negativos los de las negras. */
 export const PEON = 1;
@@ -576,9 +592,11 @@ export const ajedrez: Juego<ConfigAjedrez, EstadoAjedrez, AccionAjedrez, VistaAj
   accionesLegales(e, asiento) {
     if (e.fin !== null) return [];
     if (e.tablas !== null) {
-      return asiento === 1 - e.tablas
-        ? [{ tipo: 'aceptarTablas' }, { tipo: 'rechazarTablas' }]
-        : [];
+      if (asiento !== 1 - e.tablas) return [];
+      // Mientras decide corre su reloj: también se le puede acabar el tiempo.
+      const respuestas: AccionAjedrez[] = [{ tipo: 'aceptarTablas' }, { tipo: 'rechazarTablas' }];
+      if (e.config.reloj > 0) respuestas.push({ tipo: 'sinTiempo' });
+      return respuestas;
     }
     if (asiento !== e.turno) return [];
     const acciones: AccionAjedrez[] = movimientosAjedrez(e);

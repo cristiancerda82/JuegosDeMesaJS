@@ -196,7 +196,7 @@ test('Ajedrez en red: cada uno ve sus piezas abajo y la jugada del otro', async 
   const luis = await jugador(browser, 'Luis');
   await ana.getByTestId('crear-sala').click();
   await elegirJuegoDeSala(ana, 'ajedrez');
-  await expect(ana.getByTestId('ajedrez-reloj')).toHaveCount(0);
+  await expect(ana.getByTestId('ajedrez-reloj')).toHaveCount(1);
   await ana.getByTestId('empezar').click();
   const codigo = (await ana.getByTestId('codigo-sala').textContent())!;
   await luis.getByTestId('codigo').fill(codigo.toLowerCase());
@@ -211,4 +211,42 @@ test('Ajedrez en red: cada uno ve sus piezas abajo y la jugada del otro', async 
   await casilla(empieza, 'e4').click();
   await expect(otro.getByTestId(`ficha-${c('e4')}`)).toBeVisible();
   await expect(otro.getByTestId('aviso')).toContainText('e4');
+  // Sin reloj, no se muestra.
+  for (const p of [ana, luis]) await expect(p.getByTestId('reloj-0')).toHaveCount(0);
+});
+
+test('Ajedrez en red con reloj: lo mide el servidor y pasa al otro al mover', async ({
+  browser,
+}) => {
+  const ana = await jugador(browser, 'Ana');
+  const luis = await jugador(browser, 'Luis');
+  await ana.getByTestId('crear-sala').click();
+  await elegirJuegoDeSala(ana, 'ajedrez');
+  await elegir(ana.getByTestId('ajedrez-reloj-5'));
+  await ana.getByTestId('empezar').click();
+  const codigo = (await ana.getByTestId('codigo-sala').textContent())!;
+  await luis.getByTestId('codigo').fill(codigo.toLowerCase());
+  await luis.getByTestId('unirse').click();
+  await expect(luis.getByTestId('sala-espera')).toBeVisible();
+  await empezarRed(ana);
+  for (const p of [ana, luis]) {
+    await expect(p.getByTestId('tablero-ajedrez')).toBeVisible();
+    await expect(p.getByTestId('reloj-0')).toBeVisible();
+    await expect(p.getByTestId('reloj-1')).toBeVisible();
+  }
+  const anaEmpieza = (await ana.getByTestId('turno').innerText()).startsWith('Tu turno');
+  const [empieza, otro] = anaEmpieza ? [ana, luis] : [luis, ana];
+  // Corre el reloj del que lleva las blancas, en las dos mesas.
+  const corre = (p: Page) => p.locator('.jugador.activo [data-testid^="reloj-"]');
+  for (const p of [empieza, otro]) await expect(corre(p)).toHaveText(/^4:5\d$/, { timeout: 5000 });
+  const blancas = await corre(otro).getAttribute('data-testid');
+  await casilla(empieza, 'e2').click();
+  await casilla(empieza, 'e4').click();
+  await expect(otro.getByTestId(`ficha-${c('e4')}`)).toBeVisible();
+  // Ahora corre el del otro, y el de las blancas se ha quedado parado por debajo de 5:00.
+  for (const p of [empieza, otro]) {
+    await expect(corre(p)).not.toHaveAttribute('data-testid', blancas!);
+    await expect(corre(p)).toHaveText(/^4:5\d$/, { timeout: 5000 });
+    await expect(p.getByTestId(blancas!)).toHaveText(/^4:5\d$/);
+  }
 });

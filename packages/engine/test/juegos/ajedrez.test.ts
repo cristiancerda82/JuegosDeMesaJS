@@ -247,6 +247,18 @@ describe('Rendirse, tablas y reloj', () => {
       ganador: null,
     });
   });
+
+  it('sin tiempo al contestar unas tablas: pierde quien contesta', () => {
+    const sinReloj = ajedrez.transicion(nueva(), 0, { tipo: 'ofrecerTablas' });
+    expect(ajedrez.accionesLegales(sinReloj, 1)).not.toContainEqual({ tipo: 'sinTiempo' });
+    const torre = fen('7k/8/8/8/8/8/R7/K7 w - - 0 1', { reloj: 5 });
+    const ofrecidas = ajedrez.transicion(torre, 0, { tipo: 'ofrecerTablas' });
+    expect(ajedrez.accionesLegales(ofrecidas, 1)).toContainEqual({ tipo: 'sinTiempo' });
+    expect(ajedrez.accionesLegales(ofrecidas, 0)).toEqual([]);
+    const fin = ajedrez.transicion(ofrecidas, 1, { tipo: 'sinTiempo' });
+    expect(fin.fin).toEqual({ motivo: 'tiempo', ganador: 0 });
+    expect(fin.tablas).toBeNull();
+  });
 });
 
 describe('Notación', () => {

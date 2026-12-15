@@ -80,7 +80,7 @@ export interface SesionMesa<C, E, A, V> {
   terminar(): void;
   /** En red, acepta o rechaza la votación abierta. */
   votarFin(acepta: boolean): void;
-  // ── Deshacer y reloj, solo en local y en los juegos que los declaran ──
+  // ── Deshacer (solo en local) y reloj (en local y en red), en los juegos que los declaran ──
   /** Se puede deshacer ahora la última jugada del jugador (y las respuestas de la IA). */
   readonly puedeDeshacer?: boolean;
   deshacer?(): void;

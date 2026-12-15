@@ -6,7 +6,7 @@ import type { VotacionFin } from '@juegos/server/protocolo';
 import type { DefJuego } from './juegos';
 import { AsistenteSesion } from './asistencia.svelte';
 import type { ClienteRed, MensajePartida } from './red.svelte';
-import { bazaCerrada, type InfoRed, type SesionMesa } from './sesion-mesa';
+import { bazaCerrada, type InfoRed, type RelojMesa, type SesionMesa } from './sesion-mesa';
 
 /**
  * Sesión de una partida en red (spec partidas-en-red; design, decisión 5). El estado lo tiene
@@ -81,6 +81,27 @@ export class SesionRed<C, E, A, V> implements SesionMesa<C, E, A, V> {
     return this.cliente.sala?.rechazada ?? null;
   }
 
+  // ── Reloj (change reloj-ajedrez-red): lo mide el servidor ──
+  /** El último reloj recibido y cuándo llegó; `null` sin reloj o con un servidor anterior. */
+  #reloj = $state.raw<{
+    readonly restante: readonly number[];
+    readonly corre: Asiento | null;
+    readonly llegada: number;
+  } | null>(null);
+
+  /** El reloj de la partida, descontando al que corre lo que ha pasado desde que llegó. */
+  get reloj(): RelojMesa | null {
+    const r = this.#reloj;
+    if (r === null) return null;
+    return {
+      restante: (asiento) => {
+        const base = r.restante[asiento] ?? 0;
+        return r.corre === asiento ? Math.max(0, base - (Date.now() - r.llegada)) : base;
+      },
+      corriendo: r.corre,
+    };
+  }
+
   /** Jugadas de la última vista mostrada: se envían con cada acción. */
   #n = 0;
   #cola: MensajePartida[] = [];
@@ -112,6 +133,7 @@ export class SesionRed<C, E, A, V> implements SesionMesa<C, E, A, V> {
       },
       permitido && leerAsistido(def.id),
     );
+    this.#ponerReloj(primera);
     this.#mostrar(primera, false);
     cliente.alRecibirPartida = (m) => this.#recibir(m);
     // Errores del servidor (p. ej. una jugada sobre una vista vieja): se vuelve a poder jugar.
@@ -201,6 +223,8 @@ export class SesionRed<C, E, A, V> implements SesionMesa<C, E, A, V> {
 
   #recibir(m: MensajePartida) {
     if (this.#cerrada) return;
+    // El reloj es siempre el más reciente, aunque la vista espere en la cola.
+    this.#ponerReloj(m);
     // Una partida nueva (revancha) empieza sin esperar a las pausas de la anterior.
     if (m.partida !== this.partida) {
       this.#cola = [];
@@ -255,6 +279,10 @@ export class SesionRed<C, E, A, V> implements SesionMesa<C, E, A, V> {
     this.bloqueada = this.retenida || pausa > 0 || this.#cola.length > 0;
     this.#asistir();
     return pausa;
+  }
+
+  #ponerReloj(m: MensajePartida) {
+    this.#reloj = m.reloj ? { ...m.reloj, llegada: Date.now() } : null;
   }
 
   #actualizarBloqueo() {

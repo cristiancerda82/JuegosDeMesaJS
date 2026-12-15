@@ -102,6 +102,13 @@ export interface VotacionFin {
   readonly marcador: Fin;
 }
 
+/** El reloj de una partida en red, tal como lo envía el servidor. */
+export interface RelojPartida {
+  readonly restante: readonly number[];
+  /** El asiento cuyo reloj corre, o `null` si está parado. */
+  readonly corre: Asiento | null;
+}
+
 export type CodigoError =
   | 'mensaje-invalido'
   | 'juego-desconocido'
@@ -172,6 +179,12 @@ export type MensajeServidor =
       readonly fin: Fin | null;
       /** Asiento de la IA que va a jugar, o `null`. */
       readonly piensa: Asiento | null;
+      /**
+       * El reloj que mide el servidor (change reloj-ajedrez-red): lo que le queda a cada asiento
+       * al enviar el mensaje, en milisegundos, y qué asiento corre. `null` sin reloj; ausente en
+       * servidores anteriores.
+       */
+      readonly reloj?: RelojPartida | null;
     }
   // Vestíbulo (change jugadores-conectados).
   | {

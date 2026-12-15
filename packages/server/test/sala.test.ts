@@ -553,3 +553,116 @@ describe('la sala empieza sola', () => {
     expect(sala.empezada).toBe(true);
   });
 });
+
+// ── Reloj (change reloj-ajedrez-red) ─────────────────────────────────────────
+
+describe('reloj medido por el servidor', () => {
+  const MIN = 60_000;
+  /** Ana (asiento 0, blancas) y Luis (asiento 1) empiezan una sala de Ajedrez en el instante 0. */
+  function ajedrez(reloj: 0 | 5 | 10 = 5) {
+    const s = nueva('ajedrez', { blancas: 0, reloj });
+    s.sala.unirse('Luis', 2, 0);
+    s.sala.empezar(0, 0);
+    return s;
+  }
+  const casilla = (n: string) => (Number(n[1]) - 1) * 8 + n.charCodeAt(0) - 97;
+  const e2e4 = { tipo: 'mover', desde: casilla('e2'), hasta: casilla('e4') };
+  const fin = (sala: Sala) => (sala.estado as { fin: unknown }).fin;
+
+  it('empieza con el tiempo completo, corre el de las blancas y no ofrece el tiempo agotado', () => {
+    const { ultimo } = ajedrez();
+    for (const c of [1, 2])
+      expect(ultimo(c, 'partida')!.reloj).toEqual({ restante: [5 * MIN, 5 * MIN], corre: 0 });
+    expect(ultimo(1, 'partida')!.legales).not.toContainEqual({ tipo: 'sinTiempo' });
+    expect(ultimo(1, 'partida')!.legales).toContainEqual(e2e4);
+  });
+
+  it('el tiempo gastado se descuenta y pasa a correr el del otro', () => {
+    const { sala, ultimo } = ajedrez(10);
+    expect(sala.jugar(0, e2e4, 0, 20_000)).toEqual({ ok: true, valor: undefined });
+    expect(ultimo(2, 'partida')!.reloj).toEqual({
+      restante: [10 * MIN - 20_000, 10 * MIN],
+      corre: 1,
+    });
+    // Un mensaje enviado más tarde lleva descontado lo que va gastando el que corre.
+    sala.pausa(0, true, 25_000);
+    expect(ultimo(2, 'partida')!.reloj).toEqual({
+      restante: [10 * MIN - 20_000, 10 * MIN - 5000],
+      corre: 1,
+    });
+  });
+
+  it('a cero, el servidor juega el tiempo agotado y la partida termina', () => {
+    const { sala, ultimo } = ajedrez();
+    expect(sala.proximoDespertar(0)).toBe(5 * MIN);
+    sala.despertar(5 * MIN - 1);
+    expect(fin(sala)).toBeNull();
+    sala.despertar(5 * MIN);
+    expect(fin(sala)).toEqual({ motivo: 'tiempo', ganador: 1 });
+    for (const c of [1, 2]) {
+      expect(ultimo(c, 'partida')!.fin).not.toBeNull();
+      expect(ultimo(c, 'partida')!.reloj).toEqual({ restante: [0, 5 * MIN], corre: null });
+    }
+    expect(sala.proximoDespertar(5 * MIN)).toBeNull();
+  });
+
+  it('un cliente no puede jugar el tiempo agotado', () => {
+    const { sala, ultimo } = ajedrez();
+    expect(sala.jugar(0, { tipo: 'sinTiempo' }, 0, 1000)).toEqual({
+      ok: false,
+      codigo: 'accion-ilegal',
+    });
+    expect(fin(sala)).toBeNull();
+    expect(ultimo(1, 'partida')!.n).toBe(0);
+  });
+
+  it('una jugada que llega con el reloj vencido no se aplica: gana el reloj, sin error', () => {
+    const { sala } = ajedrez();
+    expect(sala.jugar(0, e2e4, 0, 5 * MIN + 1)).toEqual({ ok: true, valor: undefined });
+    expect(fin(sala)).toEqual({ motivo: 'tiempo', ganador: 1 });
+  });
+
+  it('al contestar unas tablas corre el reloj del que contesta', () => {
+    const { sala } = ajedrez();
+    sala.jugar(0, { tipo: 'ofrecerTablas' }, 0, 1000);
+    correr(sala, 1000, 10 * MIN);
+    expect(fin(sala)).toEqual({ motivo: 'tiempo', ganador: 0 });
+  });
+
+  it('el reloj sigue corriendo en pausa', () => {
+    const { sala } = ajedrez();
+    sala.pausa(1, true, 0);
+    expect(sala.proximoDespertar(0)).toBe(PAUSA_MAXIMA_MS);
+    correr(sala, 0, 5 * MIN);
+    expect(fin(sala)).toEqual({ motivo: 'tiempo', ganador: 1 });
+  });
+
+  it('con un desconectado corre su reloj y la IA que lo releva gasta el suyo', () => {
+    const { sala, ultimo } = ajedrez();
+    sala.desconectar(0, 0);
+    correr(sala, 0, RELEVO_MS + PAUSA_IA_MS);
+    expect(ultimo(2, 'partida')!.n).toBe(1);
+    expect(ultimo(2, 'partida')!.reloj).toEqual({
+      restante: [5 * MIN - RELEVO_MS - PAUSA_IA_MS, 5 * MIN],
+      corre: 1,
+    });
+  });
+
+  it('la revancha empieza con el tiempo completo', () => {
+    const { sala, ultimo } = ajedrez();
+    sala.despertar(5 * MIN);
+    expect(sala.revancha(0, 5 * MIN + 1000).ok).toBe(true);
+    expect(fin(sala)).toBeNull();
+    expect(ultimo(1, 'partida')!.reloj).toEqual({ restante: [5 * MIN, 5 * MIN], corre: 0 });
+  });
+
+  it('sin reloj no se mide, y los demás juegos no lo envían', () => {
+    const { sala, ultimo } = ajedrez(0);
+    expect(ultimo(1, 'partida')!.reloj).toBeNull();
+    expect(sala.proximoDespertar(0)).toBeNull();
+    const brisca = nueva('brisca');
+    brisca.sala.unirse('Luis', 2, 0);
+    brisca.sala.empezar(0, 0);
+    expect('reloj' in brisca.ultimo(1, 'partida')!).toBe(false);
+  });
+});

@@ -862,17 +862,15 @@
           >
         {/each}
       </Eleccion>
-      <!-- El reloj lo mide la sesión local: en red no se ofrece. -->
-      {#if !red && !empezarEnRed}
-        <Eleccion titulo={T.opciones.reloj} testid="ajedrez-reloj">
-          {#each [0, 5, 10, 15] as const as m (m)}
-            <label
-              ><input type="radio" bind:group={ajedrezConfig.reloj} value={m} data-testid="ajedrez-reloj-{m}" />
-              {T.opciones.relojN(m)}</label
-            >
-          {/each}
-        </Eleccion>
-      {/if}
+      <!-- El reloj lo mide la sesión local contra la IA y el servidor en red. -->
+      <Eleccion titulo={T.opciones.reloj} testid="ajedrez-reloj">
+        {#each [0, 5, 10, 15] as const as m (m)}
+          <label
+            ><input type="radio" bind:group={ajedrezConfig.reloj} value={m} data-testid="ajedrez-reloj-{m}" />
+            {T.opciones.relojN(m)}</label
+          >
+        {/each}
+      </Eleccion>
     {:else if juego === 'backgammon'}
       <Eleccion titulo={T.opciones.puntosMatch} testid="backgammon-puntos">
         {#each [1, 3, 5, 7] as const as p (p)}

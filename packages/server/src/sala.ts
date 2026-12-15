@@ -15,6 +15,7 @@ import {
   type CodigoError,
   type InfoAsiento,
   type MensajeServidor,
+  type RelojPartida,
   type SalaAbierta,
   type VotacionFin,
 } from './protocolo';
@@ -111,6 +112,13 @@ export class Sala {
   #rechazada: Asiento | null = null;
   /** Hora a la que la sala empieza sola, o `null` si solo la empieza el anfitrión. */
   #empiezaEn: number | null = null;
+  // ── Reloj (change reloj-ajedrez-red) ──
+  /** Lo que le queda a cada asiento sin contar lo que lleva el que corre, o `null` sin reloj. */
+  #relojes: number[] | null = null;
+  /** El asiento cuyo reloj corre, o `null`. */
+  #corre: Asiento | null = null;
+  /** Desde cuándo corre. */
+  #correDesde = 0;
 
   private constructor(
     codigo: string,
@@ -298,7 +306,7 @@ export class Sala {
   empezar(asiento: Asiento, ahora: number): Respuesta {
     if (asiento !== this.#anfitrion) return mal('no-anfitrion');
     if (this.empezada) return mal('empezada');
-    this.#nuevaPartida();
+    this.#nuevaPartida(ahora);
     this.#actualizar(ahora);
     return bien(undefined);
   }
@@ -308,22 +316,28 @@ export class Sala {
     if (asiento !== this.#anfitrion) return mal('no-anfitrion');
     if (!this.empezada) return mal('no-empezada');
     if (this.#resultado() === null) return mal('empezada');
-    this.#nuevaPartida();
+    this.#nuevaPartida(ahora);
     this.#actualizar(ahora);
     return bien(undefined);
   }
 
   /**
    * Aplica la jugada de un jugador. `n` son las jugadas que había visto: si la partida ha
-   * avanzado desde entonces (salvo en los juegos en tiempo real), se rechaza.
+   * avanzado desde entonces (salvo en los juegos en tiempo real), se rechaza. Si llega cuando su
+   * reloj ya ha vencido, gana el reloj: se juega el tiempo agotado y la jugada no se aplica.
    */
   jugar(asiento: Asiento, accion: unknown, n: number, ahora: number): Respuesta {
     if (!this.empezada) return mal('no-empezada');
     if (this.#finForzado !== null) return mal('accion-ilegal');
+    if (this.#esAgotado(accion)) return mal('accion-ilegal');
+    if (this.#agotarSiVence(ahora)) {
+      this.#actualizar(ahora);
+      return bien(undefined);
+    }
     if (n !== this.#jugadas && this.#def.retrasoIA === null) return mal('desfase');
-    const legales = this.#def.juego.accionesLegales(this.#estado, asiento);
+    const legales = this.#legalesDe(asiento);
     if (!legales.some((a) => igualesJSON(a, accion))) return mal('accion-ilegal');
-    this.#aplicar(asiento, accion);
+    this.#aplicar(asiento, accion, ahora);
     this.#actualizar(ahora);
     return bien(undefined);
   }
@@ -389,6 +403,9 @@ export class Sala {
         if (j?.pausaDesde != null) momentos.push(j.pausaDesde + PAUSA_MAXIMA_MS);
       }
       if (this.#votacion !== null) momentos.push(this.#votacion.desde + VOTACION_MS);
+      // El reloj no se para con las pausas.
+      const vence = this.#venceAgotable();
+      if (vence !== null) momentos.push(vence);
       const pausada = this.#pausada(ahora);
       if (!pausada) for (const p of this.#programadas.values()) momentos.push(p.cuando);
     }
@@ -406,7 +423,7 @@ export class Sala {
         }
       });
       // Vencida la cuenta atrás, empieza sola, con la IA en los asientos libres.
-      if (this.#empiezaEn !== null && ahora >= this.#empiezaEn) this.#nuevaPartida();
+      if (this.#empiezaEn !== null && ahora >= this.#empiezaEn) this.#nuevaPartida(ahora);
       this.#actualizar(ahora);
       return;
     }
@@ -420,12 +437,16 @@ export class Sala {
       const vencidas = [...this.#programadas.entries()]
         .filter(([, p]) => p.cuando <= ahora)
         .sort(([a, x], [b, y]) => x.cuando - y.cuando || a - b);
-      for (const [asiento] of vencidas) {
+      for (const [asiento, p] of vencidas) {
+        if (!this.#programadas.has(asiento)) continue;
+        // Si un reloj vence antes de que le toque a esta jugada, va primero el reloj.
+        this.#agotarSiVence(p.cuando);
         if (!this.#programadas.has(asiento)) continue;
         this.#programadas.delete(asiento);
-        this.#jugarIA(asiento);
+        this.#jugarIA(asiento, p.cuando);
       }
     }
+    this.#agotarSiVence(ahora);
     this.#actualizar(ahora);
   }
 
@@ -452,11 +473,15 @@ export class Sala {
     this.#deps.enviar(conexion, { tipo: 'entrada', codigo: this.codigo, asiento, testigo });
   }
 
-  #nuevaPartida() {
+  #nuevaPartida(ahora: number) {
     const semilla = this.#deps.semilla();
     const creado = this.#def.juego.crear(this.config, semilla);
     if (!creado.ok) throw new Error(creado.error);
     this.#estado = creado.valor;
+    const ms = this.#def.reloj?.ms(this.config) ?? null;
+    this.#relojes = ms === null ? null : this.#jugadores.map(() => ms);
+    this.#corre = null;
+    this.#correDesde = ahora;
     this.#jugadas = 0;
     this.#partida++;
     this.#azares = this.#jugadores.map((_, a) => crearAzar(`${semilla}/ia${a}`));
@@ -495,9 +520,79 @@ export class Sala {
     this.#bloqueos.set(v.propone, ahora + ESPERA_PROPUESTA_MS);
   }
 
-  #aplicar(asiento: Asiento, accion: unknown) {
+  /** Aplica una acción a esta hora: el reloj pasa al asiento que actúa después. */
+  #aplicar(asiento: Asiento, accion: unknown, ahora: number) {
     this.#estado = this.#def.juego.transicion(this.#estado, asiento, accion);
     this.#jugadas++;
+    this.#ajustarReloj(ahora);
+  }
+
+  /** Las acciones legales de un asiento, sin la de tiempo agotado, que solo juega el servidor. */
+  #legalesDe(asiento: Asiento): unknown[] {
+    const legales = this.#def.juego.accionesLegales(this.#estado, asiento);
+    return this.#def.reloj ? legales.filter((a) => !this.#esAgotado(a)) : [...legales];
+  }
+
+  #esAgotado(accion: unknown): boolean {
+    const reloj = this.#def.reloj;
+    return reloj !== undefined && igualesJSON(accion, reloj.agotado);
+  }
+
+  // ── Reloj ──
+
+  /**
+   * Descuenta al que corría el tiempo hasta `ahora` y pone a correr el del primer asiento con
+   * acciones legales; con la partida terminada no corre ninguno. Repetirlo no cambia nada.
+   */
+  #ajustarReloj(ahora: number) {
+    const relojes = this.#relojes;
+    if (relojes === null) return;
+    if (this.#corre !== null) {
+      const a = this.#corre;
+      relojes[a] = Math.max(0, relojes[a]! - Math.max(0, ahora - this.#correDesde));
+    }
+    this.#corre = null;
+    this.#correDesde = ahora;
+    if (this.#resultado() !== null) return;
+    for (let a = 0; a < this.asientos; a++) {
+      if (this.#def.juego.accionesLegales(this.#estado, a).length > 0) {
+        this.#corre = a;
+        return;
+      }
+    }
+  }
+
+  /** Hora a la que vence el reloj que corre, si al vencer se puede jugar el tiempo agotado. */
+  #venceAgotable(): number | null {
+    const a = this.#corre;
+    const reloj = this.#def.reloj;
+    if (a === null || this.#relojes === null || reloj === undefined) return null;
+    const legales = this.#def.juego.accionesLegales(this.#estado, a);
+    if (!legales.some((x) => igualesJSON(x, reloj.agotado))) return null;
+    return this.#correDesde + this.#relojes[a]!;
+  }
+
+  /** Si el reloj que corre ha vencido a la hora `hasta`, juega por él el tiempo agotado. */
+  #agotarSiVence(hasta: number): boolean {
+    const a = this.#corre;
+    const vence = this.#venceAgotable();
+    if (a === null || vence === null || vence > hasta) return false;
+    this.#programadas.delete(a);
+    this.#aplicar(a, this.#def.reloj!.agotado, vence);
+    return true;
+  }
+
+  /** El reloj tal como se envía a esta hora, o `null` sin reloj. */
+  #infoReloj(ahora: number): RelojPartida | null {
+    const relojes = this.#relojes;
+    if (relojes === null) return null;
+    const corre = this.#corre;
+    return {
+      restante: relojes.map((ms, a) =>
+        a === corre ? Math.max(0, ms - Math.max(0, ahora - this.#correDesde)) : ms,
+      ),
+      corre,
+    };
   }
 
   /** La IA juega por este asiento: libre, o de un jugador desconectado hace tiempo. */
@@ -520,21 +615,24 @@ export class Sala {
     return this.#def.ias[this.nivel].decidir(vista, legales, this.#azares[asiento]!);
   }
 
-  #jugarIA(asiento: Asiento) {
-    const legales = this.#def.juego.accionesLegales(this.#estado, asiento);
+  #jugarIA(asiento: Asiento, ahora: number) {
+    const legales = this.#legalesDe(asiento);
     if (legales.length === 0) return;
     const d = this.#decisionIA(asiento, legales);
     this.#azares[asiento] = d.azar;
-    this.#aplicar(asiento, d.accion);
+    this.#aplicar(asiento, d.accion, ahora);
   }
 
   /** Reprograma la IA y envía la sala y la partida a todos los conectados. */
   #actualizar(ahora: number) {
     const conectados = this.#jugadores.some((j) => j?.conexion != null);
     this.#vaciaDesde = conectados ? null : (this.#vaciaDesde ?? ahora);
-    if (this.empezada) this.#programar(ahora);
+    if (this.empezada) {
+      this.#ajustarReloj(ahora);
+      this.#programar(ahora);
+    }
     this.#enviarSala(ahora);
-    if (this.empezada) this.#enviarPartida();
+    if (this.empezada) this.#enviarPartida(ahora);
   }
 
   #programar(ahora: number) {
@@ -545,7 +643,7 @@ export class Sala {
     }
     const nuevas = new Map<Asiento, Programada>();
     for (let a = 0; a < this.asientos; a++) {
-      const legales = juego.accionesLegales(this.#estado, a);
+      const legales = this.#legalesDe(a);
       if (legales.length === 0 || !this.#juegaIA(a, ahora)) continue;
       const previa = this.#programadas.get(a);
       if (this.#def.retrasoIA === null) {
@@ -614,9 +712,10 @@ export class Sala {
       if (j?.conexion != null) this.#deps.enviar(j.conexion, mensaje);
   }
 
-  #enviarPartida() {
+  #enviarPartida(ahora: number) {
     const juego = this.#def.juego;
     const fin = this.#resultado();
+    const reloj = this.#infoReloj(ahora);
     // El asiento de la IA que juega antes (en los juegos por turnos, el único).
     let piensa: Asiento | null = null;
     let antes = Infinity;
@@ -633,9 +732,11 @@ export class Sala {
         partida: this.#partida,
         n: this.#jugadas,
         vista: juego.vistaDe(this.#estado, a),
-        legales: fin === null ? juego.accionesLegales(this.#estado, a) : [],
+        legales: fin === null ? this.#legalesDe(a) : [],
         fin,
         piensa: this.#def.retrasoIA === null ? piensa : null,
+        // Solo en los juegos con reloj, para no cambiar los mensajes de los demás.
+        ...(this.#def.reloj ? { reloj } : {}),
       });
     });
   }

@@ -55,6 +55,16 @@ describe('IA del Ajedrez', () => {
     });
   });
 
+  it('con reloj, al contestar unas tablas no dice que se le acabó el tiempo', () => {
+    const r = ajedrez.crear({ blancas: 0, reloj: 5 }, 'tablas-reloj');
+    if (!r.ok) throw new Error(r.error);
+    const e = ajedrez.transicion(r.valor, 0, { tipo: 'ofrecerTablas' });
+    expect(ajedrez.accionesLegales(e, 1)).toContainEqual({ tipo: 'sinTiempo' });
+    for (const ia of [iaAjedrezBasica, iaAjedrezDificil]) {
+      expect(['aceptarTablas', 'rechazarTablas']).toContain(decide(e, ia, 1).tipo);
+    }
+  });
+
   it('nunca se rinde, ni ofrece tablas, ni dice que se le acabó el tiempo', () => {
     const r = ajedrez.crear({ blancas: 0, reloj: 5 }, 'nunca');
     if (!r.ok) throw new Error(r.error);

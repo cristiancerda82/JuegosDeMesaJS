@@ -233,6 +233,7 @@ import {
   type VistaBackgammon,
   ajedrez,
   CONFIG_AJEDREZ_POR_DEFECTO,
+  RELOJ_AJEDREZ,
   type AccionAjedrez,
   type ConfigAjedrez,
   type EstadoAjedrez,
@@ -700,8 +701,9 @@ export interface DefJuego<C, E, A, V> {
   /** Contra la IA, el jugador puede deshacer su última jugada y las respuestas de la IA. */
   readonly deshacer?: boolean;
   /**
-   * Reloj por jugador, solo en local: los milisegundos de cada uno con esta configuración (`null`
-   * sin reloj) y la acción que se juega por quien se queda sin tiempo.
+   * Reloj por jugador, que mide la sesión local (en red lo mide el servidor con el de
+   * `JUEGOS_EN_RED`, el mismo objeto): los milisegundos de cada uno con esta configuración
+   * (`null` sin reloj) y la acción que se juega por quien se queda sin tiempo.
    */
   readonly reloj?: { ms(config: C): number | null; readonly agotado: A };
 }
@@ -2925,10 +2927,7 @@ export const DEF_AJEDREZ: DefAjedrez = {
     return jugada.asiento !== despues.asiento ? PAUSA_AJEDREZ_MS : 0;
   },
   deshacer: true,
-  reloj: {
-    ms: (config) => (config.reloj > 0 ? config.reloj * 60_000 : null),
-    agotado: { tipo: 'sinTiempo' },
-  },
+  reloj: RELOJ_AJEDREZ,
 };
 
 export type DefContinental = DefJuego<

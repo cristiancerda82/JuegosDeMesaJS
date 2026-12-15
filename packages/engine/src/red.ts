@@ -91,7 +91,7 @@ import { CONFIG_REVERSI_POR_DEFECTO, reversi } from './juegos/reversi';
 import { CONFIG_MOLINO_POR_DEFECTO, molino } from './juegos/molino';
 import { CONFIG_DAMAS_POR_DEFECTO, damas } from './juegos/damas';
 import { CONFIG_BACKGAMMON_POR_DEFECTO, backgammon } from './juegos/backgammon';
-import { CONFIG_AJEDREZ_POR_DEFECTO, ajedrez } from './juegos/ajedrez';
+import { CONFIG_AJEDREZ_POR_DEFECTO, ajedrez, RELOJ_AJEDREZ } from './juegos/ajedrez';
 import { CONFIG_CONTINENTAL_POR_DEFECTO, continental } from './juegos/continental';
 import { CONFIG_TAMALOU_POR_DEFECTO, tamalou } from './juegos/tamalou';
 import { CONFIG_ELEUSIS_POR_DEFECTO, eleusis } from './juegos/eleusis';
@@ -223,6 +223,19 @@ export interface JuegoEnRed {
    */
   readonly retrasoIA:
     ((vista: unknown, accion: unknown, g: Generador, nivel: NivelIA) => number) | null;
+  /**
+   * Reloj por jugador, medido por el servidor (change reloj-ajedrez-red): los milisegundos de
+   * cada asiento con esta configuración (
+ull sin reloj) y la acción que el servidor juega por
+   * quien se queda sin tiempo, que los clientes no pueden jugar.
+   */
+  readonly reloj?: RelojEnRed;
+}
+
+/** El reloj de un juego en red, sin sus tipos concretos. */
+export interface RelojEnRed {
+  ms(config: unknown): number | null;
+  readonly agotado: unknown;
 }
 
 function entrada<C, E, A, V>(
@@ -230,12 +243,14 @@ function entrada<C, E, A, V>(
   ias: Readonly<Record<NivelIA, Agente<V, A>>>,
   configPorDefecto: C,
   retrasoIA: ((vista: V, accion: A, g: Generador, nivel: NivelIA) => number) | null = null,
+  reloj?: { ms(config: C): number | null; readonly agotado: A },
 ): JuegoEnRed {
   return {
     juego: juego as unknown as JuegoEnRed['juego'],
     ias: ias as unknown as JuegoEnRed['ias'],
     configPorDefecto,
     retrasoIA: retrasoIA as JuegoEnRed['retrasoIA'],
+    ...(reloj ? { reloj: reloj as unknown as RelojEnRed } : {}),
   };
 }
 
@@ -338,7 +353,7 @@ export const JUEGOS_EN_RED: Readonly<Record<IdJuegoRed, JuegoEnRed>> = {
   molino: entrada(molino, IAS.molino, CONFIG_MOLINO_POR_DEFECTO),
   damas: entrada(damas, IAS.damas, CONFIG_DAMAS_POR_DEFECTO),
   backgammon: entrada(backgammon, IAS.backgammon, CONFIG_BACKGAMMON_POR_DEFECTO),
-  ajedrez: entrada(ajedrez, IAS.ajedrez, CONFIG_AJEDREZ_POR_DEFECTO),
+  ajedrez: entrada(ajedrez, IAS.ajedrez, CONFIG_AJEDREZ_POR_DEFECTO, null, RELOJ_AJEDREZ),
   continental: entrada(continental, IAS.continental, CONFIG_CONTINENTAL_POR_DEFECTO),
   tamalou: entrada(tamalou, IAS.tamalou, CONFIG_TAMALOU_POR_DEFECTO),
   eleusis: entrada(eleusis, IAS.eleusis, CONFIG_ELEUSIS_POR_DEFECTO),

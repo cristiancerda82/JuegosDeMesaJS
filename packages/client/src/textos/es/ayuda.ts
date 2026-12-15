@@ -5187,7 +5187,7 @@ export const AYUDA = {
     {
       titulo: 'Reloj, tablas y rendirse',
       texto: [
-        'Contra la IA puedes jugar con reloj: 5, 10 o 15 minutos para cada uno. Si se te acaba el tiempo pierdes, salvo que el rival no tenga material para darte mate, y entonces son tablas.',
+        'Contra la IA y en red puedes jugar con reloj: 5, 10 o 15 minutos para cada uno. Corre el tuyo mientras te toca, también si tienes que contestar unas tablas. Si se te acaba el tiempo pierdes, salvo que el rival no tenga material para darte mate, y entonces son tablas. En red, el tiempo lo mide el servidor.',
         'En tu turno, antes de mover, puedes ofrecer tablas: la IA solo las acepta si va claramente peor. También puedes rendirte.',
       ],
     },

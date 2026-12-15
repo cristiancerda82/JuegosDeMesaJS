@@ -936,7 +936,7 @@ export const PARTE11 = {
     {
       titulo: 'Clock, draws and resigning',
       texto: [
-        'Against the AI you can play with a clock: 5, 10 or 15 minutes each. If your time runs out you lose, unless your opponent has no material to checkmate you, in which case it is a draw.',
+        'Against the AI and online you can play with a clock: 5, 10 or 15 minutes each. Yours runs while it is your turn, including when you have to answer a draw offer. If your time runs out you lose, unless your opponent has no material to checkmate you, in which case it is a draw. Online, the server keeps the time.',
         'On your turn, before moving, you can offer a draw: the AI only accepts if it is clearly worse. You can also resign.',
       ],
     },

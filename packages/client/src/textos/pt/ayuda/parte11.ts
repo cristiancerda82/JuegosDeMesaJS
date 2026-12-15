@@ -936,7 +936,7 @@ export const PARTE11 = {
     {
       titulo: 'Relógio, empates e abandonar',
       texto: [
-        'Contra a IA pode jogar com relógio: 5, 10 ou 15 minutos para cada um. Se o seu tempo acabar perde, a não ser que o adversário não tenha material para lhe dar mate, e então é empate.',
+        'Contra a IA e em rede pode jogar com relógio: 5, 10 ou 15 minutos para cada um. O seu corre enquanto for a sua vez, inclusive quando tiver de responder a uma proposta de empate. Se o seu tempo acabar perde, a não ser que o adversário não tenha material para lhe dar mate, e então é empate. Em rede, o tempo é medido pelo servidor.',
         'Na sua vez, antes de mover, pode propor empate: a IA só aceita se estiver claramente pior. Também pode abandonar.',
       ],
     },
