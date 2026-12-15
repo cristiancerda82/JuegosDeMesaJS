@@ -2,7 +2,7 @@
   import Carta from '../cartas/Carta.svelte';
   import MiniaturaTablero from '../tablero/MiniaturaTablero.svelte';
   import { T } from '../textos';
-  import { CATALOGO, type Familia, type IdFamilia } from './catalogo';
+  import { CATALOGO, type Familia, type IdFamilia, type Muestra } from './catalogo';
   import type { IdJuego } from '../sesion/juegos';
 
   interface Props {
@@ -10,12 +10,16 @@
     /** Juegos de la familia que pasan el filtro, en orden. */
     juegos: readonly IdJuego[];
     abrir: () => void;
+    /** El abanico de una familia sin juegos (la de los trucos de magia). */
+    muestraPropia?: Muestra;
+    /** El rótulo con el número de elementos, si no son juegos. */
+    cuantos?: string;
   }
 
-  let { familia, juegos, abrir }: Props = $props();
+  let { familia, juegos, abrir, muestraPropia, cuantos }: Props = $props();
 
   // El abanico de la familia: la muestra de su primer juego.
-  const muestra = $derived(juegos[0] ? CATALOGO[juegos[0]].muestra : null);
+  const muestra = $derived(muestraPropia ?? (juegos[0] ? CATALOGO[juegos[0]].muestra : null));
 
   /** Un color de acento por familia, para distinguirlas de un vistazo. */
   const COLORES: Record<IdFamilia, string> = {
@@ -29,6 +33,7 @@
     envite: '#f07fb6',
     tablero: '#c98b4f',
     dados: '#a3d977',
+    magia: '#d98cff',
   };
 </script>
 
@@ -43,7 +48,7 @@
     {/if}
   </span>
   <span class="nombre">{familia.nombre}</span>
-  <span class="cuantos">{T.menu.juegosN(juegos.length)}</span>
+  <span class="cuantos">{cuantos ?? T.menu.juegosN(juegos.length)}</span>
 </button>
 
 <style>
@@ -120,25 +125,33 @@
     background: var(--color-familia);
   }
 
-  /* En el móvil, con nueve familias en cinco filas, las tarjetas son algo más bajas para que se
-     vean todas sin desplazarse (spec mesa-cliente, «Menú principal compacto»). */
+  /* En el móvil, con once familias (la última, la de magia) en seis filas, las tarjetas son más
+     bajas para que se vean todas sin desplazarse (spec mesa-cliente, «Menú principal compacto»). */
   @media (max-width: 560px) {
     .familia {
-      min-height: 98px;
-      padding: 8px 6px;
+      min-height: 80px;
+      padding: 6px;
     }
 
     .abanico {
-      height: 42px;
+      height: 30px;
       margin-bottom: 2px;
     }
 
     .hueco {
-      width: 28px;
+      width: 22px;
+    }
+
+    .hueco + .hueco {
+      margin-left: -9px;
     }
 
     .mini {
-      width: 52px;
+      width: 40px;
+    }
+
+    .nombre {
+      font-size: 0.92rem;
     }
   }
 </style>

@@ -10,6 +10,8 @@
   import Muestrario from './cartas/Muestrario.svelte';
   import Estadisticas from './pantallas/Estadisticas.svelte';
   import Menu from './pantallas/Menu.svelte';
+  import PantallaTruco from './magia/PantallaTruco.svelte';
+  import type { IdTruco } from './magia/trucos';
   import Opciones from './pantallas/Opciones.svelte';
   import PantallaPartida from './pantallas/PantallaPartida.svelte';
   import PantallaRed from './pantallas/PantallaRed.svelte';
@@ -46,6 +48,7 @@
     | { readonly tipo: 'opciones'; readonly juego: IdJuego }
     | { readonly tipo: 'partida'; readonly partida: Partida }
     | { readonly tipo: 'muestrario' }
+    | { readonly tipo: 'truco'; readonly truco: IdTruco }
     | { readonly tipo: 'estadisticas' }
     | { readonly tipo: 'red' }
     | { readonly tipo: 'opcionesRed'; readonly juego: IdJuegoRed }
@@ -493,6 +496,7 @@
     {aviso}
     {dorso}
     elegir={(juego) => (pantalla = { tipo: 'opciones', juego })}
+    abrirTruco={(truco) => (pantalla = { tipo: 'truco', truco })}
     {continuar}
     {descartar}
     {cambiarDorso}
@@ -540,6 +544,11 @@
 {:else if pantalla.tipo === 'partida'}
   {#key pantalla.partida}
     <PantallaPartida partida={pantalla.partida} menu={irAlMenu} {revancha} />
+  {/key}
+{:else if pantalla.tipo === 'truco'}
+  <!-- Al volver, el menú sigue en la familia «Magia» (navegacion). -->
+  {#key pantalla.truco}
+    <PantallaTruco truco={pantalla.truco} volver={irAlMenu} />
   {/key}
 {:else if pantalla.tipo === 'estadisticas'}
   <Estadisticas volver={irAlMenu} />

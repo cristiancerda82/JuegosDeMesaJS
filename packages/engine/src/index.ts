@@ -231,3 +231,6 @@ export * from './ia/asistente';
 export * from './ia/reaccion';
 export * from './ia/pistas';
 export * from './red';
+
+// Trucos de magia (change trucos-magia), con su propio espacio de nombres.
+export * as magia from './magia';

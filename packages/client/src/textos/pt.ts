@@ -11,6 +11,7 @@ import { JUEGOS5 } from './pt/juegos5';
 import { JUEGOS6 } from './pt/juegos6';
 import { JUEGOS7 } from './pt/juegos7';
 import { JUEGOS8 } from './pt/juegos8';
+import { MAGIA } from './pt/magia';
 
 /** Todos os textos visíveis do cliente em português do Brasil, com a mesma forma que o espanhol (`Textos`). */
 export const PT: Textos = {
@@ -26,4 +27,5 @@ export const PT: Textos = {
   ...GENERAL,
   ayuda: AYUDA,
   asistente: ASISTENTE,
+  magia: MAGIA,
 };

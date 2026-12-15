@@ -1,6 +1,7 @@
 import { AYUDA } from './es/ayuda';
 import type { CodigoError } from '@juegos/server/protocolo';
 import { ASISTENTE } from './es/asistente';
+import { MAGIA } from './es/magia';
 
 /** Un valor de la Siete y media en medios puntos, con coma decimal: 15 → «7,5». */
 function formatoValor(medios: number): string {
@@ -431,8 +432,10 @@ export const ES = {
       envite: 'Envite y apuestas',
       tablero: 'Tablero',
       dados: 'Dados',
+      magia: 'Magia',
     },
     juegosN: (n: number) => (n === 1 ? '1 juego' : `${n} juegos`),
+    trucosN: (n: number) => (n === 1 ? '1 truco' : `${n} trucos`),
     volverFamilias: 'Familias',
     buscar: 'Buscar un juego',
     buscarEjemplo: 'Buscar un juego…',
@@ -4639,6 +4642,9 @@ export const ES = {
 
   /** Modo asistido (spec modo-asistido). */
   asistente: ASISTENTE,
+
+  /** Trucos de magia (change trucos-magia). */
+  magia: MAGIA,
 } as const;
 
 export type TextosEs = typeof ES;

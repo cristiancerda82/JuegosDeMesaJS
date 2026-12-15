@@ -21,7 +21,8 @@ export type IdFamilia =
   | 'descarte'
   | 'envite'
   | 'tablero'
-  | 'dados';
+  | 'dados'
+  | 'magia';
 
 export type Baraja = 'espanola' | 'francesa';
 
@@ -46,6 +47,10 @@ export interface EntradaCatalogo {
   readonly muestra: Muestra;
 }
 
+/**
+ * Las familias de juegos, en el orden del menú. La familia «Magia» va aparte, después de todas
+ * (`FAMILIA_MAGIA`): sus trucos no son juegos (change trucos-magia, design, decisión 6).
+ */
 export const FAMILIAS: readonly Familia[] = (
   [
     'solitarios',
@@ -60,6 +65,9 @@ export const FAMILIAS: readonly Familia[] = (
     'dados',
   ] as const
 ).map((id) => ({ id, nombre: T.menu.familias[id] }));
+
+/** La familia de los trucos de magia, la última del menú. */
+export const FAMILIA_MAGIA: Familia = { id: 'magia', nombre: T.menu.familias.magia };
 
 const E: readonly Baraja[] = ['espanola'];
 const F: readonly Baraja[] = ['francesa'];

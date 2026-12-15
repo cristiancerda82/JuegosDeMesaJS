@@ -4,6 +4,7 @@
   import Ajustes from '../menu/Ajustes.svelte';
   import {
     coincideBusqueda,
+    FAMILIA_MAGIA,
     FAMILIAS,
     juegosDeFamilia,
     juegosEnOrden,
@@ -14,6 +15,8 @@
   import { preferencias } from '../menu/preferencias.svelte';
   import TarjetaFamilia from '../menu/TarjetaFamilia.svelte';
   import TarjetaJuego from '../menu/TarjetaJuego.svelte';
+  import TarjetaTruco from '../magia/TarjetaTruco.svelte';
+  import { coincideTruco, TRUCOS, type IdTruco } from '../magia/trucos';
   import { pwa } from '../pwa/registro.svelte';
   import type { Guardado } from '../sesion/guardado';
   import { JUEGOS, type IdJuego } from '../sesion/juegos';
@@ -25,6 +28,7 @@
     aviso: string | null;
     dorso: string;
     elegir: (juego: IdJuego) => void;
+    abrirTruco: (truco: IdTruco) => void;
     continuar: () => void;
     descartar: () => void;
     cambiarDorso: (dorso: string) => void;
@@ -42,6 +46,7 @@ ull. */
     aviso,
     dorso,
     elegir,
+    abrirTruco,
     continuar,
     descartar,
     cambiarDorso,
@@ -71,6 +76,9 @@ ull. */
           (id) => pasaFiltro(id, preferencias.filtro) && coincideBusqueda(JUEGOS[id].nombre, busqueda, id),
         ),
   );
+
+  /** Los trucos que encuentra la búsqueda: con cualquier filtro de baraja. */
+  const trucosEncontrados = $derived(TRUCOS.filter((t) => coincideTruco(t.id, busqueda)));
 
   /** La familia abierta, si sigue teniendo juegos con el filtro actual. */
   const abierta = $derived(familias.find((f) => f.familia.id === navegacion.familia) ?? null);
@@ -146,16 +154,31 @@ ull. */
   </div>
 
   {#if busqueda !== ''}
-    <h2 class="elegir" aria-live="polite">{T.menu.resultados(resultados.length)}</h2>
-    {#if resultados.length === 0}
+    <h2 class="elegir" aria-live="polite">{T.menu.resultados(resultados.length + trucosEncontrados.length)}</h2>
+    {#if resultados.length + trucosEncontrados.length === 0}
       <p class="sin-resultados" data-testid="sin-resultados">{T.menu.sinResultados(navegacion.busqueda.trim())}</p>
     {:else}
       <div class="juegos">
         {#each resultados as juego (juego)}
           <TarjetaJuego {juego} {elegir} />
         {/each}
+        {#each trucosEncontrados as truco (truco.id)}
+          <TarjetaTruco {truco} abrir={abrirTruco} />
+        {/each}
       </div>
     {/if}
+  {:else if navegacion.familia === 'magia'}
+    <div class="cabecera-familia">
+      <button type="button" class="volver" onclick={() => (navegacion.familia = null)} data-testid="volver-familias">
+        ‹ {T.menu.volverFamilias}
+      </button>
+      <h2>{FAMILIA_MAGIA.nombre}</h2>
+    </div>
+    <div class="juegos">
+      {#each TRUCOS as truco (truco.id)}
+        <TarjetaTruco {truco} abrir={abrirTruco} />
+      {/each}
+    </div>
   {:else if abierta}
     <div class="cabecera-familia">
       <button type="button" class="volver" onclick={() => (navegacion.familia = null)} data-testid="volver-familias">
@@ -174,6 +197,14 @@ ull. */
       {#each familias as f (f.familia.id)}
         <TarjetaFamilia familia={f.familia} juegos={f.juegos} abrir={() => (navegacion.familia = f.familia.id)} />
       {/each}
+      <!-- Los trucos de magia, la última familia: con cualquier filtro de baraja. -->
+      <TarjetaFamilia
+        familia={FAMILIA_MAGIA}
+        juegos={[]}
+        muestraPropia={{ tipo: 'cartas', cartas: TRUCOS[0]!.muestra }}
+        cuantos={T.menu.trucosN(TRUCOS.length)}
+        abrir={() => (navegacion.familia = 'magia')}
+      />
     </div>
   {/if}
 
