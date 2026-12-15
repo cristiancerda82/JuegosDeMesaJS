@@ -20,4 +20,4 @@
 ## 4. Verificación
 
 - [x] 4.1 E2E: un habanero hasta cantar capote, el cambio del pinte con 3 y las opciones a 360 px
-- [ ] 4.2 Ejecutar todos los tests (motor, servidor, cliente y E2E), la comprobación de tipos, el lint, el formato y `openspec validate --strict`
+- [x] 4.2 Ejecutar todos los tests (motor, servidor, cliente y E2E), la comprobación de tipos, el lint, el formato y `openspec validate --strict`
