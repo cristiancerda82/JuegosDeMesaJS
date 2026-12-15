@@ -6,7 +6,7 @@ TBD - created by archiving change niveles-ia. Update Purpose after archive.
 ## Requirements
 
 ### Requirement: Tres niveles en cada juego contra la máquina
-Cada juego con IA (Brisca, Tute, Guiñote, Escoba, Chinchón, Siete y media, Cinquillo, Pocha, Mus, Corazones, Burro, Pinacle, Butifarra, Truc, Julepe, Remigio, Tute subastado, Cuatrola, Mentiroso, Ocho loco, Picas, Blackjack, Gin Rummy, Rummy 500, Texas Hold'em, Culo, Canasta, Whist, Sevens, Casino, Durak, Euchre, Big Two, Cribbage, Belote, Schnapsen, Skat, Oh Hell, Spite and Malice, Bridge, Pesca, Kings in the Corner, Bezique, Doppelkopf, Tarot, Sueca, Piquet, Jass, Klaverjas, Barbu, Five Hundred, Scopa, Tressette, Schafkopf, Truco, Préférence, Cuarenta, Pishti, Écarté, Sixty-six, Tysiącha, Sheepshead, Rentz, Bourré, Tresillo, Conquián, Treinta y uno, Twenty-Nine, Briscola Chiamata, Hand and Foot, Polignac, Póker de cinco cartas, Casita robada, Burro de bazas, Manilla, Tute gana-pierde, Cuarenta y tres, Cuatro seises, Cirulla, Rams, Escalera a cuarenta, Boston y Crapette) MUST ofrecer una IA para cada nivel (el Sixty-six, como variante del Schnapsen, usa las del Schnapsen): `facil`, `normal` y `dificil`. La IA `normal` MUST ser la IA básica del juego. Todos los niveles MUST cumplir las garantías generales de la IA:
+Cada juego con IA (Brisca, Tute, Guiñote, Escoba, Chinchón, Siete y media, Cinquillo, Pocha, Mus, Corazones, Burro, Pinacle, Butifarra, Truc, Julepe, Remigio, Tute subastado, Cuatrola, Mentiroso, Ocho loco, Picas, Blackjack, Gin Rummy, Rummy 500, Texas Hold'em, Culo, Canasta, Whist, Sevens, Casino, Durak, Euchre, Big Two, Cribbage, Belote, Schnapsen, Skat, Oh Hell, Spite and Malice, Bridge, Pesca, Kings in the Corner, Bezique, Doppelkopf, Tarot, Sueca, Piquet, Jass, Klaverjas, Barbu, Five Hundred, Scopa, Tressette, Schafkopf, Truco, Préférence, Cuarenta, Pishti, Écarté, Sixty-six, Tysiącha, Sheepshead, Rentz, Bourré, Tresillo, Conquián, Treinta y uno, Twenty-Nine, Briscola Chiamata, Hand and Foot, Polignac, Póker de cinco cartas, Casita robada, Burro de bazas, Manilla, Tute gana-pierde, Cuarenta y tres, Cuatro seises, Cirulla, Rams, Escalera a cuarenta, Boston, Crapette, 4 en raya, Dominó, Generala, Reversi, Molino, Damas, Backgammon, Ajedrez, Continental, Tamalou, Eleusis, Giley, Tomate, Póker chino y Omaha) MUST ofrecer una IA para cada nivel (el Sixty-six, como variante del Schnapsen, usa las del Schnapsen): `facil`, `normal` y `dificil`. La IA `normal` MUST ser la IA básica del juego. Todos los niveles MUST cumplir las garantías generales de la IA:
 - deciden solo con la vista de su asiento;
 - eligen siempre una acción legal;
 - son reproducibles con su semilla;
@@ -34,7 +34,7 @@ En cada juego, la IA normal MUST ganar claramente más partidas que la fácil cu
 - **THEN** gana más partidas de las que le corresponderían si las dos fueran iguales
 
 ### Requirement: Reconstrucción de las cartas ocultas
-Cada juego con IA difícil (todos menos el Burro, el Mentiroso, el Texas Hold'em y el Póker de cinco cartas) MUST tener una función que, a partir de la vista de un asiento y de un azar, construya un estado completo del juego coherente con esa vista. Las cartas que el asiento no ve (las manos ajenas, el mazo y cualquier otra carta oculta) MUST repartirse al azar entre los sitios ocultos, respetando cuántas cartas hay en cada uno. Todo lo visible MUST quedar igual. La vista de ese asiento en el estado reconstruido MUST ser idéntica a la vista de partida.
+Cada juego con IA difícil y cartas ocultas (todos menos el Burro, el Mentiroso, el Texas Hold'em, el Póker de cinco cartas y los juegos de tablero con toda la información a la vista, como el 4 en raya) MUST tener una función que, a partir de la vista de un asiento y de un azar, construya un estado completo del juego coherente con esa vista. Las cartas que el asiento no ve (las manos ajenas, el mazo y cualquier otra carta oculta) MUST repartirse al azar entre los sitios ocultos, respetando cuántas cartas hay en cada uno. Todo lo visible MUST quedar igual. La vista de ese asiento en el estado reconstruido MUST ser idéntica a la vista de partida.
 
 Si una vista no tiene datos públicos suficientes para reconstruir el estado, se MUST añadir a la vista lo que falte, siempre que no sea información oculta y que la spec del juego no lo prohíba. Se añaden:
 - las cartas ya jugadas en bazas de la mano (Brisca, Tute, Guiñote, Pocha, Corazones, Butifarra, Truc, Julepe, Tute subastado, Cuatrola, Picas y Whist);
@@ -543,3 +543,67 @@ Con las señas, la reconstrucción de la IA difícil de la Brisca MUST repartir 
 #### Scenario: El compañero sin triunfo
 - **WHEN** con señas, el compañero de la IA difícil señala que no tiene triunfo
 - **THEN** en ninguna reconstrucción tiene cartas del palo de triunfo
+
+### Requirement: Niveles por búsqueda en los juegos de tablero
+En los juegos de tablero con toda la información a la vista (el 4 en raya, el Reversi, el Molino, las Damas y el Ajedrez), los tres niveles MUST salir de una búsqueda de las jugadas posibles hasta cierta profundidad, en lugar de la simulación con cartas reconstruidas:
+- **Normal:** la IA básica del juego, que busca a poca profundidad.
+- **Difícil:** MUST buscar más hondo que la normal, sin pasar del tiempo de respuesta de 500 ms.
+- **Fácil:** decide como la normal salvo en el 30 % de sus decisiones, en las que juega al azar, como en el resto de juegos.
+
+Cuando una jugada gana en el acto, cualquier nivel salvo el fácil en sus errores MUST elegirla. Cuando el rival puede ganar en su próxima jugada y hay una jugada que lo impide, la normal y la difícil MUST impedirlo.
+
+En cada juego de tablero, la IA difícil MUST ganar claramente más partidas que la normal cuando se enfrentan.
+
+#### Scenario: Gana cuando puede
+- **WHEN** la IA normal o la difícil tiene una jugada que gana la ronda
+- **THEN** la elige
+
+#### Scenario: Bloquea la amenaza
+- **WHEN** en el 4 en raya el rival tiene tres en línea con la cuarta casilla jugable y la IA normal puede ocuparla
+- **THEN** la IA la ocupa, salvo que tenga una jugada que gane en el acto
+
+#### Scenario: Difícil contra normal
+- **WHEN** en cada juego de tablero la IA difícil juega 200 partidas contra la normal, alternando quién empieza
+- **THEN** gana más partidas de las que pierde
+
+#### Scenario: Tiempo de la búsqueda
+- **WHEN** la IA difícil decide desde cualquier posición de una partida
+- **THEN** responde en menos de 500 ms
+
+### Requirement: Reconstrucción del Dominó
+El Dominó MUST tener su reconstrucción para la IA difícil: a partir de la vista de un asiento y de un azar, las fichas que ese asiento no ve (las manos ajenas y el pozo) MUST repartirse al azar respetando cuántas fichas tiene cada uno y cuántas quedan en el pozo. Siempre que sea posible, a ningún jugador le MUST tocar una ficha con un número que se sabe que no tiene: cuando alguien pasa, la vista apunta los dos números de los extremos que no pudo cubrir. La vista del asiento en el estado reconstruido MUST ser idéntica a la de partida.
+
+#### Scenario: Respeta lo que se sabe
+- **WHEN** un rival ha pasado con los extremos en 3 y 5, y se reconstruye la mano desde la vista de otro jugador
+- **THEN** en el estado reconstruido ese rival no tiene ninguna ficha con un 3 ni con un 5
+
+#### Scenario: La reconstrucción da la misma vista
+- **WHEN** se reconstruye el estado desde la vista de cualquier asiento en mitad de una mano
+- **THEN** la vista de ese asiento en el estado reconstruido es igual a la de partida y se puede seguir jugando hasta el final
+
+### Requirement: Nivel difícil de la Generala
+En la Generala no hay nada oculto salvo los dados que aún no se han tirado. Su IA difícil MUST probar cada opción razonable del turno (cada casilla en la que puede apuntar y cada forma de guardar dados que tenga sentido) simulando el resto del turno con dados al azar sacados de su propio azar, y MUST quedarse con la que mejor sale de media: los puntos que consigue en el turno frente a lo que suele valer la casilla que gasta. MUST ganar claramente más partidas a la normal de las que pierde.
+
+#### Scenario: Difícil contra normal
+- **WHEN** la IA difícil juega 200 partidas a 2 contra la normal, alternando quién empieza
+- **THEN** gana más partidas de las que pierde
+
+#### Scenario: Reproducible
+- **WHEN** se pide dos veces la decisión de la IA difícil con la misma vista y el mismo azar
+- **THEN** elige la misma acción
+
+### Requirement: Niveles del Backgammon
+Los tres niveles del Backgammon MUST salir de valorar las posiciones a las que llevan sus dados, sin conocer los dados futuros:
+- **Normal:** la IA básica, que elige la mejor posición tras su propia jugada.
+- **Difícil:** MUST simular sus mejores jugadas candidatas unas cuantas jugadas por delante, empezando por cada una de las 36 tiradas posibles del rival y con los mismos dados para todas las candidatas, y elegir la que más partidas gana, sin pasar del tiempo de respuesta de 500 ms.
+- **Fácil:** decide como la normal salvo en el 30 % de sus decisiones, en las que juega al azar, como en el resto de juegos.
+
+La IA difícil MUST ganar claramente más partidas que la normal cuando se enfrentan.
+
+#### Scenario: Difícil contra normal
+- **WHEN** la IA difícil juega 200 partidas sueltas contra la normal, alternando quién es cada asiento
+- **THEN** gana más partidas de las que pierde
+
+#### Scenario: Tiempo de la difícil
+- **WHEN** la IA difícil decide desde cualquier posición de una partida, también con dobles
+- **THEN** responde en menos de 500 ms

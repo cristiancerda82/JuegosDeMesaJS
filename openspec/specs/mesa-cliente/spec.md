@@ -3506,7 +3506,7 @@ El dorso, la velocidad, el idioma y el diseño de las cartas MUST estar en una h
 
 #### Scenario: Menú en el móvil
 - **WHEN** se abre el menú en una pantalla de 390 × 844 px
-- **THEN** se ven sin desplazarse la búsqueda, «Jugar en red» y las ocho familias, y ningún botón tapa las tarjetas
+- **THEN** se ven sin desplazarse la búsqueda, «Jugar en red» y las diez familias, y ningún botón tapa las tarjetas
 
 #### Scenario: Ajustes
 - **WHEN** el jugador pulsa ⚙ y cambia el idioma
@@ -3537,3 +3537,657 @@ En el móvil (hasta 600 px de ancho, o de lado), las cartas de la zona central d
 #### Scenario: Escritorio
 - **WHEN** se juega la misma Brisca en una pantalla de 1280 × 800 px
 - **THEN** los tamaños son los mismos que antes del cambio
+
+### Requirement: 4 en raya en la suite
+El menú MUST incluir el 4 en raya en la familia «Tablero». Antes de empezar, sus opciones MUST permitir elegir:
+- el nivel de la IA;
+- el modo asistido;
+- a cuántas rondas ganadas se juega (1, 3 o 5);
+- quién empieza (el jugador, la IA o al azar).
+
+Como el resto de juegos con IA, MUST poder jugarse en red, donde «quién empieza» se elige entre el asiento 1, el asiento 2 o al azar, porque en la sala cada uno puede cambiar de asiento.
+
+#### Scenario: Empezar una partida de 4 en raya
+- **WHEN** el jugador elige el 4 en raya, deja que empiece él y empieza la partida
+- **THEN** se abre su mesa con el tablero vacío de 7 × 6 y las siete columnas marcadas
+
+### Requirement: Mesa del 4 en raya
+La mesa del 4 en raya MUST mostrar:
+- el tablero, con las fichas de cada jugador en su color;
+- el nombre y el color de cada jugador, y a quién le toca;
+- el marcador de rondas y a cuántas se juega.
+
+El jugador MUST poder soltar su ficha tocando cualquier casilla de una columna con hueco. La ficha MUST caer hasta su sitio. Al terminar una ronda, la mesa MUST resaltar la línea ganadora o anunciar las tablas, y dejar empezar la ronda siguiente con un botón.
+
+La pantalla de fin MUST mostrar el marcador final de rondas y quién gana.
+
+#### Scenario: Soltar una ficha
+- **WHEN** le toca al jugador y toca una casilla de la columna 4, que está vacía
+- **THEN** su ficha cae hasta la fila de abajo de esa columna y le toca a la IA
+
+#### Scenario: Ronda ganada
+- **WHEN** el jugador completa una línea de cuatro
+- **THEN** la mesa resalta esas cuatro fichas, suma la ronda en el marcador y ofrece la ronda siguiente o, si era la última, la pantalla de fin
+
+### Requirement: Dominó en la suite
+El menú MUST incluir el Dominó en la familia «Tablero». Antes de empezar, sus opciones MUST permitir elegir:
+- el nivel de la IA;
+- el modo asistido;
+- los jugadores (4 en parejas, o 2, 3 o 4 cada uno por su cuenta);
+- los puntos de la partida (50, 100 o 200).
+
+Como el resto de juegos con IA, MUST poder jugarse en red.
+
+#### Scenario: Empezar una partida de Dominó
+- **WHEN** el jugador elige el Dominó y empieza con las opciones por defecto
+- **THEN** se abre su mesa con sus 7 fichas, los tres rivales con 7 fichas cada uno y la línea vacía
+
+### Requirement: Mesa del Dominó
+La mesa del Dominó MUST mostrar:
+- la línea de fichas, que se dobla en filas cuando no cabe en una, con los dobles atravesados;
+- las fichas del jugador, con las que puede poner marcadas cuando le toca;
+- cuántas fichas tiene cada rival y, si hay pozo, cuántas quedan;
+- a quién le toca, lo último que hizo cada rival y el marcador.
+
+Tocar una ficha jugable MUST ponerla; si casa con los dos extremos y son distintos, la mesa MUST marcar los dos extremos para que el jugador elija. Un botón MUST robar del pozo o pasar cuando es la única jugada.
+
+Al terminar cada mano, un resumen MUST mostrar quién gana, si fue dominó o cierre, los puntos, las fichas que le quedaban a cada uno y el marcador. La pantalla de fin MUST mostrar los puntos de cada bando.
+
+#### Scenario: Poner una ficha
+- **WHEN** le toca al jugador y toca una ficha marcada que solo casa por un lado
+- **THEN** la ficha pasa a la línea y le toca al siguiente
+
+#### Scenario: Elegir el extremo en la mesa
+- **WHEN** el jugador toca una ficha que casa con los dos extremos
+- **THEN** los dos extremos se marcan y, al tocar uno, la ficha se pone en ese lado
+
+#### Scenario: Resumen de la mano
+- **WHEN** termina una mano
+- **THEN** sale el resumen con el ganador, el motivo, los puntos y las fichas que le quedaban a cada uno
+
+### Requirement: Generala en la suite
+El menú MUST incluir la Generala en la familia «Dados». Antes de empezar, sus opciones MUST permitir elegir:
+- el nivel de la IA;
+- el modo asistido;
+- los jugadores (de 2 a 4);
+- si la generala servida gana la partida.
+
+Como el resto de juegos con IA, MUST poder jugarse en red.
+
+#### Scenario: Empezar una partida de Generala
+- **WHEN** el jugador elige la Generala y empieza con las opciones por defecto
+- **THEN** se abre su mesa con los cinco dados sin tirar, el botón de tirar y la hoja vacía de los dos jugadores
+
+### Requirement: Mesa de la Generala
+La mesa de la Generala MUST mostrar:
+- los cinco dados, con los guardados marcados;
+- el botón de tirar, con las tiradas que quedan en el turno;
+- la hoja de puntos de todos los jugadores, con las once casillas y el total;
+- a quién le toca y lo último que apuntó cada rival.
+
+Cuando le toca, el jugador MUST poder tocar un dado tirado para guardarlo o soltarlo, tirar los demás y, tras cualquier tirada, apuntar en una casilla libre de su columna. Cada casilla libre MUST mostrar los puntos que daría con los dados de ahora, también cuando son 0, que es tachar.
+
+La pantalla de fin MUST mostrar los puntos de cada jugador y quién gana, o que la ganó una generala servida.
+
+#### Scenario: Guardar y volver a tirar
+- **WHEN** el jugador ha tirado, toca dos dados y pulsa «Tirar»
+- **THEN** esos dos dados conservan su valor y los otros tres cambian
+
+#### Scenario: Apuntar
+- **WHEN** el jugador toca la casilla «Full» de su columna y los dados forman un full
+- **THEN** se apuntan 30 puntos (35 si fue en la primera tirada) y le toca al siguiente
+
+### Requirement: Reversi en la suite
+El menú MUST incluir el Reversi en la familia «Tablero». Antes de empezar, sus opciones MUST permitir elegir el nivel de la IA, el modo asistido y quién lleva las negras (el jugador, la IA o al azar; en red, el asiento 1, el 2 o al azar). Como el resto de juegos con IA, MUST poder jugarse en red.
+
+#### Scenario: Empezar una partida de Reversi
+- **WHEN** el jugador elige el Reversi, se queda con las negras y empieza
+- **THEN** se abre su mesa con las cuatro fichas centrales y sus cuatro casillas jugables marcadas
+
+### Requirement: Mesa del Reversi
+La mesa del Reversi MUST mostrar el tablero de 8 × 8 con casillas cuadradas sobre tapete, las fichas negras y blancas, las casillas donde el jugador puede poner (solo cuando le toca), la última ficha puesta y el recuento de fichas de cada uno junto a su nombre. Tocar una casilla marcada MUST poner la ficha y voltear las encerradas con una animación. Cuando el jugador tiene que pasar, un botón «Pasar» MUST ser su única jugada; cuando pasa el rival, un aviso MUST decirlo.
+
+La pantalla de fin MUST mostrar las fichas de cada uno y quién gana.
+
+#### Scenario: Poner y voltear
+- **WHEN** le toca al jugador y toca una casilla marcada
+- **THEN** su ficha aparece en ella, las fichas encerradas giran a su color y el recuento cambia
+
+#### Scenario: Pasar
+- **WHEN** el jugador no tiene ninguna casilla jugable
+- **THEN** no hay casillas marcadas y el botón «Pasar» pasa el turno
+
+### Requirement: Molino en la suite
+El menú MUST incluir el Molino en la familia «Tablero». Antes de empezar, sus opciones MUST permitir elegir:
+- el nivel de la IA;
+- el modo asistido;
+- quién empieza (el jugador, la IA o al azar; en red, el asiento 1, el 2 o al azar);
+- si se puede volar con 3 fichas.
+
+Como el resto de juegos con IA, MUST poder jugarse en red.
+
+#### Scenario: Empezar una partida de Molino
+- **WHEN** el jugador elige el Molino, deja que empiece él y empieza
+- **THEN** se abre su mesa con el tablero de tres cuadrados vacío, las 9 fichas por poner de cada uno y los 24 puntos marcados
+
+### Requirement: Mesa del Molino
+La mesa del Molino MUST mostrar:
+- el tablero de tres cuadrados con sus líneas y sus 24 puntos;
+- las fichas de cada jugador en su color;
+- junto a cada nombre, las fichas por poner y las quitadas;
+- a quién le toca y la fase: poner, mover, volar o quitar.
+
+Cuando le toca, el jugador MUST poder:
+- tocar un punto marcado para poner;
+- tocar una ficha suya que se puede mover y después uno de los destinos marcados;
+- tras un molino, tocar una ficha marcada del rival para quitarla.
+
+Un aviso MUST decir cuándo alguien hace molino. La pantalla de fin MUST mostrar las fichas de cada uno y quién gana, o las tablas.
+
+#### Scenario: Mover
+- **WHEN** en la fase de mover el jugador toca una ficha suya y después un punto vecino marcado
+- **THEN** la ficha pasa a ese punto y le toca al rival
+
+#### Scenario: Quitar
+- **WHEN** el jugador forma un molino
+- **THEN** las fichas del rival que puede quitar se marcan y, al tocar una, sale del tablero
+
+### Requirement: Damas en la suite
+El menú MUST incluir las Damas en la familia «Tablero». Antes de empezar, sus opciones MUST permitir elegir:
+- el nivel de la IA;
+- el modo asistido;
+- la variante (españolas o internacionales);
+- quién lleva las blancas (el jugador, la IA o al azar; en red, el asiento 1, el 2 o al azar).
+
+Como el resto de juegos con IA, MUST poder jugarse en red.
+
+#### Scenario: Empezar una partida de Damas
+- **WHEN** el jugador elige las Damas con las opciones por defecto y empieza
+- **THEN** se abre su mesa con el tablero de 8 × 8, las 12 piezas de cada uno y, si lleva las blancas, sus piezas que pueden mover marcadas
+
+### Requirement: Mesa de las Damas
+La mesa de las Damas MUST mostrar:
+- el tablero de casillas claras y oscuras, desde el lado del jugador;
+- las piezas, con una corona en las damas;
+- las piezas que pueden jugar, solo cuando le toca;
+- el recuento de piezas de cada uno.
+
+El jugador MUST tocar una pieza suya que pueda jugar y después una de las casillas de destino marcadas; una jugada con varios saltos MUST hacerse con un toque en su casilla final. La última jugada MUST verse resaltada con su recorrido. Un aviso MUST decir cuándo hay que capturar y cuántas piezas se llevó el rival.
+
+La pantalla de fin MUST mostrar las piezas de cada uno y quién gana, o las tablas.
+
+#### Scenario: Mover una pieza
+- **WHEN** le toca al jugador, toca un peón marcado y después una casilla de destino marcada
+- **THEN** el peón pasa a esa casilla y le toca al rival
+
+#### Scenario: Captura en cadena en la mesa
+- **WHEN** el jugador tiene una captura de dos piezas, toca la pieza y después la casilla final
+- **THEN** la pieza salta las dos y las capturadas desaparecen
+
+### Requirement: Backgammon en la suite
+El menú MUST incluir el Backgammon en la familia «Tablero». Antes de empezar, sus opciones MUST permitir elegir:
+- el nivel de la IA;
+- el modo asistido;
+- los puntos del match (1, 3, 5 o 7);
+- si se juega con el cubo de doblar.
+
+Como el resto de juegos con IA, MUST poder jugarse en red.
+
+#### Scenario: Empezar una partida de Backgammon
+- **WHEN** el jugador elige el Backgammon con las opciones por defecto y empieza
+- **THEN** se abre su mesa con las fichas en la posición inicial, el marcador del match a 5 y los dados de la salida
+
+### Requirement: Mesa del Backgammon
+La mesa del Backgammon MUST mostrar:
+- el tablero con sus 24 puntos, desde el lado del jugador, la barra y las fichas sacadas de cada uno;
+- los dados tirados, marcando los ya usados en el turno;
+- el cubo con su valor y su dueño;
+- el marcador del match.
+
+Cuando le toca tirar, el jugador MUST poder tirar y, si puede, doblar; si no puede doblar, los dados se tiran solos. Cuando el rival dobla, MUST poder aceptar o rechazar. Para mover, MUST tocar una ficha que pueda moverse y después uno de los destinos marcados (un punto o la salida); cada movimiento usa un dado, y el jugador MUST poder deshacer los movimientos de su turno antes de terminarlo. El turno MUST enviarse al completar una forma legal de jugar los dados. Si no puede mover, un aviso MUST decirlo antes de pasar el turno. Los movimientos del rival MUST verse resaltados.
+
+Al acabar cada partida del match, la mesa MUST enseñar quién la ganó, cuántos puntos vale (simple, gammon o backgammon, por el cubo) y el marcador, hasta que el jugador pulse «Siguiente partida». La pantalla de fin MUST mostrar los puntos del match de cada uno y quién gana.
+
+#### Scenario: Mover una ficha
+- **WHEN** el jugador ha tirado un 6 y un 1, toca una ficha marcada y después el destino marcado del 6
+- **THEN** la ficha avanza seis puntos y solo queda por jugar el 1
+
+#### Scenario: Deshacer en el turno
+- **WHEN** el jugador ha movido una ficha con el primer dado y pulsa «Deshacer»
+- **THEN** la ficha vuelve a su punto y los dos dados quedan por jugar
+
+#### Scenario: Doblar
+- **WHEN** le toca tirar al jugador con el cubo en el centro y pulsa «Doblar»
+- **THEN** el rival decide si acepta o rechaza
+
+### Requirement: Ajedrez en la suite
+El menú MUST incluir el Ajedrez en la familia «Tablero». Antes de empezar, sus opciones MUST permitir elegir:
+- el nivel de la IA;
+- el modo asistido;
+- quién lleva las blancas (el jugador, la IA o al azar; en red, el asiento 1, el 2 o al azar);
+- el reloj: sin reloj, 5, 10 o 15 minutos por jugador, contra la IA y en red.
+
+Como el resto de juegos con IA, MUST poder jugarse en red.
+
+#### Scenario: Empezar una partida de Ajedrez
+- **WHEN** el jugador elige el Ajedrez con las opciones por defecto y empieza
+- **THEN** se abre su mesa con las piezas en la posición inicial y, si lleva las blancas, le toca mover
+
+#### Scenario: Crear una sala de Ajedrez con reloj
+- **WHEN** el anfitrión elige el Ajedrez en red con 10 minutos y empieza la partida
+- **THEN** los dos jugadores ven los dos relojes con 10:00 y corre el del que lleva las blancas
+
+### Requirement: Mesa del Ajedrez
+La mesa del Ajedrez MUST mostrar:
+- el tablero desde el lado del jugador, con las piezas dibujadas por la app;
+- la última jugada y el rey en jaque, resaltados;
+- las piezas capturadas por cada uno y la diferencia de material;
+- la lista de jugadas en notación algebraica con las letras del idioma;
+- con reloj, el tiempo que le queda a cada uno, corriendo el del que mueve. En red, la mesa MUST mostrar el tiempo que envía el servidor, descontando el que pasa desde que llega cada mensaje, y MUST NOT mostrar reloj si el servidor no lo envía.
+
+Para mover, el jugador MUST tocar una pieza suya y después una de las casillas de destino marcadas. Al promocionar, MUST elegir la pieza.
+
+La mesa MUST ofrecer:
+- **Rendirse:** en su turno, pidiendo confirmación.
+- **Ofrecer tablas:** en su turno, antes de mover.
+- **Contra la IA, deshacer:** quita la última jugada del jugador y las respuestas de la IA que vinieron después, y le vuelve a tocar.
+
+Cuando el rival ofrece tablas, el jugador MUST poder aceptarlas o rechazarlas. La pantalla de fin MUST mostrar quién gana o las tablas, el motivo y la lista de jugadas.
+
+#### Scenario: Mover una pieza
+- **WHEN** le toca al jugador, toca un peón y después una casilla de destino marcada
+- **THEN** el peón pasa a esa casilla, la jugada se apunta en la lista y le toca al rival
+
+#### Scenario: Elegir la promoción
+- **WHEN** el jugador lleva un peón a la última fila
+- **THEN** la mesa le pregunta en qué pieza lo convierte y juega la promoción elegida
+
+#### Scenario: Deshacer contra la IA
+- **WHEN** el jugador ha movido, la IA ha respondido y pulsa «Deshacer»
+- **THEN** el tablero vuelve a como estaba antes de su jugada y le toca a él
+
+#### Scenario: Sin tiempo
+- **WHEN** juega con reloj y su tiempo llega a cero en su turno
+- **THEN** la partida termina y la pantalla de fin dice que ha perdido por tiempo
+
+#### Scenario: Sin tiempo en red
+- **WHEN** en una partida en red con reloj el rival no mueve y su tiempo llega a cero
+- **THEN** la pantalla de fin le dice al jugador que ha ganado por tiempo
+
+### Requirement: Continental en la suite
+El menú MUST incluir el Continental en la familia «Combinaciones». Antes de empezar, sus opciones MUST permitir elegir:
+- el número de jugadores (de 2 a 6, 4 por defecto);
+- las reglas, Continental o Carioca;
+- el nivel de la IA;
+- el modo asistido.
+
+Como el resto de juegos con IA, MUST poder jugarse en red.
+
+#### Scenario: Empezar una partida de Continental
+- **WHEN** el jugador elige el Continental con las opciones por defecto y empieza
+- **THEN** se abre su mesa con sus 7 cartas, el contrato «dos tríos» a la vista, el pozo y el mazo
+
+### Requirement: Mesa del Continental
+La mesa del Continental MUST mostrar:
+- la mano del jugador;
+- el número de cartas de cada rival;
+- el contrato y el número de la mano;
+- las combinaciones bajadas de cada jugador;
+- el pozo, el mazo y las compras de contra que le quedan a cada uno;
+- el marcador.
+
+**Las acciones de su turno:** el jugador MUST poder robar del mazo o del pozo, bajarse eligiendo las cartas de cada combinación del contrato, colocar cartas en las combinaciones de la mesa, cambiar comodines y descartar.
+
+**Comprar de contra:** cuando puede, MUST ver la carta y elegir entre comprarla, con la carta de castigo, o dejarla.
+
+**Al acabar cada mano:** la mesa MUST enseñar lo que se apunta cada uno hasta que el jugador siga.
+
+**La pantalla de fin:** MUST mostrar la tabla con los puntos de cada mano y el ganador.
+
+#### Scenario: Bajarse en la mesa
+- **WHEN** el jugador tiene el contrato, elige las cartas de cada combinación y pulsa «Bajarse»
+- **THEN** las combinaciones pasan a la mesa a su nombre
+
+#### Scenario: Comprar de contra en la mesa
+- **WHEN** el jugador al que le toca deja el descarte y el jugador puede comprarlo
+- **THEN** la mesa le ofrece comprarlo o dejarlo, y al comprarlo recibe las dos cartas
+
+### Requirement: Tamalou en la suite
+El menú MUST incluir el Tamalou en la familia «Descarte». Antes de empezar, sus opciones MUST permitir elegir:
+- el número de jugadores (de 2 a 6, 4 por defecto);
+- igualar descartes (activado por defecto);
+- recordar las cartas vistas (desactivado por defecto);
+- el nivel de la IA;
+- el modo asistido.
+
+Como el resto de juegos con IA, MUST poder jugarse en red.
+
+#### Scenario: Empezar una partida de Tamalou
+- **WHEN** el jugador elige el Tamalou con las opciones por defecto y empieza
+- **THEN** se abre su mesa con su fila de 4 cartas boca abajo, las filas de los 3 rivales, el pozo y el mazo, y el jugador ve un momento sus 2 cartas del centro
+
+### Requirement: Mesa del Tamalou
+La mesa del Tamalou MUST mostrar:
+- la fila de cada jugador, con sus cartas boca abajo, las boca arriba y los puestos vacíos;
+- el pozo, el mazo y la carta robada;
+- quién cantó «¡Tamalou!»;
+- la ronda y el marcador.
+
+**Las acciones de su turno:** el jugador MUST poder:
+- robar del mazo;
+- tomar del pozo;
+- cantar «¡Tamalou!»;
+- cambiar la carta robada o la del pozo tocando un puesto de su fila;
+- descartar la carta robada;
+- usar o no su poder tocando las cartas que mira, espía o cambia.
+
+**Lo que se mira o se espía:** la carta MUST enseñarse un momento y volver a quedar boca abajo. Con la opción de recordar las cartas vistas, las cartas que el jugador conoce MUST seguir a la vista solo para él.
+
+**Igualar:** tras cada descarte, cuando le toca, el jugador MUST poder tocar una carta de su fila para igualar o pasar.
+
+**Lo que hacen los rivales:** la mesa MUST señalar el puesto que cada rival mira, espía o cambia, y la carta que va al pozo.
+
+**Al acabar cada ronda:** la mesa MUST destapar todas las filas y enseñar lo que se apunta cada uno hasta que el jugador siga.
+
+**La pantalla de fin:** MUST mostrar la tabla con los puntos de cada ronda y el ganador.
+
+#### Scenario: Mirar con un 8
+- **WHEN** el jugador roba un 8, lo descarta y toca una carta boca abajo de su fila
+- **THEN** la ve un momento y vuelve a quedar boca abajo
+
+#### Scenario: Igualar en la mesa
+- **WHEN** un rival descarta un 4 y el jugador toca su carta del segundo puesto, que es un 4
+- **THEN** esa carta va al pozo y el puesto queda vacío
+
+### Requirement: Eleusis en la suite
+El menú MUST incluir el Eleusis en la familia «Descarte». Antes de empezar, sus opciones MUST permitir elegir:
+- el número de jugadores (de 2 a 6, 3 por defecto);
+- las reglas del catálogo, sencillas o todas (sencillas por defecto);
+- el nivel de la IA;
+- el modo asistido.
+
+Como el resto de juegos con IA, MUST poder jugarse en red.
+
+#### Scenario: Empezar una partida de Eleusis
+- **WHEN** el jugador elige el Eleusis con las opciones por defecto y empieza
+- **THEN** se abre su mesa con sus 12 cartas, la fila con su primera carta y el mazo
+
+### Requirement: Mesa del Eleusis
+La mesa del Eleusis MUST mostrar:
+- la fila de cartas correctas, con las rechazadas debajo de cada una, desplazable cuando no cabe;
+- la mano del jugador;
+- cuántas cartas tiene cada rival y cuántas quedan en el mazo;
+- las reglas ya descartadas;
+- la ronda y el marcador.
+
+**Las acciones de su turno:** el jugador MUST poder:
+- jugar una carta tocándola;
+- decir «No tengo jugada»;
+- adivinar la regla eligiéndola en la lista del catálogo, donde las descartadas aparecen tachadas.
+
+**Lo que hacen los rivales:** la mesa MUST avisar de la carta que juega cada rival y de si fue correcta, de la mano que enseña al decir «No tengo jugada» y de la regla que intenta adivinar.
+
+**Al acabar cada ronda:** la mesa MUST desvelar la regla y enseñar lo que se apunta cada uno hasta que el jugador siga.
+
+**La pantalla de fin:** MUST mostrar la tabla con los puntos de cada ronda, su regla y el ganador.
+
+#### Scenario: Jugar una carta rechazada
+- **WHEN** el jugador toca una carta que no cumple la regla
+- **THEN** la carta aparece debajo de la última carta de la fila y el jugador recibe 2 cartas
+
+#### Scenario: Adivinar en la mesa
+- **WHEN** el jugador pulsa «Adivinar la regla» y elige la regla de la ronda
+- **THEN** la ronda termina y la mesa desvela la regla
+
+### Requirement: Giley en la suite
+El menú MUST incluir el Giley en la familia «Envite y apuestas». Antes de empezar, sus opciones MUST permitir elegir:
+- el número de jugadores (de 2 a 5, 4 por defecto);
+- el nivel de la IA;
+- el modo asistido.
+
+Como el resto de juegos con IA, MUST poder jugarse en red.
+
+#### Scenario: Empezar una partida de Giley
+- **WHEN** el jugador elige el Giley con las opciones por defecto y empieza
+- **THEN** se abre su mesa con sus 2 cartas, las fichas de cada jugador y la postura en el bote
+
+### Requirement: Mesa del Giley
+La mesa del Giley MUST mostrar:
+- las cartas del jugador y sus puntos;
+- de cada rival, sus fichas, lo que ha puesto en la ronda, cuántas cartas tiene y cuántas cambió, y si ha dejado la mano o va con todo;
+- quién da, la postura, el número de mano, la ronda de envites y los botes.
+
+**Las acciones de su turno:** el jugador MUST poder:
+- pasar, envidar o reenvidar eligiendo la cantidad, aceptar y no querer, con los botones de la mesa del Póker de cinco cartas;
+- en el descarte, tocar las cartas que cambia y confirmar, o quedarse con todas.
+
+**Lo que hacen los rivales:** la mesa MUST resaltar lo que hace cada rival: sus envites, si acepta o no quiere y cuántas cartas cambia.
+
+**Al acabar cada mano:** la mesa MUST enseñar las cartas de los que siguen con sus puntos y quién se lleva cada bote hasta que el jugador siga.
+
+**La pantalla de fin:** MUST mostrar el orden en que quedó cada jugador.
+
+#### Scenario: Descartarse en la mesa
+- **WHEN** en el descarte el jugador toca dos cartas y confirma
+- **THEN** la mesa muestra dos cartas nuevas en su lugar y sus nuevos puntos
+
+#### Scenario: Envidar en la mesa
+- **WHEN** en su turno el jugador envida la postura
+- **THEN** la mesa muestra su envite y el bote crece en esa cantidad
+
+### Requirement: Tomate en la suite
+El menú MUST incluir el Tomate en la familia «Bazas con contrato o subasta». Antes de empezar, sus opciones MUST permitir elegir:
+- el número de jugadores (de 3 a 6, 5 por defecto);
+- el número de manos (6, 12 o 20, 12 por defecto);
+- la baceta para la mesa o para sí (para la mesa por defecto);
+- el nivel de la IA;
+- el modo asistido.
+
+Como el resto de juegos con IA, MUST poder jugarse en red.
+
+#### Scenario: Empezar una partida de Tomate
+- **WHEN** el jugador elige el Tomate con las opciones por defecto y empieza
+- **THEN** se abre su mesa con sus 3 cartas, la muestra, el plato y las fichas de cada jugador
+
+### Requirement: Mesa del Tomate
+La mesa del Tomate MUST mostrar:
+- la mano del jugador y la muestra con el triunfo;
+- de cada rival, sus fichas, sus cartas, si juega, pasa o tomó la baceta, y sus bazas;
+- quién da, el plato, la mano en curso y el total de manos;
+- la baza en curso.
+
+**Las acciones del jugador:** MUST poder, cuando le toca:
+- tomar la muestra o mirar sus cartas, si da;
+- descartarse de una carta tocándola, si tomó la muestra;
+- jugar o pasar;
+- tomar la baceta o no;
+- jugar una carta tocándola, entre las que puede jugar.
+
+**Al acabar cada mano:** la mesa MUST enseñar las bazas de cada uno, lo que cobró y lo que pagó de tomate hasta que el jugador siga.
+
+**La pantalla de fin:** MUST mostrar las fichas de cada jugador y el ganador.
+
+#### Scenario: Pasar en la mesa
+- **WHEN** el jugador pulsa «Paso»
+- **THEN** la mesa lo marca como que pasa y ya no le pide cartas en esa mano
+
+#### Scenario: Tomar la baceta en la mesa
+- **WHEN** juega un rival solo y el jugador pulsa «Tomo la baceta»
+- **THEN** su mano pasa a ser las 3 cartas de la baceta y juega las bazas contra ese rival
+
+### Requirement: Póker chino en la suite
+El menú MUST incluir el Póker chino en la familia «Envite y apuestas». Antes de empezar, sus opciones MUST permitir elegir:
+- el número de jugadores (de 2 a 4, 4 por defecto);
+- el número de manos (4, 8 o 12, 8 por defecto);
+- los naturales (activados por defecto);
+- el nivel de la IA;
+- el modo asistido.
+
+Como el resto de juegos con IA, MUST poder jugarse en red. Los jugadores de la IA colocan sus filas mientras el jugador coloca las suyas, sin turnos.
+
+#### Scenario: Empezar una partida de Póker chino
+- **WHEN** el jugador elige el Póker chino con las opciones por defecto y empieza
+- **THEN** se abre su mesa con sus 13 cartas y las tres filas vacías
+
+### Requirement: Mesa del Póker chino
+La mesa del Póker chino MUST mostrar:
+- la mano del jugador ordenada;
+- sus tres filas con sus huecos y la jugada que forma cada una;
+- un aviso si sus filas hacen falta, y si tiene un natural;
+- de cada rival, si ya ha confirmado;
+- la mano en curso y los puntos de cada uno.
+
+**Las acciones del jugador:** MUST poder:
+- poner una carta tocándola y tocando después una fila;
+- devolverla a la mano tocándola en su fila;
+- confirmar cuando las 13 están colocadas.
+
+**La comparación:** al comparar las manos, la mesa MUST enseñar las filas de todos, quién hizo falta o tiene natural, y los puntos que gana o pierde el jugador con cada rival, hasta que el jugador siga.
+
+**La pantalla de fin:** MUST mostrar los puntos de cada jugador y el ganador.
+
+#### Scenario: Colocar una carta
+- **WHEN** el jugador toca una carta de su mano y después la fila de arriba
+- **THEN** la carta pasa a la fila de arriba
+
+#### Scenario: Aviso de falta
+- **WHEN** el jugador coloca una pareja arriba y carta alta en medio
+- **THEN** la mesa avisa de que sus filas hacen falta
+
+### Requirement: Omaha en la suite
+El menú MUST incluir el Omaha en la familia «Envite y apuestas». Antes de empezar, sus opciones MUST permitir elegir:
+- el número de jugadores (de 2 a 6, 4 por defecto);
+- las apuestas con límite del bote o sin límite (con límite del bote por defecto);
+- el nivel de la IA;
+- el modo asistido.
+
+Como el resto de juegos con IA, MUST poder jugarse en red.
+
+#### Scenario: Empezar una partida de Omaha
+- **WHEN** el jugador elige el Omaha con las opciones por defecto y empieza
+- **THEN** se abre la mesa con sus 4 cartas, las ciegas y las fichas de cada jugador
+
+### Requirement: Mesa del Omaha
+La mesa del Omaha MUST ser la del Texas Hold'em con estos cambios:
+- las 4 cartas propias del jugador y las cartas tapadas de cada rival;
+- la cantidad para subir y sus atajos («Mín.», «½ bote», «Bote» y todas las fichas) limitados por el límite del bote cuando se juega con él;
+- en el resumen de cada mano y en la pantalla de fin, la jugada de cada mano enseñada con las dos cartas propias y las tres comunes que usa resaltadas.
+
+#### Scenario: El atajo del bote
+- **WHEN** con el límite del bote el jugador pulsa «Bote»
+- **THEN** la cantidad para subir es la máxima que permite el límite
+
+#### Scenario: Las cartas de la jugada
+- **WHEN** en el showdown un rival gana con dos propias y tres comunes
+- **THEN** el resumen enseña sus cuatro cartas y resalta las dos que usa
+
+### Requirement: Tute habanero y arrastrado en el cliente
+**Opciones**, en local y al crear una sala en red:
+- con 2 jugadores, la modalidad clásica (por defecto) o habanero;
+- con 3 jugadores, la opción de jugadores MUST llamarse Tute arrastrado, la del cambio MUST ofrecer solo sí o no para el cambio del pinte, y la del sobrefallo libre MUST explicarlo como el contrafallo.
+
+**Mesa:**
+- MUST ofrecer el botón de cantar capote cuando es legal y avisar a los dos jugadores de quién lo ha cantado mientras dura la mano;
+- con 3, MUST ofrecer el botón de cambiar el pinte cuando es legal.
+
+**Resumen de la mano:** MUST decir si el ganador lo es por un capote hecho o por un capote fallido del rival.
+
+**Guía del Tute:** MUST explicar el habanero (las obligaciones con baceta, sin tute y el capote) y el arrastrado (el cambio del pinte, las cuarenta antes que las veinte y el contrafallo), con un ejemplo de capote comprobado con el motor.
+
+#### Scenario: Cantar capote en la mesa
+- **WHEN** en una partida de Tute habanero se acaba el mazo y es el turno del jugador
+- **THEN** ve el botón de capote y, al pulsarlo, la mesa muestra que ha cantado capote
+
+#### Scenario: Cambiar el pinte en la mesa
+- **WHEN** en un Tute de 3 el jugador tiene el 7 de triunfo en la primera baza
+- **THEN** ve el botón de cambiar el pinte y, al pulsarlo, el pinte de la mesa pasa a ser el 7
+
+#### Scenario: Las modalidades en la guía
+- **WHEN** el jugador abre la guía del Tute
+- **THEN** ve explicados el habanero con el capote y el arrastrado
+
+### Requirement: Tute cabrón en el cliente
+Las opciones del Tute gana-pierde MUST permitir elegir las reglas, gana-pierde (por defecto) o cabrón, en local y al crear una sala en red. Con el cabrón MUST permitir elegir 3 o 4 jugadores.
+
+**Mesa:** con 4 jugadores MUST enseñar a los tres rivales.
+
+**Resumen de la mano:** MUST tener una fila por jugador con sus bazas y, para cada penalizado, el motivo: sin bazas, más de 100 o en medio.
+
+**Menú:** la descripción del Tute gana-pierde MUST mencionar el Tute cabrón, para que la búsqueda lo encuentre.
+
+**Guía:** MUST explicar la variante del cabrón con un ejemplo de quién pierde comprobado con el motor.
+
+#### Scenario: Partida del cabrón de 4
+- **WHEN** el jugador elige las reglas del cabrón con 4 jugadores y empieza
+- **THEN** ve a tres rivales y tiene 10 cartas
+
+#### Scenario: El motivo en el resumen
+- **WHEN** termina una mano del cabrón en la que un jugador no ha hecho ninguna baza
+- **THEN** el resumen marca su penalización como «sin bazas»
+
+#### Scenario: Buscar el Tute cabrón
+- **WHEN** el jugador busca «cabrón» en el menú
+- **THEN** aparece el Tute gana-pierde
+
+### Requirement: Guiñote arrastrado en el cliente
+Las opciones del Guiñote MUST permitir elegir la modalidad, clásico (por defecto) o arrastrado, en local y al crear una sala en red. Con el arrastrado MUST permitir elegir 3, 4 o 5 jugadores y el contrafallo, y la meta de la partida; las opciones de 2 o 4 en parejas, el cambio del 7 y montar sobre el compañero solo se aplican al clásico.
+
+**Mesa:** MUST enseñar a todos los rivales con sus cartas, bazas y tantos, el triunfo con el pinte o la carta del que reparte, el botón de cambiar el pinte cuando se puede, y los botones de cantar y de cantar el tute.
+
+**Resumen y fin:** al terminar cada mano, un resumen con los tantos de bazas, cantes, últimas y acumulados de cada uno; la pantalla de fin, con la clasificación.
+
+**Menú y guía:** la descripción del Guiñote MUST mencionar el arrastrado, y la guía MUST explicarlo con un ejemplo comprobado con el motor. Textos en español, inglés y portugués.
+
+#### Scenario: Partida del arrastrado de 5
+- **WHEN** el jugador elige el arrastrado con 5 jugadores y empieza
+- **THEN** ve a cuatro rivales, tiene 8 cartas y ve el palo de triunfo
+
+#### Scenario: Cambiar el pinte
+- **WHEN** en el arrastrado de 3, durante la primera baza, el jugador tiene el 7 de triunfo
+- **THEN** ve el botón de cambiar el pinte y, al tocarlo, el 7 queda boca arriba y el pinte pasa a su mano
+
+#### Scenario: A 360 px
+- **WHEN** se juega el arrastrado de 5 en una pantalla de 360 × 640
+- **THEN** la mesa entra sin scroll horizontal
+
+### Requirement: Mus sin parejas en el cliente
+Las opciones del Mus MUST permitir elegir 4 jugadores en parejas (por defecto), o 2 o 3 cada uno por su cuenta, en local y al crear una sala en red.
+
+**Mesa:** con 2 o 3, MUST enseñar a cada rival con sus cartas, lo que ha hablado y si se ha retirado del lance, y las piedras y los juegos de cada jugador, sin hablar de parejas.
+
+**Conteo y fin:** el conteo de cada mano MUST tener una columna por jugador, y la pantalla de fin la clasificación por juegos.
+
+**Guía:** MUST explicar el Mus de 2 y de 3, con un ejemplo de envite con 3 comprobado con el motor. Textos en español, inglés y portugués.
+
+#### Scenario: Partida de 3
+- **WHEN** el jugador elige el Mus con 3 jugadores y empieza
+- **THEN** ve a dos rivales, tiene 4 cartas y el marcador da las piedras de cada uno
+
+#### Scenario: Retirarse de un envite
+- **WHEN** en un Mus de 3 un rival no quiere un envite que el otro ha querido
+- **THEN** la mesa lo muestra retirado y no le vuelve a tocar hablar en ese lance
+
+#### Scenario: A 360 px
+- **WHEN** se juega el Mus de 3 en una pantalla de 360 × 640
+- **THEN** la mesa entra sin scroll horizontal
+
+### Requirement: Brisca al revés y a ciegas en el cliente
+Las opciones de la Brisca MUST incluir «Al revés» y «A ciegas», desactivadas por defecto, en local y al crear una sala en red. Con «A ciegas» MUST ocultarse el cambio de la muestra, el arrastre final y las señas.
+
+**Mesa:** a ciegas, la mano propia MUST verse boca abajo, y tocar una carta MUST jugarla. Al revés, la mesa MUST avisar de que gana quien menos tantos se lleva.
+
+**Resumen y fin:** el resumen de cada mano y la pantalla de fin MUST dar el ganador según la opción.
+
+**Guía:** MUST explicar las dos variantes, con un ejemplo de baza al revés comprobado con el motor y con la IA. Textos en español, inglés y portugués.
+
+#### Scenario: Jugar a ciegas
+- **WHEN** el jugador empieza una Brisca a ciegas y toca una de sus cartas boca abajo
+- **THEN** la carta aparece en la mesa descubierta y le queda una carta menos boca abajo
+
+#### Scenario: Ganar al revés
+- **WHEN** termina una Brisca al revés a una mano en la que el jugador se ha llevado menos tantos
+- **THEN** la pantalla de fin dice que ha ganado, con sus tantos y los del rival
+
+#### Scenario: A 360 px
+- **WHEN** se juega la Brisca a ciegas en una pantalla de 360 × 640
+- **THEN** la mesa entra sin scroll horizontal

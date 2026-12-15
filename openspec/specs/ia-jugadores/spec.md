@@ -2690,3 +2690,391 @@ En la Escoba, la Scopa, la Brisca, la Cirulla, el Tute y el Pishti, cuando la pa
 #### Scenario: Partida completa de 3
 - **WHEN** tres IAs juegan una partida completa de 3 jugadores de cualquiera de estos juegos
 - **THEN** todas sus acciones son legales y la partida termina
+
+### Requirement: IA del 4 en raya nivel básico
+La IA básica del 4 en raya MUST elegir su columna buscando unas pocas jugadas por delante, con una valoración de la posición que premia las líneas de dos y tres fichas propias con hueco para completarse y castiga las del rival, y que prefiere las columnas centrales. Con varias columnas igual de buenas, MUST desempatar con su propio azar.
+
+#### Scenario: Gana en el acto
+- **WHEN** la IA tiene tres fichas en línea y la cuarta casilla es jugable
+- **THEN** juega en esa columna
+
+#### Scenario: Prefiere el centro
+- **WHEN** la IA empieza una ronda con el tablero vacío
+- **THEN** juega en la columna central
+
+#### Scenario: Contra el azar
+- **WHEN** la IA básica juega 200 rondas contra la IA aleatoria, alternando quién empieza
+- **THEN** gana casi todas
+
+### Requirement: IA del Dominó nivel básico
+La IA básica del Dominó MUST elegir entre sus jugadas con estas preferencias:
+- soltar los dobles y las fichas de más puntos;
+- quedarse con fichas de números variados, para tener respuesta en los turnos siguientes;
+- dejar en los extremos números que el jugador siguiente (si es rival) no tiene;
+- en parejas, no dejar números que su compañero no tiene.
+
+Si no puede poner, MUST robar o pasar.
+
+#### Scenario: Suelta el doble
+- **WHEN** la IA puede poner el doble cinco o el 0-1 en el mismo extremo y nada más las distingue
+- **THEN** pone el doble cinco
+
+#### Scenario: Ahoga al rival
+- **WHEN** la IA puede dejar en un extremo un 4 o un 6, y se sabe que el rival siguiente no tiene cuatros
+- **THEN** deja el 4
+
+#### Scenario: Contra el azar
+- **WHEN** la IA básica juega 200 partidas contra la IA aleatoria
+- **THEN** gana claramente más de las que le corresponderían
+
+### Requirement: IA de la Generala nivel básico
+La IA básica de la Generala MUST:
+- tras la tercera tirada, o si ya tiene una jugada mayor (escalera, full, póker o generala) con su casilla libre, apuntar;
+- si no, guardar los dados del número que más se repite (a igualdad, el más alto con su casilla libre) o los de una escalera casi hecha si la escalera está libre, y volver a tirar;
+- al apuntar, elegir la casilla en la que los puntos superan más lo que esa casilla suele valer, y si tiene que tachar, tachar la que menos se pierde.
+
+#### Scenario: Apunta la generala
+- **WHEN** la IA saca cinco iguales con su generala libre
+- **THEN** apunta en la generala
+
+#### Scenario: Guarda los repetidos
+- **WHEN** la IA saca 5, 5, 5, 2 y 1 en la primera tirada sin jugada mayor
+- **THEN** guarda los tres cincos y vuelve a tirar
+
+#### Scenario: Contra el azar
+- **WHEN** la IA básica juega 200 partidas contra la IA aleatoria
+- **THEN** gana casi todas
+
+### Requirement: IA del Reversi nivel básico
+La IA básica del Reversi MUST elegir su casilla buscando unas pocas jugadas por delante, con una valoración de la posición que:
+- premia las esquinas y los bordes estables;
+- castiga las casillas junto a una esquina libre;
+- premia tener más jugadas posibles que el rival;
+- al final de la partida, cuenta las fichas.
+
+Si no tiene jugada, MUST pasar.
+
+#### Scenario: Toma la esquina
+- **WHEN** la IA puede poner en una esquina
+- **THEN** la pone, salvo que otra jugada gane la partida
+
+#### Scenario: Contra el azar
+- **WHEN** la IA básica juega 200 partidas contra la IA aleatoria
+- **THEN** gana casi todas
+
+### Requirement: IA del Molino nivel básico
+La IA básica del Molino MUST elegir su jugada buscando unas pocas jugadas por delante, con una valoración que premia tener más fichas, molinos y molinos a falta de una ficha con el punto libre, y tener más movimientos que el rival. Al quitar, MUST preferir las fichas del rival que le cierran un molino o que están a punto de formarlo.
+
+#### Scenario: Cierra el molino
+- **WHEN** la IA puede formar un molino con su jugada
+- **THEN** lo forma, salvo que otra jugada sea claramente mejor
+
+#### Scenario: Contra el azar
+- **WHEN** la IA básica juega 200 partidas contra la IA aleatoria
+- **THEN** gana casi todas
+
+### Requirement: IA de las Damas nivel básico
+La IA básica de las Damas MUST elegir su jugada buscando unas pocas jugadas por delante, con una valoración que cuenta el material (la dama vale bastante más que el peón), premia el avance de los peones hacia la coronación y el control del centro, y mantiene los peones de la última fila propia mientras puede. Entre las jugadas, MUST probar primero las capturas.
+
+#### Scenario: Corona cuando puede
+- **WHEN** la IA puede coronar un peón sin perderlo
+- **THEN** corona
+
+#### Scenario: Contra el azar
+- **WHEN** la IA básica juega 200 partidas contra la IA aleatoria
+- **THEN** gana casi todas
+
+### Requirement: IA del Backgammon nivel básico
+La IA básica del Backgammon MUST elegir, de todas las formas legales de jugar sus dados, la que deja la posición mejor valorada. La valoración MUST tener en cuenta:
+- la carrera (los puntos que le faltan a cada uno para sacar todas sus fichas);
+- las fichas solas que el rival puede comer;
+- los puntos hechos, sobre todo en su casa, y los bloqueos de puntos seguidos;
+- las fichas del rival en la barra.
+
+Con el cubo, MUST doblar cuando su estimación de ganar la partida es alta, aceptar cuando no es demasiado baja y rechazar en otro caso, teniendo en cuenta el marcador del match.
+
+#### Scenario: Come cuando conviene
+- **WHEN** la IA puede comer una ficha rival y dejar sus fichas a salvo
+- **THEN** la come
+
+#### Scenario: Rechaza un doble perdido
+- **WHEN** el rival dobla en una carrera en la que la IA está muy por detrás
+- **THEN** la IA rechaza
+
+#### Scenario: Contra el azar
+- **WHEN** la IA básica juega 200 partidas contra la IA aleatoria
+- **THEN** gana casi todas
+
+### Requirement: IA del Ajedrez nivel básico
+La IA básica del Ajedrez MUST elegir su jugada con una búsqueda de unas pocas jugadas por delante, terminada con una búsqueda de las capturas hasta que la posición quede tranquila. Su valoración MUST tener en cuenta:
+- el material: peón 1, caballo y alfil 3, torre 5 y dama 9;
+- la posición de cada pieza;
+- la seguridad del rey;
+- la estructura de los peones.
+
+Entre las jugadas, MUST probar primero las capturas de piezas valiosas con piezas baratas. Cuando le ofrecen tablas, MUST aceptarlas solo si va claramente peor. Nunca ofrece tablas ni se rinde.
+
+#### Scenario: No deja piezas colgadas
+- **WHEN** la IA puede capturar una pieza que el rival no defiende
+- **THEN** la captura
+
+#### Scenario: Da mate en una
+- **WHEN** la IA tiene un jaque mate en una jugada
+- **THEN** lo da
+
+#### Scenario: Rechaza tablas ganando
+- **WHEN** el rival ofrece tablas y la IA tiene una dama de ventaja
+- **THEN** las rechaza
+
+#### Scenario: Contra el azar
+- **WHEN** la IA básica juega 100 partidas contra la IA aleatoria
+- **THEN** no pierde ninguna y gana casi todas
+
+### Requirement: IA del Continental nivel básico
+La IA básica del Continental MUST planear el contrato de la mano con sus cartas y decidir con ese plan:
+- **Qué robar:** se lleva el descarte si encaja en el plan; si no, roba del mazo.
+- **Comprar de contra:** solo cuando la carta le completa o le acerca al contrato, le quedan compras y no se ha bajado.
+- **Bajarse:** en cuanto tiene el contrato.
+- **Colocar:** una vez bajada, todas las cartas que pueda.
+- **Descartar:** la carta suelta que más puntos le quitaría de la mano, sin romper el plan.
+- **Comodines:** no los descarta mientras le sirvan.
+
+#### Scenario: Se baja con el contrato
+- **WHEN** la IA tiene las combinaciones del contrato de la mano
+- **THEN** se baja en ese turno
+
+#### Scenario: No compra lo que no le sirve
+- **WHEN** el descarte no encaja en ninguna combinación posible de su mano
+- **THEN** no lo compra de contra
+
+#### Scenario: Contra el azar
+- **WHEN** la IA básica juega 100 partidas contra jugadores aleatorios
+- **THEN** gana la gran mayoría
+
+### Requirement: IA del Tamalou nivel básico
+La IA básica del Tamalou MUST recordar lo que le enseña su vista: sus cartas conocidas, las que ha espiado y las que están boca arriba. Las cartas que no conoce MUST valorarlas por la media de las que aún no ha visto. Con eso MUST decidir:
+- **Robar o tomar del pozo:** toma la carta del pozo si es baja y más baja que la peor carta de su fila; si no, roba del mazo.
+- **Con la carta robada:** la cambia por la peor carta de su fila si es más baja; si no, la descarta y usa su poder.
+- **Los poderes:**
+  - mira una carta propia que no conoce;
+  - espía una carta que no conoce del rival que parece ir mejor;
+  - cambia su carta conocida más alta por una carta conocida más baja de un rival, y si no tiene ninguna así, no cambia.
+- **Igualar:** solo con cartas que conoce y del mismo número que la de arriba del pozo.
+- **Cantar:** cuando su suma estimada es baja y menor que la que estima de cada rival.
+
+#### Scenario: Cambia la carta alta
+- **WHEN** la IA conoce una K en su fila y roba un 2
+- **THEN** cambia el 2 por la K
+
+#### Scenario: No iguala a ciegas
+- **WHEN** se descarta un 6 y la IA no sabe de ninguna carta suya que sea un 6
+- **THEN** pasa
+
+#### Scenario: Contra el azar
+- **WHEN** la IA básica juega 100 partidas contra jugadores aleatorios
+- **THEN** gana la gran mayoría
+
+### Requirement: IA del Eleusis nivel básico
+La IA básica del Eleusis MUST deducir con lo que ve. Las **reglas posibles** son las del catálogo de la partida que cumplen todas las cartas de la fila, que ninguna rechazada cumple y que nadie ha descartado al adivinar.
+- **Jugar:** juega la carta de su mano que cumplen más reglas posibles. A igualdad, juega la primera.
+- **«No tengo jugada»:** lo dice cuando ninguna carta de su mano cumple ninguna regla posible.
+- **Adivinar:** adivina cuando solo queda una regla posible.
+
+#### Scenario: Adivina con una sola regla posible
+- **WHEN** la fila y las rechazadas solo dejan una regla posible del catálogo
+- **THEN** la IA adivina esa regla
+
+#### Scenario: Juega la carta más segura
+- **WHEN** quedan posibles `alternarColor` y `alternarParidad`, la anterior es el 4 de picas y la IA tiene el 7 de corazones y el 8 de corazones
+- **THEN** juega el 7 de corazones, que cumple las dos
+
+#### Scenario: Contra el azar
+- **WHEN** la IA básica juega 100 partidas contra jugadores aleatorios
+- **THEN** gana la gran mayoría
+
+### Requirement: IA del Giley nivel básico
+La IA básica del Giley MUST jugar con sus cartas y los consejos de los libros:
+- **Primer envite (2 cartas):** envida con dos cartas del mismo palo, reenvida con el As y otra del mismo palo, acepta con dos del mismo palo o con un As, y si no, pasa o no quiere.
+- **Segundo envite (4 cartas):** juega según sus puntos y cuántas cartas tiene de su mejor palo: envida o acepta con tres o más del mismo palo, o con dos del mismo palo y un As; si no, pasa o no quiere.
+- **Descarte:** se queda con las cartas de su mejor palo y se descarta del resto; si su mejor palo tiene una sola carta, se queda solo con su As o, si no lo tiene, con su carta más alta.
+- **Envite final:** envida o reenvida con 37 o más, acepta con 30 o más y, si no, pasa o no quiere.
+
+#### Scenario: Envida con dos del mismo palo
+- **WHEN** en el primer envite nadie ha envidado y la IA tiene el Rey y el Siete de oros
+- **THEN** la IA envida
+
+#### Scenario: Se descarta de lo que no es de su palo
+- **WHEN** la IA tiene el As, el Rey y el Tres de espadas y el Dos de copas
+- **THEN** se descarta del Dos de copas
+
+#### Scenario: Contra el azar
+- **WHEN** la IA básica juega 100 partidas de 4 jugadores contra jugadores que eligen acciones legales al azar
+- **THEN** gana claramente más de las que le corresponderían si todos fueran iguales
+
+### Requirement: IA del Tomate nivel básico
+La IA básica del Tomate MUST decidir con sus cartas:
+- **Tomar la muestra:** la toma si es un As o un Tres; al descartarse, suelta su carta más floja.
+- **Jugar o pasar:** juega si espera hacer al menos una baza, con la estimación de bazas del Julepe; si tomó la muestra, juega por obligación.
+- **La baceta:** para la mesa la toma siempre, porque no arriesga nada; para sí, solo si le quedan fichas para pagar tres tomates.
+- **Las bazas:** juega como la IA básica del Julepe: gana cada baza que puede con la carta más barata y, si no puede ganarla, entrega la peor.
+
+#### Scenario: Juega con un triunfo alto
+- **WHEN** la IA tiene el As del palo del triunfo
+- **THEN** juega la mano
+
+#### Scenario: Toma la baceta para la mesa
+- **WHEN** con la baceta para la mesa juega uno solo y le toca a la IA decidir si la toma
+- **THEN** la toma
+
+#### Scenario: Contra el azar
+- **WHEN** la IA básica juega 100 partidas de 5 jugadores contra jugadores que eligen acciones legales al azar
+- **THEN** gana claramente más de las que le corresponderían si todos fueran iguales
+
+### Requirement: IA del Póker chino nivel básico
+La IA básica del Póker chino MUST recorrer todas las formas de repartir sus 13 cartas en las tres filas sin hacer falta. Elige la que más suma la probabilidad estimada de ganar cada fila, sacada de una tabla con la jugada de la fila y su carta más alta. Si tiene un natural, coloca las filas que lo forman.
+
+Coloca las cartas de esa colocación una a una y confirma cuando están todas. Su decisión MUST tardar menos de 250 ms, también la primera de cada mano.
+
+#### Scenario: Nunca hace falta
+- **WHEN** la IA básica coloca las filas en 100 manos al azar
+- **THEN** ninguna de sus colocaciones hace falta
+
+#### Scenario: Lo fuerte abajo
+- **WHEN** la IA tiene un póker de reyes y nada más que valga
+- **THEN** pone el póker en la fila de abajo
+
+#### Scenario: Contra el azar
+- **WHEN** la IA básica juega 100 partidas de 4 jugadores contra jugadores que colocan sus cartas al azar
+- **THEN** gana claramente más de las que le corresponderían si todos fueran iguales
+
+### Requirement: IA del Omaha nivel básico
+La IA básica del Omaha MUST jugar por la fuerza de sus cartas, con la regla de las dos propias y tres comunes:
+- **Antes del flop:** puntúa sus 4 cartas (parejas, y más las altas; cartas que se conectan para escalera; dos cartas del mismo palo, o dos parejas de palo). Sube con una mano fuerte, iguala con una buena si el precio es pequeño y, si no, pasa o se retira.
+- **Después del flop:** juega por su mejor jugada con dos propias y tres comunes, y por sus proyectos de color o de escalera. Apuesta con una jugada fuerte, sigue con una media o con un proyecto si el precio compensa y, si no, pasa o se retira.
+- **El tamaño:** nunca apuesta más de lo que permite el límite del bote.
+
+#### Scenario: Sube con dobles ases y palos dobles
+- **WHEN** antes del flop la IA tiene el As de picas, el As de corazones, el K de picas y el K de corazones
+- **THEN** sube
+
+#### Scenario: No cuenta un color que no tiene
+- **WHEN** tiene cuatro corazones en la mano, hay un solo corazón en la mesa y un rival apuesta
+- **THEN** no juega como si tuviera color
+
+#### Scenario: Contra el azar
+- **WHEN** la IA básica juega 200 partidas de 4 jugadores contra jugadores que eligen acciones legales al azar
+- **THEN** gana claramente más de las que le corresponderían si todos fueran iguales
+
+### Requirement: IA del Tute habanero y arrastrado
+**En el habanero:**
+- Al agotarse el mazo, la IA del Tute (normal y difícil) MUST cantar capote solo cuando, con la mano del rival deducida de las cartas que faltan por salir, una búsqueda exacta con las obligaciones asegura que gana las ocho bazas.
+- Si el rival ha cantado capote, la IA MUST ganar una baza en cuanto tenga una carta que la gane.
+
+**En el Tute de 3:** la IA normal MUST cambiar el pinte cuando puede, salvo que la carta de cambio sea su único triunfo y el pinte no sea el As.
+
+En las dos modalidades, la IA MUST cumplir las garantías de siempre y ganar a jugadores al azar claramente más partidas de las que le corresponderían si todos fueran iguales.
+
+#### Scenario: Capote seguro
+- **WHEN** en el habanero se acaba el mazo, es el turno de la IA para salir y sus ocho cartas ganan todas las bazas contra cualquier juego legal del rival
+- **THEN** la IA canta capote
+
+#### Scenario: Sin capote dudoso
+- **WHEN** en el habanero se acaba el mazo y el rival puede ganar alguna baza con un juego legal
+- **THEN** la IA no canta capote
+
+#### Scenario: Romper el capote
+- **WHEN** el rival ha cantado capote y la IA puede ganar la baza en curso
+- **THEN** la IA echa una carta que gana la baza
+
+#### Scenario: Partidas del habanero
+- **WHEN** se juegan partidas de Tute habanero entre IAs con semillas distintas
+- **THEN** todas terminan sin ninguna acción ilegal
+
+### Requirement: IA del Tute gana-pierde con las reglas del cabrón
+Con las reglas del cabrón, la IA básica del Tute gana-pierde MUST:
+- **Sin ninguna baza, a por el mínimo:** al responder, si puede ganar la baza y lo que hay en la mesa más su carta no pasa de 10 tantos (o le quedan 5 cartas o menos), ganarla con la carta más alta; si es la última en jugar, ganarla siempre que pueda; al salir con 5 cartas o menos, salir con la más fuerte; y cuando no puede ganar, descartarse de las cartas más flojas y guardar las fuertes.
+- **A por el máximo, con 85 tantos o más:** salir con una carta baja y, obligada a ganar la baza, ganarla con la carta que menos tantos añade.
+- **Con 3 jugadores:** una vez empezada la mano, ir siempre a por el mínimo.
+
+Con 3 o 4 jugadores, MUST cumplir las garantías de siempre y llevarse menos penalizaciones que los jugadores al azar.
+
+#### Scenario: Asegurar una baza
+- **WHEN** con las reglas del cabrón la IA va a por el mínimo, no ha ganado ninguna baza y puede ganar la baza en curso, que no tiene tantos
+- **THEN** la gana con la carta más alta
+
+#### Scenario: Salir fuerte con pocas cartas
+- **WHEN** con las reglas del cabrón la IA va a por el mínimo, no ha ganado ninguna baza, sale y le quedan 3 cartas
+- **THEN** sale con la más fuerte
+
+#### Scenario: Cerca de 100 con 4
+- **WHEN** en el cabrón de 4 la IA va a por el máximo con 90 tantos y sale
+- **THEN** sale con una carta baja
+
+#### Scenario: Contra el azar
+- **WHEN** en el cabrón de 3 o de 4 la IA juega muchas partidas contra jugadores al azar
+- **THEN** se lleva menos penalizaciones que cada uno de ellos, de media
+
+#### Scenario: Partidas de 4
+- **WHEN** se juegan partidas del cabrón de 4 entre IAs con semillas distintas
+- **THEN** todas terminan sin ninguna acción ilegal
+
+### Requirement: IA del Guiñote arrastrado
+Los tres niveles de la IA del Guiñote MUST jugar el arrastrado de 3, 4 y 5 jugadores.
+- **Básica:** juega con el criterio de la IA del Tute arrastrado, con el orden y los tantos del Guiñote. Canta siempre que puede, y canta el tute si lo tiene. Con 3, cambia el pinte por el 7 salvo que el 7 sea su único triunfo y el pinte no sea el As.
+- **Difícil:** simula la mano sobre cartas reconstruidas, con el pinte o la carta del que reparte a la vista y los palos en los que cada rival ha fallado.
+
+Con 3, 4 y 5 jugadores, la IA MUST cumplir las garantías de siempre, y la difícil MUST ganar a la normal.
+
+#### Scenario: Cantar con la Sota
+- **WHEN** la IA acaba de ganar una baza y tiene el Rey y la Sota de un palo sin cantar
+- **THEN** canta
+
+#### Scenario: Partidas de 5
+- **WHEN** se juegan partidas del arrastrado de 5 entre IAs con semillas distintas
+- **THEN** todas terminan sin ninguna acción ilegal
+
+#### Scenario: La difícil gana a la normal
+- **WHEN** la IA difícil juega el arrastrado de 3 contra dos normales
+- **THEN** gana claramente más partidas de las que le tocarían
+
+### Requirement: IA del Mus sin parejas
+Los niveles de la IA del Mus MUST jugar el Mus de 2 y de 3 cada uno por su cuenta, igual que en parejas: la fácil con errores, y la normal y la difícil con la IA básica, que no simula.
+- **Básica:** decide por la fuerza de su mano en cada lance, como en parejas. Sin parejas, MUST pedir más fuerza para envidar, subir y querer cuantos más rivales sigan en el lance: con dos rivales en el lance, más que con uno.
+
+Con 2 y 3 jugadores, la IA MUST cumplir las garantías de siempre, y la normal MUST ganar más partidas que la fácil.
+
+#### Scenario: Partidas de 3
+- **WHEN** se juegan partidas del Mus de 3 entre IAs con semillas distintas
+- **THEN** todas terminan sin ninguna acción ilegal
+
+#### Scenario: Más rivales, más prudencia
+- **WHEN** la IA tiene la misma mano a Grande ante un envite de 2, una vez con un solo rival en el lance y otra con dos
+- **THEN** no lo quiere con dos rivales si con uno lo quiere por poco margen
+
+#### Scenario: La normal gana a la fácil
+- **WHEN** la IA normal juega el Mus de 3 contra dos fáciles
+- **THEN** gana más partidas de las que le tocarían
+
+### Requirement: IA de la Brisca al revés y a ciegas
+Los niveles de la IA de la Brisca MUST jugar las dos variantes, y en la Brisca normal MUST decidir igual que hasta ahora.
+- **Al revés, básica:** MUST intentar no ganar bazas: al responder, si alguna carta no gana la baza, echa la que no gana con más tantos; si todas ganan, la que menos tantos suma. Al salir, echa la carta con menos probabilidad de ganar. No cambia la muestra.
+- **Al revés, difícil:** MUST simular como en la normal, valorando que se lleva menos tantos que los rivales.
+- **A ciegas:** todos los niveles MUST echar una carta al azar entre las posiciones legales.
+
+Con las dos variantes, la IA MUST cumplir las garantías de siempre. Al revés, la normal MUST ganar a la fácil y la difícil a la normal.
+
+#### Scenario: Regalar la brisca
+- **WHEN** en la Brisca al revés el rival sale con el 3 de oros y la IA tiene el As de oros, la Sota de triunfo y el 4 de espadas
+- **THEN** echa el 4 de espadas, la única que no gana la baza
+
+#### Scenario: Ganar con lo mínimo
+- **WHEN** en la Brisca al revés todas las cartas de la IA ganan la baza
+- **THEN** echa la que menos tantos suma a la baza
+
+#### Scenario: Partidas a ciegas
+- **WHEN** se juegan partidas de Brisca a ciegas entre IAs con semillas distintas, con 2, 3 y 4 jugadores
+- **THEN** todas terminan sin ninguna acción ilegal
+
+#### Scenario: Fuerza al revés
+- **WHEN** la IA difícil juega la Brisca al revés contra la normal
+- **THEN** gana más partidas de las que le tocarían

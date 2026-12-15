@@ -12,14 +12,16 @@ Cada juego de la suite MUST pertenecer a una sola familia, y el menú principal 
 |---|---|
 | Solitarios | Klondike, FreeCell, Spider, Belle Lucie, Scorpion, Cuarenta ladrones, Canfield, Yukon, TriPeaks, Golf, Pirámide |
 | Bazas por puntos | Brisca, Tute, Guiñote, Tressette, Schnapsen, Sixty-Six, Belote, Klaverjas, Jass, Sueca, Bezique, Skat, Doppelkopf, Schafkopf, Sheepshead, Tysiacha, Piquet, Écarté, Butifarra, Manilla, Cuarenta y tres |
-| Bazas con contrato o subasta | Bridge, Whist, Picas, Oh Hell, Pocha, 500, Tresillo, Preference, Tute subastado, Cuatrola, Julepe, Euchre, Bourré, Tarot, Twenty-Nine, Briscola Chiamata, Boston |
+| Bazas con contrato o subasta | Bridge, Whist, Picas, Oh Hell, Pocha, 500, Tresillo, Preference, Tute subastado, Cuatrola, Julepe, Euchre, Bourré, Tarot, Twenty-Nine, Briscola Chiamata, Boston, Tomate |
 | Bazas para evitar | Corazones, Barbu, Rentz, Polignac, Tute gana-pierde |
-| Combinaciones | Chinchón, Remigio, Gin Rummy, Rummy 500, Canasta, Hand and Foot, Conquián, Pinacle, Cribbage, Escalera a cuarenta |
+| Combinaciones | Chinchón, Remigio, Gin Rummy, Rummy 500, Canasta, Hand and Foot, Conquián, Pinacle, Cribbage, Escalera a cuarenta, Continental |
 | Captura | Escoba, Scopa, Casino, Cuarenta, Pishti, Pesca, Casita robada, Cirulla |
-| Descarte | Ocho loco, Culo, Big Two, Durak, Cinquillo, Cuatro seises, Sevens, Mentiroso, Burro, Burro de bazas, Kings Corner, Spite & Malice, Crapette |
-| Envite y apuestas | Mus, Truco, Truc, Texas Hold'em, Póker de cinco cartas, Blackjack, Siete y media, Treinta y uno, Rams |
+| Descarte | Ocho loco, Culo, Big Two, Durak, Cinquillo, Cuatro seises, Sevens, Mentiroso, Burro, Burro de bazas, Kings Corner, Spite & Malice, Crapette, Tamalou, Eleusis |
+| Envite y apuestas | Mus, Truco, Truc, Texas Hold'em, Póker de cinco cartas, Blackjack, Siete y media, Treinta y uno, Rams, Giley, Póker chino, Omaha |
+| Tablero | 4 en raya, Dominó, Reversi, Molino, Damas, Backgammon, Ajedrez |
+| Dados | Generala |
 
-Al elegir una familia, el menú MUST mostrar sus juegos, cada uno con su nombre, su descripción y sus cartas de muestra, como hasta ahora. Desde ahí el jugador MUST poder abrir las opciones de un juego o volver a las familias. Al volver desde las opciones de un juego, el jugador MUST regresar a la vista de la que vino.
+Al elegir una familia, el menú MUST mostrar sus juegos, cada uno con su nombre, su descripción y su muestra: tres cartas en los juegos de naipes, como hasta ahora, una miniatura de su tablero en los juegos de tablero y unos dados en los de dados. Las tarjetas de las familias «Tablero» y «Dados» MUST mostrar la miniatura de su primer juego. Desde ahí el jugador MUST poder abrir las opciones de un juego o volver a las familias. Al volver desde las opciones de un juego, el jugador MUST regresar a la vista de la que vino.
 
 #### Scenario: Elegir un solitario
 - **WHEN** el jugador abre la aplicación y elige la familia «Solitarios»
@@ -33,12 +35,24 @@ Al elegir una familia, el menú MUST mostrar sus juegos, cada uno con su nombre,
 - **WHEN** se recorren todas las familias
 - **THEN** cada juego de la suite aparece exactamente una vez
 
+#### Scenario: La familia «Tablero»
+- **WHEN** el jugador elige la familia «Tablero»
+- **THEN** ve el 4 en raya y el Dominó, cada uno con su miniatura, y al elegir el Dominó se abren sus opciones
+
+#### Scenario: La familia «Dados»
+- **WHEN** el jugador elige la familia «Dados»
+- **THEN** ve la Generala con su miniatura de dados y, al elegirla, se abren sus opciones
+
 ### Requirement: Filtro por baraja
-El menú MUST ofrecer un filtro por baraja con tres valores: Todas (por defecto), Española y Francesa. Con Española o Francesa, el menú MUST mostrar solo los juegos que se juegan con esa baraja: el número de cada familia se recalcula y las familias que se quedan sin juegos no se muestran. Un juego que admite las dos barajas MUST aparecer con ambos filtros. El Tarot cuenta como francesa. El filtro elegido MUST recordarse en el dispositivo.
+El menú MUST ofrecer un filtro por baraja con tres valores: Todas (por defecto), Española y Francesa. Con Española o Francesa, el menú MUST mostrar solo los juegos que se juegan con esa baraja: el número de cada familia se recalcula y las familias que se quedan sin juegos no se muestran. Un juego que admite las dos barajas MUST aparecer con ambos filtros. El Tarot cuenta como francesa. Los juegos que no usan baraja, como los de tablero, MUST aparecer solo con «Todas». La búsqueda MUST seguir respetando el filtro. El filtro elegido MUST recordarse en el dispositivo.
 
 #### Scenario: Solo baraja española
 - **WHEN** el jugador elige el filtro «Española»
 - **THEN** la familia «Solitarios» no se muestra, y en «Bazas por puntos» aparecen la Brisca, el Tute y el Guiñote pero no el Skat
+
+#### Scenario: Los juegos sin baraja
+- **WHEN** el jugador elige el filtro «Francesa»
+- **THEN** la familia «Tablero» no se muestra, y vuelve a mostrarse al elegir «Todas»
 
 #### Scenario: El filtro se recuerda
 - **WHEN** el jugador elige «Francesa», cierra la aplicación y la vuelve a abrir
@@ -122,3 +136,16 @@ Como el Remigio se juega con la baraja española o, con la opción «Diez cartas
 #### Scenario: El Remigio con el filtro francesa
 - **WHEN** el jugador elige el filtro «Francesa» y abre la familia «Combinaciones»
 - **THEN** aparece el Remigio
+
+### Requirement: Familia «Magia»
+El menú MUST mostrar, después de las familias de juegos, la familia «Magia» con los ocho trucos de magia (spec trucos-magia), en el orden Afinidad de números, El piano, Cartas simpáticas, La frase mágica, Los tres paquetes, Un truco siempre posible, Haz lo mismo que yo y Transmisión mental. Su tarjeta MUST decir cuántos trucos tiene y cada truco MUST tener su tarjeta con el nombre, la descripción y tres cartas de muestra.
+
+Los trucos se hacen con cualquiera de las dos barajas, así que MUST aparecer con todos los filtros de baraja. El buscador MUST encontrar los trucos por su nombre y por la palabra «magia». Los trucos no cuentan entre los favoritos ni entre los últimos jugados.
+
+#### Scenario: Abrir la familia Magia
+- **WHEN** el usuario toca la tarjeta «Magia»
+- **THEN** ve las tarjetas de los ocho trucos y, al tocar una, se abre ese truco
+
+#### Scenario: Buscar un truco
+- **WHEN** el usuario escribe «piano» en el buscador
+- **THEN** aparece el truco «El piano»
