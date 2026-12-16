@@ -1,0 +1,18 @@
+{
+  "repositorio": "RealChess3d",
+  "carpeta": "src/board",
+  "commit": "d96861480448e5bdd4894cbb41065dea56419b01",
+  "cambiosSinCommit": false,
+  "fecha": "2026-12-15T23:11:04.699Z",
+  "archivos": [
+    "configuracion.js",
+    "cpu.js",
+    "model.js",
+    "moves.js",
+    "partida.js",
+    "pieces.js",
+    "rays.js",
+    "recuento.js",
+    "surface.js"
+  ]
+}

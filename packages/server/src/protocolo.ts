@@ -1,5 +1,5 @@
 import {
-  esJuegoEnRed,
+  IDS_JUEGOS_EN_RED,
   NIVELES_IA,
   type Asiento,
   type Fin,
@@ -12,12 +12,41 @@ import {
  * Mensajes JSON con un campo `tipo`. Sin dependencias de Node: lo importa también el cliente.
  */
 
+// ── Apps ─────────────────────────────────────────────────────────────────────
+
+/**
+ * Las apps que atiende el servidor (change salas-de-realchess3d): cada sala, y cada jugador del
+ * vestíbulo, es de una. Los mensajes sin `app` son de `juegos-de-mesa`, como los de los clientes
+ * publicados antes.
+ */
+export const IDS_APPS = ['juegos-de-mesa', 'realchess3d'] as const;
+export type IdApp = (typeof IDS_APPS)[number];
+export const APP_POR_DEFECTO: IdApp = 'juegos-de-mesa';
+
+/**
+ * Los ids de los juegos en red de cada app. Solo los ids: los juegos están en los catálogos del
+ * servidor (`catalogos.ts`), para que el cliente de esta suite no cargue los de otras apps.
+ */
+export const IDS_JUEGOS_DE_APP: Readonly<Record<IdApp, readonly string[]>> = {
+  'juegos-de-mesa': IDS_JUEGOS_EN_RED,
+  realchess3d: ['cubo'],
+};
+
+const esApp = (x: unknown): x is IdApp => (IDS_APPS as readonly unknown[]).includes(x);
+
+/** Un juego en red de alguna app; si es de la app del mensaje lo decide el servidor. */
+const esJuegoDeAlgunaApp = (x: unknown): x is string =>
+  typeof x === 'string' && IDS_APPS.some((app) => IDS_JUEGOS_DE_APP[app].includes(x));
+
 // ── Del cliente al servidor ──────────────────────────────────────────────────
 
 export type MensajeCliente =
   | {
       readonly tipo: 'crear';
-      readonly juego: IdJuegoRed;
+      /** Un juego del catálogo de la app; si no lo es, `juego-desconocido`. */
+      readonly juego: string;
+      /** Si falta, `juegos-de-mesa`. */
+      readonly app?: IdApp;
       readonly config: unknown;
       readonly nivel: NivelIA;
       readonly nombre: string;
@@ -26,8 +55,18 @@ export type MensajeCliente =
       /** La sala responde a esta petición de partida aceptada (change jugadores-conectados). */
       readonly peticion?: string;
     }
-  | { readonly tipo: 'unirse'; readonly codigo: string; readonly nombre: string }
-  | { readonly tipo: 'volver'; readonly codigo: string; readonly testigo: string }
+  | {
+      readonly tipo: 'unirse';
+      readonly codigo: string;
+      readonly nombre: string;
+      readonly app?: IdApp;
+    }
+  | {
+      readonly tipo: 'volver';
+      readonly codigo: string;
+      readonly testigo: string;
+      readonly app?: IdApp;
+    }
   | { readonly tipo: 'asiento'; readonly asiento: Asiento }
   | { readonly tipo: 'empezar' }
   | { readonly tipo: 'revancha' }
@@ -49,10 +88,12 @@ export type MensajeCliente =
       readonly visible: boolean;
       /** Nombres que ha silenciado: ni los ve ni recibe sus avisos. */
       readonly silenciados: readonly string[];
+      /** Solo ve, y solo avisa, a los jugadores de su app. */
+      readonly app?: IdApp;
     }
   | { readonly tipo: 'ausencia' }
   /** Desde la web, pide partida a un jugador de la app. */
-  | { readonly tipo: 'pedir'; readonly a: string; readonly juego: IdJuegoRed }
+  | { readonly tipo: 'pedir'; readonly a: string; readonly juego: string }
   /** Desde la sala, invita a un jugador de la lista. */
   | { readonly tipo: 'invitar'; readonly a: string; readonly silenciados?: readonly string[] }
   | { readonly tipo: 'responder'; readonly aviso: string; readonly acepta: boolean };
@@ -82,6 +123,10 @@ export interface Presente {
 }
 
 // ── Del servidor al cliente ──────────────────────────────────────────────────
+//
+// Los campos `juego` van tipados como `IdJuegoRed`, que es lo que recibe un cliente de esta
+// suite: el servidor solo le manda salas, partidas abiertas y avisos de su app. Un cliente de otra
+// app recibe ahí los ids de su catálogo (`IDS_JUEGOS_DE_APP`).
 
 export interface InfoAsiento {
   readonly nombre: string;
@@ -294,15 +339,18 @@ export function leerMensajeCliente(texto: string): MensajeCliente | null {
     return null;
   }
   if (!esObjeto(m)) return null;
+  if (m.app !== undefined && !esApp(m.app)) return null;
+  const app: IdApp = m.app ?? APP_POR_DEFECTO;
   switch (m.tipo) {
     case 'crear':
-      if (!esJuegoEnRed(m.juego) || !esObjeto(m.config) || !esNombre(m.nombre)) return null;
+      if (!esJuegoDeAlgunaApp(m.juego) || !esObjeto(m.config) || !esNombre(m.nombre)) return null;
       if (!NIVELES_IA.includes(m.nivel as NivelIA)) return null;
       if (m.asistido !== undefined && typeof m.asistido !== 'boolean') return null;
       if (m.peticion !== undefined && !esId(m.peticion)) return null;
       return {
         tipo: 'crear',
         juego: m.juego,
+        app,
         config: m.config,
         nivel: m.nivel as NivelIA,
         nombre: m.nombre.trim(),
@@ -318,9 +366,12 @@ export function leerMensajeCliente(texto: string): MensajeCliente | null {
         plataforma: m.plataforma,
         visible: m.visible,
         silenciados: m.silenciados,
+        app,
       };
     case 'pedir':
-      return esId(m.a) && esJuegoEnRed(m.juego) ? { tipo: 'pedir', a: m.a, juego: m.juego } : null;
+      return esId(m.a) && esJuegoDeAlgunaApp(m.juego)
+        ? { tipo: 'pedir', a: m.a, juego: m.juego }
+        : null;
     case 'invitar':
       if (!esId(m.a) || (m.silenciados !== undefined && !esNombres(m.silenciados))) return null;
       return { tipo: 'invitar', a: m.a, ...(m.silenciados ? { silenciados: m.silenciados } : {}) };
@@ -331,11 +382,11 @@ export function leerMensajeCliente(texto: string): MensajeCliente | null {
       return { tipo: 'ausencia' };
     case 'unirse':
       if (!esCodigo(m.codigo) || !esNombre(m.nombre)) return null;
-      return { tipo: 'unirse', codigo: m.codigo, nombre: m.nombre.trim() };
+      return { tipo: 'unirse', codigo: m.codigo, nombre: m.nombre.trim(), app };
     case 'volver':
       if (!esCodigo(m.codigo) || typeof m.testigo !== 'string' || m.testigo.length > 64)
         return null;
-      return { tipo: 'volver', codigo: m.codigo, testigo: m.testigo };
+      return { tipo: 'volver', codigo: m.codigo, testigo: m.testigo, app };
     case 'asiento':
       return esEntero(m.asiento) ? { tipo: 'asiento', asiento: m.asiento } : null;
     case 'jugar':

@@ -14,6 +14,7 @@ describe('mensajes del cliente', () => {
       nivel: 'normal',
       nombre: 'Ana',
       asistido: false,
+      app: 'juegos-de-mesa',
     });
     expect(leer({ tipo: 'unirse', codigo: 'ABCDE', nombre: 'Luis' })).toMatchObject({
       tipo: 'unirse',
@@ -53,6 +54,38 @@ describe('mensajes del cliente', () => {
     expect(leer({ tipo: 'jugar', accion: {}, n: 1.5 })).toBeNull();
     expect(leer({ tipo: 'pausa', activa: 'si' })).toBeNull();
     expect(leerMensajeCliente(' '.repeat(TAMANO_MAXIMO + 1))).toBeNull();
+  });
+
+  it('un mensaje sin app es de juegos-de-mesa y una app desconocida no vale', () => {
+    const crear = { tipo: 'crear', juego: 'brisca', config: {}, nivel: 'normal', nombre: 'A' };
+    const presencia = {
+      tipo: 'presencia',
+      nombre: 'A',
+      plataforma: 'web',
+      visible: true,
+      silenciados: [],
+    };
+    const unirse = { tipo: 'unirse', codigo: 'ABCDE', nombre: 'A' };
+    const volver = { tipo: 'volver', codigo: 'ABCDE', testigo: 'x' };
+    for (const m of [crear, presencia, unirse, volver]) {
+      expect(leer(m)).toMatchObject({ app: 'juegos-de-mesa' });
+      expect(leer({ ...m, app: 'realchess3d' })).toMatchObject({ app: 'realchess3d' });
+      expect(leer({ ...m, app: 'otra' })).toBeNull();
+      expect(leer({ ...m, app: 3 })).toBeNull();
+    }
+  });
+
+  it('el juego tiene que ser de alguna app; si es de la del mensaje lo decide el servidor', () => {
+    const crear = { tipo: 'crear', config: {}, nivel: 'normal', nombre: 'A' };
+    expect(leer({ ...crear, juego: 'cubo', app: 'realchess3d' })).toMatchObject({ juego: 'cubo' });
+    // Sin app también se lee: el servidor responde `juego-desconocido`.
+    expect(leer({ ...crear, juego: 'cubo' })).toMatchObject({
+      juego: 'cubo',
+      app: 'juegos-de-mesa',
+    });
+    expect(leer({ ...crear, juego: 'damas3d', app: 'realchess3d' })).toBeNull();
+    expect(leer({ tipo: 'pedir', a: 'abcdef01', juego: 'cubo' })).toMatchObject({ juego: 'cubo' });
+    expect(leer({ tipo: 'pedir', a: 'abcdef01', juego: 'klondike' })).toBeNull();
   });
 
   it('el permiso del modo asistido es opcional y booleano', () => {

@@ -3,6 +3,7 @@ import { createServer, type IncomingMessage } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { WebSocketServer, type WebSocket } from 'ws';
 import {
+  APP_POR_DEFECTO,
   LARGO_CODIGO,
   LETRAS_CODIGO,
   leerMensajeCliente,
@@ -107,9 +108,9 @@ export function crearServidor(opciones: OpcionesServidor): Promise<Servidor> {
   const vestibulo = new Vestibulo({
     enviar,
     id: () => randomBytes(8).toString('hex'),
-    salasAbiertas: () => {
+    salasAbiertas: (app) => {
       const t = ahora();
-      return [...salas.values()].flatMap((s) => s.abierta(t) ?? []);
+      return [...salas.values()].flatMap((s) => (s.app === app ? (s.abierta(t) ?? []) : []));
     },
   });
   let temporizadorVestibulo: ReturnType<typeof setTimeout> | undefined;
@@ -215,7 +216,8 @@ export function crearServidor(opciones: OpcionesServidor): Promise<Servidor> {
         return reprogramarVestibulo();
       }
       const sala = salas.get(m.codigo);
-      if (!sala) return error(c.id, 'sin-sala');
+      // Una sala de otra app se trata como si no existiera: no se dice que el código está en uso.
+      if (!sala || sala.app !== (m.app ?? APP_POR_DEFECTO)) return error(c.id, 'sin-sala');
       const r =
         m.tipo === 'unirse' ? sala.unirse(m.nombre, c.id, t) : sala.volver(m.testigo, c.id, t);
       if (!r.ok) return error(c.id, r.codigo);
@@ -258,7 +260,7 @@ export function crearServidor(opciones: OpcionesServidor): Promise<Servidor> {
           const nombre = sala.nombreDe(asiento) ?? '';
           r = nombrePermitido(nombre)
             ? vestibulo.invitar(
-                { conexion: c.id, nombre, silenciados: m.silenciados },
+                { conexion: c.id, app: sala.app, nombre, silenciados: m.silenciados },
                 m.a,
                 sala.juego,
                 sala.codigo,

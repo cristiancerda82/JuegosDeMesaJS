@@ -1,5 +1,14 @@
 import type { IdJuegoRed } from '@juegos/engine';
-import type { CodigoError, MensajeServidor, Plataforma, Presente, SalaAbierta } from './protocolo';
+import {
+  APP_POR_DEFECTO,
+  IDS_JUEGOS_DE_APP,
+  type CodigoError,
+  type IdApp,
+  type MensajeServidor,
+  type Plataforma,
+  type Presente,
+  type SalaAbierta,
+} from './protocolo';
 import type { IdConexion } from './sala';
 
 /**
@@ -7,6 +16,9 @@ import type { IdConexion } from './sala';
  * red», las invitaciones que se mandan desde una sala de la app y las peticiones de partida que
  * se hacen desde la web. Es puro, como `Sala`: recibe la hora en cada llamada y envía los
  * mensajes con `enviar`.
+ *
+ * Cada app tiene su propio vestíbulo dentro de este (change salas-de-realchess3d): un jugador solo
+ * ve, y solo avisa, a los de su app, y solo ve las salas abiertas de su app.
  */
 
 /** Un aviso sin respuesta caduca pasado este tiempo. */
@@ -20,13 +32,14 @@ export interface DependenciasVestibulo {
   enviar(conexion: IdConexion, mensaje: MensajeServidor): void;
   /** Un identificador nuevo, aleatorio y efímero. */
   id(): string;
-  /** Las salas que esperan jugadores, para «Partidas abiertas» (change salas-abiertas). */
-  salasAbiertas?(): readonly SalaAbierta[];
+  /** Las salas de una app que esperan jugadores, para «Partidas abiertas» (change salas-abiertas). */
+  salasAbiertas?(app: IdApp): readonly SalaAbierta[];
 }
 
 interface Jugador {
   readonly id: string;
   readonly conexion: IdConexion;
+  readonly app: IdApp;
   readonly nombre: string;
   readonly plataforma: Plataforma;
   readonly visible: boolean;
@@ -42,7 +55,8 @@ interface Aviso {
   readonly nombreOrigen: string;
   /** Identificador en la lista de quien lo recibe. */
   readonly destino: string;
-  readonly juego: IdJuegoRed;
+  /** Un juego del catálogo de la app de los dos. */
+  readonly juego: string;
   /** Código de la sala, en las invitaciones. */
   readonly codigo: string | null;
   readonly desde: number;
@@ -81,6 +95,8 @@ export class Vestibulo {
       readonly plataforma: Plataforma;
       readonly visible: boolean;
       readonly silenciados: readonly string[];
+      /** Si falta, `juegos-de-mesa`. */
+      readonly app?: IdApp;
     },
     ahora: number,
   ): Respuesta {
@@ -89,6 +105,7 @@ export class Vestibulo {
     this.#jugadores.set(conexion, {
       id: previo?.id ?? this.#deps.id(),
       conexion,
+      app: datos.app ?? APP_POR_DEFECTO,
       nombre: datos.nombre,
       plataforma: datos.plataforma,
       visible: datos.visible,
@@ -114,9 +131,10 @@ export class Vestibulo {
   }
 
   /** Desde la web, pide partida a un jugador de la app. */
-  pedir(conexion: IdConexion, a: string, juego: IdJuegoRed, ahora: number): Respuesta {
+  pedir(conexion: IdConexion, a: string, juego: string, ahora: number): Respuesta {
     const yo = this.#jugadores.get(conexion);
     if (!yo) return mal('no-en-vestibulo');
+    if (!IDS_JUEGOS_DE_APP[yo.app].includes(juego)) return mal('juego-desconocido');
     const destino = this.#porId(a);
     if (!destino || destino.plataforma !== 'app' || !this.#seVen(yo, destino)) {
       return mal('jugador-no-disponible');
@@ -137,11 +155,13 @@ export class Vestibulo {
   invitar(
     origen: {
       readonly conexion: IdConexion;
+      /** La app de la sala desde la que invita. */
+      readonly app?: IdApp;
       readonly nombre: string;
       readonly silenciados?: readonly string[] | undefined;
     },
     a: string,
-    juego: IdJuegoRed,
+    juego: string,
     codigo: string,
     ahora: number,
   ): Respuesta {
@@ -149,6 +169,7 @@ export class Vestibulo {
     const silenciados = new Set((origen.silenciados ?? []).map(clave));
     if (
       !destino ||
+      destino.app !== (origen.app ?? APP_POR_DEFECTO) ||
       destino.silenciados.has(clave(origen.nombre)) ||
       silenciados.has(clave(destino.nombre))
     ) {
@@ -217,8 +238,9 @@ export class Vestibulo {
     return [...this.#jugadores.values()].find((j) => j.id === id);
   }
 
-  /** Dos jugadores se ven si ninguno ha silenciado al otro. */
+  /** Dos jugadores se ven si son de la misma app y ninguno ha silenciado al otro. */
   #seVen(a: Jugador, b: Jugador): boolean {
+    if (a.app !== b.app) return false;
     return !a.silenciados.has(clave(b.nombre)) && !b.silenciados.has(clave(a.nombre));
   }
 
@@ -239,7 +261,7 @@ export class Vestibulo {
       readonly nombreOrigen: string;
     },
     destino: Jugador,
-    juego: IdJuegoRed,
+    juego: string,
     codigo: string | null,
     ahora: number,
   ) {
@@ -259,7 +281,8 @@ export class Vestibulo {
       id: a.id,
       de: a.nombreOrigen,
       aviso: a.tipo,
-      juego,
+      // De la app de quien lo recibe (ver la nota de `protocolo.ts`).
+      juego: juego as IdJuegoRed,
       codigo,
       quedanMs: AVISO_MS,
     });
@@ -295,8 +318,13 @@ export class Vestibulo {
   #difundir() {
     if (this.#jugadores.size === 0) return;
     const avisando = new Set([...this.#avisos.values()].map((a) => a.destino));
-    const salas = this.#deps.salasAbiertas?.() ?? [];
+    const salasDe = new Map<IdApp, readonly SalaAbierta[]>();
     for (const yo of this.#jugadores.values()) {
+      let salas = salasDe.get(yo.app);
+      if (salas === undefined) {
+        salas = this.#deps.salasAbiertas?.(yo.app) ?? [];
+        salasDe.set(yo.app, salas);
+      }
       const lista: Presente[] = [...this.#jugadores.values()]
         .filter((j) => j.conexion === yo.conexion || (j.visible && this.#seVen(yo, j)))
         .map((j) => ({

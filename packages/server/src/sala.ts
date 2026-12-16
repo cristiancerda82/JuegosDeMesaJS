@@ -2,7 +2,6 @@ import {
   crearAzar,
   Generador,
   igualesJSON,
-  JUEGOS_EN_RED,
   type Asiento,
   type EstadoAzar,
   type Fin,
@@ -10,9 +9,12 @@ import {
   type JuegoEnRed,
   type NivelIA,
 } from '@juegos/engine';
+import { juegoDeApp } from './catalogos';
 import {
+  APP_POR_DEFECTO,
   MENSAJES_ERROR,
   type CodigoError,
+  type IdApp,
   type InfoAsiento,
   type MensajeServidor,
   type RelojPartida,
@@ -87,7 +89,10 @@ const mal = (codigo: CodigoError): Respuesta<never> => ({ ok: false, codigo });
 
 export class Sala {
   readonly codigo: string;
-  readonly juego: IdJuegoRed;
+  /** La app de la sala: solo la ven y solo entran en ella los jugadores de esa app. */
+  readonly app: IdApp;
+  /** Un juego del catálogo de su app. */
+  readonly juego: string;
   readonly config: unknown;
   readonly nivel: NivelIA;
   /** Modo asistido permitido: vale para toda la sala, revanchas incluidas. */
@@ -122,7 +127,9 @@ export class Sala {
 
   private constructor(
     codigo: string,
-    juego: IdJuegoRed,
+    app: IdApp,
+    juego: string,
+    def: JuegoEnRed,
     config: unknown,
     nivel: NivelIA,
     asistido: boolean,
@@ -130,11 +137,12 @@ export class Sala {
     deps: Dependencias,
   ) {
     this.codigo = codigo;
+    this.app = app;
     this.juego = juego;
     this.config = config;
     this.nivel = nivel;
     this.asistido = asistido;
-    this.#def = JUEGOS_EN_RED[juego];
+    this.#def = def;
     this.#deps = deps;
     this.#jugadores = new Array<Jugador | null>(asientos).fill(null);
   }
@@ -143,7 +151,9 @@ export class Sala {
   static crear(
     datos: {
       codigo: string;
-      juego: IdJuegoRed;
+      /** Si falta, `juegos-de-mesa`. */
+      app?: IdApp;
+      juego: string;
       config: unknown;
       nivel: NivelIA;
       nombre: string;
@@ -156,12 +166,16 @@ export class Sala {
     },
     deps: Dependencias,
   ): Respuesta<Sala> {
-    const def = JUEGOS_EN_RED[datos.juego];
+    const app = datos.app ?? APP_POR_DEFECTO;
+    const def = juegoDeApp(app, datos.juego);
+    if (def === null) return mal('juego-desconocido');
     const prueba = def.juego.crear(datos.config, 'prueba');
     if (!prueba.ok) return mal('config-invalida');
     const sala = new Sala(
       datos.codigo,
+      app,
       datos.juego,
+      def,
       datos.config,
       datos.nivel,
       datos.asistido === true,
@@ -212,7 +226,8 @@ export class Sala {
     if (quedanMs === null || ocupados >= this.#jugadores.length) return null;
     return {
       codigo: this.codigo,
-      juego: this.juego,
+      // Solo la ven los jugadores de su app (ver la nota de `protocolo.ts`).
+      juego: this.juego as IdJuegoRed,
       anfitrion: this.#jugadores[this.#anfitrion]?.nombre ?? '',
       ocupados,
       asientos: this.#jugadores.length,
@@ -694,7 +709,7 @@ export class Sala {
     const mensaje: MensajeServidor = {
       tipo: 'sala',
       codigo: this.codigo,
-      juego: this.juego,
+      juego: this.juego as IdJuegoRed,
       config: this.config,
       nivel: this.nivel,
       asistido: this.asistido,

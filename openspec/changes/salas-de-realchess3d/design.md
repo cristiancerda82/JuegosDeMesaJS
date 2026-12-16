@@ -45,8 +45,10 @@ El agente recibe la vista y las legales, llama a `elegirJugada(partida, { azar }
 
 ### 7. Copia del motor con script
 `scripts/copiar-realchess3d.mjs` copia `../RealChess3d/src/board/*.js` a `packages/server/src/realchess3d/board/` y escribe `ORIGEN.json` con el commit (`git rev-parse HEAD` de esa carpeta) y la fecha. Un test de Vitest:
-- si existe `../RealChess3d`, compara byte a byte y falla con "vuelve a copiar con `pnpm copiar:realchess3d`";
+- si existe `../RealChess3d`, compara archivo por archivo y falla con "vuelve a copiar con `pnpm copiar:realchess3d`";
 - si no existe (CI, Railway), se salta.
+
+Los saltos de línea no cuentan: en el disco de RealChess3d hay archivos con CRLF y otros con LF, aunque en su repositorio todos son LF. Por eso el script guarda la copia con LF y el test compara sin tener en cuenta los saltos de línea. `ORIGEN.json` anota además si `src/board` tenía cambios sin commit al copiar.
 
 Los `.js` copiados entran en el build de Vite del servidor tal cual. Se excluyen de ESLint y Prettier: son código de otro repositorio y no se editan acá.
 - *Alternativas descartadas:* dependencia de git (repo privado, haría falta un token en Railway), submódulo (mismo problema de credenciales) y hacer público el repositorio (decisión del usuario).

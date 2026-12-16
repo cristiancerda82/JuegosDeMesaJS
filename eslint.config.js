@@ -15,6 +15,8 @@ export default tseslint.config(
       'packages/client/src/cartas/temas/propios/vendor/',
       // Proyecto Android generado por Capacitor (red-publica-movil).
       'packages/movil/android/',
+      // Motor del cubo de RealChess3d: copia sin cambios de otro repositorio (salas-de-realchess3d).
+      'packages/server/src/realchess3d/board/',
     ],
   },
   js.configs.recommended,
