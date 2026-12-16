@@ -85,6 +85,7 @@
     ConfigCuatroEnRaya,
     ConfigDomino,
     ConfigMatador,
+    ConfigTrenMexicano,
     ConfigGenerala,
     ConfigReversi,
     ConfigMolino,
@@ -287,6 +288,7 @@
     matadorConfig.puntosPartida = PUNTOS_DEFECTO_MATADOR[fichas];
     if (fichas === 6 && matadorConfig.jugadores > 4) matadorConfig.jugadores = 2;
   });
+  let trenConfig: Editable<ConfigTrenMexicano> = $state({ ...JUEGOS.trenMexicano.configPorDefecto, manos: 13 });
   let generalaConfig: Editable<ConfigGenerala> = $state({ ...JUEGOS.generala.configPorDefecto });
   let reversiConfig: Editable<ConfigReversi> = $state({ ...JUEGOS.reversi.configPorDefecto });
   let molinoConfig: Editable<ConfigMolino> = $state({ ...JUEGOS.molino.configPorDefecto });
@@ -506,6 +508,7 @@
         capicua: dominoClasica && (dominoConfig.capicua ?? false),
       },
       matador: matadorConfig,
+      trenMexicano: trenConfig,
       ecarte: ecarteConfig,
       tysiacha: tysiachaConfig,
       sheepshead: sheepsheadConfig,
@@ -1066,6 +1069,16 @@
         {#each PUNTOS_MATADOR as p (p)}
           <label><input type="radio" bind:group={matadorConfig.puntosPartida} value={p} data-testid="matador-puntos-{p}" /> {T.opciones.puntosN(p)}</label>
         {/each}
+      </Eleccion>
+    {:else if juego === 'trenMexicano'}
+      <Eleccion titulo={T.opciones.jugadores} testid="tren-jugadores">
+        {#each [2, 3, 4, 5, 6, 7, 8] as const as j (j)}
+          <label><input type="radio" bind:group={trenConfig.jugadores} value={j} data-testid="tren-{j}" /> {T.opciones.jugadoresTren(j)}</label>
+        {/each}
+      </Eleccion>
+      <Eleccion titulo={T.opciones.manosTren} testid="tren-manos">
+        <label><input type="radio" bind:group={trenConfig.manos} value={13} data-testid="tren-manos-13" /> {T.opciones.manosTrenCompleta}</label>
+        <label><input type="radio" bind:group={trenConfig.manos} value={7} data-testid="tren-manos-7" /> {T.opciones.manosTrenCorta}</label>
       </Eleccion>
     {:else if juego === 'escaleraCuarenta'}
       <Eleccion titulo={T.opciones.jugadores}>

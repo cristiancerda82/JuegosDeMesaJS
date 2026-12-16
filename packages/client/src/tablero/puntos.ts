@@ -1,4 +1,10 @@
 /** Posición de los puntos de cada número en un cuadrado de 100 × 100, como en los dados y las fichas de dominó de verdad. */
+/** Las dos columnas de los lados del 10 al 12, con cuatro filas. */
+const LADOS_DOCE: readonly (readonly [number, number])[] = [18, 39, 61, 82].flatMap((y) => [
+  [22, y] as const,
+  [78, y] as const,
+]);
+
 export const PUNTOS: Readonly<Record<number, readonly (readonly [number, number])[]>> = {
   0: [],
   1: [[50, 50]],
@@ -63,4 +69,9 @@ export const PUNTOS: Readonly<Record<number, readonly (readonly [number, number]
     [50, 76],
     [76, 76],
   ],
+  // Del 10 al 12, para el Tren mexicano de doble 12 (change juego-tren-mexicano): las dos columnas
+  // de los lados con cuatro filas y, en medio, dos, tres o cuatro puntos.
+  10: [...LADOS_DOCE, [50, 39], [50, 61]],
+  11: [...LADOS_DOCE, [50, 28], [50, 50], [50, 72]],
+  12: [...LADOS_DOCE, [50, 18], [50, 39], [50, 61], [50, 82]],
 };

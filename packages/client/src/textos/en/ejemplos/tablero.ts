@@ -99,6 +99,32 @@ export const TABLERO = {
       ganas: 'You win and score',
     },
   },
+  trenMexicano: {
+    donde: {
+      descripcion:
+        'With the 12 as the station, your train ends in 5 and the Mexican train in 9; opponent 1’s train is open and ends in 3, and opponent 2’s is closed and ends in 7. With the hand 5-8, 9-1, 3-6, 7-2 and 4-4:',
+      titulo: 'Where you can play',
+      propio: (n: number) => `Your train (${n})`,
+      mexicano: (n: number) => `Mexican train (${n})`,
+      abierto: (n: number) => `Opponent 1, open (${n})`,
+      cerrado: (n: number) => `Opponent 2, closed (${n})`,
+      ninguna: 'None',
+    },
+    doble: {
+      descripcion:
+        'You play the 7-7 on your train: it must be covered with a 7 before anyone plays on another train.',
+      titulo: 'Covering a double',
+      filas: [
+        ['You play the 7-7', 'You play again'],
+        ['You have the 7-2', 'You play it on your train and cover the double'],
+        [
+          'You have no 7',
+          'You draw; if you still can’t play, you pass and your train is left open',
+        ],
+        ['Until it is covered', 'The others can only play a 7 on your train'],
+      ],
+    },
+  },
   cuatroEnRaya: {
     linea: {
       descripcion:

@@ -172,6 +172,9 @@ export const ES = {
     cuatroEnRaya: '4 en raya',
     cuatroEnRayaDesc:
       'Suelta tus fichas por turnos en un tablero de pie y alinea cuatro en horizontal, vertical o diagonal antes que tu rival.',
+    trenMexicano: 'Tren mexicano',
+    trenMexicanoDesc:
+      'Dominó de doble 12 de 2 a 8 jugadores: alarga tu tren desde la estación, usa el mexicano y los trenes abiertos, y termina con menos puntos.',
     matador: 'Matador',
     matadorDesc:
       'Dominó de sumar: cada ficha suma 7 con el extremo que toca, y las matadoras entran en cualquier parte. Domina o cierra y llega a 100.',
@@ -662,6 +665,10 @@ export const ES = {
     seisCadaUno: '6 jugadores, cada uno por su cuenta',
     matadorDobleSeis: 'Doble 6 (28 fichas): se suma 7',
     matadorDobleNueve: 'Doble 9 (55 fichas): se suma 10',
+    jugadoresTren: (n: number) => `${n} jugadores`,
+    manosTren: 'Partida',
+    manosTrenCompleta: '13 manos, del doble 12 al doble blanco',
+    manosTrenCorta: 'Corta: 7 manos, del doble 12 al doble 6',
     roboDomino: 'Si no tiene ficha que case',
     roboHastaPoder: 'Roba hasta poder poner',
     roboUna: 'Roba una: si casa, la pone; si no, pasa',
@@ -3085,6 +3092,35 @@ export const ES = {
     poneMatadora: (quien: string, f: string, abierto: number) =>
       `${quien} pone la matadora ${f} y deja el ${abierto}`,
     fichaMatadora: (f: string) => `Ficha ${f.replace('-', ' y ')}, matadora`,
+  },
+
+  trenMexicano: {
+    mexicano: 'Tren mexicano',
+    tuTren: 'Tu tren',
+    trenDe: (q: string) => `Tren de ${q}`,
+    enMexicano: 'en el tren mexicano',
+    enSuTren: 'en su tren',
+    enTuTren: 'en tu tren',
+    enTrenDe: (q: string) => `en el tren de ${q}`,
+    tuTurno: 'Tu turno: pon una ficha en tu tren, en el mexicano o en uno abierto',
+    eligeTren: 'Elige en qué tren la pones',
+    debesRobar: 'No tienes ficha que case: roba del pozo',
+    debesPasar: 'No puedes poner: pasa y tu tren queda abierto',
+    cubreTu: (f: string) => `Tu turno: cubre el ${f}`,
+    hayQueCubrir: (f: string) => `Hay que cubrir el ${f}`,
+    pone: (q: string, f: string, donde: string) => `${q} pone el ${f} ${donde}`,
+    pasa: (q: string) => `${q} pasa y deja su tren abierto`,
+    estacion: (n: number) => `Estación: el doble ${n}`,
+    manoDe: (k: number, t: number) => `Mano ${k} de ${t}`,
+    trenes: 'Los trenes',
+    filaTren: (t: string, n: number, extremo: number, abierto: boolean) =>
+      `${t}: ${n === 1 ? '1 ficha' : `${n} fichas`}, extremo ${extremo}${abierto ? ', abierto' : ''}`,
+    abierto: 'Abierto: cualquiera puede poner en él',
+    sale: (n: number) => `Sale del ${n}`,
+    dominoTuyo: '¡Dominó! Te quedas sin fichas',
+    dominoDe: (q: string) => `Dominó de ${q}: se queda sin fichas`,
+    cierre: 'Nadie puede poner: se cierra la mano',
+    finMano: (k: number, t: number) => `Fin de la mano ${k} de ${t}`,
   },
 
   cuatroEnRaya: {

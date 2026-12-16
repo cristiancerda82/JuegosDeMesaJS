@@ -89,6 +89,9 @@ export const INTERFAZ = {
     cuatroEnRaya: 'Four in a Row',
     cuatroEnRayaDesc:
       'Drop your discs in turn on an upright board and line up four horizontally, vertically or diagonally before your opponent.',
+    trenMexicano: 'Mexican Train',
+    trenMexicanoDesc:
+      'Double-twelve dominoes for 2 to 8 players: grow your train from the station, use the Mexican train and the open trains, and finish with the fewest points.',
     matador: 'Matador',
     matadorDesc:
       'Dominoes by addition: each tile must add up to 7 with the end it touches, and the matadors fit anywhere. Go out or block the game and reach 100.',
@@ -576,6 +579,10 @@ export const INTERFAZ = {
     seisCadaUno: '6 players, each on their own',
     matadorDobleSeis: 'Double six (28 tiles): add up to 7',
     matadorDobleNueve: 'Double nine (55 tiles): add up to 10',
+    jugadoresTren: (n: number) => `${n} players`,
+    manosTren: 'Game',
+    manosTrenCompleta: '13 hands, from double 12 to double blank',
+    manosTrenCorta: 'Short: 7 hands, from double 12 to double 6',
     roboDomino: 'With no tile that matches',
     roboHastaPoder: 'Draw until you can play',
     roboUna: 'Draw one: play it if it matches, otherwise pass',

@@ -94,6 +94,29 @@ export const TABLERO = {
       ganas: 'Ganas tú y sumas',
     },
   },
+  trenMexicano: {
+    donde: {
+      descripcion:
+        'Con la estación del 12, tu tren termina en 5 y el mexicano en 9; el tren del rival 1 está abierto y termina en 3, y el del rival 2 está cerrado y termina en 7. Con la mano 5-8, 9-1, 3-6, 7-2 y 4-4:',
+      titulo: 'Dónde se puede poner',
+      propio: (n: number) => `Tu tren (${n})`,
+      mexicano: (n: number) => `Tren mexicano (${n})`,
+      abierto: (n: number) => `Rival 1, abierto (${n})`,
+      cerrado: (n: number) => `Rival 2, cerrado (${n})`,
+      ninguna: 'Ninguna',
+    },
+    doble: {
+      descripcion:
+        'Pones el 7-7 en tu tren: hay que cubrirlo con un 7 antes de que nadie ponga en otro tren.',
+      titulo: 'El doble por cubrir',
+      filas: [
+        ['Pones el 7-7', 'Vuelves a jugar'],
+        ['Tienes el 7-2', 'Lo pones en tu tren y cubres el doble'],
+        ['No tienes un 7', 'Robas; si sigues sin poder, pasas y tu tren queda abierto'],
+        ['Mientras no se cubre', 'Los demás solo pueden poner un 7 en tu tren'],
+      ],
+    },
+  },
   cuatroEnRaya: {
     linea: {
       descripcion:

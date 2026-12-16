@@ -14,6 +14,8 @@ import {
   matador,
   numerosFicha,
   type EstadoMatador,
+  trenMexicano,
+  type EstadoTrenMexicano,
   ponerFicha,
   puntosFicha,
   type EnLinea,
@@ -35,6 +37,8 @@ import {
   CIERRE_NOSOTROS,
   EXTREMOS_SUMA_MATADOR,
   MANO_SUMA_MATADOR,
+  MANO_DONDE_TREN,
+  MESA_DONDE_TREN,
   FICHAS_PUNTOS,
   JUGADAS_GENERALA,
   partidaPastor,
@@ -231,6 +235,58 @@ test('Matador: lo que se puede poner y el cierre por diferencias, como en el mot
   expect(res.motivo).toBe('cierre');
   expect(res.ganador).toBe(0);
   expect(cierre.filas[3]![1]).toContain(`= ${res.puntos}`);
+});
+
+test('Tren mexicano: dónde se puede poner y el doble por cubrir, como en el motor', () => {
+  const donde = tablero.ejemplo('trenMexicano', 'donde', 'tabla');
+  // En tu tren, en el mexicano y en el abierto del rival 1; nunca en el cerrado del rival 2.
+  expect(donde.filas.map((f) => f[1])).toEqual([
+    '5-8',
+    '9-1',
+    '3-6',
+    T.ayuda.ejemplos.trenMexicano.donde.ninguna,
+  ]);
+
+  const r = trenMexicano.crear({ jugadores: 3, manos: 7 }, 'ejemplo-tren');
+  if (!r.ok) throw new Error(r.error);
+  const base: EstadoTrenMexicano = { ...r.valor, ...MESA_DONDE_TREN, turno: 0 };
+  const e: EstadoTrenMexicano = { ...base, manos: [[...MANO_DONDE_TREN], ['1-1'], ['2-2']] };
+  const legales = trenMexicano
+    .accionesLegales(e, 0)
+    .map((a) => (a.tipo === 'poner' ? `${a.ficha}@${a.tren}` : a.tipo));
+  expect(legales.sort()).toEqual(['3-6@1', '5-8@0', '9-1@mexicano']);
+
+  // El doble: con el tren propio en 7, pones el 7-7 y vuelves a jugar, solo en ese tren.
+  const tren7 = {
+    ...base,
+    trenes: [MESA_DONDE_TREN.trenes[2]!, MESA_DONDE_TREN.trenes[1]!, MESA_DONDE_TREN.trenes[0]!],
+  };
+  const conSiete = trenMexicano.transicion(
+    { ...tren7, manos: [['7-7', '7-2', '5-5'], ['7-4'], ['2-2']] },
+    0,
+    { tipo: 'poner', ficha: '7-7', tren: 0 },
+  );
+  expect(conSiete.turno).toBe(0);
+  expect(trenMexicano.accionesLegales(conSiete, 0)).toEqual([
+    { tipo: 'poner', ficha: '7-2', tren: 0 },
+  ]);
+
+  // Sin un 7: roba, pasa, su tren queda abierto y el siguiente solo puede cubrir el doble.
+  const sinSiete = trenMexicano.transicion(
+    { ...tren7, pozo: ['1-3', '0-0'], manos: [['7-7', '5-5'], ['7-4', '9-9', '3-3'], ['2-2']] },
+    0,
+    { tipo: 'poner', ficha: '7-7', tren: 0 },
+  );
+  expect(trenMexicano.accionesLegales(sinSiete, 0)).toEqual([{ tipo: 'robar' }]);
+  const robada = trenMexicano.transicion(sinSiete, 0, { tipo: 'robar' });
+  expect(trenMexicano.accionesLegales(robada, 0)).toEqual([{ tipo: 'pasar' }]);
+  const pasada = trenMexicano.transicion(robada, 0, { tipo: 'pasar' });
+  expect(pasada.trenes[0]!.abierto).toBe(true);
+  expect(pasada.turno).toBe(1);
+  expect(trenMexicano.accionesLegales(pasada, 1)).toEqual([
+    { tipo: 'poner', ficha: '7-4', tren: 0 },
+  ]);
+  expect(tablero.ejemplo('trenMexicano', 'doble', 'tabla').filas).toHaveLength(4);
 });
 
 test('Generala: lo que vale cada jugada y el full servido, como en el motor', () => {

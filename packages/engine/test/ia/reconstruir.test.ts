@@ -190,10 +190,13 @@ import { reconstruirCrapette } from '../../src/ia/reconstruir/crapette';
 import { crapette } from '../../src/juegos/crapette';
 import { iaDominoBasica } from '../../src/ia/domino-basica';
 import { iaMatadorBasica } from '../../src/ia/matador-basica';
+import { iaTrenMexicanoBasica } from '../../src/ia/tren-mexicano-basica';
 import { reconstruirDomino } from '../../src/ia/reconstruir/domino';
 import { reconstruirMatador } from '../../src/ia/reconstruir/matador';
+import { reconstruirTrenMexicano } from '../../src/ia/reconstruir/tren-mexicano';
 import { CONFIG_DOMINO_POR_DEFECTO, domino } from '../../src/juegos/domino';
 import { CONFIG_MATADOR_POR_DEFECTO, matador } from '../../src/juegos/matador';
+import { trenMexicano } from '../../src/juegos/tren-mexicano';
 import { iaBostonBasica } from '../../src/ia/boston-basica';
 import { reconstruirBoston } from '../../src/ia/reconstruir/boston';
 import { boston } from '../../src/juegos/boston';
@@ -2399,4 +2402,13 @@ describirReconstruccion(matador, reconstruirMatador, {
   configs: [CONFIG_MATADOR_POR_DEFECTO, { jugadores: 6, puntosPartida: 50, fichas: 9 }],
   base: iaMatadorBasica,
   partidas: 3,
+});
+
+describirReconstruccion(trenMexicano, reconstruirTrenMexicano, {
+  configs: [
+    { jugadores: 2, manos: 7 },
+    { jugadores: 6, manos: 7 },
+  ],
+  base: iaTrenMexicanoBasica,
+  partidas: 2,
 });

@@ -207,6 +207,12 @@ import {
   type ConfigMatador,
   type EstadoMatador,
   type VistaMatador,
+  trenMexicano,
+  CONFIG_TREN_MEXICANO_POR_DEFECTO,
+  type AccionTrenMexicano,
+  type ConfigTrenMexicano,
+  type EstadoTrenMexicano,
+  type VistaTrenMexicano,
   generala,
   CONFIG_GENERALA_POR_DEFECTO,
   type AccionGenerala,
@@ -812,6 +818,7 @@ export type IdJuego =
   | 'cuatroEnRaya'
   | 'domino'
   | 'matador'
+  | 'trenMexicano'
   | 'generala'
   | 'reversi'
   | 'molino'
@@ -924,6 +931,7 @@ export const ID_JUEGOS: readonly IdJuego[] = [
   'cuatroEnRaya',
   'domino',
   'matador',
+  'trenMexicano',
   'generala',
   'reversi',
   'molino',
@@ -2833,6 +2841,28 @@ export const DEF_MATADOR: DefMatador = {
   },
 };
 
+export type DefTrenMexicano = DefJuego<
+  ConfigTrenMexicano,
+  EstadoTrenMexicano,
+  AccionTrenMexicano,
+  VistaTrenMexicano
+>;
+
+export const DEF_TREN_MEXICANO: DefTrenMexicano = {
+  id: 'trenMexicano',
+  nombre: T.menu.trenMexicano,
+  juego: trenMexicano,
+  configPorDefecto: CONFIG_TREN_MEXICANO_POR_DEFECTO,
+  ia: IAS.trenMexicano,
+  // Como en el Dominó: cada jugada de los rivales, para verla.
+  pausaTras(antes, despues) {
+    if (despues.resultadosManos.length > antes.resultadosManos.length) return 0;
+    const accion = despues.ultimaAccion;
+    if (accion === null || accion === antes.ultimaAccion) return 0;
+    return accion.asiento !== despues.asiento ? PAUSA_DOMINO_MS : 0;
+  },
+};
+
 export type DefGenerala = DefJuego<ConfigGenerala, EstadoGenerala, AccionGenerala, VistaGenerala>;
 
 /** Tiempo para ver cada tirada de los rivales y lo que apuntan. */
@@ -3191,6 +3221,7 @@ export const JUEGOS = {
   cuatroEnRaya: DEF_CUATRO_EN_RAYA,
   domino: DEF_DOMINO,
   matador: DEF_MATADOR,
+  trenMexicano: DEF_TREN_MEXICANO,
   generala: DEF_GENERALA,
   reversi: DEF_REVERSI,
   molino: DEF_MOLINO,

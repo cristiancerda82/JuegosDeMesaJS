@@ -186,7 +186,8 @@ export function fichasDomino(max: JuegoFichasDomino): readonly FichaDomino[] {
   return max === 6 ? FICHAS_DOMINO : FICHAS_DOBLE_NUEVE;
 }
 
-function generarFichas(max: number): readonly FichaDomino[] {
+/** Todas las fichas de un juego hasta el doble `max`: del 0-0 al max-max (el Tren mexicano usa el 12). */
+export function generarFichas(max: number): readonly FichaDomino[] {
   const fichas: FichaDomino[] = [];
   for (let a = 0; a <= max; a++) for (let b = a; b <= max; b++) fichas.push(`${a}-${b}`);
   return fichas;

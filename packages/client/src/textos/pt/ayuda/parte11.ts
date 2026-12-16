@@ -743,6 +743,77 @@ export const PARTE11 = {
       ],
     },
   ],
+  trenMexicano: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'É um dominó com as 91 peças do duplo 12, de 2 a 8 jogadores, cada um por si. Cada um aumenta o próprio trem a partir da estação do centro, e há também um trem comum, o mexicano. Jogam-se 13 mãos e ganha quem somar menos pontos no final.',
+      ],
+    },
+    {
+      titulo: 'A distribuição e a saída',
+      texto: [
+        'A primeira mão se joga com o duplo 12 no centro, como estação; a segunda com o duplo 11, e assim até o duplo branco na última. Esse duplo é separado e o resto é embaralhado.',
+        'Com 2 a 4 jogadores, cada um recebe 15 peças; com 5 ou 6, 12; e com 7 ou 8, 10. As que sobram formam o monte. Em cada mão começa o jogador seguinte ao que começou a anterior.',
+      ],
+    },
+    {
+      titulo: 'Jogar nos trens',
+      texto: [
+        'Na sua vez, você joga uma peça que encaixe na ponta de um trem: o seu próprio trem, o trem mexicano ou o trem aberto de outro jogador. Um trem vazio sai do número da estação.',
+        'Seu trem fica fechado para os outros até você passar: então fica aberto e qualquer um pode jogar nele. Quando você volta a jogar no seu trem, ele se fecha de novo. O trem mexicano está sempre aberto.',
+      ],
+      ejemplos: ['donde'],
+    },
+    {
+      titulo: 'Os duplos',
+      texto: [
+        'Quando você joga um duplo, joga de novo para cobri-lo com uma peça desse número no mesmo trem. Se não puder, compra; se continuar sem poder, passa e seu trem fica aberto.',
+        'Enquanto o duplo não estiver coberto, ninguém pode jogar em outro trem: o seguinte tem de cobri-lo, ou comprar e passar.',
+      ],
+      ejemplos: ['doble'],
+    },
+    {
+      titulo: 'Comprar e passar',
+      texto: [
+        'Se nenhuma peça encaixa em nenhum trem, você compra uma do monte. Se agora puder jogar, joga; se não, passa e seu trem fica aberto. Com o monte vazio, passa direto.',
+      ],
+    },
+    {
+      titulo: 'O fim da mão',
+      texto: [
+        'A mão termina quando alguém joga a última peça, ou quando, com o monte vazio, todos passam seguidos. Cada um soma os pontos das peças que lhe restam; quem ficou sem peças não soma nada.',
+      ],
+    },
+    {
+      titulo: 'A partida',
+      texto: [
+        'Depois da última mão, a do duplo branco, ganha quem tiver menos pontos. Nas opções há uma partida curta de 7 mãos, do duplo 12 ao duplo 6.',
+      ],
+    },
+    {
+      titulo: 'Na mesa',
+      texto: [
+        'Em cima está a estação, e embaixo uma fila por trem: o seu, o mexicano e os dos rivais, com as últimas peças e a ponta destacada. Ao lado de cada jogador você vê quantas peças ele tem e seus pontos, e um ponto verde se o trem dele estiver aberto.',
+        'Toque numa peça marcada para jogá-la; se encaixar em vários trens, escolha em qual. O trem de um duplo por cobrir fica destacado em dourado.',
+      ],
+    },
+    {
+      titulo: 'Dicas',
+      texto: [
+        'Jogue no seu trem sempre que puder, para não ter que abri-lo, e deixe o mexicano e os trens abertos para quando não tiver outra.',
+        'Livre-se cedo das peças pesadas e dos duplos que puder cobrir: um duplo sem cobrir obriga você a comprar e a deixar seu trem aberto.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'O Trem mexicano é um dominó duplo 12 que ficou popular nos Estados Unidos e no Canadá na segunda metade do século XX. Apesar do nome, não está claro que venha do México, e as regras mudam muito de uma casa para outra: aqui se usam as mais comuns.',
+      ],
+    },
+  ],
+
   generala: [
     {
       titulo: 'O objetivo',

@@ -472,6 +472,34 @@ export const JUEGOS5 = {
       `${verbo(quien, 'play', 'plays')} the matador ${f}, leaving the ${abierto}`,
     fichaMatadora: (f: string) => `Tile ${f.replace('-', ' and ')}, matador`,
   },
+  trenMexicano: {
+    mexicano: 'Mexican train',
+    tuTren: 'Your train',
+    trenDe: (q: string) => `${q}’s train`,
+    enMexicano: 'on the Mexican train',
+    enSuTren: 'on their own train',
+    enTuTren: 'on your train',
+    enTrenDe: (q: string) => `on ${q}’s train`,
+    tuTurno: 'Your turn: play a tile on your train, the Mexican train or an open one',
+    eligeTren: 'Choose which train to play it on',
+    debesRobar: 'No tile matches: draw from the boneyard',
+    debesPasar: 'You can’t play: pass, and your train is left open',
+    cubreTu: (f: string) => `Your turn: cover the ${f}`,
+    hayQueCubrir: (f: string) => `The ${f} must be covered`,
+    pone: (q: string, f: string, donde: string) => `${verbo(q, 'play', 'plays')} the ${f} ${donde}`,
+    pasa: (q: string) => `${verbo(q, 'pass', 'passes')} and leaves their train open`,
+    estacion: (n: number) => `Station: double ${n}`,
+    manoDe: (k: number, t: number) => `Hand ${k} of ${t}`,
+    trenes: 'Trains',
+    filaTren: (t: string, n: number, extremo: number, abierto: boolean) =>
+      `${t}: ${n === 1 ? '1 tile' : `${n} tiles`}, end ${extremo}${abierto ? ', open' : ''}`,
+    abierto: 'Open: anyone can play on it',
+    sale: (n: number) => `Starts from ${n}`,
+    dominoTuyo: 'Domino! You’re out of tiles',
+    dominoDe: (q: string) => `Domino for ${q}: out of tiles`,
+    cierre: 'No one can play: the hand is blocked',
+    finMano: (k: number, t: number) => `End of hand ${k} of ${t}`,
+  },
   generala: {
     categorias: {
       n1: 'Ones',
@@ -848,6 +876,7 @@ export const JUEGOS5 = {
   | 'cuatroEnRaya'
   | 'domino'
   | 'matador'
+  | 'trenMexicano'
   | 'generala'
   | 'reversi'
   | 'molino'

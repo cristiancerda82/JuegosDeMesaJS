@@ -743,6 +743,77 @@ export const PARTE11 = {
       ],
     },
   ],
+  trenMexicano: [
+    {
+      titulo: 'The aim',
+      texto: [
+        'A dominoes game with the 91 tiles of a double-twelve set, for 2 to 8 players, each on their own. Each player grows their own train from the station in the centre, and there is also a shared train, the Mexican train. You play 13 hands and whoever has the fewest points at the end wins.',
+      ],
+    },
+    {
+      titulo: 'The deal and the start',
+      texto: [
+        'The first hand is played with the double 12 in the centre as the station; the second with the double 11, and so on down to the double blank in the last one. That double is set aside and the rest are shuffled.',
+        'With 2 to 4 players each gets 15 tiles; with 5 or 6, 12; and with 7 or 8, 10. The rest form the boneyard. Each hand is started by the player after the one who started the previous hand.',
+      ],
+    },
+    {
+      titulo: 'Playing on the trains',
+      texto: [
+        'On your turn you play a tile that matches the end of a train: your own train, the Mexican train or another player’s open train. An empty train starts from the station’s number.',
+        'Your train is closed to the others until you pass: then it is left open and anyone can play on it. When you play on your train again, it closes again. The Mexican train is always open.',
+      ],
+      ejemplos: ['donde'],
+    },
+    {
+      titulo: 'Doubles',
+      texto: [
+        'When you play a double, you play again to cover it with a tile of that number on the same train. If you can’t, you draw; if you still can’t, you pass and your train is left open.',
+        'While the double is uncovered, nobody can play on another train: the next player has to cover it, or draw and pass.',
+      ],
+      ejemplos: ['doble'],
+    },
+    {
+      titulo: 'Drawing and passing',
+      texto: [
+        'If no tile matches any train, you draw one from the boneyard. If you can play now, you play; otherwise you pass and your train is left open. With the boneyard empty, you pass straight away.',
+      ],
+    },
+    {
+      titulo: 'The end of the hand',
+      texto: [
+        'The hand ends when someone plays their last tile, or when, with the boneyard empty, everyone passes in a row. Each player scores the points of the tiles left in their hand; whoever went out scores nothing.',
+      ],
+    },
+    {
+      titulo: 'The game',
+      texto: [
+        'After the last hand, the double blank one, whoever has the fewest points wins. In the options there is a short game of 7 hands, from double 12 to double 6.',
+      ],
+    },
+    {
+      titulo: 'At the table',
+      texto: [
+        'At the top is the station, and below it one row per train: yours, the Mexican train and your opponents’, with their last tiles and the end highlighted. Next to each player you see how many tiles they have and their points, and a green dot if their train is open.',
+        'Tap a highlighted tile to play it; if it matches several trains, choose which. The train of a double still to be covered is highlighted in gold.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'Play on your own train whenever you can so you don’t have to open it, and keep the Mexican train and the open trains for when you have nothing else.',
+        'Get rid of heavy tiles early, and the doubles you can cover: an uncovered double forces you to draw and leave your train open.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'Mexican Train is a double-twelve dominoes game that became popular in the United States and Canada in the second half of the 20th century. Despite its name, it is not clear that it comes from Mexico, and its rules vary a lot from one home to another: the most common ones are used here.',
+      ],
+    },
+  ],
+
   generala: [
     {
       titulo: 'The goal',

@@ -11,6 +11,10 @@ import {
   puntosMano,
   puntosVictoria,
   puestasMatador,
+  ponerEnTren,
+  puestasTren,
+  type DestinoTren,
+  type Tren,
   type CategoriaGenerala,
   type FichaDomino,
 } from '@juegos/engine';
@@ -30,13 +34,50 @@ export const CIERRE_ELLOS: readonly FichaDomino[] = ['5-5', '4-4', '2-2', '3-3']
 export const MANO_SUMA_MATADOR: readonly FichaDomino[] = ['2-4', '3-3', '6-1', '0-0'];
 export const EXTREMOS_SUMA_MATADOR = [5, 4, 0] as const;
 /** Las manos del ejemplo del cierre del Matador: la tuya y las de los dos rivales. */
-export const CIERRE_MATADOR: readonly (readonly FichaDomino[])[] = [['1-2'], ['5-5'], ['6-4', '3-3']];
+export const CIERRE_MATADOR: readonly (readonly FichaDomino[])[] = [
+  ['1-2'],
+  ['5-5'],
+  ['6-4', '3-3'],
+];
 
 /** Las fichas de la mano que se pueden poner con ese extremo (con doble 6). */
 export function fichasSumaMatador(extremo: number): FichaDomino[] {
   const linea = [{ ficha: `${extremo}-${extremo}` as FichaDomino, izq: extremo, der: extremo }];
   return [...new Set(puestasMatador(MANO_SUMA_MATADOR, linea, null, 6).map((a) => a.ficha))];
 }
+
+/** La mano del ejemplo de dónde se puede poner en el Tren mexicano. */
+export const MANO_DONDE_TREN: readonly FichaDomino[] = ['5-8', '9-1', '3-6', '7-2', '4-4'];
+
+const trenCon = (ficha: FichaDomino, abierto: boolean): Tren => ({
+  fichas: ponerEnTren({ fichas: [], abierto }, ficha, 12),
+  abierto,
+});
+
+/**
+ * La mesa del ejemplo, a 3 y con la estación del 12: tu tren (el 0) termina en 5, el del
+ * rival 1 está abierto y termina en 3, el del rival 2 está cerrado y termina en 7, y el
+ * mexicano termina en 9.
+ */
+export const MESA_DONDE_TREN = {
+  config: { jugadores: 3 as const },
+  estacion: 12,
+  trenes: [trenCon('12-5', false), trenCon('12-3', true), trenCon('12-7', false)],
+  mexicano: trenCon('12-9', true),
+  dobleAbierto: null,
+};
+
+/** Los trenes del ejemplo, en el orden de la tabla. */
+export const TRENES_DONDE_TREN: readonly DestinoTren[] = [0, 'mexicano', 1, 2];
+
+/** Las fichas de la mano que se pueden poner en ese tren. */
+export const fichasDondeTren = (d: DestinoTren): FichaDomino[] =>
+  puestasTren(MESA_DONDE_TREN, MANO_DONDE_TREN, 0)
+    .filter((a) => a.tren === d)
+    .map((a) => a.ficha);
+
+const extremoDonde = (d: DestinoTren) =>
+  (d === 'mexicano' ? MESA_DONDE_TREN.mexicano : MESA_DONDE_TREN.trenes[d]!).fichas.at(-1)!.der;
 
 /** Los dados de cada jugada del ejemplo de la Generala y la casilla en la que se apuntan. */
 export const JUGADAS_GENERALA: readonly (readonly [readonly number[], CategoriaGenerala])[] = [
@@ -215,6 +256,25 @@ export const TABLERO: Partial<Record<IdJuego, EjemplosJuego>> = {
           )}`,
         ],
       ],
+    },
+  },
+  trenMexicano: {
+    donde: {
+      tipo: 'tabla',
+      descripcion: E.trenMexicano.donde.descripcion,
+      titulo: E.trenMexicano.donde.titulo,
+      filas: TRENES_DONDE_TREN.map((d, i) => {
+        const textos = E.trenMexicano.donde;
+        const rotulo = [textos.propio, textos.mexicano, textos.abierto, textos.cerrado][i]!;
+        const fichas = fichasDondeTren(d);
+        return [rotulo(extremoDonde(d)), fichas.length > 0 ? fichas.join(', ') : textos.ninguna];
+      }),
+    },
+    doble: {
+      tipo: 'tabla',
+      descripcion: E.trenMexicano.doble.descripcion,
+      titulo: E.trenMexicano.doble.titulo,
+      filas: E.trenMexicano.doble.filas.map(([a, b]) => [a!, b!]),
     },
   },
   cuatroEnRaya: {

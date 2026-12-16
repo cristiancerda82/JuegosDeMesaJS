@@ -11,6 +11,7 @@ export type IdJuegoTablero =
   | 'cuatroEnRaya'
   | 'domino'
   | 'matador'
+  | 'trenMexicano'
   | 'generala'
   | 'reversi'
   | 'molino'
@@ -194,6 +195,15 @@ export const MINIATURAS: Readonly<Record<IdJuegoTablero, Miniatura>> = {
       [5, 1],
       [6, 2],
       [5, 4],
+    ],
+  },
+  // Un tren que sale del 12.
+  trenMexicano: {
+    tipo: 'domino',
+    fichas: [
+      [12, 5],
+      [5, 9],
+      [9, 3],
     ],
   },
   reversi: reversi(),

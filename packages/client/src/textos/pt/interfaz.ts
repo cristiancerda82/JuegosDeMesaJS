@@ -89,6 +89,9 @@ export const INTERFAZ = {
     cuatroEnRaya: 'Quatro em Linha',
     cuatroEnRayaDesc:
       'Solte suas peças por turnos num tabuleiro em pé e alinhe quatro na horizontal, vertical ou diagonal antes do adversário.',
+    trenMexicano: 'Trem mexicano',
+    trenMexicanoDesc:
+      'Dominó duplo 12 de 2 a 8 jogadores: aumente seu trem a partir da estação, use o mexicano e os trens abertos e termine com menos pontos.',
     matador: 'Matador',
     matadorDesc:
       'Dominó de somar: cada peça soma 7 com a ponta que toca, e as matadoras entram em qualquer lugar. Bata ou feche o jogo e chegue a 100.',
@@ -575,6 +578,10 @@ export const INTERFAZ = {
     seisCadaUno: '6 jogadores, cada um por si',
     matadorDobleSeis: 'Duplo 6 (28 peças): soma 7',
     matadorDobleNueve: 'Duplo 9 (55 peças): soma 10',
+    jugadoresTren: (n: number) => `${n} jogadores`,
+    manosTren: 'Partida',
+    manosTrenCompleta: '13 mãos, do duplo 12 ao duplo branco',
+    manosTrenCorta: 'Curta: 7 mãos, do duplo 12 ao duplo 6',
     roboDomino: 'Sem peça que encaixe',
     roboHastaPoder: 'Compra até poder jogar',
     roboUna: 'Compra uma: se encaixar, joga; se não, passa',

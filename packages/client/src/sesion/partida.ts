@@ -187,6 +187,10 @@ import {
   type ConfigMatador,
   type EstadoMatador,
   type VistaMatador,
+  type AccionTrenMexicano,
+  type ConfigTrenMexicano,
+  type EstadoTrenMexicano,
+  type VistaTrenMexicano,
   type AccionGenerala,
   type ConfigGenerala,
   type EstadoGenerala,
@@ -529,6 +533,7 @@ import {
   DEF_CUATRO_EN_RAYA,
   DEF_DOMINO,
   DEF_MATADOR,
+  DEF_TREN_MEXICANO,
   DEF_GENERALA,
   DEF_REVERSI,
   DEF_MOLINO,
@@ -756,6 +761,12 @@ export type SesionCuatroEnRaya = SesionMesa<
 >;
 export type SesionDomino = SesionMesa<ConfigDomino, EstadoDomino, AccionDomino, VistaDomino>;
 export type SesionMatador = SesionMesa<ConfigMatador, EstadoMatador, AccionMatador, VistaMatador>;
+export type SesionTrenMexicano = SesionMesa<
+  ConfigTrenMexicano,
+  EstadoTrenMexicano,
+  AccionTrenMexicano,
+  VistaTrenMexicano
+>;
 export type SesionReversi = SesionMesa<ConfigReversi, EstadoReversi, AccionReversi, VistaReversi>;
 export type SesionMolino = SesionMesa<ConfigMolino, EstadoMolino, AccionMolino, VistaMolino>;
 export type SesionDamas = SesionMesa<ConfigDamas, EstadoDamas, AccionDamas, VistaDamas>;
@@ -1058,6 +1069,7 @@ export type Partida =
   | { readonly id: 'cuatroEnRaya'; readonly sesion: SesionCuatroEnRaya }
   | { readonly id: 'domino'; readonly sesion: SesionDomino }
   | { readonly id: 'matador'; readonly sesion: SesionMatador }
+  | { readonly id: 'trenMexicano'; readonly sesion: SesionTrenMexicano }
   | { readonly id: 'generala'; readonly sesion: SesionGenerala }
   | { readonly id: 'reversi'; readonly sesion: SesionReversi }
   | { readonly id: 'molino'; readonly sesion: SesionMolino }
@@ -1169,6 +1181,7 @@ export type ConfigJuego =
   | ConfigCuatroEnRaya
   | ConfigDomino
   | ConfigMatador
+  | ConfigTrenMexicano
   | ConfigGenerala
   | ConfigReversi
   | ConfigMolino
@@ -1380,6 +1393,8 @@ function conDef<R>(id: IdJuego, hacer: <C, E, A, V>(def: DefJuego<C, E, A, V>) =
       return hacer(DEF_DOMINO);
     case 'matador':
       return hacer(DEF_MATADOR);
+    case 'trenMexicano':
+      return hacer(DEF_TREN_MEXICANO);
     case 'generala':
       return hacer(DEF_GENERALA);
     case 'reversi':

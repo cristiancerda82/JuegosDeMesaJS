@@ -455,6 +455,34 @@ export const JUEGOS5 = {
       `${quien} joga a matadora ${f} e deixa o ${abierto}`,
     fichaMatadora: (f: string) => `Peça ${f.replace('-', ' e ')}, matadora`,
   },
+  trenMexicano: {
+    mexicano: 'Trem mexicano',
+    tuTren: 'Seu trem',
+    trenDe: (q: string) => `Trem de ${q}`,
+    enMexicano: 'no trem mexicano',
+    enSuTren: 'no próprio trem',
+    enTuTren: 'no seu trem',
+    enTrenDe: (q: string) => `no trem de ${q}`,
+    tuTurno: 'Sua vez: jogue uma peça no seu trem, no mexicano ou num aberto',
+    eligeTren: 'Escolha em qual trem a coloca',
+    debesRobar: 'Nenhuma peça encaixa: compre do monte',
+    debesPasar: 'Você não pode jogar: passe, e seu trem fica aberto',
+    cubreTu: (f: string) => `Sua vez: cubra o ${f}`,
+    hayQueCubrir: (f: string) => `É preciso cobrir o ${f}`,
+    pone: (q: string, f: string, donde: string) => `${q} joga o ${f} ${donde}`,
+    pasa: (q: string) => `${q} passa e deixa seu trem aberto`,
+    estacion: (n: number) => `Estação: o duplo ${n}`,
+    manoDe: (k: number, t: number) => `Mão ${k} de ${t}`,
+    trenes: 'Os trens',
+    filaTren: (t: string, n: number, extremo: number, abierto: boolean) =>
+      `${t}: ${n === 1 ? '1 peça' : `${n} peças`}, ponta ${extremo}${abierto ? ', aberto' : ''}`,
+    abierto: 'Aberto: qualquer um pode jogar nele',
+    sale: (n: number) => `Sai do ${n}`,
+    dominoTuyo: 'Dominó! Você fica sem peças',
+    dominoDe: (q: string) => `Dominó de ${q}: fica sem peças`,
+    cierre: 'Ninguém pode jogar: a mão fecha',
+    finMano: (k: number, t: number) => `Fim da mão ${k} de ${t}`,
+  },
   generala: {
     categorias: {
       n1: 'Uns',
@@ -819,6 +847,7 @@ export const JUEGOS5 = {
   | 'cuatroEnRaya'
   | 'domino'
   | 'matador'
+  | 'trenMexicano'
   | 'generala'
   | 'reversi'
   | 'molino'

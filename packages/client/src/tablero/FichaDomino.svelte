@@ -15,6 +15,8 @@
   let { a = 0, b = 0, dePie = false, oculta = false }: Props = $props();
 
   /** Los puntos de una mitad, desplazados a su sitio en la ficha. */
+  /** El radio de los puntos: más pequeños cuantos más caben en la mitad. */
+  const radio = (n: number) => (n > 9 ? 7 : n > 6 ? 8 : 9);
   const puntos = (n: number, mitad: 0 | 1) =>
     (PUNTOS[n] ?? []).map(([x, y]) => (dePie ? [x, y + mitad * 100] : [x + mitad * 100, y]));
 </script>
@@ -36,10 +38,10 @@
       <line class="raya" x1="100" y1="14" x2="100" y2="86" />
     {/if}
     {#each puntos(a, 0) as [x, y], i (i)}
-      <circle class="punto" cx={x} cy={y} r={a > 6 ? 8 : 9} />
+      <circle class="punto" cx={x} cy={y} r={radio(a)} />
     {/each}
     {#each puntos(b, 1) as [x, y], i (i)}
-      <circle class="punto" cx={x} cy={y} r={b > 6 ? 8 : 9} />
+      <circle class="punto" cx={x} cy={y} r={radio(b)} />
     {/each}
   {/if}
 </svg>

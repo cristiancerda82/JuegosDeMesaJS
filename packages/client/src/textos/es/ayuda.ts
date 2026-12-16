@@ -37,6 +37,7 @@ export const AYUDA = {
     cuatroEnRaya: 'Cómo se juega al 4 en raya',
     domino: 'Cómo se juega al Dominó',
     matador: 'Cómo se juega al Matador',
+    trenMexicano: 'Cómo se juega al Tren mexicano',
     generala: 'Cómo se juega a la Generala',
     reversi: 'Cómo se juega al Reversi',
     molino: 'Cómo se juega al Molino',
@@ -4768,6 +4769,77 @@ export const AYUDA = {
       plegada: true,
       texto: [
         'El Matador aparece en los libros de juegos ingleses del siglo XIX entre los dominós de bloqueo, y en inglés también se le llama «All Sevens» (todo sietes). El nombre se suele explicar por las fichas que «matan» cualquier extremo. No se sabe bien dónde nació, y hoy lo juegan sobre todo los aficionados al dominó.',
+      ],
+    },
+  ],
+
+  trenMexicano: [
+    {
+      titulo: 'El objetivo',
+      texto: [
+        'Es un dominó con las 91 fichas del doble 12, de 2 a 8 jugadores, cada uno por su cuenta. Cada uno alarga su propio tren desde la estación del centro, y hay además un tren común, el mexicano. Se juegan 13 manos y gana quien suma menos puntos al final.',
+      ],
+    },
+    {
+      titulo: 'El reparto y la salida',
+      texto: [
+        'La primera mano se juega con el doble 12 en el centro, como estación; la segunda con el doble 11, y así hasta el doble blanco en la última. Ese doble se aparta y el resto se baraja.',
+        'Con 2 a 4 jugadores se reparten 15 fichas a cada uno; con 5 o 6, 12, y con 7 u 8, 10. Las que sobran forman el pozo. En cada mano empieza el jugador siguiente al que empezó la anterior.',
+      ],
+    },
+    {
+      titulo: 'Poner en los trenes',
+      texto: [
+        'En tu turno pones una ficha que case con el extremo de un tren: el de tu propio tren, el del tren mexicano o el de un tren abierto de otro jugador. Un tren vacío sale del número de la estación.',
+        'Tu tren está cerrado para los demás hasta que pasas: entonces queda abierto y cualquiera puede poner en él. Cuando vuelves a poner en tu tren, se cierra otra vez. El tren mexicano está siempre abierto.',
+      ],
+      ejemplos: ['donde'],
+    },
+    {
+      titulo: 'Los dobles',
+      texto: [
+        'Cuando pones un doble, vuelves a jugar para cubrirlo con una ficha de ese número en el mismo tren. Si no puedes, robas; si sigues sin poder, pasas y tu tren queda abierto.',
+        'Mientras el doble no está cubierto, nadie puede poner en otro tren: el siguiente tiene que cubrirlo, o robar y pasar.',
+      ],
+      ejemplos: ['doble'],
+    },
+    {
+      titulo: 'Robar y pasar',
+      texto: [
+        'Si no tienes ficha que case en ningún tren, robas una del pozo. Si ahora puedes poner, pones; si no, pasas y tu tren queda abierto. Con el pozo vacío, pasas directamente.',
+      ],
+    },
+    {
+      titulo: 'El fin de la mano',
+      texto: [
+        'La mano termina cuando alguien pone su última ficha, o cuando, con el pozo vacío, todos pasan seguidos. Cada uno suma los puntos de las fichas que le quedan; quien se quedó sin fichas no suma nada.',
+      ],
+    },
+    {
+      titulo: 'La partida',
+      texto: [
+        'Tras la última mano, la del doble blanco, gana quien tiene menos puntos. En las opciones hay una partida corta de 7 manos, del doble 12 al doble 6.',
+      ],
+    },
+    {
+      titulo: 'En la mesa',
+      texto: [
+        'Arriba está la estación, y debajo una fila por tren: el tuyo, el mexicano y los de los rivales, con sus últimas fichas y el extremo marcado. Junto a cada jugador ves cuántas fichas tiene y sus puntos, y un punto verde si su tren está abierto.',
+        'Toca una ficha marcada para ponerla; si casa en varios trenes, elige en cuál. El tren de un doble por cubrir se marca en dorado.',
+      ],
+    },
+    {
+      titulo: 'Consejos',
+      texto: [
+        'Pon en tu tren siempre que puedas, para no tener que abrirlo, y deja el mexicano y los trenes abiertos para cuando no tengas otra.',
+        'Suelta pronto las fichas pesadas y los dobles que puedas cubrir: un doble sin cubrir te obliga a robar y a dejar tu tren abierto.',
+      ],
+    },
+    {
+      titulo: 'Un poco de historia',
+      plegada: true,
+      texto: [
+        'El Tren mexicano es un dominó de doble 12 que se hizo popular en Estados Unidos y Canadá en la segunda mitad del siglo XX. Pese al nombre, no está claro que venga de México, y sus reglas cambian mucho de una casa a otra: aquí se usan las más habituales.',
       ],
     },
   ],
