@@ -152,6 +152,7 @@ const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>>
   reversi: { poner: 'play the highlighted square' },
   generala: { tirar: 'roll again', anotar: 'score in the highlighted box' },
   domino: { poner: 'play the highlighted tile', robar: 'draw from the boneyard' },
+  matador: { poner: 'play the highlighted tile', robar: 'draw from the boneyard' },
   cuatroEnRaya: { soltar: 'drop your disc in the highlighted column' },
   euchre: { pedir: 'order the dealer to pick up the top card' },
   pesca: { pedir: 'ask another player for cards' },
@@ -283,6 +284,7 @@ const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> 
     anotar: 'it is the box that pays most right now',
   },
   domino: { poner: 'you shed points and keep numbers to answer with' },
+  matador: { poner: 'you shed points, keep your matadors and make it hard for the next player' },
   cuatroEnRaya: { soltar: 'it leaves you best placed, looking several moves ahead' },
   euchre: { pedir: 'that trump leaves you with good tricks', pasar: 'that trump doesn’t suit you' },
   pesca: { pedir: 'they probably have cards of that rank and you complete a book' },
@@ -595,6 +597,7 @@ const ACCIONES_RIVAL_JUEGO: Partial<
     anotar: ['scores on their sheet', 'it pays them most'],
   },
   domino: { poner: ['plays a tile', 'they shed points or block one of your numbers'] },
+  matador: { poner: ['plays a tile', 'they shed points or leave you a hard number'] },
   cuatroEnRaya: { soltar: ['drops a disc', 'they are building their line or blocking yours'] },
   euchre: {
     pedir: ['orders the dealer to pick up the top card', 'that trump suits them'],
@@ -859,6 +862,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Four in a Row: play in the centre, block your opponent’s three in a row and watch the space you leave above yours. The best move creates two threats at once.',
   domino:
     'Dominoes: get rid of doubles and heavy tiles early, keep a variety of numbers and watch what each player passes on to block your opponents and not your partner.',
+  matador:
+    'Matador: get rid of heavy tiles early and save the matadors for when you have nothing else; a blank on an end can only be covered with a matador.',
   generala:
     'Generala: keep the dice of the number that repeats most and don’t cross out the generala or four of a kind too early. If you must cross out, start with the ones.',
   reversi:

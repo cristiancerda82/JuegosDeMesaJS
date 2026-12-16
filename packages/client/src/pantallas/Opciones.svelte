@@ -2,6 +2,8 @@
   import {
     fichasDomino,
     PUNTOS_DEFECTO_DOMINO,
+    PUNTOS_DEFECTO_MATADOR,
+    PUNTOS_MATADOR,
     PUNTOS_PARTIDA_DOMINO,
     type PuntuacionDomino,
     fichasPorMano,
@@ -82,6 +84,7 @@
     ConfigCrapette,
     ConfigCuatroEnRaya,
     ConfigDomino,
+    ConfigMatador,
     ConfigGenerala,
     ConfigReversi,
     ConfigMolino,
@@ -271,6 +274,19 @@
     dominoConfig.robo = puntuacion === 'bergen' ? 'una' : 'hastaPoder';
   });
   const dominoClasica = $derived((dominoConfig.puntuacion ?? 'clasica') === 'clasica');
+  let matadorConfig: Editable<ConfigMatador> = $state({ ...JUEGOS.matador.configPorDefecto, fichas: 6 });
+  /**
+   * Al cambiar de fichas, los puntos vuelven a los suyos (100 con doble 6, 200 con doble 9) y, con
+   * doble 6, no se puede jugar de 5 o 6 (change juego-matador).
+   */
+  let matadorFichasPrevias = 6;
+  $effect(() => {
+    const fichas = matadorConfig.fichas ?? 6;
+    if (fichas === matadorFichasPrevias) return;
+    matadorFichasPrevias = fichas;
+    matadorConfig.puntosPartida = PUNTOS_DEFECTO_MATADOR[fichas];
+    if (fichas === 6 && matadorConfig.jugadores > 4) matadorConfig.jugadores = 2;
+  });
   let generalaConfig: Editable<ConfigGenerala> = $state({ ...JUEGOS.generala.configPorDefecto });
   let reversiConfig: Editable<ConfigReversi> = $state({ ...JUEGOS.reversi.configPorDefecto });
   let molinoConfig: Editable<ConfigMolino> = $state({ ...JUEGOS.molino.configPorDefecto });
@@ -489,6 +505,7 @@
         // La capicúa es solo de la puntuación clásica.
         capicua: dominoClasica && (dominoConfig.capicua ?? false),
       },
+      matador: matadorConfig,
       ecarte: ecarteConfig,
       tysiacha: tysiachaConfig,
       sheepshead: sheepsheadConfig,
@@ -1029,6 +1046,25 @@
       <Eleccion titulo={T.opciones.puntosPartida}>
         {#each PUNTOS_PARTIDA_DOMINO[dominoConfig.puntuacion ?? 'clasica'] as p (p)}
           <label><input type="radio" bind:group={dominoConfig.puntosPartida} value={p} data-testid="domino-puntos-{p}" /> {T.opciones.puntosN(p)}</label>
+        {/each}
+      </Eleccion>
+    {:else if juego === 'matador'}
+      <Eleccion titulo={T.opciones.fichasDomino} testid="matador-fichas">
+        <label><input type="radio" bind:group={matadorConfig.fichas} value={6} data-testid="matador-fichas-6" /> {T.opciones.matadorDobleSeis}</label>
+        <label><input type="radio" bind:group={matadorConfig.fichas} value={9} data-testid="matador-fichas-9" /> {T.opciones.matadorDobleNueve}</label>
+      </Eleccion>
+      <Eleccion titulo={T.opciones.jugadores} testid="matador-jugadores">
+        <label><input type="radio" bind:group={matadorConfig.jugadores} value={2} data-testid="matador-2" /> {T.opciones.dosJugadores}</label>
+        <label><input type="radio" bind:group={matadorConfig.jugadores} value={3} data-testid="matador-3" /> {T.opciones.tresJugadores}</label>
+        <label><input type="radio" bind:group={matadorConfig.jugadores} value={4} data-testid="matador-4" /> {T.opciones.cuatroSinParejas}</label>
+        {#if (matadorConfig.fichas ?? 6) === 9}
+          <label><input type="radio" bind:group={matadorConfig.jugadores} value={5} data-testid="matador-5" /> {T.opciones.cincoCadaUno}</label>
+          <label><input type="radio" bind:group={matadorConfig.jugadores} value={6} data-testid="matador-6" /> {T.opciones.seisCadaUno}</label>
+        {/if}
+      </Eleccion>
+      <Eleccion titulo={T.opciones.puntosPartida}>
+        {#each PUNTOS_MATADOR as p (p)}
+          <label><input type="radio" bind:group={matadorConfig.puntosPartida} value={p} data-testid="matador-puntos-{p}" /> {T.opciones.puntosN(p)}</label>
         {/each}
       </Eleccion>
     {:else if juego === 'escaleraCuarenta'}

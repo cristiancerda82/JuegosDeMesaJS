@@ -442,6 +442,19 @@ export const JUEGOS5 = {
     siguienteMano: 'Próxima mão',
     clasificacion: 'Pontos',
   },
+  matador: {
+    tuTurno: (n: number) => `Sua vez: jogue uma peça que some ${n} com uma ponta`,
+    eligePuesta: 'Escolha onde e como a coloca',
+    debesRobar: (n: number) => `Nenhuma peça soma ${n}: compre do monte`,
+    debesPasar: (n: number) => `Nenhuma peça soma ${n} e não pode comprar: passe`,
+    juntoDeja: (lado: string, extremo: number, abierto: number) =>
+      lado === 'izq'
+        ? `◀ Junto ao ${extremo}, deixa o ${abierto}`
+        : `Junto ao ${extremo}, deixa o ${abierto} ▶`,
+    poneMatadora: (quien: string, f: string, abierto: number) =>
+      `${quien} joga a matadora ${f} e deixa o ${abierto}`,
+    fichaMatadora: (f: string) => `Peça ${f.replace('-', ' e ')}, matadora`,
+  },
   generala: {
     categorias: {
       n1: 'Uns',
@@ -805,6 +818,7 @@ export const JUEGOS5 = {
   | 'crapette'
   | 'cuatroEnRaya'
   | 'domino'
+  | 'matador'
   | 'generala'
   | 'reversi'
   | 'molino'

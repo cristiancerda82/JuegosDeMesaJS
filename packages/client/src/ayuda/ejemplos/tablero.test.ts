@@ -10,6 +10,10 @@ import {
   generala,
   CONFIG_DOMINO_POR_DEFECTO,
   domino,
+  esMatadora,
+  matador,
+  numerosFicha,
+  type EstadoMatador,
   ponerFicha,
   puntosFicha,
   type EnLinea,
@@ -27,7 +31,10 @@ import { posicionEjemplo } from '../posicion-tablero';
 import { verificador } from './comprobar';
 import {
   CIERRE_ELLOS,
+  CIERRE_MATADOR,
   CIERRE_NOSOTROS,
+  EXTREMOS_SUMA_MATADOR,
+  MANO_SUMA_MATADOR,
   FICHAS_PUNTOS,
   JUGADAS_GENERALA,
   partidaPastor,
@@ -196,6 +203,34 @@ test('Dominó: los puntos de las fichas y el cierre se calculan como en el motor
   expect(res.motivo).toBe('cierre');
   expect(res.ganador).toBe(0);
   expect(tablero0.filas[2]![1]).toContain(String(res.puntos));
+});
+
+test('Matador: lo que se puede poner y el cierre por diferencias, como en el motor', () => {
+  const suma = tablero.ejemplo('matador', 'suma', 'tabla');
+  EXTREMOS_SUMA_MATADOR.forEach((extremo, i) => {
+    const esperadas = MANO_SUMA_MATADOR.filter(
+      (f) => esMatadora(f, 6) || numerosFicha(f).includes(7 - extremo),
+    );
+    expect(suma.filas[i]![1]).toBe(esperadas.join(', '));
+  });
+
+  // El mismo cierre en el motor: el 0 pone el 0-2 junto al 5 y deja dos blancos sin matadoras.
+  const cierre = tablero.ejemplo('matador', 'cierre', 'tabla');
+  const r = matador.crear({ jugadores: 3, puntosPartida: 100 }, 'ejemplo-cierre-matador');
+  if (!r.ok) throw new Error(r.error);
+  const e: EstadoMatador = {
+    ...r.valor,
+    manos: [['0-2', ...CIERRE_MATADOR[0]!], CIERRE_MATADOR[1]!, CIERRE_MATADOR[2]!],
+    pozo: r.valor.pozo.slice(0, 2),
+    linea: [{ ficha: '0-5', izq: 0, der: 5 }],
+    turno: 0,
+    salidaObligada: null,
+  };
+  const tras = matador.transicion(e, 0, { tipo: 'poner', ficha: '0-2', lado: 'der' });
+  const res = tras.resultadosManos[0]!;
+  expect(res.motivo).toBe('cierre');
+  expect(res.ganador).toBe(0);
+  expect(cierre.filas[3]![1]).toContain(`= ${res.puntos}`);
 });
 
 test('Generala: lo que vale cada jugada y el full servido, como en el motor', () => {

@@ -172,6 +172,9 @@ export const ES = {
     cuatroEnRaya: '4 en raya',
     cuatroEnRayaDesc:
       'Suelta tus fichas por turnos en un tablero de pie y alinea cuatro en horizontal, vertical o diagonal antes que tu rival.',
+    matador: 'Matador',
+    matadorDesc:
+      'Dominó de sumar: cada ficha suma 7 con el extremo que toca, y las matadoras entran en cualquier parte. Domina o cierra y llega a 100.',
     domino: 'Dominó',
     dominoDesc:
       'El de doble seis, en parejas o cada uno por su cuenta: pon tus fichas casando los números, domina o cierra y llega a 100.',
@@ -657,6 +660,8 @@ export const ES = {
     dobleNueve: 'Doble 9, dominó cubano (55 fichas)',
     cincoCadaUno: '5 jugadores, cada uno por su cuenta',
     seisCadaUno: '6 jugadores, cada uno por su cuenta',
+    matadorDobleSeis: 'Doble 6 (28 fichas): se suma 7',
+    matadorDobleNueve: 'Doble 9 (55 fichas): se suma 10',
     roboDomino: 'Si no tiene ficha que case',
     roboHastaPoder: 'Roba hasta poder poner',
     roboUna: 'Roba una: si casa, la pone; si no, pasa',
@@ -3066,6 +3071,20 @@ export const ES = {
     sinFichas: 'Ninguna',
     siguienteMano: 'Siguiente mano',
     clasificacion: 'Puntos',
+  },
+
+  matador: {
+    tuTurno: (n: number) => `Tu turno: pon una ficha que sume ${n} con un extremo`,
+    eligePuesta: 'Elige dónde y cómo la pones',
+    debesRobar: (n: number) => `Ninguna ficha suma ${n}: roba del pozo`,
+    debesPasar: (n: number) => `Ninguna ficha suma ${n} y no se puede robar: pasa`,
+    juntoDeja: (lado: string, extremo: number, abierto: number) =>
+      lado === 'izq'
+        ? `◀ Junto al ${extremo}, deja el ${abierto}`
+        : `Junto al ${extremo}, deja el ${abierto} ▶`,
+    poneMatadora: (quien: string, f: string, abierto: number) =>
+      `${quien} pone la matadora ${f} y deja el ${abierto}`,
+    fichaMatadora: (f: string) => `Ficha ${f.replace('-', ' y ')}, matadora`,
   },
 
   cuatroEnRaya: {

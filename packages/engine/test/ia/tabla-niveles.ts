@@ -97,6 +97,7 @@ import { boston } from '../../src/juegos/boston';
 import { CONFIG_CRAPETTE_POR_DEFECTO, crapette } from '../../src/juegos/crapette';
 import { CONFIG_CUATRO_EN_RAYA_POR_DEFECTO, cuatroEnRaya } from '../../src/juegos/cuatro-en-raya';
 import { CONFIG_DOMINO_POR_DEFECTO, domino } from '../../src/juegos/domino';
+import { CONFIG_MATADOR_POR_DEFECTO, matador } from '../../src/juegos/matador';
 import { CONFIG_GENERALA_POR_DEFECTO, generala } from '../../src/juegos/generala';
 import { CONFIG_REVERSI_POR_DEFECTO, reversi } from '../../src/juegos/reversi';
 import { CONFIG_MOLINO_POR_DEFECTO, molino } from '../../src/juegos/molino';
@@ -383,5 +384,13 @@ export const JUEGOS_CON_NIVELES: readonly JuegoConNiveles[] = [
     { jugadores: 2, parejas: false, puntosPartida: 100, puntuacion: 'cinco' },
     IAS.domino,
     2,
+  ),
+  entrada('Matador', matador, CONFIG_MATADOR_POR_DEFECTO, IAS.matador, 2),
+  entrada(
+    'Matador de doble 9 a 3',
+    matador,
+    { jugadores: 3, puntosPartida: 100, fichas: 9 },
+    IAS.matador,
+    3,
   ),
 ];

@@ -189,8 +189,11 @@ import { iaCrapetteBasica } from '../../src/ia/crapette-basica';
 import { reconstruirCrapette } from '../../src/ia/reconstruir/crapette';
 import { crapette } from '../../src/juegos/crapette';
 import { iaDominoBasica } from '../../src/ia/domino-basica';
+import { iaMatadorBasica } from '../../src/ia/matador-basica';
 import { reconstruirDomino } from '../../src/ia/reconstruir/domino';
+import { reconstruirMatador } from '../../src/ia/reconstruir/matador';
 import { CONFIG_DOMINO_POR_DEFECTO, domino } from '../../src/juegos/domino';
+import { CONFIG_MATADOR_POR_DEFECTO, matador } from '../../src/juegos/matador';
 import { iaBostonBasica } from '../../src/ia/boston-basica';
 import { reconstruirBoston } from '../../src/ia/reconstruir/boston';
 import { boston } from '../../src/juegos/boston';
@@ -2389,5 +2392,11 @@ describe('Reconstrucción del Crapette', () => {
 describirReconstruccion(domino, reconstruirDomino, {
   configs: [CONFIG_DOMINO_POR_DEFECTO, { jugadores: 2, parejas: false, puntosPartida: 50 }],
   base: iaDominoBasica,
+  partidas: 3,
+});
+
+describirReconstruccion(matador, reconstruirMatador, {
+  configs: [CONFIG_MATADOR_POR_DEFECTO, { jugadores: 6, puntosPartida: 50, fichas: 9 }],
+  base: iaMatadorBasica,
   partidas: 3,
 });

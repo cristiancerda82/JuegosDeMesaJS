@@ -375,6 +375,7 @@ export const CATALOGO: Readonly<Record<IdJuego, EntradaCatalogo>> = {
   // ── Tablero ──
   cuatroEnRaya: entradaTablero('tablero', T.menu.cuatroEnRayaDesc, 'cuatroEnRaya'),
   domino: entradaTablero('tablero', T.menu.dominoDesc, 'domino'),
+  matador: entradaTablero('tablero', T.menu.matadorDesc, 'matador'),
   reversi: entradaTablero('tablero', T.menu.reversiDesc, 'reversi'),
   molino: entradaTablero('tablero', T.menu.molinoDesc, 'molino'),
   damas: entradaTablero('tablero', T.menu.damasDesc, 'damas'),
@@ -426,6 +427,7 @@ const OTROS_NOMBRES: Partial<Record<IdJuego, readonly string[]>> = {
   mus: ['Mus individual'],
   brisca: ['Brisca al revés', 'Brisca a ciegas'],
   domino: ['Dominó cubano', 'Capicúa', 'Siempre cinco', 'Muggins', 'Treses y cincos', 'Bergen'],
+  matador: ['Todo sietes', 'All Sevens'],
 };
 
 /**

@@ -10,6 +10,7 @@ import {
 export type IdJuegoTablero =
   | 'cuatroEnRaya'
   | 'domino'
+  | 'matador'
   | 'generala'
   | 'reversi'
   | 'molino'
@@ -184,6 +185,15 @@ export const MINIATURAS: Readonly<Record<IdJuegoTablero, Miniatura>> = {
       [5, 3],
       [3, 3],
       [3, 6],
+    ],
+  },
+  // Cada ficha suma 7 con la anterior.
+  matador: {
+    tipo: 'domino',
+    fichas: [
+      [5, 1],
+      [6, 2],
+      [5, 4],
     ],
   },
   reversi: reversi(),

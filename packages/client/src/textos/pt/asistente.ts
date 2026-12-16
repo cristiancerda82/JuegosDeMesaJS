@@ -152,6 +152,7 @@ const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>>
   reversi: { poner: 'jogue na casa destacada' },
   generala: { tirar: 'lance de novo', anotar: 'marque na casa destacada' },
   domino: { poner: 'jogue a peça destacada', robar: 'compre do monte' },
+  matador: { poner: 'jogue a peça destacada', robar: 'compre do monte' },
   cuatroEnRaya: { soltar: 'solte sua peça na coluna destacada' },
   euchre: { pedir: 'peça que quem dá pegue a carta de cima' },
   pesca: { pedir: 'peça cartas a outro jogador' },
@@ -280,6 +281,7 @@ const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> 
   reversi: { poner: 'é a que melhor o deixa olhando várias jogadas à frente' },
   generala: { tirar: 'ainda dá para melhorar a jogada', anotar: 'é a casa que mais rende agora' },
   domino: { poner: 'você se livra de pontos e fica com números para responder' },
+  matador: { poner: 'você se livra de pontos, guarda as matadoras e complica a vida do próximo' },
   cuatroEnRaya: { soltar: 'é a que melhor o deixa olhando várias jogadas à frente' },
   euchre: { pedir: 'esse trunfo deixa você com boas vazas', pasar: 'esse trunfo não convém' },
   pesca: { pedir: 'é provável que tenha cartas desse número e você complete um grupo' },
@@ -586,6 +588,7 @@ const ACCIONES_RIVAL_JUEGO: Partial<
     anotar: ['marca na sua folha', 'é o que mais lhe rende'],
   },
   domino: { poner: ['joga uma peça', 'livra-se de pontos ou fecha-lhe um número'] },
+  matador: { poner: ['joga uma peça', 'livra-se de pontos ou deixa-lhe um número difícil'] },
   cuatroEnRaya: { soltar: ['solta uma peça', 'procura a linha dele ou fecha a sua'] },
   euchre: {
     pedir: ['pede que quem dá pegue a carta de cima', 'esse trunfo lhe convém'],
@@ -849,6 +852,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Quatro em Linha: jogue pelo centro, tape as três em linha do adversário e repare na casa que deixa em cima da sua. A melhor jogada cria duas ameaças ao mesmo tempo.',
   domino:
     'Dominó: livre-se cedo das duplas e das peças pesadas, fique com números variados e repare no que cada um passa para travar o adversário e não o seu parceiro.',
+  matador:
+    'Matador: livre-se cedo das peças pesadas e guarde as matadoras para quando não tiver outra; um branco numa ponta só se cobre com uma matadora.',
   generala:
     'General: guarde os dados do número que mais se repete e não risque cedo a general nem a quadra. Se tiver de riscar, comece pelos uns.',
   reversi:

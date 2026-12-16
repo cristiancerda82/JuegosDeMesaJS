@@ -44,6 +44,7 @@ describe('catálogo del menú', () => {
     expect(juegosDeFamilia('tablero')).toEqual([
       'cuatroEnRaya',
       'domino',
+      'matador',
       'reversi',
       'molino',
       'damas',

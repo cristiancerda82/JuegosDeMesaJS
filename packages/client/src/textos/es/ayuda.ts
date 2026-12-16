@@ -36,6 +36,7 @@ export const AYUDA = {
     crapette: 'Cómo se juega al Crapette',
     cuatroEnRaya: 'Cómo se juega al 4 en raya',
     domino: 'Cómo se juega al Dominó',
+    matador: 'Cómo se juega al Matador',
     generala: 'Cómo se juega a la Generala',
     reversi: 'Cómo se juega al Reversi',
     molino: 'Cómo se juega al Molino',
@@ -4697,6 +4698,76 @@ export const AYUDA = {
       plegada: true,
       texto: [
         'Las fichas de dominó vienen de China, donde ya se jugaba con ellas hace siglos, y el juego llegó a Italia en el siglo XVIII; desde allí se extendió por Europa y, con los emigrantes, por América. El nombre se suele relacionar con el «domino», una capucha negra con forro blanco, por el color de las fichas antiguas. Hoy es el juego de bar por excelencia en España, Cuba, Puerto Rico o Venezuela, casi siempre en parejas.',
+      ],
+    },
+  ],
+
+  matador: [
+    {
+      titulo: 'El objetivo',
+      texto: [
+        'Es un dominó de sumar, con las 28 fichas del doble seis y de 2 a 4 jugadores, cada uno por su cuenta. En lugar de casar números iguales, la ficha que pones tiene que sumar 7 con el extremo que toca. Gana la partida quien llega primero a 100 puntos.',
+      ],
+    },
+    {
+      titulo: 'El reparto y la salida',
+      texto: [
+        'Con 2 jugadores se reparten 7 fichas a cada uno; con 3 o 4, 5. Las que sobran forman el pozo, boca abajo.',
+        'En la primera mano sale quien tiene el doble más alto (sin dobles, la ficha de más puntos), y sale con ella. En las siguientes sale quien ganó la mano anterior, con la ficha que quiera.',
+      ],
+    },
+    {
+      titulo: 'Poner: sumar 7',
+      texto: [
+        'Por turnos, cada uno pone una ficha junto a uno de los dos extremos de la línea, con el número que toca sumando 7 con él: junto a un 5 va un 2, junto a un 6 un 1 y junto a un 3 un 4. Un 0 en un extremo es un blanco: ningún número suma 7 con él.',
+      ],
+      ejemplos: ['suma'],
+    },
+    {
+      titulo: 'Las matadoras',
+      texto: [
+        'Las matadoras son las fichas que ya suman 7 (6-1, 5-2 y 4-3) y el doble blanco (0-0). Se ponen en cualquier extremo sin sumar: van atravesadas, y quien la pone elige cuál de sus dos números deja abierto. Son las únicas que cubren un blanco.',
+      ],
+    },
+    {
+      titulo: 'Robar y pasar',
+      texto: [
+        'Mientras el pozo tenga más de 2 fichas, en tu turno puedes robar en lugar de poner, aunque tengas ficha: robas una y sigues tú. Las 2 últimas del pozo no se roban. Si no puedes poner ni robar, pasas.',
+      ],
+    },
+    {
+      titulo: 'Dominó y cierre',
+      texto: [
+        'La mano termina cuando alguien pone su última ficha (dominó): suma los puntos de las fichas que les quedan a todos los demás.',
+        'Si nadie puede poner ni robar, la mano está cerrada: gana quien tiene menos puntos en la mano y suma lo que cada rival tiene de más. Si dos empatan con lo menos, nadie suma.',
+      ],
+      ejemplos: ['cierre'],
+    },
+    {
+      titulo: 'Las opciones',
+      texto: [
+        'Con doble 9 se juega con 55 fichas, de 2 a 6 jugadores y 7 fichas a cada uno. Las fichas tienen que sumar 10, y las matadoras son el 0-0 y las que suman 10 (9-1, 8-2, 7-3, 6-4 y 5-5). Se juega a 200.',
+        'La partida se puede jugar a 50, 100 o 200 puntos.',
+      ],
+    },
+    {
+      titulo: 'En la mesa',
+      texto: [
+        'Cuando te toca, tus fichas que se pueden poner se marcan, y las matadoras llevan una raya dorada. Toca una para ponerla; si se puede poner de varias formas, elige junto a qué extremo y, con una matadora, qué número deja. «Robar» aparece mientras queden más de 2 fichas en el pozo.',
+      ],
+    },
+    {
+      titulo: 'Consejos',
+      texto: [
+        'Suelta pronto las fichas de muchos puntos y guarda las matadoras para cuando no tengas otra.',
+        'Un blanco en un extremo obliga al siguiente a tener una matadora: si ya pasó una vez ante un blanco, déjale otro. Fíjate también en lo que pasa cada uno: no tiene el número que sumaba 7.',
+      ],
+    },
+    {
+      titulo: 'Un poco de historia',
+      plegada: true,
+      texto: [
+        'El Matador aparece en los libros de juegos ingleses del siglo XIX entre los dominós de bloqueo, y en inglés también se le llama «All Sevens» (todo sietes). El nombre se suele explicar por las fichas que «matan» cualquier extremo. No se sabe bien dónde nació, y hoy lo juegan sobre todo los aficionados al dominó.',
       ],
     },
   ],

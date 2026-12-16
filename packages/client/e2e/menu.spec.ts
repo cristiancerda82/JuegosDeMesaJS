@@ -71,7 +71,7 @@ test.describe('filtro por baraja', () => {
     await expect(familias).toHaveCount(3);
     for (const id of ['tablero', 'dados', 'magia'])
       await expect(page.getByTestId(`familia-${id}`)).toBeVisible();
-    await expect(page.getByTestId('familia-tablero')).toContainText(T.menu.juegosN(7));
+    await expect(page.getByTestId('familia-tablero')).toContainText(T.menu.juegosN(8));
 
     await page.reload();
     await expect(page.getByTestId('filtro-otros')).toHaveAttribute('aria-pressed', 'true');

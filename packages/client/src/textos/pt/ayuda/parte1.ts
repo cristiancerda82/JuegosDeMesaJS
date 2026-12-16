@@ -26,6 +26,7 @@ export const PARTE1 = {
     crapette: 'Como jogar Crapette',
     cuatroEnRaya: 'Como jogar Quatro em Linha',
     domino: 'Como jogar Dominó',
+    matador: 'Como jogar Matador',
     generala: 'Como jogar General',
     reversi: 'Como jogar Reversi',
     molino: 'Como jogar Trilha',

@@ -674,6 +674,75 @@ export const PARTE11 = {
       ],
     },
   ],
+  matador: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'É um dominó de somar, com as 28 peças do duplo seis e de 2 a 4 jogadores, cada um por si. Em vez de casar números iguais, a peça que você joga tem de somar 7 com a ponta que toca. Ganha a partida quem chega primeiro a 100 pontos.',
+      ],
+    },
+    {
+      titulo: 'A distribuição e a saída',
+      texto: [
+        'Com 2 jogadores, cada um recebe 7 peças; com 3 ou 4, 5. As que sobram formam o monte, viradas para baixo.',
+        'Na primeira mão sai quem tem a dupla mais alta (sem duplas, a peça com mais pontos), e sai com ela. Nas seguintes sai quem ganhou a mão anterior, com a peça que quiser.',
+      ],
+    },
+    {
+      titulo: 'Jogar: somar 7',
+      texto: [
+        'Na sua vez, cada um joga uma peça junto a uma das duas pontas da linha, com o número que toca somando 7 com ela: junto a um 5 vai um 2, junto a um 6 um 1 e junto a um 3 um 4. Um 0 numa ponta é um branco: nenhum número soma 7 com ele.',
+      ],
+      ejemplos: ['suma'],
+    },
+    {
+      titulo: 'As matadoras',
+      texto: [
+        'As matadoras são as peças que já somam 7 (6-1, 5-2 e 4-3) e a dupla branca (0-0). Jogam-se em qualquer ponta sem somar: ficam atravessadas, e quem a joga escolhe qual dos seus dois números deixa aberto. São as únicas que cobrem um branco.',
+      ],
+    },
+    {
+      titulo: 'Comprar e passar',
+      texto: [
+        'Enquanto o monte tiver mais de 2 peças, na sua vez você pode comprar em vez de jogar, mesmo tendo peça: compra uma e continua a ser a sua vez. As 2 últimas do monte não se compram. Se não puder jogar nem comprar, passa.',
+      ],
+    },
+    {
+      titulo: 'Batida e jogo fechado',
+      texto: [
+        'A mão termina quando alguém joga a sua última peça (bate): marca os pontos das peças que restam a todos os outros.',
+        'Se ninguém puder jogar nem comprar, o jogo está fechado: ganha quem tem menos pontos na mão e marca o que cada adversário tem a mais. Se dois empatarem com o menor, ninguém marca.',
+      ],
+      ejemplos: ['cierre'],
+    },
+    {
+      titulo: 'As opções',
+      texto: [
+        'Com duplo 9 joga-se com 55 peças, de 2 a 6 jogadores e 7 peças para cada um. As peças têm de somar 10, e as matadoras são a 0-0 e as que somam 10 (9-1, 8-2, 7-3, 6-4 e 5-5). Joga-se a 200.',
+        'A partida pode jogar-se a 50, 100 ou 200 pontos.',
+      ],
+    },
+    {
+      titulo: 'Na mesa',
+      texto: [
+        'Na sua vez, as peças que você pode jogar ficam destacadas, e as matadoras têm uma risca dourada. Toque numa para jogá-la; se puder ser jogada de várias formas, escolha junto a que ponta e, com uma matadora, que número deixa. «Comprar» aparece enquanto houver mais de 2 peças no monte.',
+      ],
+    },
+    {
+      titulo: 'Dicas',
+      texto: [
+        'Livre-se cedo das peças com muitos pontos e guarde as matadoras para quando não tiver outra.',
+        'Um branco numa ponta obriga o próximo a ter uma matadora: se ele já passou diante de um branco, deixe-lhe outro. Repare também no que cada um passa: não tem o número que somava 7.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'O Matador aparece nos livros de jogos ingleses do século XIX entre os dominós de bloqueio, e em inglês também é chamado «All Sevens» (todos setes). O nome costuma explicar-se pelas peças que «matam» qualquer ponta. Não se sabe bem onde nasceu, e hoje é jogado sobretudo pelos apaixonados pelo dominó.',
+      ],
+    },
+  ],
   generala: [
     {
       titulo: 'O objetivo',

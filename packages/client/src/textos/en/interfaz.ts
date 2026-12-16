@@ -89,6 +89,9 @@ export const INTERFAZ = {
     cuatroEnRaya: 'Four in a Row',
     cuatroEnRayaDesc:
       'Drop your discs in turn on an upright board and line up four horizontally, vertically or diagonally before your opponent.',
+    matador: 'Matador',
+    matadorDesc:
+      'Dominoes by addition: each tile must add up to 7 with the end it touches, and the matadors fit anywhere. Go out or block the game and reach 100.',
     domino: 'Dominoes',
     dominoDesc:
       'Double-six dominoes, in pairs or each for themselves: match the numbers, go out or block the game and reach 100.',
@@ -571,6 +574,8 @@ export const INTERFAZ = {
     dobleNueve: 'Double nine, Cuban dominoes (55 tiles)',
     cincoCadaUno: '5 players, each on their own',
     seisCadaUno: '6 players, each on their own',
+    matadorDobleSeis: 'Double six (28 tiles): add up to 7',
+    matadorDobleNueve: 'Double nine (55 tiles): add up to 10',
     roboDomino: 'With no tile that matches',
     roboHastaPoder: 'Draw until you can play',
     roboUna: 'Draw one: play it if it matches, otherwise pass',

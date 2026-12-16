@@ -89,6 +89,9 @@ export const INTERFAZ = {
     cuatroEnRaya: 'Quatro em Linha',
     cuatroEnRayaDesc:
       'Solte suas peças por turnos num tabuleiro em pé e alinhe quatro na horizontal, vertical ou diagonal antes do adversário.',
+    matador: 'Matador',
+    matadorDesc:
+      'Dominó de somar: cada peça soma 7 com a ponta que toca, e as matadoras entram em qualquer lugar. Bata ou feche o jogo e chegue a 100.',
     domino: 'Dominó',
     dominoDesc:
       'O de duplo seis, em duplas ou cada um por si: case os números, bata ou feche o jogo e chegue a 100.',
@@ -570,6 +573,8 @@ export const INTERFAZ = {
     dobleNueve: 'Duplo 9, dominó cubano (55 peças)',
     cincoCadaUno: '5 jogadores, cada um por si',
     seisCadaUno: '6 jogadores, cada um por si',
+    matadorDobleSeis: 'Duplo 6 (28 peças): soma 7',
+    matadorDobleNueve: 'Duplo 9 (55 peças): soma 10',
     roboDomino: 'Sem peça que encaixe',
     roboHastaPoder: 'Compra até poder jogar',
     roboUna: 'Compra uma: se encaixar, joga; se não, passa',

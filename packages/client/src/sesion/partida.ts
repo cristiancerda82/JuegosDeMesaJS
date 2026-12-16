@@ -183,6 +183,10 @@ import {
   type ConfigDomino,
   type EstadoDomino,
   type VistaDomino,
+  type AccionMatador,
+  type ConfigMatador,
+  type EstadoMatador,
+  type VistaMatador,
   type AccionGenerala,
   type ConfigGenerala,
   type EstadoGenerala,
@@ -524,6 +528,7 @@ import {
   DEF_CRAPETTE,
   DEF_CUATRO_EN_RAYA,
   DEF_DOMINO,
+  DEF_MATADOR,
   DEF_GENERALA,
   DEF_REVERSI,
   DEF_MOLINO,
@@ -750,6 +755,7 @@ export type SesionCuatroEnRaya = SesionMesa<
   VistaCuatroEnRaya
 >;
 export type SesionDomino = SesionMesa<ConfigDomino, EstadoDomino, AccionDomino, VistaDomino>;
+export type SesionMatador = SesionMesa<ConfigMatador, EstadoMatador, AccionMatador, VistaMatador>;
 export type SesionReversi = SesionMesa<ConfigReversi, EstadoReversi, AccionReversi, VistaReversi>;
 export type SesionMolino = SesionMesa<ConfigMolino, EstadoMolino, AccionMolino, VistaMolino>;
 export type SesionDamas = SesionMesa<ConfigDamas, EstadoDamas, AccionDamas, VistaDamas>;
@@ -1051,6 +1057,7 @@ export type Partida =
   | { readonly id: 'crapette'; readonly sesion: SesionCrapette }
   | { readonly id: 'cuatroEnRaya'; readonly sesion: SesionCuatroEnRaya }
   | { readonly id: 'domino'; readonly sesion: SesionDomino }
+  | { readonly id: 'matador'; readonly sesion: SesionMatador }
   | { readonly id: 'generala'; readonly sesion: SesionGenerala }
   | { readonly id: 'reversi'; readonly sesion: SesionReversi }
   | { readonly id: 'molino'; readonly sesion: SesionMolino }
@@ -1161,6 +1168,7 @@ export type ConfigJuego =
   | ConfigCrapette
   | ConfigCuatroEnRaya
   | ConfigDomino
+  | ConfigMatador
   | ConfigGenerala
   | ConfigReversi
   | ConfigMolino
@@ -1370,6 +1378,8 @@ function conDef<R>(id: IdJuego, hacer: <C, E, A, V>(def: DefJuego<C, E, A, V>) =
       return hacer(DEF_CUATRO_EN_RAYA);
     case 'domino':
       return hacer(DEF_DOMINO);
+    case 'matador':
+      return hacer(DEF_MATADOR);
     case 'generala':
       return hacer(DEF_GENERALA);
     case 'reversi':

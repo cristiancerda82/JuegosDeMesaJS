@@ -93,6 +93,11 @@ export interface EnLinea {
   readonly ficha: FichaDomino;
   readonly izq: number;
   readonly der: number;
+  /**
+   * Va atravesada aunque no sea un doble: las matadoras del Matador, con `izq = der =` el número
+   * que queda abierto. El Dominó no usa el campo (atraviesa sus dobles).
+   */
+  readonly cruzada?: true;
 }
 
 export type LadoDomino = 'izq' | 'der';
@@ -346,7 +351,7 @@ export const bandosDomino = (config: ConfigDomino) => (config.parejas ? 2 : conf
  * Quien sale en la primera mano y con qué ficha: el doble más alto o, sin dobles, la de más
  * puntos. Con `masBajo` (Bergen), el doble más bajo o, sin dobles, la de menos puntos.
  */
-function primeraSalida(
+export function primeraSalidaDomino(
   manos: readonly (readonly FichaDomino[])[],
   masBajo = false,
 ): {
@@ -385,7 +390,8 @@ function nuevaMano(
     fichas.slice(a * porMano, (a + 1) * porMano),
   );
   const pozo = fichas.slice(config.jugadores * porMano);
-  const primera = sale === null ? primeraSalida(manos, puntuacionDe(config) === 'bergen') : null;
+  const primera =
+    sale === null ? primeraSalidaDomino(manos, puntuacionDe(config) === 'bergen') : null;
   const salida = primera ? primera.asiento : sale!;
   return {
     ...base,

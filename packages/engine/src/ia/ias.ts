@@ -93,6 +93,7 @@ import { SIMULABLE_TAMALOU } from './reconstruir/tamalou';
 import { SIMULABLE_BOSTON } from './reconstruir/boston';
 import { SIMULABLE_CRAPETTE } from './reconstruir/crapette';
 import { SIMULABLE_DOMINO } from './reconstruir/domino';
+import { SIMULABLE_MATADOR } from './reconstruir/matador';
 import { SIMULABLE_GENERALA } from './reconstruir/generala';
 import { SIMULABLE_TRUC } from './reconstruir/truc';
 import { SIMULABLE_TUTE } from './reconstruir/tute';
@@ -171,6 +172,7 @@ import { iaBostonBasica } from './boston-basica';
 import { iaCrapetteBasica } from './crapette-basica';
 import { iaCuatroEnRayaBasica, iaCuatroEnRayaDificil } from './cuatro-en-raya-basica';
 import { iaDominoBasica } from './domino-basica';
+import { iaMatadorBasica } from './matador-basica';
 import { iaGeneralaBasica } from './generala-basica';
 import { iaReversiBasica, iaReversiDificil } from './reversi-basica';
 import { iaMolinoBasica, iaMolinoDificil } from './molino-basica';
@@ -391,6 +393,7 @@ export const IAS = {
     dificil: iaCuatroEnRayaDificil,
   },
   domino: niveles(iaDominoBasica, SIMULABLE_DOMINO),
+  matador: niveles(iaMatadorBasica, SIMULABLE_MATADOR),
   // Sin nada oculto: el difícil simula las tiradas que faltan con dados al azar.
   generala: niveles(iaGeneralaBasica, SIMULABLE_GENERALA),
   reversi: {

@@ -77,6 +77,23 @@ export const TABLERO = {
       nosotrosSuman: (n: number) => `Nosotros, que suman ${n}`,
     },
   },
+  matador: {
+    suma: {
+      descripcion:
+        'Con doble 6, la ficha que se pone tiene que sumar 7 con el extremo que toca; las matadoras (0-0, 6-1, 5-2 y 4-3) entran siempre. Con la mano 2-4, 3-3, 6-1 y 0-0:',
+      titulo: 'Qué fichas se pueden poner',
+      extremo: (n: number) => `Extremo ${n}`,
+    },
+    cierre: {
+      descripcion:
+        'Una mano cerrada entre tres: gana quien tiene menos puntos en la mano y suma lo que cada rival tiene de más.',
+      titulo: 'Cierre: las diferencias',
+      tu: 'Tú: 1-2',
+      rival1: 'Rival 1: 5-5',
+      rival2: 'Rival 2: 6-4 y 3-3',
+      ganas: 'Ganas tú y sumas',
+    },
+  },
   cuatroEnRaya: {
     linea: {
       descripcion:

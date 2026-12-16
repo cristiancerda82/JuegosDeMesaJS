@@ -82,6 +82,23 @@ export const TABLERO = {
       nosotrosSuman: (n: number) => `Us, scoring ${n}`,
     },
   },
+  matador: {
+    suma: {
+      descripcion:
+        'With double six, the tile you play must add up to 7 with the end it touches; the matadors (0-0, 6-1, 5-2 and 4-3) always fit. With the hand 2-4, 3-3, 6-1 and 0-0:',
+      titulo: 'Which tiles can be played',
+      extremo: (n: number) => `End ${n}`,
+    },
+    cierre: {
+      descripcion:
+        'A blocked hand among three: whoever has the fewest points in hand wins and scores what each opponent has over them.',
+      titulo: 'Blocked: the differences',
+      tu: 'You: 1-2',
+      rival1: 'Opponent 1: 5-5',
+      rival2: 'Opponent 2: 6-4 and 3-3',
+      ganas: 'You win and score',
+    },
+  },
   cuatroEnRaya: {
     linea: {
       descripcion:

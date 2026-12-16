@@ -436,6 +436,10 @@ const TEMAS: Partial<Record<IdJuego, Readonly<Record<string, number>>>> = {
     accion: 2,
     jugada: 2,
   },
+  matador: {
+    accion: 2,
+    jugada: 2,
+  },
   // Mover y capturar.
   damas: {
     accion: 2,

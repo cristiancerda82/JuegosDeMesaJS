@@ -208,6 +208,7 @@
       partida.id !== 'culo' &&
       partida.id !== 'cuatroEnRaya' &&
       partida.id !== 'domino' &&
+      partida.id !== 'matador' &&
       partida.id !== 'generala' &&
       partida.id !== 'reversi' &&
       partida.id !== 'molino' &&
@@ -764,6 +765,20 @@
                     : T.brisca.ellos
                   : nombreNumerado(b, n, yo, partida.sesion.red, T.brisca.rivalN, T.brisca.rival)}</th
               >
+              <td data-testid="puntos-bando-{b}">{T.domino.puntos(puntos)}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    {:else if partida.id === 'matador'}
+      {@const vista = partida.sesion.vista}
+      {@const n = vista.config.jugadores}
+      <table data-testid="clasificacion-matador">
+        <caption>{T.domino.clasificacion}</caption>
+        <tbody>
+          {#each vista.marcador as puntos, b (b)}
+            <tr>
+              <th scope="row">{nombreNumerado(b, n, yo, partida.sesion.red, T.brisca.rivalN, T.brisca.rival)}</th>
               <td data-testid="puntos-bando-{b}">{T.domino.puntos(puntos)}</td>
             </tr>
           {/each}

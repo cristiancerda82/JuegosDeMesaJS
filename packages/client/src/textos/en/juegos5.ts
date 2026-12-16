@@ -459,6 +459,19 @@ export const JUEGOS5 = {
     siguienteMano: 'Next hand',
     clasificacion: 'Points',
   },
+  matador: {
+    tuTurno: (n: number) => `Your turn: play a tile that adds up to ${n} with an end`,
+    eligePuesta: 'Choose where and how to play it',
+    debesRobar: (n: number) => `No tile adds up to ${n}: draw from the boneyard`,
+    debesPasar: (n: number) => `No tile adds up to ${n} and you can’t draw: pass`,
+    juntoDeja: (lado: string, extremo: number, abierto: number) =>
+      lado === 'izq'
+        ? `◀ Next to the ${extremo}, leave the ${abierto}`
+        : `Next to the ${extremo}, leave the ${abierto} ▶`,
+    poneMatadora: (quien: string, f: string, abierto: number) =>
+      `${verbo(quien, 'play', 'plays')} the matador ${f}, leaving the ${abierto}`,
+    fichaMatadora: (f: string) => `Tile ${f.replace('-', ' and ')}, matador`,
+  },
   generala: {
     categorias: {
       n1: 'Ones',
@@ -834,6 +847,7 @@ export const JUEGOS5 = {
   | 'crapette'
   | 'cuatroEnRaya'
   | 'domino'
+  | 'matador'
   | 'generala'
   | 'reversi'
   | 'molino'

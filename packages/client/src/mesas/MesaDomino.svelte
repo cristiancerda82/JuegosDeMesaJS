@@ -5,7 +5,6 @@
     type AccionDomino,
     type Asiento,
     type ConfigDomino,
-    type EnLinea,
     type EstadoDomino,
     type FichaDomino,
     type LadoDomino,
@@ -14,6 +13,7 @@
   import { FACTOR_PAUSAS } from '../ajustes';
   import type { SesionMesa } from '../sesion/sesion-mesa';
   import FichaDominoSvg from '../tablero/FichaDomino.svelte';
+  import LineaDomino from '../tablero/LineaDomino.svelte';
   import { T } from '../textos';
   import { nombreAsiento, nombreNumerado } from './bazas/asientos';
 
@@ -71,32 +71,6 @@
     if (accion) sesion.jugar(accion);
   }
 
-  // ── La línea en serpiente (design de juego-domino, decisión 7) ─────────────
-
-  let ancho = $state(320);
-  /** Lado corto de una ficha de la línea, en píxeles. */
-  const unidad = $derived(Math.min(26, Math.max(14, Math.floor(ancho / 15))));
-  const porFila = $derived(Math.max(4, Math.floor(ancho / unidad)));
-  const esDobleEn = (l: EnLinea) => l.izq === l.der;
-
-  /** Las fichas de la línea repartidas en filas por su anchura (2 unidades, o 1 los dobles). */
-  const filas = $derived.by(() => {
-    const resultado: { ficha: EnLinea; i: number }[][] = [];
-    let fila: { ficha: EnLinea; i: number }[] = [];
-    let ocupado = 0;
-    vista.linea.forEach((ficha, i) => {
-      const w = esDobleEn(ficha) ? 1 : 2;
-      if (ocupado + w > porFila && fila.length > 0) {
-        resultado.push(fila);
-        fila = [];
-        ocupado = 0;
-      }
-      fila.push({ ficha, i });
-      ocupado += w;
-    });
-    if (fila.length > 0) resultado.push(fila);
-    return resultado;
-  });
   const extremos = $derived(
     vista.linea.length === 0 ? null : [vista.linea[0]!.izq, vista.linea.at(-1)!.der],
   );
@@ -174,7 +148,7 @@
   {/if}
 {/snippet}
 
-<div class="domino" style:--u="{unidad}px">
+<div class="domino">
   <header class="rivales">
     {#each otros as a (a)}
       <span class="jugador" class:activo={vista.turno === a && sesion.fin === null} data-testid="asiento-{a}">
@@ -193,32 +167,12 @@
     {#if vista.pozo > 0}<span class="suave" data-testid="pozo">{T.domino.pozo(vista.pozo)}</span>{/if}
   </div>
 
-  <section
-    class="linea"
-    bind:clientWidth={ancho}
-    aria-label={T.domino.linea(extremos)}
-    data-testid="linea-domino"
-  >
-    {#if vista.linea.length === 0}
-      <p class="vacia">{T.domino.lineaVacia}</p>
-    {/if}
-    {#each filas as fila, k (k)}
-      <div class="fila" class:inversa={k % 2 === 1}>
-        {#each fila as { ficha: l, i } (l.ficha)}
-          {@const doble = esDobleEn(l)}
-          <span
-            class="en-linea"
-            class:doble
-            class:extremo={eleccion !== null && (i === 0 || i === vista.linea.length - 1)}
-            data-testid="linea-{l.ficha}"
-          >
-            <!-- En las filas que van de derecha a izquierda, la ficha se ve girada. -->
-            <FichaDominoSvg a={k % 2 === 1 ? l.der : l.izq} b={k % 2 === 1 ? l.izq : l.der} dePie={doble} />
-          </span>
-        {/each}
-      </div>
-    {/each}
-  </section>
+  <LineaDomino
+    linea={vista.linea}
+    etiqueta={T.domino.linea(extremos)}
+    vacia={T.domino.lineaVacia}
+    marcarExtremos={eleccion !== null}
+  />
 
   {#if eleccion !== null && extremos}
     <div class="extremos">
@@ -364,51 +318,6 @@
 
   .suave {
     color: var(--texto-suave);
-  }
-
-  .linea {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    width: 100%;
-    min-height: calc(var(--u) * 4.5);
-    padding: 8px 0;
-    border-radius: 14px;
-    background: rgb(0 0 0 / 0.12);
-  }
-
-  .vacia {
-    margin: auto 0;
-    color: var(--texto-suave);
-    font-size: 0.9rem;
-  }
-
-  .fila {
-    display: flex;
-    align-items: center;
-    height: calc(var(--u) * 2);
-  }
-
-  .fila.inversa {
-    flex-direction: row-reverse;
-  }
-
-  .en-linea {
-    display: block;
-    width: calc(var(--u) * 2);
-    height: var(--u);
-  }
-
-  .en-linea.doble {
-    width: var(--u);
-    height: calc(var(--u) * 2);
-  }
-
-  .extremo {
-    outline: 3px dashed var(--acento);
-    outline-offset: 1px;
-    border-radius: 4px;
   }
 
   .extremos {

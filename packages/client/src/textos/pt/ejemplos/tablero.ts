@@ -78,6 +78,23 @@ export const TABLERO = {
       nosotrosSuman: (n: number) => `Nós, que marcam ${n}`,
     },
   },
+  matador: {
+    suma: {
+      descripcion:
+        'Com duplo 6, a peça jogada tem de somar 7 com a ponta que toca; as matadoras (0-0, 6-1, 5-2 e 4-3) entram sempre. Com a mão 2-4, 3-3, 6-1 e 0-0:',
+      titulo: 'Que peças se podem jogar',
+      extremo: (n: number) => `Ponta ${n}`,
+    },
+    cierre: {
+      descripcion:
+        'Uma mão fechada entre três: ganha quem tem menos pontos na mão e marca o que cada adversário tem a mais.',
+      titulo: 'Jogo fechado: as diferenças',
+      tu: 'Você: 1-2',
+      rival1: 'Adversário 1: 5-5',
+      rival2: 'Adversário 2: 6-4 e 3-3',
+      ganas: 'Você ganha e marca',
+    },
+  },
   cuatroEnRaya: {
     linea: {
       descripcion:

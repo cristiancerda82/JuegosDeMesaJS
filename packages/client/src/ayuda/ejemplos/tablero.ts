@@ -10,6 +10,7 @@ import {
   puntosGenerala,
   puntosMano,
   puntosVictoria,
+  puestasMatador,
   type CategoriaGenerala,
   type FichaDomino,
 } from '@juegos/engine';
@@ -24,6 +25,18 @@ export const FICHAS_PUNTOS: readonly FichaDomino[] = ['6-6', '3-5', '0-4', '0-0'
 /** Las manos del ejemplo del cierre: las de nuestra pareja y las de la otra. */
 export const CIERRE_NOSOTROS: readonly FichaDomino[] = ['1-1', '0-2'];
 export const CIERRE_ELLOS: readonly FichaDomino[] = ['5-5', '4-4', '2-2', '3-3'];
+
+/** La mano del ejemplo de lo que se puede poner en el Matador, y los extremos que se prueban. */
+export const MANO_SUMA_MATADOR: readonly FichaDomino[] = ['2-4', '3-3', '6-1', '0-0'];
+export const EXTREMOS_SUMA_MATADOR = [5, 4, 0] as const;
+/** Las manos del ejemplo del cierre del Matador: la tuya y las de los dos rivales. */
+export const CIERRE_MATADOR: readonly (readonly FichaDomino[])[] = [['1-2'], ['5-5'], ['6-4', '3-3']];
+
+/** Las fichas de la mano que se pueden poner con ese extremo (con doble 6). */
+export function fichasSumaMatador(extremo: number): FichaDomino[] {
+  const linea = [{ ficha: `${extremo}-${extremo}` as FichaDomino, izq: extremo, der: extremo }];
+  return [...new Set(puestasMatador(MANO_SUMA_MATADOR, linea, null, 6).map((a) => a.ficha))];
+}
 
 /** Los dados de cada jugada del ejemplo de la Generala y la casilla en la que se apuntan. */
 export const JUGADAS_GENERALA: readonly (readonly [readonly number[], CategoriaGenerala])[] = [
@@ -171,6 +184,36 @@ export const TABLERO: Partial<Record<IdJuego, EjemplosJuego>> = {
         [E.domino.cierre.nosotros, T.ayuda.puntos(puntosMano(CIERRE_NOSOTROS))],
         [E.domino.cierre.ellos, T.ayuda.puntos(puntosMano(CIERRE_ELLOS))],
         [E.domino.cierre.ganan, E.domino.cierre.nosotrosSuman(puntosMano(CIERRE_ELLOS))],
+      ],
+    },
+  },
+  matador: {
+    suma: {
+      tipo: 'tabla',
+      descripcion: E.matador.suma.descripcion,
+      titulo: E.matador.suma.titulo,
+      filas: EXTREMOS_SUMA_MATADOR.map((n) => [
+        E.matador.suma.extremo(n),
+        fichasSumaMatador(n).join(', '),
+      ]),
+    },
+    cierre: {
+      tipo: 'tabla',
+      descripcion: E.matador.cierre.descripcion,
+      titulo: E.matador.cierre.titulo,
+      filas: [
+        [E.matador.cierre.tu, T.ayuda.puntos(puntosMano(CIERRE_MATADOR[0]!))],
+        [E.matador.cierre.rival1, T.ayuda.puntos(puntosMano(CIERRE_MATADOR[1]!))],
+        [E.matador.cierre.rival2, T.ayuda.puntos(puntosMano(CIERRE_MATADOR[2]!))],
+        [
+          E.matador.cierre.ganas,
+          `${CIERRE_MATADOR.slice(1)
+            .map((m) => `(${puntosMano(m)} − ${puntosMano(CIERRE_MATADOR[0]!)})`)
+            .join(' + ')} = ${CIERRE_MATADOR.slice(1).reduce(
+            (s, m) => s + puntosMano(m) - puntosMano(CIERRE_MATADOR[0]!),
+            0,
+          )}`,
+        ],
       ],
     },
   },

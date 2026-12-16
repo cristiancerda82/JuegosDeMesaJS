@@ -201,6 +201,12 @@ import {
   type ConfigDomino,
   type EstadoDomino,
   type VistaDomino,
+  matador,
+  CONFIG_MATADOR_POR_DEFECTO,
+  type AccionMatador,
+  type ConfigMatador,
+  type EstadoMatador,
+  type VistaMatador,
   generala,
   CONFIG_GENERALA_POR_DEFECTO,
   type AccionGenerala,
@@ -805,6 +811,7 @@ export type IdJuego =
   | 'crapette'
   | 'cuatroEnRaya'
   | 'domino'
+  | 'matador'
   | 'generala'
   | 'reversi'
   | 'molino'
@@ -916,6 +923,7 @@ export const ID_JUEGOS: readonly IdJuego[] = [
   'crapette',
   'cuatroEnRaya',
   'domino',
+  'matador',
   'generala',
   'reversi',
   'molino',
@@ -2808,6 +2816,23 @@ export const DEF_DOMINO: DefDomino = {
   },
 };
 
+export type DefMatador = DefJuego<ConfigMatador, EstadoMatador, AccionMatador, VistaMatador>;
+
+export const DEF_MATADOR: DefMatador = {
+  id: 'matador',
+  nombre: T.menu.matador,
+  juego: matador,
+  configPorDefecto: CONFIG_MATADOR_POR_DEFECTO,
+  ia: IAS.matador,
+  // Como en el Dominó: cada jugada de los rivales, para verla.
+  pausaTras(antes, despues) {
+    if (despues.resultadosManos.length > antes.resultadosManos.length) return 0;
+    const accion = despues.ultimaAccion;
+    if (accion === null || accion === antes.ultimaAccion) return 0;
+    return accion.asiento !== despues.asiento ? PAUSA_DOMINO_MS : 0;
+  },
+};
+
 export type DefGenerala = DefJuego<ConfigGenerala, EstadoGenerala, AccionGenerala, VistaGenerala>;
 
 /** Tiempo para ver cada tirada de los rivales y lo que apuntan. */
@@ -3165,6 +3190,7 @@ export const JUEGOS = {
   crapette: DEF_CRAPETTE,
   cuatroEnRaya: DEF_CUATRO_EN_RAYA,
   domino: DEF_DOMINO,
+  matador: DEF_MATADOR,
   generala: DEF_GENERALA,
   reversi: DEF_REVERSI,
   molino: DEF_MOLINO,

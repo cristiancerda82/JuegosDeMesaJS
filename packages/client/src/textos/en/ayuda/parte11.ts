@@ -674,6 +674,75 @@ export const PARTE11 = {
       ],
     },
   ],
+  matador: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'It is dominoes by addition, with the 28 tiles of a double-six set and 2 to 4 players, each for themselves. Instead of matching equal numbers, the tile you play must add up to 7 with the end it touches. The first player to reach 100 points wins.',
+      ],
+    },
+    {
+      titulo: 'Dealing and leading',
+      texto: [
+        'With 2 players, each gets 7 tiles; with 3 or 4, 5. The tiles left over form the boneyard, face down.',
+        'In the first hand, whoever has the highest double (with no doubles, the tile with most points) leads with it. In the following hands, whoever won the previous hand leads with any tile.',
+      ],
+    },
+    {
+      titulo: 'Playing: adding up to 7',
+      texto: [
+        'In turn, each player plays a tile next to one of the two ends of the line, with the touching number adding up to 7 with it: a 2 goes next to a 5, a 1 next to a 6 and a 4 next to a 3. A 0 on an end is a blank: no number adds up to 7 with it.',
+      ],
+      ejemplos: ['suma'],
+    },
+    {
+      titulo: 'The matadors',
+      texto: [
+        'The matadors are the tiles that already add up to 7 (6-1, 5-2 and 4-3) and the double blank (0-0). They can be played on any end without adding up: they go crosswise, and whoever plays one chooses which of its two numbers is left open. They are the only tiles that cover a blank.',
+      ],
+    },
+    {
+      titulo: 'Drawing and passing',
+      texto: [
+        'While the boneyard has more than 2 tiles, on your turn you can draw instead of playing, even if you have a tile: you draw one and it is still your turn. The last 2 tiles of the boneyard are never drawn. If you can neither play nor draw, you pass.',
+      ],
+    },
+    {
+      titulo: 'Going out and blocked games',
+      texto: [
+        'The hand ends when someone plays their last tile (they go out): they score the points of the tiles left in everyone else’s hands.',
+        'If nobody can play or draw, the game is blocked: whoever has the fewest points in hand wins and scores what each opponent has over them. If two tie for the fewest, nobody scores.',
+      ],
+      ejemplos: ['cierre'],
+    },
+    {
+      titulo: 'The options',
+      texto: [
+        'With double nine you play with 55 tiles, 2 to 6 players and 7 tiles each. Tiles must add up to 10, and the matadors are the 0-0 and the tiles that add up to 10 (9-1, 8-2, 7-3, 6-4 and 5-5). You play to 200.',
+        'The game can be played to 50, 100 or 200 points.',
+      ],
+    },
+    {
+      titulo: 'At the table',
+      texto: [
+        'On your turn, the tiles you can play are highlighted, and the matadors have a gold stripe. Tap one to play it; if it can be played in several ways, choose which end and, with a matador, which number to leave. “Draw” is shown while more than 2 tiles remain in the boneyard.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'Get rid of heavy tiles early and save the matadors for when you have nothing else.',
+        'A blank on an end forces the next player to have a matador: if they have already passed on a blank, leave them another. Watch what each player passes on too: they don’t have the number that added up to 7.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'Matador appears in 19th-century English books of games among the blocking domino games, and it is also called “All Sevens”. The name is usually explained by the tiles that “kill” any end. Nobody is quite sure where it was born, and today it is played mostly by domino enthusiasts.',
+      ],
+    },
+  ],
   generala: [
     {
       titulo: 'The goal',
