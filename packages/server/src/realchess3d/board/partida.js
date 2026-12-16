@@ -357,6 +357,50 @@ function nueva(anterior, cambios) {
 /** Una entrada de `bajas`, congelada como todo lo de la partida. */
 const baja = (pieza, por, motivo) => Object.freeze({ pieza, por, motivo });
 
+/** La misma pieza, hecha de nuevo con `crearPieza` a partir de lo que dice su JSON. */
+const piezaDesdeJSON = ({ tipo, cara, archivo, fila, bando, sentido, caraDeSalida, haMovido }) =>
+  crearPieza(tipo, cara, archivo, fila, { bando, sentido, caraDeSalida, haMovido });
+
+/**
+ * Una partida a partir de su JSON: el que da `JSON.stringify` de cualquier
+ * partida, por ejemplo la que manda el servidor de salas en una partida en red.
+ *
+ * Las piezas se rehacen con `crearPieza`, así que salen iguales que las de la
+ * partida original, y todo queda congelado como en `nueva`. El peón que está
+ * coronando es **el mismo objeto** que el de `piezas`, como en una partida
+ * jugada: `coronar` lo busca por identidad. No queda apuntado de qué partida
+ * sale, así que los alcances se calculan desde cero la primera vez.
+ *
+ * No comprueba que la posición sea alcanzable: es para volver a una partida que
+ * ya existía, no para inventar una.
+ *
+ * @param {object} json una partida pasada por `JSON.parse(JSON.stringify(...))`
+ * @returns {object}
+ */
+export function restaurarPartida(json) {
+  const piezas = json.piezas.map(piezaDesdeJSON);
+  const coronando = json.coronando === null
+    ? null
+    : piezas.find((p) => p.cara === json.coronando.cara && p.archivo === json.coronando.archivo
+      && p.fila === json.coronando.fila) ?? null;
+  const congelarMapa = (mapa) => Object.freeze(Object.fromEntries(
+    Object.entries(mapa).map(([clave, valor]) => [clave, Object.freeze(Array.isArray(valor) ? [...valor] : valor)]),
+  ));
+  return Object.freeze({
+    ...json,
+    piezas: Object.freeze(piezas),
+    coronando,
+    equipos: Object.freeze({ ...json.equipos }),
+    carasActivas: Object.freeze([...json.carasActivas]),
+    ataque: congelarMapa(json.ataque),
+    respaldo: congelarMapa(json.respaldo),
+    retirados: Object.freeze([...json.retirados]),
+    relevos: Object.freeze({ ...json.relevos }),
+    bajas: Object.freeze(json.bajas.map((b) => baja(piezaDesdeJSON(b.pieza), b.por, b.motivo))),
+    ultimaJugada: Object.freeze({ ...json.ultimaJugada }),
+  });
+}
+
 function comprobarCarasActivas(carasActivas) {
   if (carasActivas.length === 0) throw new RangeError('Hacen falta caras activas: la lista vino vacía.');
   const vistas = new Set();

@@ -81,6 +81,17 @@ describe('invitaciones y peticiones', () => {
     expect(ultimo(9, 'respuesta')).toMatchObject({ acepta: true, nombre: 'Luis' });
   });
 
+  it('al responder, la lista vuelve a dar libre al invitado', () => {
+    const { v, ultimo, entrar, idDe } = nuevo();
+    entrar(1, 'Ana', 'web');
+    entrar(2, 'Luis', 'web');
+    v.invitar({ conexion: 9, nombre: 'Ana' }, idDe(2), 'escoba', 'ABCDE', 0);
+    const luis = () => ultimo(1, 'presentes')!.lista.find((p) => p.nombre === 'Luis')!;
+    expect(luis().estado).toBe('avisando');
+    v.responder(2, ultimo(2, 'aviso')!.id, false, 10);
+    expect(luis().estado).toBe('libre');
+  });
+
   it('una petición aceptada espera a la sala y entonces manda entrar a quien la pidió', () => {
     const { v, ultimo, entrar, idDe } = nuevo();
     entrar(1, 'Ana', 'app');

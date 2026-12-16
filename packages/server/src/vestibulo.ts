@@ -202,6 +202,8 @@ export class Vestibulo {
       return bien(undefined);
     }
     this.#cerrar(a, acepta);
+    // Quien estaba avisando vuelve a estar libre en la lista de todos.
+    this.#difundir();
     return bien(undefined);
   }
 
