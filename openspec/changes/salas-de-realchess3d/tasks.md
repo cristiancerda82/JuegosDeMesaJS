@@ -27,7 +27,7 @@
 
 - [x] 4.1 Prueba de punta a punta en local: el servidor con `pnpm servidor` y un script WebSocket que crea una sala `cubo` con `app: 'realchess3d'`, la empieza, juega una jugada de Hueso y recibe las de las tres IAs. Se verifica que la partida avanza hasta que vuelve a tocarle a Hueso
 - [ ] 4.2 `pnpm test`, `pnpm lint`, `pnpm format:check`, la comprobación de tipos de los paquetes y `openspec validate --strict` en verde
-- [ ] 4.3 Desplegar en Railway y sumar los orígenes de la web de RealChess3d a `ORIGENES`. Se verifica que `GET /salud` responde 200 y que una conexión desde `https://realchess3d-e4183.web.app` se acepta
+- [x] 4.3 Desplegar en Railway y sumar los orígenes de la web de RealChess3d a `ORIGENES`. Se verifica que `GET /salud` responde 200 y que una conexión desde `https://realchess3d-e4183.web.app` se acepta
 
 ## Workflow follow-up
 
