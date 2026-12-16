@@ -6,6 +6,7 @@ import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
 
+/** Los puntos de la partida con la puntuación clásica. */
 export const PUNTOS_DOMINO = [50, 100, 200] as const;
 /** Fichas por mano con el doble 6. */
 export const FICHAS_MANO_DOMINO = 7;
@@ -15,29 +16,67 @@ export type JuegoFichasDomino = 6 | 9;
 /** Qué hace quien no puede poner (change opciones-domino). */
 export type RoboDomino = 'hastaPoder' | 'una' | 'sinRobo';
 export const ROBOS_DOMINO: readonly RoboDomino[] = ['hastaPoder', 'una', 'sinRobo'];
+/** Cómo se puntúa (change puntuacion-domino): solo al final, o también con los extremos. */
+export type PuntuacionDomino = 'clasica' | 'cinco' | 'tresCinco' | 'bergen';
+export const PUNTUACIONES_DOMINO: readonly PuntuacionDomino[] = [
+  'clasica',
+  'cinco',
+  'tresCinco',
+  'bergen',
+];
+/** Los puntos de la partida que admite cada puntuación. */
+export const PUNTOS_PARTIDA_DOMINO: Record<PuntuacionDomino, readonly number[]> = {
+  clasica: PUNTOS_DOMINO,
+  cinco: [100, 150, 200],
+  tresCinco: [31, 61, 121],
+  bergen: [10, 15, 21],
+};
+export const PUNTOS_DEFECTO_DOMINO: Record<PuntuacionDomino, number> = {
+  clasica: 100,
+  cinco: 100,
+  tresCinco: 61,
+  bergen: 15,
+};
 
 export interface ConfigDomino {
   /** De 2 a 4 con doble 6; hasta 6 con doble 9. */
   readonly jugadores: 2 | 3 | 4 | 5 | 6;
   /** Solo con 4 jugadores: 0 y 2 contra 1 y 3. */
   readonly parejas: boolean;
-  readonly puntosPartida: (typeof PUNTOS_DOMINO)[number];
+  /** Uno de `PUNTOS_PARTIDA_DOMINO` de su puntuación. */
+  readonly puntosPartida: number;
   /** Sin el campo (partidas y salas de antes), doble 6. */
   readonly fichas?: JuegoFichasDomino;
   /** Sin el campo, robar hasta poder. */
   readonly robo?: RoboDomino;
   /** Sin el campo, sin capicúa. */
   readonly capicua?: boolean;
+  /** Sin el campo, la clásica. */
+  readonly puntuacion?: PuntuacionDomino;
 }
 
 export const fichasDe = (c: ConfigDomino): JuegoFichasDomino => c.fichas ?? 6;
 export const roboDe = (c: ConfigDomino): RoboDomino => c.robo ?? 'hastaPoder';
 export const capicuaDe = (c: ConfigDomino): boolean => c.capicua ?? false;
+export const puntuacionDe = (c: Pick<ConfigDomino, 'puntuacion'>): PuntuacionDomino =>
+  c.puntuacion ?? 'clasica';
 
-/** Fichas que recibe cada jugador: 7 con doble 6; 10 con doble 9, o 9 si son 6 jugadores. */
-export function fichasPorMano(c: Pick<ConfigDomino, 'jugadores' | 'fichas'>): number {
-  if ((c.fichas ?? 6) === 6) return FICHAS_MANO_DOMINO;
-  return c.jugadores === 6 ? 9 : 10;
+/**
+ * Fichas que recibe cada jugador. Con doble 9, 10, o 9 si son 6 jugadores. Con doble 6:
+ * 7 en la clásica; en Siempre cinco y Treses y cincos, 7 a 2 y 5 a 3 o 4; en Bergen, 6.
+ */
+export function fichasPorMano(
+  c: Pick<ConfigDomino, 'jugadores' | 'fichas' | 'puntuacion'>,
+): number {
+  if ((c.fichas ?? 6) === 9) return c.jugadores === 6 ? 9 : 10;
+  switch (puntuacionDe(c)) {
+    case 'clasica':
+      return FICHAS_MANO_DOMINO;
+    case 'bergen':
+      return 6;
+    default:
+      return c.jugadores === 2 ? 7 : 5;
+  }
 }
 
 export const CONFIG_DOMINO_POR_DEFECTO: ConfigDomino = {
@@ -66,6 +105,8 @@ export type AccionDomino =
 export interface AccionDominoHecha {
   readonly asiento: Asiento;
   readonly accion: AccionDomino;
+  /** Los puntos que hizo la jugada; solo cuando hizo alguno. */
+  readonly puntos?: number;
 }
 
 export interface ResultadoManoDomino {
@@ -77,6 +118,8 @@ export interface ResultadoManoDomino {
   readonly puntos: number;
   /** Con la opción de capicúa, si la mano valió doble (falta en los resultados de antes). */
   readonly capicua?: boolean;
+  /** Fuera de la clásica, los puntos que hizo cada bando durante la mano. */
+  readonly tantos?: readonly number[];
   /** Las fichas que le quedaban a cada asiento. */
   readonly manos: readonly (readonly FichaDomino[])[];
   readonly marcadorTras: readonly number[];
@@ -100,8 +143,13 @@ export interface EstadoDomino {
   readonly robada?: FichaDomino | null;
   /** Números que se sabe que no tiene cada asiento (por pasar). */
   readonly noTiene: readonly (readonly number[])[];
-  /** Puntos por bando. */
+  /** Puntos por bando, con los que se hacen durante la mano. */
   readonly marcador: readonly number[];
+  /**
+   * Los puntos que lleva cada bando en la mano en curso. Falta en los estados guardados
+   * de antes: se lee como ceros.
+   */
+  readonly tantos?: readonly number[];
   readonly resultadosManos: readonly ResultadoManoDomino[];
   readonly ultimaAccion: AccionDominoHecha | null;
 }
@@ -120,6 +168,8 @@ export interface VistaDomino {
   readonly robada: FichaDomino | null;
   readonly noTiene: readonly (readonly number[])[];
   readonly marcador: readonly number[];
+  /** Los puntos que lleva cada bando en la mano en curso. */
+  readonly tantos: readonly number[];
   readonly resultadosManos: readonly ResultadoManoDomino[];
   readonly ultimaAccion: AccionDominoHecha | null;
 }
@@ -203,6 +253,87 @@ export function puestasDomino(
   return acciones;
 }
 
+// ── Puntos de los extremos ───────────────────────────────────────────────────
+
+/**
+ * La suma de los extremos: cada uno vale su número, o el doble si su ficha es un doble.
+ * Con una sola ficha en la línea cuenta la ficha entera (el doble 5 suelto vale 10).
+ */
+export function valorExtremos(linea: readonly EnLinea[]): number {
+  if (linea.length === 0) return 0;
+  if (linea.length === 1) return puntosFicha(linea[0]!.ficha);
+  const izq = linea[0]!;
+  const der = linea.at(-1)!;
+  return (esDoble(izq.ficha) ? 2 : 1) * izq.izq + (esDoble(der.ficha) ? 2 : 1) * der.der;
+}
+
+/** Los puntos que hace una jugada que deja la línea así, según la puntuación. */
+export function puntosJugadaDomino(
+  puntuacion: PuntuacionDomino,
+  linea: readonly EnLinea[],
+): number {
+  if (linea.length === 0) return 0;
+  switch (puntuacion) {
+    case 'clasica':
+      return 0;
+    case 'cinco': {
+      const suma = valorExtremos(linea);
+      return suma > 0 && suma % 5 === 0 ? suma : 0;
+    }
+    case 'tresCinco': {
+      const suma = valorExtremos(linea);
+      if (suma === 0) return 0;
+      return (suma % 3 === 0 ? suma / 3 : 0) + (suma % 5 === 0 ? suma / 5 : 0);
+    }
+    case 'bergen': {
+      if (linea.length === 1) return esDoble(linea[0]!.ficha) ? 2 : 0;
+      const izq = linea[0]!;
+      const der = linea.at(-1)!;
+      if (izq.izq !== der.der) return 0;
+      return esDoble(izq.ficha) || esDoble(der.ficha) ? 3 : 2;
+    }
+  }
+}
+
+const redondear5 = (x: number) => Math.round(x / 5) * 5;
+
+/**
+ * Los puntos del final de la mano que suma el bando ganador, fuera de la clásica.
+ * `puntosBando` es lo que le queda a cada bando y `ganador`, el bando que gana la mano.
+ */
+function puntosFinMano(
+  puntuacion: Exclude<PuntuacionDomino, 'clasica'>,
+  puntosBando: readonly number[],
+  motivo: ResultadoManoDomino['motivo'],
+  ganador: number,
+): number {
+  if (puntuacion === 'bergen') return 1;
+  let redondeado: number;
+  if (motivo === 'domino') {
+    redondeado = puntosBando.reduce((s, p, b) => (b === ganador ? s : s + redondear5(p)), 0);
+  } else {
+    const mio = puntosBando[ganador]!;
+    redondeado = redondear5(puntosBando.reduce((s, p, b) => (b === ganador ? s : s + p - mio), 0));
+  }
+  return puntuacion === 'cinco' ? redondeado : redondeado / 5;
+}
+
+/** El bando que gana un cierre: el de menos puntos o, en Bergen, el de menos dobles antes. */
+function ganadorCierre(
+  puntuacion: PuntuacionDomino,
+  puntosBando: readonly number[],
+  doblesBando: readonly number[],
+): number | null {
+  let con = puntosBando.map((_, b) => b);
+  if (puntuacion === 'bergen') {
+    const menos = Math.min(...doblesBando);
+    con = con.filter((b) => doblesBando[b] === menos);
+  }
+  const menor = Math.min(...con.map((b) => puntosBando[b]!));
+  con = con.filter((b) => puntosBando[b] === menor);
+  return con.length === 1 ? con[0]! : null;
+}
+
 // ── Bandos ───────────────────────────────────────────────────────────────────
 
 export const bandoDomino = (config: ConfigDomino, asiento: Asiento) =>
@@ -211,8 +342,14 @@ export const bandosDomino = (config: ConfigDomino) => (config.parejas ? 2 : conf
 
 // ── Reparto y salida ─────────────────────────────────────────────────────────
 
-/** Quien sale en la primera mano y con qué ficha: el doble más alto o, sin dobles, la de más puntos. */
-function primeraSalida(manos: readonly (readonly FichaDomino[])[]): {
+/**
+ * Quien sale en la primera mano y con qué ficha: el doble más alto o, sin dobles, la de más
+ * puntos. Con `masBajo` (Bergen), el doble más bajo o, sin dobles, la de menos puntos.
+ */
+function primeraSalida(
+  manos: readonly (readonly FichaDomino[])[],
+  masBajo = false,
+): {
   asiento: Asiento;
   ficha: FichaDomino;
 } {
@@ -220,8 +357,15 @@ function primeraSalida(manos: readonly (readonly FichaDomino[])[]): {
   manos.forEach((mano, asiento) => {
     for (const ficha of mano) {
       const [a, b] = numerosFicha(ficha);
-      // Los dobles van por delante de cualquier otra ficha; entre las demás, puntos y número mayor.
-      const valor = a === b ? 1000 + a : puntosFicha(ficha) * 10 + b;
+      // Los dobles van por delante de cualquier otra ficha; entre las demás, puntos y número
+      // mayor (o, con `masBajo`, menos puntos y número menor).
+      const valor = masBajo
+        ? a === b
+          ? 1000 + (9 - a)
+          : (100 - puntosFicha(ficha)) * 10 + (9 - a)
+        : a === b
+          ? 1000 + a
+          : puntosFicha(ficha) * 10 + b;
       if (mejor === null || valor > mejor.valor) mejor = { asiento, ficha, valor };
     }
   });
@@ -241,7 +385,7 @@ function nuevaMano(
     fichas.slice(a * porMano, (a + 1) * porMano),
   );
   const pozo = fichas.slice(config.jugadores * porMano);
-  const primera = sale === null ? primeraSalida(manos) : null;
+  const primera = sale === null ? primeraSalida(manos, puntuacionDe(config) === 'bergen') : null;
   const salida = primera ? primera.asiento : sale!;
   return {
     ...base,
@@ -254,13 +398,22 @@ function nuevaMano(
     salidaObligada: primera ? primera.ficha : null,
     robada: null,
     noTiene: manos.map(() => []),
+    tantos: base.marcador.map(() => 0),
     ultimaAccion: null,
   };
 }
 
 // ── Reglas ───────────────────────────────────────────────────────────────────
 
-const terminada = (e: EstadoDomino) => e.marcador.some((p) => p >= e.config.puntosPartida);
+/**
+ * La partida se decide al terminar una mano: se mira el marcador de la última mano terminada,
+ * no el que sube con las jugadas de la mano en curso.
+ */
+const terminada = (e: EstadoDomino) =>
+  (e.resultadosManos.at(-1)?.marcadorTras ?? []).some((p) => p >= e.config.puntosPartida);
+
+/** Los puntos de cada bando en la mano en curso (ceros en los estados de antes). */
+const tantosDe = (e: EstadoDomino): readonly number[] => e.tantos ?? e.marcador.map(() => 0);
 
 /** ¿Puede poner alguien? */
 const alguienPuede = (e: Pick<EstadoDomino, 'manos' | 'linea'>) =>
@@ -288,19 +441,24 @@ function cerrarMano(
   capicua = false,
 ): EstadoDomino {
   const { config } = e;
+  const puntuacion = puntuacionDe(config);
   const n = bandosDomino(config);
   const puntosBando = Array.from({ length: n }, () => 0);
-  e.manos.forEach((m, a) => (puntosBando[bandoDomino(config, a)]! += puntosMano(m)));
-  let ganador: number | null;
-  if (motivo === 'domino') ganador = bandoDomino(config, quien!);
-  else {
-    const menor = Math.min(...puntosBando);
-    const con = puntosBando.flatMap((p, b) => (p === menor ? [b] : []));
-    ganador = con.length === 1 ? con[0]! : null;
-  }
-  const sencillos =
-    ganador === null ? 0 : puntosBando.reduce((s, p, b) => (b === ganador ? s : s + p), 0);
-  const puntos = capicua ? sencillos * 2 : sencillos;
+  const doblesBando = Array.from({ length: n }, () => 0);
+  e.manos.forEach((m, a) => {
+    puntosBando[bandoDomino(config, a)]! += puntosMano(m);
+    doblesBando[bandoDomino(config, a)]! += m.filter(esDoble).length;
+  });
+  const ganador =
+    motivo === 'domino'
+      ? bandoDomino(config, quien!)
+      : ganadorCierre(puntuacion, puntosBando, doblesBando);
+  let puntos: number;
+  if (ganador === null) puntos = 0;
+  else if (puntuacion === 'clasica') {
+    const sencillos = puntosBando.reduce((s, p, b) => (b === ganador ? s : s + p), 0);
+    puntos = capicua ? sencillos * 2 : sencillos;
+  } else puntos = puntosFinMano(puntuacion, puntosBando, motivo, ganador);
   const marcador = e.marcador.map((m, b) => (b === ganador ? m + puntos : m));
   const resultado: ResultadoManoDomino = {
     ganador,
@@ -308,6 +466,7 @@ function cerrarMano(
     quien,
     puntos,
     ...(capicua ? { capicua: true } : {}),
+    ...(puntuacion !== 'clasica' ? { tantos: [...tantosDe(e)] } : {}),
     manos: e.manos.map((m) => [...m]),
     marcadorTras: marcador,
   };
@@ -341,11 +500,17 @@ export const domino: Juego<ConfigDomino, EstadoDomino, AccionDomino, VistaDomino
       return error(`El Dominó de doble ${fichas} es de 2 a ${maximo} jugadores`);
     }
     if (config.parejas && config.jugadores !== 4) return error('Las parejas son con 4 jugadores');
-    if (!PUNTOS_DOMINO.includes(config.puntosPartida)) {
-      return error('La partida es a 50, 100 o 200 puntos');
+    const puntuacion = puntuacionDe(config);
+    if (!PUNTUACIONES_DOMINO.includes(puntuacion)) return error('Puntuación desconocida');
+    const admitidos = PUNTOS_PARTIDA_DOMINO[puntuacion];
+    if (!admitidos.includes(config.puntosPartida)) {
+      return error(`La partida es a ${admitidos.join(', ')} puntos`);
     }
     if (!ROBOS_DOMINO.includes(roboDe(config))) return error('Modo de robo desconocido');
     if (typeof capicuaDe(config) !== 'boolean') return error('La capicúa es sí o no');
+    if (capicuaDe(config) && puntuacion !== 'clasica') {
+      return error('La capicúa es solo de la puntuación clásica');
+    }
     const n = config.parejas ? 2 : config.jugadores;
     return ok(
       nuevaMano(
@@ -410,6 +575,10 @@ export const domino: Juego<ConfigDomino, EstadoDomino, AccionDomino, VistaDomino
     const linea = ponerFicha(e.linea, accion.ficha, accion.lado);
     // Tras robar puede tener cualquier cosa: lo que se sabía de él deja de valer al poner.
     const noTiene = e.noTiene.map((n, a) => (a === asiento ? [] : n));
+    // Fuera de la clásica, los extremos dan puntos al momento: al marcador y a la mano.
+    const puntos = puntosJugadaDomino(puntuacionDe(e.config), linea);
+    const bando = bandoDomino(e.config, asiento);
+    const sumar = (v: readonly number[]) => v.map((p, b) => (b === bando ? p + puntos : p));
     const tras: EstadoDomino = {
       ...e,
       manos,
@@ -418,7 +587,8 @@ export const domino: Juego<ConfigDomino, EstadoDomino, AccionDomino, VistaDomino
       salidaObligada: null,
       robada: null,
       turno: siguiente,
-      ultimaAccion,
+      ...(puntos > 0 ? { marcador: sumar(e.marcador), tantos: sumar(tantosDe(e)) } : {}),
+      ultimaAccion: puntos > 0 ? { ...ultimaAccion, puntos } : ultimaAccion,
     };
     if (manos[asiento]!.length === 0) return cerrarMano(tras, 'domino', asiento, capicua);
     if (nadiePuedeSeguir(tras)) return cerrarMano(tras, 'cierre', null);
@@ -441,6 +611,7 @@ export const domino: Juego<ConfigDomino, EstadoDomino, AccionDomino, VistaDomino
       robada: asiento !== null && asiento === e.turno ? (e.robada ?? null) : null,
       noTiene: e.noTiene,
       marcador: e.marcador,
+      tantos: tantosDe(e),
       resultadosManos: e.resultadosManos,
       ultimaAccion: e.ultimaAccion,
     };

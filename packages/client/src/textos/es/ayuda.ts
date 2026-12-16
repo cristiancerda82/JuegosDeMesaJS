@@ -4670,6 +4670,16 @@ export const AYUDA = {
       ],
     },
     {
+      titulo: 'Las puntuaciones',
+      texto: [
+        'Además de la clásica, hay tres puntuaciones en las que también se suma durante la mano, según cómo quedan los extremos después de cada ficha. Cada extremo vale su número, o el doble si es un doble; la primera ficha cuenta entera. La jugada que puntúa muestra «+N» y suma al momento.',
+        'Siempre cinco (o Muggins): si la suma de los extremos es múltiplo de 5, tu bando la suma. Por ejemplo, con el doble 4 en un extremo y un 2 en el otro, 10 puntos. Al final, se suma lo que les queda a los rivales redondeado a 5 (o, en el cierre, la diferencia). Con doble 6, 5 fichas a cada uno si son 3 o 4. Se juega a 100, 150 o 200.',
+        'Treses y cincos: un punto por cada 3 y otro por cada 5 que caben en la suma: 15 vale 8, 10 vale 2 y 9 vale 3. Al final, un punto por cada 5 de lo redondeado. Se juega a 31, 61 o 121.',
+        'Bergen: dejar los dos extremos en el mismo número vale 2, o 3 si uno de ellos es un doble, y salir con un doble vale 2. Ganar la mano vale 1; en el cierre gana quien tiene menos dobles y, si empatan, menos puntos. Se reparten 6 fichas, se roba una y en la primera mano sale el doble más bajo. Se juega a 10, 15 o 21.',
+        'En todas, la partida se decide al terminar la mano: aunque alguien pase de los puntos en mitad de la mano, se juega hasta el final. La capicúa es solo de la clásica.',
+      ],
+    },
+    {
       titulo: 'En la mesa',
       texto: [
         'Cuando te toca, tus fichas que casan se marcan: toca una para ponerla. Si casa con los dos extremos, elige junto a cuál la pones. Si no tienes ninguna, pulsa «Robar» o «Pasar». La línea se dobla en filas cuando no cabe.',

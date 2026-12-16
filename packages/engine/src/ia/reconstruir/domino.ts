@@ -7,6 +7,7 @@ import {
   fichasDomino,
   numerosFicha,
   puntosMano,
+  puntuacionDe,
   type AccionDomino,
   type ConfigDomino,
   type EstadoDomino,
@@ -58,6 +59,7 @@ export function reconstruirDomino(vista: VistaDomino, azar: EstadoAzar): EstadoD
     robada: vista.robada,
     noTiene: vista.noTiene,
     marcador: vista.marcador,
+    tantos: vista.tantos,
     resultadosManos: vista.resultadosManos,
     ultimaAccion: vista.ultimaAccion,
   };
@@ -95,8 +97,22 @@ export const SIMULABLE_DOMINO: Simulable<ConfigDomino, EstadoDomino, AccionDomin
   valorar(inicio, final, asiento: Asiento) {
     const bando = bandoDomino(final.config, asiento);
     const r = final.resultadosManos[inicio.resultadosManos.length];
+    const puntuacion = puntuacionDe(final.config);
     let valor: number;
-    if (r) valor = r.ganador === null ? 0 : r.ganador === bando ? r.puntos : -r.puntos;
+    if (puntuacion !== 'clasica') {
+      // Con puntos durante la mano: lo que gana mi bando en el marcador menos lo que gana el
+      // rival que más gana, y sin terminar la mano, una estimación del final a su escala.
+      const ganado = final.marcador.map((p, b) => p - (inicio.marcador[b] ?? 0));
+      const rival = Math.max(...ganado.filter((_, b) => b !== bando));
+      valor = ganado[bando]! - rival;
+      if (!r && puntuacion !== 'bergen') {
+        const diferencia = final.manos.reduce(
+          (s, m, a) => s + (bandoDomino(final.config, a) === bando ? -1 : 1) * puntosMano(m),
+          0,
+        );
+        valor += puntuacion === 'cinco' ? diferencia : diferencia / 5;
+      }
+    } else if (r) valor = r.ganador === null ? 0 : r.ganador === bando ? r.puntos : -r.puntos;
     else {
       // Sin terminar la mano: menos puntos en la mano propia que en las de los rivales.
       valor = final.manos.reduce(

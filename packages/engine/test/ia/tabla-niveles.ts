@@ -377,4 +377,11 @@ export const JUEGOS_CON_NIVELES: readonly JuegoConNiveles[] = [
     IAS.domino,
     2,
   ),
+  entrada(
+    'Dominó Siempre cinco',
+    domino,
+    { jugadores: 2, parejas: false, puntosPartida: 100, puntuacion: 'cinco' },
+    IAS.domino,
+    2,
+  ),
 ];

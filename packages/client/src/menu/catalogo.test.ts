@@ -115,6 +115,12 @@ describe('catálogo del menú', () => {
       expect(coincideBusqueda(JUEGOS.domino.nombre, normalizar(texto), 'domino')).toBe(true);
   });
 
+  it('encuentra el Dominó por sus puntuaciones', () => {
+    for (const texto of ['siempre cinco', 'muggins', 'treses y cincos', 'bergen'])
+      expect(coincideBusqueda(JUEGOS.domino.nombre, normalizar(texto), 'domino')).toBe(true);
+    expect(coincideBusqueda(JUEGOS.generala.nombre, normalizar('muggins'), 'generala')).toBe(false);
+  });
+
   it('encuentra el Guiñote y el Tute por sus variantes arrastradas', () => {
     const arrastrado = normalizar('arrastrado');
     expect(coincideBusqueda(JUEGOS.guinote.nombre, arrastrado, 'guinote')).toBe(true);

@@ -241,8 +241,8 @@ function partidaHasta(config: ConfigDomino, parar: (e: EstadoDomino) => boolean)
   throw new Error('No se llegó al estado buscado');
 }
 
-async function retomar(page: Page, guardada: ReturnType<typeof partidaHasta>) {
-  await page.goto('./?rapido');
+async function retomar(page: Page, guardada: ReturnType<typeof partidaHasta>, query = 'rapido') {
+  await page.goto(`./?${query}`);
   await page.evaluate((g) => localStorage.setItem('juegos-de-mesa/partida', JSON.stringify(g)), {
     version: 1,
     motor: VERSION_MOTOR,
@@ -328,6 +328,103 @@ test('dominar con capicúa: el resumen lo avisa y los puntos valen el doble', as
   await page.getByTestId('extremo-izq').click();
   await expect(page.getByTestId('panel-mano')).toBeVisible();
   await expect(page.getByTestId('capicua')).toContainText('Capicúa');
+});
+
+// ── Change puntuacion-domino: Siempre cinco, Treses y cincos y Bergen ────────
+
+test('con Bergen cambian los puntos, el robo y desaparece la capicúa', async ({ page }) => {
+  await page.goto('./?rapido');
+  await abrirJuego(page, 'domino');
+  await expect(page.getByTestId('domino-capicua')).toBeVisible();
+  await expect(page.getByTestId('domino-puntos-100')).toBeChecked();
+  await elegir(page.getByTestId('domino-puntuacion-bergen'));
+  await expect(page.getByTestId('domino-capicua')).toHaveCount(0);
+  await expect(page.getByTestId('domino-puntos-15')).toBeChecked();
+  await expect(page.getByTestId('domino-puntos-100')).toHaveCount(0);
+  await expect(page.getByTestId('domino-puntos-21')).toBeAttached();
+  // Con 6 fichas a cada uno queda pozo también a 4, y Bergen roba una.
+  await expect(page.getByTestId('domino-robo-una')).toBeChecked();
+  await page.screenshot({
+    path: `test-results/domino-opciones-bergen-${page.viewportSize()!.width}.png`,
+  });
+  await elegir(page.getByTestId('domino-puntuacion-clasica'));
+  await expect(page.getByTestId('domino-capicua')).toBeVisible();
+  await expect(page.getByTestId('domino-puntos-100')).toBeChecked();
+  await expect(page.getByTestId('fila-domino-robo')).toHaveCount(0);
+});
+
+test('en Siempre cinco una jugada de 10 muestra «+10» y suma al marcador', async ({ page }) => {
+  const config: ConfigDomino = {
+    jugadores: 2,
+    parejas: false,
+    puntosPartida: 100,
+    puntuacion: 'cinco',
+  };
+  /** La jugada del jugador que hace 10, la única de su ficha, sin acabar la mano. */
+  const diez = (e: EstadoDomino) =>
+    domino.accionesLegales(e, 0).find((a) => {
+      if (a.tipo !== 'poner' || e.manos[0]!.length < 2) return false;
+      const deLaFicha = domino
+        .accionesLegales(e, 0)
+        .filter((b) => b.tipo === 'poner' && b.ficha === a.ficha);
+      const tras = domino.transicion(e, 0, a);
+      return deLaFicha.length === 1 && tras.marcador[0]! - e.marcador[0]! === 10;
+    });
+  const guardada = partidaHasta(config, (e) => e.marcador[0] === 0 && diez(e) !== undefined);
+  // Sin «rapido»: la IA tarda en contestar y se ve el globo de la jugada.
+  await retomar(page, guardada, '');
+  await expect(page.locator('.ficha-mano.jugable').first()).toBeVisible();
+  // Se toca la ficha cuya única jugada hace 10.
+  const r = domino.crear(guardada.config, guardada.semilla);
+  if (!r.ok) throw new Error(r.error);
+  const e = guardada.jugadas.reduce((s, j) => domino.transicion(s, j.asiento, j.accion), r.valor);
+  const jugada = diez(e)!;
+  if (jugada.tipo !== 'poner') throw new Error('Se esperaba poner');
+  await page.getByTestId(`mano-${jugada.ficha}`).click();
+  await expect(page.getByTestId('puntos-jugada')).toHaveText('+10');
+  await expect(page.getByTestId('marcador-domino').locator('span').first()).toHaveText(/\s10$/);
+  await page.screenshot({
+    path: `test-results/domino-cinco-${page.viewportSize()!.width}.png`,
+  });
+});
+
+test('en Siempre cinco el resumen separa los puntos de la mano y los del final', async ({
+  page,
+}) => {
+  test.setTimeout(300_000);
+  await empezar(page, 'rapido&semilla=domino-cinco-mano', (p) =>
+    elegir(p.getByTestId('domino-puntuacion-cinco')),
+  );
+  for (let i = 0; i < 100; i++) {
+    const estado = await esperar(page);
+    if (estado !== 'turno') break;
+    await jugar(page);
+  }
+  await expect(page.getByTestId('panel-mano')).toBeVisible();
+  await expect(page.getByTestId('tantos-mano')).toContainText('Durante la mano');
+  await expect(page.getByTestId('final-mano')).toContainText('Al final');
+  await page.screenshot({
+    path: `test-results/domino-cinco-resumen-${page.viewportSize()!.width}.png`,
+  });
+});
+
+test('Treses y cincos en red: los dos juegan a 61', async ({ browser }) => {
+  const ana = await jugador(browser, 'Ana');
+  const luis = await jugador(browser, 'Luis');
+  await ana.getByTestId('crear-sala').click();
+  await elegirJuegoDeSala(ana, 'domino');
+  await elegir(ana.getByTestId('domino-puntuacion-tresCinco'));
+  await ana.getByTestId('empezar').click();
+  const codigo = (await ana.getByTestId('codigo-sala').textContent())!;
+  await luis.getByTestId('codigo').fill(codigo.toLowerCase());
+  await luis.getByTestId('unirse').click();
+  await expect(luis.getByTestId('sala-espera')).toBeVisible();
+  await empezarRed(ana);
+  for (const p of [ana, luis]) {
+    await expect(p.getByTestId('marcador-domino')).toContainText('A 61');
+    // A 4 en parejas, 5 fichas a cada uno; ninguno de los dos ha puesto todavía.
+    await expect(p.getByTestId('mano-domino').locator('.ficha-mano')).toHaveCount(5);
+  }
 });
 
 test('Dominó cubano en red: los dos tienen 10 fichas y ven la misma línea', async ({ browser }) => {

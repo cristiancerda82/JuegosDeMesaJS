@@ -644,6 +644,16 @@ export const PARTE11 = {
       ],
     },
     {
+      titulo: 'The scoring systems',
+      texto: [
+        'Besides the classic one, there are three scoring systems where you also score during the hand, depending on how the ends look after each tile. Each end counts its number, or double if it is a double; the first tile counts whole. A play that scores shows «+N» and scores at once.',
+        'All Fives (or Muggins): if the ends add up to a multiple of 5, your side scores that total. For example, with the double 4 on one end and a 2 on the other, 10 points. At the end, you score what the opponents have left rounded to 5 (or, when blocked, the difference). With double six, 5 tiles each with 3 or 4 players. You play to 100, 150 or 200.',
+        'Fives and Threes: one point for each 3 and one for each 5 that go into the total: 15 is worth 8, 10 is worth 2 and 9 is worth 3. At the end, one point for every 5 of the rounded count. You play to 31, 61 or 121.',
+        'Bergen: leaving both ends on the same number is worth 2, or 3 if one of them is a double, and leading with a double is worth 2. Winning the hand is worth 1; when blocked, whoever has fewer doubles wins and, if tied, fewer points. Each player gets 6 tiles, draws one at a time, and the first hand starts with the lowest double. You play to 10, 15 or 21.',
+        'In all of them, the game is decided when the hand ends: even if someone passes the target in the middle of the hand, the hand is played to the end. Capicúa is only for the classic one.',
+      ],
+    },
+    {
       titulo: 'At the table',
       texto: [
         'On your turn, your tiles that match are highlighted: tap one to play it. If it matches both ends, choose which one to play it next to. If you have none, press “Draw” or “Pass”. The line bends into rows when it doesn’t fit.',

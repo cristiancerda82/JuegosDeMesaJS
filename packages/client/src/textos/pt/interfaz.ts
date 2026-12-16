@@ -577,6 +577,13 @@ export const INTERFAZ = {
     capicua: 'Capicua',
     capicuaDesc:
       'Bater com uma peça que encaixa nas duas pontas, se forem diferentes, vale o dobro de pontos.',
+    puntuacionDomino: 'Pontuação',
+    puntuacionesDomino: {
+      clasica: 'Clássica: conta-se no fim da mão',
+      cinco: 'Sempre cinco: as pontas em múltiplo de 5',
+      tresCinco: 'Três e cincos: pontos por cada 3 e cada 5',
+      bergen: 'Bergen: as duas pontas iguais',
+    },
     blackLady:
       'Com 3, 5 ou 6 jogadores (Black Lady) tiram-se alguns dois para distribuir por igual e não há passe.',
     baraja: 'Baralho',

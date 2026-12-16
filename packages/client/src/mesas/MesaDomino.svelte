@@ -114,6 +114,11 @@
     return vista.linea.length === 0 ? T.domino.sales : T.domino.tuTurno;
   });
 
+  /** Los puntos de la última jugada, junto a quien la hizo (change puntuacion-domino). */
+  const puntosJugada = $derived(
+    vista.ultimaAccion?.puntos ? { asiento: vista.ultimaAccion.asiento, puntos: vista.ultimaAccion.puntos } : null,
+  );
+
   const aviso = $derived.by(() => {
     const hecha = vista.ultimaAccion;
     if (hecha === null || hecha.asiento === yo) return null;
@@ -161,12 +166,21 @@
   <FichaDominoSvg {a} {b} {dePie} />
 {/snippet}
 
+{#snippet globo(a: Asiento)}
+  {#if puntosJugada?.asiento === a}
+    <span class="puntos-jugada" data-testid="puntos-jugada" aria-label={T.domino.haceN(puntosJugada.puntos)}
+      >+{puntosJugada.puntos}</span
+    >
+  {/if}
+{/snippet}
+
 <div class="domino" style:--u="{unidad}px">
   <header class="rivales">
     {#each otros as a (a)}
       <span class="jugador" class:activo={vista.turno === a && sesion.fin === null} data-testid="asiento-{a}">
         <span class="nombre">{nombre(a)}</span>
         <span class="cuantas" data-testid="fichas-{a}">{T.domino.fichas(vista.fichasEnMano[a]!)}</span>
+        {@render globo(a)}
       </span>
     {/each}
   </header>
@@ -226,6 +240,7 @@
     <div class="estado">
       <span class="jugador" class:activo={vista.turno === yo && sesion.fin === null}>
         <span class="nombre">{nombre(yo)}</span>
+        {@render globo(yo)}
       </span>
       <span class="turno" role="status" data-testid="turno">{turno}</span>
       {#if robarOPasar}
@@ -283,6 +298,16 @@
           {/each}
         </tbody>
       </table>
+      {#if r.tantos}
+        <p class="tantos" data-testid="tantos-mano">
+          <span class="suave">{T.domino.duranteMano}</span>
+          {#each r.tantos as puntos, b (b)}<span><b>{nombreBando(b)}</b> {puntos}</span>{/each}
+        </p>
+        <p class="tantos" data-testid="final-mano">
+          <span class="suave">{T.domino.alFinal}</span>
+          {#each r.tantos as _, b (b)}<span><b>{nombreBando(b)}</b> {b === r.ganador ? r.puntos : 0}</span>{/each}
+        </p>
+      {/if}
       <p class="total">
         {#each r.marcadorTras as puntos, b (b)}<span><b>{nombreBando(b)}</b> {puntos}</span>{/each}
       </p>
@@ -514,6 +539,29 @@
     display: block;
     width: 34px;
     height: 17px;
+  }
+
+  .puntos-jugada {
+    padding: 0 7px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #2b2005;
+    background: var(--acento);
+  }
+
+  .activo .puntos-jugada {
+    color: var(--acento);
+    background: #2b2005;
+  }
+
+  .tantos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 12px;
+    margin: 6px 0 0;
+    font-size: 0.9rem;
   }
 
   .total {

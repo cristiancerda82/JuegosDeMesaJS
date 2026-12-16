@@ -644,6 +644,16 @@ export const PARTE11 = {
       ],
     },
     {
+      titulo: 'As pontuações',
+      texto: [
+        'Além da clássica, há três pontuações em que também se marca durante a mão, conforme ficam as pontas depois de cada peça. Cada ponta vale seu número, ou o dobro se for um duplo; a primeira peça conta inteira. A jogada que pontua mostra «+N» e marca na hora.',
+        'Sempre cinco (ou Muggins): se a soma das pontas for múltiplo de 5, seu lado marca essa soma. Por exemplo, com o duplo 4 numa ponta e um 2 na outra, 10 pontos. No fim, marca-se o que sobra aos adversários arredondado a 5 (ou, no jogo fechado, a diferença). Com duplo 6, 5 peças para cada um com 3 ou 4 jogadores. Joga-se a 100, 150 ou 200.',
+        'Três e cincos: um ponto por cada 3 e outro por cada 5 que cabem na soma: 15 vale 8, 10 vale 2 e 9 vale 3. No fim, um ponto por cada 5 do arredondado. Joga-se a 31, 61 ou 121.',
+        'Bergen: deixar as duas pontas no mesmo número vale 2, ou 3 se uma delas for um duplo, e sair com um duplo vale 2. Ganhar a mão vale 1; no jogo fechado ganha quem tem menos duplos e, se empatarem, menos pontos. Recebem-se 6 peças, compra-se uma e na primeira mão sai o duplo mais baixo. Joga-se a 10, 15 ou 21.',
+        'Em todas, a partida se decide no fim da mão: mesmo que alguém passe dos pontos no meio da mão, joga-se até o fim. A capicua é só da clássica.',
+      ],
+    },
+    {
       titulo: 'Na mesa',
       texto: [
         'Na sua vez, as suas peças que encaixam ficam destacadas: toque numa para jogá-la. Se encaixar nas duas pontas, escolha junto a qual a coloca. Se não tiver nenhuma, toque em «Comprar» ou «Passar». A linha dobra em filas quando não cabe.',

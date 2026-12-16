@@ -1,6 +1,9 @@
 <script lang="ts">
   import {
     fichasDomino,
+    PUNTOS_DEFECTO_DOMINO,
+    PUNTOS_PARTIDA_DOMINO,
+    type PuntuacionDomino,
     fichasPorMano,
     JUGADORES_CUATRO_SEISES,
     NIVELES_IA,
@@ -253,7 +256,21 @@
     fichas: 6,
     robo: 'hastaPoder',
     capicua: false,
+    puntuacion: 'clasica',
   });
+  /**
+   * Al cambiar de puntuación, los puntos de la partida y el robo vuelven a los suyos: Bergen
+   * roba una y las demás roban hasta poder (change puntuacion-domino).
+   */
+  let dominoPuntuacionPrevia: PuntuacionDomino = 'clasica';
+  $effect(() => {
+    const puntuacion = dominoConfig.puntuacion ?? 'clasica';
+    if (puntuacion === dominoPuntuacionPrevia) return;
+    dominoPuntuacionPrevia = puntuacion;
+    dominoConfig.puntosPartida = PUNTOS_DEFECTO_DOMINO[puntuacion];
+    dominoConfig.robo = puntuacion === 'bergen' ? 'una' : 'hastaPoder';
+  });
+  const dominoClasica = $derived((dominoConfig.puntuacion ?? 'clasica') === 'clasica');
   let generalaConfig: Editable<ConfigGenerala> = $state({ ...JUEGOS.generala.configPorDefecto });
   let reversiConfig: Editable<ConfigReversi> = $state({ ...JUEGOS.reversi.configPorDefecto });
   let molinoConfig: Editable<ConfigMolino> = $state({ ...JUEGOS.molino.configPorDefecto });
@@ -278,7 +295,12 @@
   );
   /** El modo de robo solo importa si queda pozo tras el reparto. */
   const dominoHayPozo = $derived(
-    fichasPorMano({ jugadores: dominoJugadores, fichas: dominoConfig.fichas ?? 6 }) * dominoJugadores <
+    fichasPorMano({
+      jugadores: dominoJugadores,
+      fichas: dominoConfig.fichas ?? 6,
+      puntuacion: dominoConfig.puntuacion ?? 'clasica',
+    }) *
+      dominoJugadores <
       fichasDomino(dominoConfig.fichas ?? 6).length,
   );
   let bostonConfig: Editable<ConfigBoston> = $state({ ...JUEGOS.boston.configPorDefecto });
@@ -464,6 +486,8 @@
         ...dominoConfig,
         jugadores: dominoJugadores,
         parejas: dominoModo === '4p',
+        // La capicúa es solo de la puntuación clásica.
+        capicua: dominoClasica && (dominoConfig.capicua ?? false),
       },
       ecarte: ecarteConfig,
       tysiacha: tysiachaConfig,
@@ -985,6 +1009,11 @@
           <label><input type="radio" bind:group={dominoModo} value="6" data-testid="domino-6" /> {T.opciones.seisCadaUno}</label>
         {/if}
       </Eleccion>
+      <Eleccion titulo={T.opciones.puntuacionDomino} testid="domino-puntuacion">
+        {#each ['clasica', 'cinco', 'tresCinco', 'bergen'] as const as p (p)}
+          <label><input type="radio" bind:group={dominoConfig.puntuacion} value={p} data-testid="domino-puntuacion-{p}" /> {T.opciones.puntuacionesDomino[p]}</label>
+        {/each}
+      </Eleccion>
       {#if dominoHayPozo}
         <Eleccion titulo={T.opciones.roboDomino} testid="domino-robo">
           <label><input type="radio" bind:group={dominoConfig.robo} value="hastaPoder" data-testid="domino-robo-hastaPoder" /> {T.opciones.roboHastaPoder}</label>
@@ -992,11 +1021,13 @@
           <label><input type="radio" bind:group={dominoConfig.robo} value="sinRobo" data-testid="domino-robo-sinRobo" /> {T.opciones.sinRobo}</label>
         </Eleccion>
       {/if}
-      <Interruptor titulo={T.opciones.capicua} descripcion={T.opciones.capicuaDesc}>
-        <input type="checkbox" role="switch" bind:checked={dominoConfig.capicua} data-testid="domino-capicua" />
-      </Interruptor>
+      {#if dominoClasica}
+        <Interruptor titulo={T.opciones.capicua} descripcion={T.opciones.capicuaDesc}>
+          <input type="checkbox" role="switch" bind:checked={dominoConfig.capicua} data-testid="domino-capicua" />
+        </Interruptor>
+      {/if}
       <Eleccion titulo={T.opciones.puntosPartida}>
-        {#each [50, 100, 200] as const as p (p)}
+        {#each PUNTOS_PARTIDA_DOMINO[dominoConfig.puntuacion ?? 'clasica'] as p (p)}
           <label><input type="radio" bind:group={dominoConfig.puntosPartida} value={p} data-testid="domino-puntos-{p}" /> {T.opciones.puntosN(p)}</label>
         {/each}
       </Eleccion>

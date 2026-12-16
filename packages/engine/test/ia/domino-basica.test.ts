@@ -9,11 +9,13 @@ import {
   domino,
   numerosFicha,
   ponerFicha,
+  PUNTOS_PARTIDA_DOMINO,
   type AccionDomino,
   type ConfigDomino,
   type EnLinea,
   type EstadoDomino,
   type FichaDomino,
+  type PuntuacionDomino,
   type VistaDomino,
 } from '../../src/juegos/domino';
 import { duelo, unoContraTodos } from './duelo';
@@ -103,6 +105,84 @@ describe('IA del Dominó', () => {
     expect(r.ganadas).toBeGreaterThan(minimo);
   });
 
+  describe('Hace los puntos', () => {
+    const con = (puntuacion: PuntuacionDomino, manos: string, lineaTexto: string) => {
+      const base = estado({});
+      return {
+        ...base,
+        config: {
+          ...base.config,
+          puntuacion,
+          puntosPartida: PUNTOS_PARTIDA_DOMINO[puntuacion][1]!,
+        },
+        manos: [f(manos), f('1-1'), f('2-2'), f('4-4')],
+        linea: linea(lineaTexto),
+      };
+    };
+
+    it('en Siempre cinco pone la que deja 5 antes que el doble', () => {
+      expect(decide(con('cinco', '3-3 5-2', '5-3'))).toEqual({
+        tipo: 'poner',
+        ficha: '5-2',
+        lado: 'izq',
+      });
+      expect(decide(con('clasica', '3-3 5-2', '5-3'))).toMatchObject({ ficha: '3-3' });
+    });
+
+    it('en Bergen iguala los extremos antes que soltar el doble', () => {
+      expect(decide(con('bergen', '5-5 5-3', '3-1 1-5'))).toMatchObject({ ficha: '5-3' });
+      expect(decide(con('clasica', '5-5 5-3', '3-1 1-5'))).toMatchObject({ ficha: '5-5' });
+    });
+  });
+
+  it.each([
+    ['clasica', 50, 130],
+    ['cinco', 100, 130],
+    ['tresCinco', 31, 130],
+    ['bergen', 10, 120],
+  ] as const)('con la puntuación %s a %i gana claramente al azar', (puntuacion, puntos, minimo) => {
+    const r = duelo(
+      domino,
+      { jugadores: 2, parejas: false, puntosPartida: puntos, puntuacion },
+      IAS.domino.normal,
+      aleatorio<VistaDomino, AccionDomino>(),
+      200,
+      unoContraTodos(2),
+      `azar-${puntuacion}`,
+    );
+    expect(r.ganadas).toBeGreaterThan(minimo);
+  });
+
+  it('las partidas terminan con todas las puntuaciones, opciones y niveles', () => {
+    const configs: ConfigDomino[] = [];
+    for (const puntuacion of ['cinco', 'tresCinco', 'bergen'] as const)
+      for (const fichas of [6, 9] as const)
+        for (const robo of ['hastaPoder', 'una', 'sinRobo'] as const)
+          for (const jugadores of fichas === 6 ? ([2, 3, 4] as const) : ([2, 4, 6] as const))
+            configs.push({
+              jugadores,
+              parejas: jugadores === 4,
+              puntosPartida: PUNTOS_PARTIDA_DOMINO[puntuacion][0]!,
+              fichas,
+              robo,
+              puntuacion,
+            });
+    for (const config of configs) {
+      for (const ia of [IAS.domino.facil, IAS.domino.normal]) {
+        const r = duelo(
+          domino,
+          config,
+          ia,
+          IAS.domino.normal,
+          1,
+          unoContraTodos(config.jugadores),
+          `fin-${JSON.stringify(config)}`,
+        );
+        expect(r.partidas).toBe(1);
+      }
+    }
+  });
+
   it('las partidas terminan con todas las opciones y niveles', () => {
     const configs: ConfigDomino[] = [];
     for (const fichas of [6, 9] as const)
@@ -153,6 +233,12 @@ describe('Reconstrucción del Dominó', () => {
     ['doble 9 a 6', { jugadores: 6, parejas: false, puntosPartida: 50, fichas: 9 }],
     ['robar una', { jugadores: 2, parejas: false, puntosPartida: 50, fichas: 9, robo: 'una' }],
     ['sin robar', { jugadores: 3, parejas: false, puntosPartida: 50, robo: 'sinRobo' }],
+    ['Siempre cinco', { jugadores: 4, parejas: true, puntosPartida: 100, puntuacion: 'cinco' }],
+    [
+      'Treses y cincos',
+      { jugadores: 3, parejas: false, puntosPartida: 31, puntuacion: 'tresCinco', robo: 'una' },
+    ],
+    ['Bergen', { jugadores: 2, parejas: false, puntosPartida: 10, puntuacion: 'bergen' }],
   ] as const)('con %s da la misma vista en mitad de la mano y se puede acabar', (_, config) => {
     const r = domino.crear(config, `rec-${config.jugadores}`);
     if (!r.ok) throw new Error(r.error);

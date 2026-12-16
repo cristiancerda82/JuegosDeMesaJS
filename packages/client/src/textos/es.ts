@@ -664,6 +664,13 @@ export const ES = {
     capicua: 'Capicúa',
     capicuaDesc:
       'Dominar con una ficha que casa en los dos extremos, si son distintos, vale el doble de puntos.',
+    puntuacionDomino: 'Puntuación',
+    puntuacionesDomino: {
+      clasica: 'Clásica: se cuenta al final de la mano',
+      cinco: 'Siempre cinco: los extremos en múltiplo de 5',
+      tresCinco: 'Treses y cincos: puntos por cada 3 y cada 5',
+      bergen: 'Bergen: los dos extremos iguales',
+    },
     blackLady:
       'Con 3, 5 o 6 jugadores (Black Lady) se quitan algunos doses para repartir igual y no hay pase.',
     baraja: 'Baraja',
@@ -3053,6 +3060,9 @@ export const ES = {
     cierreEmpatado: 'Cierre empatado: nadie suma',
     capicua: '¡Capicúa! Los puntos valen el doble',
     debesPonerRobada: 'La ficha que has robado casa: ponla',
+    haceN: (n: number) => (n === 1 ? 'Hace 1 punto' : `Hace ${n} puntos`),
+    duranteMano: 'Durante la mano',
+    alFinal: 'Al final',
     sinFichas: 'Ninguna',
     siguienteMano: 'Siguiente mano',
     clasificacion: 'Puntos',

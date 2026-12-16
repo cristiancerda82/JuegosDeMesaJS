@@ -5,7 +5,10 @@ import {
   numerosFicha,
   ponerFicha,
   puntosFicha,
+  puntosJugadaDomino,
+  puntuacionDe,
   type AccionDomino,
+  type PuntuacionDomino,
   type VistaDomino,
 } from '../juegos/domino';
 import type { Agente } from './agente';
@@ -14,6 +17,15 @@ import type { Agente } from './agente';
 const DOBLE = 6;
 const CONTROL = 2;
 const AHOGA = 8;
+/**
+ * Peso de los puntos de la jugada (design de puntuacion-domino, decisión 10): en Siempre cinco
+ * los puntos ya son grandes; en Treses y cincos y en Bergen son pocos y pesan más.
+ */
+const PUNTUA: Record<Exclude<PuntuacionDomino, 'clasica'>, number> = {
+  cinco: 4,
+  tresCinco: 10,
+  bergen: 10,
+};
 
 /**
  * Lo que vale para la IA básica poner esa ficha en ese lado: soltar dobles y fichas pesadas,
@@ -30,6 +42,9 @@ export function valorPuestaDomino(
   const linea = ponerFicha(vista.linea, accion.ficha, accion.lado);
   const nuevo = accion.lado === 'izq' ? linea[0]!.izq : linea.at(-1)!.der;
   let valor = puntosFicha(accion.ficha) + (esDoble(accion.ficha) ? DOBLE : 0);
+  // Fuera de la clásica, los puntos de la jugada van por delante de lo demás.
+  const puntuacion = puntuacionDe(vista.config);
+  if (puntuacion !== 'clasica') valor += PUNTUA[puntuacion] * puntosJugadaDomino(puntuacion, linea);
   valor += CONTROL * resto.filter((f) => numerosFicha(f).includes(nuevo)).length;
   const siguiente = (yo + 1) % n;
   if (vista.noTiene[siguiente]?.includes(nuevo)) valor += AHOGA;
