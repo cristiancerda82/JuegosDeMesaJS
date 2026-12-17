@@ -150,6 +150,7 @@ const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>>
     quitar: 'remove the highlighted piece',
   },
   reversi: { poner: 'play the highlighted square' },
+  poquerDados: { tirar: 'keep the dice of your hand and roll again', plantarse: 'stand' },
   generala: { tirar: 'roll again', anotar: 'score in the highlighted box' },
   domino: { poner: 'play the highlighted tile', robar: 'draw from the boneyard' },
   matador: { poner: 'play the highlighted tile', robar: 'draw from the boneyard' },
@@ -286,6 +287,10 @@ const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> 
     quitar: 'it is the piece that helps your opponent most',
   },
   reversi: { poner: 'it leaves you best placed, looking several moves ahead' },
+  poquerDados: {
+    tirar: 'you can still improve your hand',
+    plantarse: 'your hand is already enough',
+  },
   generala: {
     tirar: 'you can still improve the roll',
     anotar: 'it is the box that pays most right now',
@@ -627,6 +632,10 @@ const ACCIONES_RIVAL_JUEGO: Partial<
     quitar: ['removes one of your pieces', 'it was the one bothering them most'],
   },
   reversi: { poner: ['places a disc', 'they are after corners and leaving you few moves'] },
+  poquerDados: {
+    tirar: ['rolls the dice', 'looking for a better hand'],
+    plantarse: ['stands', 'their hand is enough'],
+  },
   generala: {
     tirar: ['rolls again', 'they are after a better combination'],
     anotar: ['scores on their sheet', 'it pays them most'],
@@ -910,6 +919,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Mexican Train: play on your own train whenever you can so you don’t have to open it, get rid of heavy tiles and the doubles you can cover early, and make use of the other players’ open trains.',
   garrafina:
     'Garrafina: play on your arm whenever you can, shed heavy tiles early and keep tiles that follow your arm; if your neighbour passes, their free arm gives you another way out.',
+  poquerDados:
+    'Poker dice: keep your highest group and roll the rest again. If you are not opening, stand as soon as you beat the best hand on the table; if you open, standing early with a good hand leaves the others fewer rolls.',
   generala:
     'Generala: keep the dice of the number that repeats most and don’t cross out the generala or four of a kind too early. If you must cross out, start with the ones.',
   reversi:

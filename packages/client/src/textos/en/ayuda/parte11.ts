@@ -894,6 +894,70 @@ export const PARTE11 = {
     },
   ],
 
+  poquerDados: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'It is played with five poker dice, whose faces are 9, 10, J, Q, K and A, by 2 to 6 players, each on their own. Each round goes to whoever gets the best hand, and the first to win 2, 3 or 5 rounds wins the game.',
+      ],
+    },
+    {
+      titulo: 'The round and the rolls',
+      texto: [
+        'Each round is opened by one player, and then the others play in turn. The opener changes from one round to the next.',
+        'On your turn you roll the five dice. Then you can stand or roll again: you keep the dice you want and roll the rest. You can also roll again a die you kept earlier.',
+        'The opener has up to 3 rolls, and however many they use is the most the others get that round: if they stand after the first, everyone gets a single roll. When you reach your limit, you keep what you have.',
+      ],
+    },
+    {
+      titulo: 'The hands',
+      texto: [
+        'From lowest to highest: nothing, one pair, two pair, three of a kind, full house (three of a kind and a pair), straight (A-K-Q-J-10 or K-Q-J-10-9), four of a kind and five of a kind. A straight beats a full house.',
+      ],
+      ejemplos: ['jugadas'],
+    },
+    {
+      titulo: 'Tiebreaks',
+      texto: [
+        'With the same hand, the higher figure wins: three Ks beat three Qs. If the figure is the same, the second figure decides (the lower pair in two pair, the pair in a full house) and then the loose dice, from highest to lowest.',
+        'If at the end of the round two or more players have the best hand and are equal in everything, they play a tiebreak: each rolls the five dice once, and the best one wins. If they tie again, it is repeated.',
+      ],
+      ejemplos: ['desempate'],
+    },
+    {
+      titulo: 'Aces wild',
+      texto: [
+        'It is an option. Each ace counts as whichever figure suits you best, or as an ace: with K, K, K, A and 9 you have four Ks. With wild aces any hand can be made, including a full house and a straight.',
+      ],
+    },
+    {
+      titulo: 'The game',
+      texto: [
+        'Whoever wins a round scores one round won. The first to reach the chosen number of rounds, 2, 3 or 5, wins the game.',
+      ],
+    },
+    {
+      titulo: 'At the table',
+      texto: [
+        'Tap a die to keep it or release it; kept dice are raised. "Roll" rolls the rest and shows how many rolls you have left, and "Stand" keeps what you have. In the round list you see the hand of each player and who is leading. When the round ends, a summary shows every hand.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'Keep your highest group and roll the rest: with two more rolls, three loose dice often improve a pair or three of a kind.',
+        'If you are not opening, do not take risks: stand as soon as you beat the best hand on the table. If you open, standing early with a good hand leaves the others fewer rolls to catch you.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'Poker dice, with the figures of the playing cards instead of pips, have been played since at least the nineteenth century, and in Spain they are the classic dice-cup game of bars. The rules vary from place to place, especially the order of the straight and the full house and what the ace is worth: here we follow those of the Enciclopedia de los juegos de mesa.',
+      ],
+    },
+  ],
+
   generala: [
     {
       titulo: 'The goal',

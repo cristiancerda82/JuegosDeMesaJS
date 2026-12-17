@@ -17,6 +17,9 @@ import {
   trenMexicano,
   type EstadoTrenMexicano,
   garrafina,
+  compararJugadasPoquer,
+  JUGADAS_POQUER,
+  valorJugadaPoquer,
   ponerEnBrazo,
   type EstadoGarrafina,
   ponerFicha,
@@ -37,6 +40,8 @@ import { verificador } from './comprobar';
 import {
   CIERRE_ELLOS,
   CIERRE_GARRAFINA,
+  DESEMPATES_POQUER,
+  JUGADAS_POQUER_EJEMPLO,
   CIERRE_MATADOR,
   CIERRE_NOSOTROS,
   EXTREMOS_SUMA_MATADOR,
@@ -350,6 +355,32 @@ test('Garrafina: dónde se puede poner y la cruz cerrada, como en el motor', () 
   expect(res.motivo).toBe('cierre');
   expect(res.ganador).toBe(0);
   expect(cierre.filas[3]![1]).toContain(`= ${res.puntos}`);
+});
+
+test('Póquer de dados: las jugadas en orden y los desempates, como en el motor', () => {
+  const jugadas = tablero.ejemplo('poquerDados', 'jugadas', 'tabla');
+  // Una de cada jugada, de menor a mayor.
+  expect(JUGADAS_POQUER_EJEMPLO.map((d) => valorJugadaPoquer(d, false).jugada)).toEqual([
+    ...JUGADAS_POQUER,
+  ]);
+  for (let i = 1; i < JUGADAS_POQUER_EJEMPLO.length; i++) {
+    expect(
+      compararJugadasPoquer(JUGADAS_POQUER_EJEMPLO[i]!, JUGADAS_POQUER_EJEMPLO[i - 1]!, false),
+    ).toBeGreaterThan(0);
+  }
+  expect(jugadas.filas[0]![0]).toBe('A Q J 10 9');
+  expect(jugadas.filas[2]![1]).toBe('Doble pareja de A y 9');
+
+  const desempate = tablero.ejemplo('poquerDados', 'desempate', 'tabla');
+  const textos = T.ayuda.ejemplos.poquerDados.desempate;
+  // Las tres primeras parejas las gana la primera jugada; la última es un empate.
+  DESEMPATES_POQUER.forEach(([a, b], i) => {
+    expect(valorJugadaPoquer(a, false).jugada).toBe(valorJugadaPoquer(b, false).jugada);
+    const d = compararJugadasPoquer(a, b, false);
+    expect(Math.sign(d)).toBe(i < 3 ? 1 : 0);
+  });
+  expect(desempate.filas[0]![1]).toBe(textos.ganaPrimero('Trío de K'));
+  expect(desempate.filas[3]![1]).toBe(textos.empate);
 });
 
 test('Generala: lo que vale cada jugada y el full servido, como en el motor', () => {

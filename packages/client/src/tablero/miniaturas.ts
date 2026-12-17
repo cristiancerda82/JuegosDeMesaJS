@@ -14,6 +14,7 @@ export type IdJuegoTablero =
   | 'trenMexicano'
   | 'garrafina'
   | 'generala'
+  | 'poquerDados'
   | 'reversi'
   | 'molino'
   | 'damas'
@@ -52,6 +53,8 @@ export interface MiniaturaMolino {
 export interface MiniaturaDados {
   readonly tipo: 'dados';
   readonly valores: readonly number[];
+  /** Dados de póquer, con figuras. */
+  readonly figuras?: boolean;
 }
 
 export interface MiniaturaDomino {
@@ -223,4 +226,6 @@ export const MINIATURAS: Readonly<Record<IdJuegoTablero, Miniatura>> = {
   ajedrez: ajedrez(),
   // Tres cincos: camino de la generala.
   generala: { tipo: 'dados', valores: [5, 5, 5] },
+  // Tres ases: camino del repóquer.
+  poquerDados: { tipo: 'dados', valores: [6, 6, 6], figuras: true },
 };

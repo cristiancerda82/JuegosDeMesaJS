@@ -67,7 +67,7 @@
   {:else if m.tipo === 'dados'}
     <span class="dados">
       {#each m.valores as valor, i (i)}
-        <span class="dado" style:--giro="{(i - 1) * 9}deg"><Dado {valor} /></span>
+        <span class="dado" style:--giro="{(i - 1) * 9}deg"><Dado {valor} figuras={m.figuras ?? false} /></span>
       {/each}
     </span>
   {:else}

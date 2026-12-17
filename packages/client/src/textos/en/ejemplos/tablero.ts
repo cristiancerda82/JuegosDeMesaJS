@@ -49,6 +49,21 @@ export const TABLERO = {
       explicacion: 'Both trapped white discs flip at once.',
     },
   },
+  poquerDados: {
+    jugadas: {
+      descripcion: 'One hand of each kind, from lowest to highest.',
+      titulo: 'The hands',
+    },
+    desempate: {
+      descripcion:
+        'With the same hand, the figure decides, then the second figure and then the loose dice; if all are equal, they roll again.',
+      titulo: 'Tiebreaks',
+      contra: (a: string, b: string) => `${a} against ${b}`,
+      ganaPrimero: (j: string) => `The first wins (${j})`,
+      ganaSegundo: (j: string) => `The second wins (${j})`,
+      empate: 'Tie: a tiebreak roll',
+    },
+  },
   generala: {
     jugadas: {
       descripcion: 'What each combination is worth in its box.',

@@ -199,6 +199,10 @@ import {
   type ConfigGenerala,
   type EstadoGenerala,
   type VistaGenerala,
+  type AccionPoquerDados,
+  type ConfigPoquerDados,
+  type EstadoPoquerDados,
+  type VistaPoquerDados,
   type AccionReversi,
   type ConfigReversi,
   type EstadoReversi,
@@ -540,6 +544,7 @@ import {
   DEF_TREN_MEXICANO,
   DEF_GARRAFINA,
   DEF_GENERALA,
+  DEF_POQUER_DADOS,
   DEF_REVERSI,
   DEF_MOLINO,
   DEF_DAMAS,
@@ -805,6 +810,13 @@ export type SesionBackgammon = SesionMesa<
   AccionBackgammon,
   VistaBackgammon
 >;
+export type SesionPoquerDados = SesionMesa<
+  ConfigPoquerDados,
+  EstadoPoquerDados,
+  AccionPoquerDados,
+  VistaPoquerDados
+>;
+
 export type SesionGenerala = SesionMesa<
   ConfigGenerala,
   EstadoGenerala,
@@ -1083,6 +1095,7 @@ export type Partida =
   | { readonly id: 'trenMexicano'; readonly sesion: SesionTrenMexicano }
   | { readonly id: 'garrafina'; readonly sesion: SesionGarrafina }
   | { readonly id: 'generala'; readonly sesion: SesionGenerala }
+  | { readonly id: 'poquerDados'; readonly sesion: SesionPoquerDados }
   | { readonly id: 'reversi'; readonly sesion: SesionReversi }
   | { readonly id: 'molino'; readonly sesion: SesionMolino }
   | { readonly id: 'damas'; readonly sesion: SesionDamas }
@@ -1196,6 +1209,7 @@ export type ConfigJuego =
   | ConfigTrenMexicano
   | ConfigGarrafina
   | ConfigGenerala
+  | ConfigPoquerDados
   | ConfigReversi
   | ConfigMolino
   | ConfigDamas
@@ -1412,6 +1426,8 @@ function conDef<R>(id: IdJuego, hacer: <C, E, A, V>(def: DefJuego<C, E, A, V>) =
       return hacer(DEF_GARRAFINA);
     case 'generala':
       return hacer(DEF_GENERALA);
+    case 'poquerDados':
+      return hacer(DEF_POQUER_DADOS);
     case 'reversi':
       return hacer(DEF_REVERSI);
     case 'molino':

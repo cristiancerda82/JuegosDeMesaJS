@@ -5,6 +5,7 @@
     PUNTOS_DEFECTO_MATADOR,
     PUNTOS_MATADOR,
     PUNTOS_GARRAFINA,
+    RONDAS_POQUER,
     PUNTOS_PARTIDA_DOMINO,
     type PuntuacionDomino,
     fichasPorMano,
@@ -89,6 +90,7 @@
     ConfigTrenMexicano,
     ConfigGarrafina,
     ConfigGenerala,
+    ConfigPoquerDados,
     ConfigReversi,
     ConfigMolino,
     ConfigDamas,
@@ -303,6 +305,7 @@
     if (garrafinaConfig.jugadores !== 3) garrafinaConfig.trueque = false;
   });
   let generalaConfig: Editable<ConfigGenerala> = $state({ ...JUEGOS.generala.configPorDefecto });
+  let poquerConfig: Editable<ConfigPoquerDados> = $state({ ...JUEGOS.poquerDados.configPorDefecto, comodin: false });
   let reversiConfig: Editable<ConfigReversi> = $state({ ...JUEGOS.reversi.configPorDefecto });
   let molinoConfig: Editable<ConfigMolino> = $state({ ...JUEGOS.molino.configPorDefecto });
   let damasConfig: Editable<ConfigDamas> = $state({ ...JUEGOS.damas.configPorDefecto });
@@ -506,6 +509,7 @@
       crapette: crapetteConfig,
       cuatroEnRaya: cuatroConfig,
       generala: generalaConfig,
+      poquerDados: poquerConfig,
       reversi: reversiConfig,
       molino: molinoConfig,
       damas: damasConfig,
@@ -1032,6 +1036,20 @@
       </Eleccion>
       <Interruptor titulo={T.opciones.servidaGana} descripcion={T.opciones.servidaGanaDesc}>
         <input type="checkbox" role="switch" bind:checked={generalaConfig.servidaGana} data-testid="opcion-servida" />
+      </Interruptor>
+    {:else if juego === 'poquerDados'}
+      <Eleccion titulo={T.opciones.jugadores} testid="poquer-jugadores">
+        {#each [2, 3, 4, 5, 6] as const as j (j)}
+          <label><input type="radio" bind:group={poquerConfig.jugadores} value={j} data-testid="poquer-jugadores-{j}" /> {T.opciones.jugadoresN(j)}</label>
+        {/each}
+      </Eleccion>
+      <Eleccion titulo={T.opciones.rondasGanar} testid="poquer-rondas">
+        {#each RONDAS_POQUER as r (r)}
+          <label><input type="radio" bind:group={poquerConfig.rondas} value={r} data-testid="poquer-rondas-{r}" /> {T.opciones.rondasGanarN(r)}</label>
+        {/each}
+      </Eleccion>
+      <Interruptor titulo={T.opciones.asesComodin} descripcion={T.opciones.asesComodinDesc}>
+        <input type="checkbox" role="switch" bind:checked={poquerConfig.comodin} data-testid="poquer-comodin" />
       </Interruptor>
     {:else if juego === 'domino'}
       {#if !dominoGanaPierde}

@@ -92,6 +92,9 @@ export const INTERFAZ = {
     trenMexicano: 'Trem mexicano',
     trenMexicanoDesc:
       'Dominó duplo 12 de 2 a 8 jogadores: aumente seu trem a partir da estação, use o mexicano e os trens abertos e termine com menos pontos.',
+    poquerDados: 'Pôquer de dados',
+    poquerDadosDesc:
+      'Cinco dados com 9, 10, J, Q, K e A, de 2 a 6 jogadores: até três lances para a melhor jogada, do par à quina, e ganha quem vencer antes as rodadas.',
     garrafina: 'Garrafina',
     garrafinaDesc:
       'Dominó em cruz de 3 ou 4 jogadores: aumente seu braço a partir do duplo central, aproveite o braço livre do seu vizinho e ganhe a mão para marcar os pontos dos outros.',
@@ -585,6 +588,8 @@ export const INTERFAZ = {
     manosTren: 'Partida',
     manosTrenCompleta: '13 mãos, do duplo 12 ao duplo branco',
     manosTrenCorta: 'Curta: 7 mãos, do duplo 12 ao duplo 6',
+    asesComodin: 'Ases coringa',
+    asesComodinDesc: 'Cada ás vale pela figura que mais convier a quem o tem.',
     truequeGarrafina: 'Troca',
     truequeGarrafinaDesc:
       'Depois da saída, uma vez por mão, é possível trocar as peças pelo monte; se quem troca não ganha a mão, ela vale o dobro.',

@@ -150,6 +150,7 @@ const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>>
     quitar: 'quita la ficha resaltada',
   },
   reversi: { poner: 'pon en la casilla resaltada' },
+  poquerDados: { tirar: 'guarda los dados de tu jugada y vuelve a tirar', plantarse: 'plántate' },
   generala: { tirar: 'vuelve a tirar', anotar: 'apunta en la casilla resaltada' },
   domino: { poner: 'pon la ficha resaltada', robar: 'roba del pozo' },
   matador: { poner: 'pon la ficha resaltada', robar: 'roba del pozo' },
@@ -286,6 +287,10 @@ const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> 
     quitar: 'es la ficha que más le sirve al rival',
   },
   reversi: { poner: 'es la que mejor te deja mirando varias jugadas por delante' },
+  poquerDados: {
+    tirar: 'aún puedes mejorar tu jugada',
+    plantarse: 'tu jugada ya basta',
+  },
   generala: {
     tirar: 'aún puedes mejorar la jugada',
     anotar: 'es la casilla que más te rinde ahora',
@@ -620,6 +625,10 @@ const ACCIONES_RIVAL_JUEGO: Partial<
     quitar: ['te quita una ficha', 'es la que más le molestaba'],
   },
   reversi: { poner: ['pone una ficha', 'busca esquinas y dejarte pocas jugadas'] },
+  poquerDados: {
+    tirar: ['tira los dados', 'busca una jugada mejor'],
+    plantarse: ['se planta', 'le basta su jugada'],
+  },
   generala: {
     tirar: ['vuelve a tirar', 'busca una jugada mejor'],
     anotar: ['apunta en su hoja', 'es lo que más le rinde'],
@@ -902,6 +911,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Tren mexicano: pon en tu tren siempre que puedas para no tener que abrirlo, suelta pronto las fichas pesadas y los dobles que puedas cubrir, y aprovecha los trenes abiertos de los demás.',
   garrafina:
     'Garrafina: pon siempre que puedas en tu brazo, suelta pronto las fichas pesadas y quédate con fichas que sigan tu brazo; si tu vecino pasa, su brazo libre te da otra salida.',
+  poquerDados:
+    'Póquer de dados: guarda tu grupo más alto y vuelve a tirar el resto. Si no abres, plántate en cuanto ganes a la mejor jugada de la mesa; si abres, plantarte pronto con una buena jugada deja a los demás con menos tiradas.',
   generala:
     'Generala: guarda los dados del número que más se repite y no taches pronto la generala ni el póker. Si tienes que tachar, empieza por los unos.',
   reversi:

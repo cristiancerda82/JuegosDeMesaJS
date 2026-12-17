@@ -100,6 +100,7 @@ import { CONFIG_DOMINO_POR_DEFECTO, domino } from '../../src/juegos/domino';
 import { CONFIG_MATADOR_POR_DEFECTO, matador } from '../../src/juegos/matador';
 import { trenMexicano } from '../../src/juegos/tren-mexicano';
 import { garrafina } from '../../src/juegos/garrafina';
+import { poquerDados } from '../../src/juegos/poquer-dados';
 import { CONFIG_GENERALA_POR_DEFECTO, generala } from '../../src/juegos/generala';
 import { CONFIG_REVERSI_POR_DEFECTO, reversi } from '../../src/juegos/reversi';
 import { CONFIG_MOLINO_POR_DEFECTO, molino } from '../../src/juegos/molino';
@@ -406,4 +407,12 @@ export const JUEGOS_CON_NIVELES: readonly JuegoConNiveles[] = [
   entrada('Tren mexicano corto a 4', trenMexicano, { jugadores: 4, manos: 7 }, IAS.trenMexicano, 4),
   entrada('Garrafina a 3', garrafina, { jugadores: 3, puntosPartida: 100 }, IAS.garrafina, 3),
   entrada('Garrafina a 4', garrafina, { jugadores: 4, puntosPartida: 100 }, IAS.garrafina, 4),
+  entrada('Póquer de dados a 2', poquerDados, { jugadores: 2, rondas: 3 }, IAS.poquerDados, 2),
+  entrada(
+    'Póquer de dados a 6 con comodín',
+    poquerDados,
+    { jugadores: 6, rondas: 2, comodin: true },
+    IAS.poquerDados,
+    6,
+  ),
 ];

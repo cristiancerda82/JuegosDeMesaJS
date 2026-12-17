@@ -200,6 +200,9 @@ import { trenMexicano } from '../../src/juegos/tren-mexicano';
 import { iaGarrafinaBasica } from '../../src/ia/garrafina-basica';
 import { reconstruirGarrafina } from '../../src/ia/reconstruir/garrafina';
 import { garrafina } from '../../src/juegos/garrafina';
+import { iaPoquerDadosBasica } from '../../src/ia/poquer-dados-basica';
+import { reconstruirPoquerDados } from '../../src/ia/reconstruir/poquer-dados';
+import { poquerDados } from '../../src/juegos/poquer-dados';
 import { iaBostonBasica } from '../../src/ia/boston-basica';
 import { reconstruirBoston } from '../../src/ia/reconstruir/boston';
 import { boston } from '../../src/juegos/boston';
@@ -2426,5 +2429,14 @@ describirReconstruccion(garrafina, reconstruirGarrafina, {
     { jugadores: 4, puntosPartida: 50 },
   ],
   base: iaGarrafinaBasica,
+  partidas: 2,
+});
+
+describirReconstruccion(poquerDados, reconstruirPoquerDados, {
+  configs: [
+    { jugadores: 2, rondas: 2 },
+    { jugadores: 5, rondas: 2, comodin: true },
+  ],
+  base: iaPoquerDadosBasica,
   partidas: 2,
 });

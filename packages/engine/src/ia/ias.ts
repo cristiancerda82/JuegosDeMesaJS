@@ -96,6 +96,7 @@ import { SIMULABLE_DOMINO } from './reconstruir/domino';
 import { SIMULABLE_MATADOR } from './reconstruir/matador';
 import { SIMULABLE_TREN_MEXICANO } from './reconstruir/tren-mexicano';
 import { SIMULABLE_GARRAFINA } from './reconstruir/garrafina';
+import { SIMULABLE_POQUER_DADOS } from './reconstruir/poquer-dados';
 import { SIMULABLE_GENERALA } from './reconstruir/generala';
 import { SIMULABLE_TRUC } from './reconstruir/truc';
 import { SIMULABLE_TUTE } from './reconstruir/tute';
@@ -177,6 +178,7 @@ import { iaDominoBasica } from './domino-basica';
 import { iaMatadorBasica } from './matador-basica';
 import { iaTrenMexicanoBasica } from './tren-mexicano-basica';
 import { iaGarrafinaBasica } from './garrafina-basica';
+import { iaPoquerDadosBasica } from './poquer-dados-basica';
 import { iaGeneralaBasica } from './generala-basica';
 import { iaReversiBasica, iaReversiDificil } from './reversi-basica';
 import { iaMolinoBasica, iaMolinoDificil } from './molino-basica';
@@ -400,6 +402,7 @@ export const IAS = {
   matador: niveles(iaMatadorBasica, SIMULABLE_MATADOR),
   trenMexicano: niveles(iaTrenMexicanoBasica, SIMULABLE_TREN_MEXICANO),
   garrafina: niveles(iaGarrafinaBasica, SIMULABLE_GARRAFINA),
+  poquerDados: niveles(iaPoquerDadosBasica, SIMULABLE_POQUER_DADOS),
   // Sin nada oculto: el difícil simula las tiradas que faltan con dados al azar.
   generala: niveles(iaGeneralaBasica, SIMULABLE_GENERALA),
   reversi: {

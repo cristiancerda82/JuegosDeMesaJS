@@ -150,6 +150,7 @@ const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>>
     quitar: 'tire a peça destacada',
   },
   reversi: { poner: 'jogue na casa destacada' },
+  poquerDados: { tirar: 'guarde os dados da sua jogada e jogue de novo', plantarse: 'pare' },
   generala: { tirar: 'lance de novo', anotar: 'marque na casa destacada' },
   domino: { poner: 'jogue a peça destacada', robar: 'compre do monte' },
   matador: { poner: 'jogue a peça destacada', robar: 'compre do monte' },
@@ -286,6 +287,10 @@ const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> 
     quitar: 'é a peça que mais serve ao adversário',
   },
   reversi: { poner: 'é a que melhor o deixa olhando várias jogadas à frente' },
+  poquerDados: {
+    tirar: 'você ainda pode melhorar sua jogada',
+    plantarse: 'sua jogada já basta',
+  },
   generala: { tirar: 'ainda dá para melhorar a jogada', anotar: 'é a casa que mais rende agora' },
   domino: { poner: 'você se livra de pontos e fica com números para responder' },
   matador: { poner: 'você se livra de pontos, guarda as matadoras e complica a vida do próximo' },
@@ -618,6 +623,10 @@ const ACCIONES_RIVAL_JUEGO: Partial<
     quitar: ['tira uma peça sua', 'era a que mais o incomodava'],
   },
   reversi: { poner: ['coloca uma peça', 'procura cantos e deixar-lhe poucas jogadas'] },
+  poquerDados: {
+    tirar: ['joga os dados', 'busca uma jogada melhor'],
+    plantarse: ['para', 'a jogada já basta'],
+  },
   generala: {
     tirar: ['lança de novo', 'procura uma jogada melhor'],
     anotar: ['marca na sua folha', 'é o que mais lhe rende'],
@@ -900,6 +909,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Trem mexicano: jogue no seu trem sempre que puder para não ter que abri-lo, livre-se cedo das peças pesadas e dos duplos que puder cobrir, e aproveite os trens abertos dos outros.',
   garrafina:
     'Garrafina: jogue no seu braço sempre que puder, livre-se cedo das peças pesadas e fique com peças que sigam seu braço; se seu vizinho passar, o braço livre dele dá outra saída.',
+  poquerDados:
+    'Pôquer de dados: guarde seu grupo mais alto e jogue de novo o resto. Se você não abre, pare assim que ganhar da melhor jogada da mesa; se abre, parar cedo com uma boa jogada deixa os outros com menos lances.',
   generala:
     'General: guarde os dados do número que mais se repete e não risque cedo a general nem a quadra. Se tiver de riscar, comece pelos uns.',
   reversi:

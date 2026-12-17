@@ -175,6 +175,9 @@ export const ES = {
     trenMexicano: 'Tren mexicano',
     trenMexicanoDesc:
       'Dominó de doble 12 de 2 a 8 jugadores: alarga tu tren desde la estación, usa el mexicano y los trenes abiertos, y termina con menos puntos.',
+    poquerDados: 'Póquer de dados',
+    poquerDadosDesc:
+      'Cinco dados con 9, 10, J, Q, K y A, de 2 a 6 jugadores: hasta tres tiradas para la mejor jugada, de la pareja al repóquer, y gana quien gana antes las rondas.',
     garrafina: 'Garrafina',
     garrafinaDesc:
       'Dominó en cruz de 3 o 4 jugadores: alarga tu brazo desde el doble central, aprovecha el brazo libre de tu vecino y gana la mano para sumar los puntos de los demás.',
@@ -672,6 +675,8 @@ export const ES = {
     manosTren: 'Partida',
     manosTrenCompleta: '13 manos, del doble 12 al doble blanco',
     manosTrenCorta: 'Corta: 7 manos, del doble 12 al doble 6',
+    asesComodin: 'Ases comodín',
+    asesComodinDesc: 'Cada as vale por la figura que más le convenga a quien lo tiene.',
     truequeGarrafina: 'Trueque',
     truequeGarrafinaDesc:
       'Tras la salida, una vez por mano, se pueden cambiar las fichas por el montón; si quien cambia no gana la mano, vale el doble.',
@@ -3174,6 +3179,65 @@ export const ES = {
     dobleTuyo: 'Cambiaste y no ganaste: la mano vale el doble',
     puntosMano: (p: number) => `La mano vale ${p === 1 ? '1 punto' : `${p} puntos`}`,
     finMano: (k: number) => `Fin de la mano ${k}`,
+  },
+
+  poquerDados: {
+    /** La figura de cada cara, del 1 (el 9) al 6 (el as). */
+    figuras: ['9', '10', 'J', 'Q', 'K', 'A'],
+    jugadas: {
+      nada: 'Nada',
+      pareja: 'Pareja',
+      doblePareja: 'Doble pareja',
+      trio: 'Trío',
+      full: 'Full',
+      escalera: 'Escalera',
+      poker: 'Póquer',
+      repoker: 'Repóquer',
+    } as Record<string, string>,
+    /** Una jugada con sus figuras: «Trío de K», «Full de A y 9»… */
+    jugada: (j: string, a: string, b: string) =>
+      ({
+        nada: `Nada, al ${a}`,
+        pareja: `Pareja de ${a}`,
+        doblePareja: `Doble pareja de ${a} y ${b}`,
+        trio: `Trío de ${a}`,
+        full: `Full de ${a} y ${b}`,
+        escalera: `Escalera al ${a}`,
+        poker: `Póquer de ${a}`,
+        repoker: `Repóquer de ${a}`,
+      })[j] ?? j,
+    tuTurno: 'Tu turno: tira los cinco dados',
+    guarda: 'Toca los dados que guardas y vuelve a tirar, o plántate',
+    tuTurnoDesempate: 'Desempate: tira los cinco dados una vez',
+    turnoDe: (q: string) => `Turno de ${q}`,
+    tirarPrimera: 'Tirar los dados',
+    quedan: (n: number) => `Tirar (${n === 1 ? 'queda 1' : `quedan ${n}`})`,
+    plantarse: 'Plantarse',
+    abre: (q: string) => `Abre ${q}`,
+    abresTu: 'Abres tú',
+    limite: (n: number) => (n === 1 ? 'Una tirada' : `Hasta ${n} tiradas`),
+    aRondas: (n: number) => `A ${n} rondas`,
+    ronda: (k: number) => `Ronda ${k}`,
+    desempate: (quienes: string) => `Desempate entre ${quienes}: una tirada cada uno`,
+    y: ' y ',
+    tira: (q: string) => `${q} tira los dados`,
+    sePlanta: (q: string, j: string) => `${q} se planta con ${j}`,
+    termina: (q: string, j: string) => `${q} termina con ${j}`,
+    tuJugada: (j: string) => `Tienes ${j}`,
+    jugadores: 'La ronda',
+    sinJugar: 'Sin tirar',
+    vaGanando: 'Va ganando',
+    dado: (figura: string, guardado: boolean) =>
+      `Dado${figura ? `: ${figura}` : ' sin tirar'}${guardado ? ', guardado' : ''}`,
+    finRonda: (k: number) => `Fin de la ronda ${k}`,
+    ganasRonda: '¡Ganas la ronda!',
+    ganaRonda: (q: string) => `${q} gana la ronda`,
+    trasDesempate: 'tras el desempate',
+    vuelta: 'Ronda',
+    vueltaDesempate: (k: number) => (k === 1 ? 'Desempate' : `Desempate ${k}`),
+    siguienteRonda: 'Siguiente ronda',
+    clasificacion: 'Rondas ganadas',
+    rondasN: (n: number) => (n === 1 ? '1 ronda' : `${n} rondas`),
   },
 
   cuatroEnRaya: {

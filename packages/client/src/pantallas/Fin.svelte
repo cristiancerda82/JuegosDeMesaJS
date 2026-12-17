@@ -212,6 +212,7 @@
       partida.id !== 'trenMexicano' &&
       partida.id !== 'garrafina' &&
       partida.id !== 'generala' &&
+      partida.id !== 'poquerDados' &&
       partida.id !== 'reversi' &&
       partida.id !== 'molino' &&
       partida.id !== 'damas' &&
@@ -782,6 +783,22 @@
             <tr>
               <th scope="row">{nombreNumerado(b, n, yo, partida.sesion.red, T.brisca.rivalN, T.brisca.rival)}</th>
               <td data-testid="puntos-bando-{b}">{T.domino.puntos(puntos)}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    {:else if partida.id === 'poquerDados'}
+      {@const vista = partida.sesion.vista}
+      {@const n = vista.config.jugadores}
+      <!-- Gana quien llega antes a las rondas: de más a menos rondas ganadas. -->
+      {@const orden = vista.rondasGanadas.map((_, b) => b).sort((x, y) => vista.rondasGanadas[y]! - vista.rondasGanadas[x]!)}
+      <table data-testid="clasificacion-poquer">
+        <caption>{T.poquerDados.clasificacion}</caption>
+        <tbody>
+          {#each orden as b (b)}
+            <tr>
+              <th scope="row">{nombreNumerado(b, n, yo, partida.sesion.red, T.brisca.rivalN, T.brisca.rival)}</th>
+              <td data-testid="rondas-{b}">{T.poquerDados.rondasN(vista.rondasGanadas[b]!)}</td>
             </tr>
           {/each}
         </tbody>

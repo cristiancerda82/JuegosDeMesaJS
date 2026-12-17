@@ -40,6 +40,7 @@ export const AYUDA = {
     trenMexicano: 'Cómo se juega al Tren mexicano',
     garrafina: 'Cómo se juega a la Garrafina',
     generala: 'Cómo se juega a la Generala',
+    poquerDados: 'Cómo se juega al Póquer de dados',
     reversi: 'Cómo se juega al Reversi',
     molino: 'Cómo se juega al Molino',
     damas: 'Cómo se juega a las Damas',
@@ -4921,6 +4922,70 @@ export const AYUDA = {
       plegada: true,
       texto: [
         'La Garrafina es una variante española del dominó en la que las fichas forman una cruz alrededor del doble de la salida, y así la recogen los manuales de juegos de mesa. Sus reglas, sobre todo las del trueque, que en origen iba con apuestas, cambian de un sitio a otro: aquí se siguen las de la Enciclopedia de los juegos de mesa.',
+      ],
+    },
+  ],
+
+  poquerDados: [
+    {
+      titulo: 'El objetivo',
+      texto: [
+        'Se juega con cinco dados de póquer, cuyas caras son 9, 10, J, Q, K y A, de 2 a 6 jugadores, cada uno por su cuenta. Cada ronda la gana quien consigue la mejor jugada, y la partida la gana quien gana antes 2, 3 o 5 rondas.',
+      ],
+    },
+    {
+      titulo: 'La ronda y las tiradas',
+      texto: [
+        'Cada ronda la abre un jugador, y después juegan los demás por turno. Quien abre va cambiando de una ronda a otra.',
+        'En tu turno tiras los cinco dados. Después puedes plantarte o volver a tirar: guardas los dados que te sirven y tiras los demás. También puedes volver a tirar un dado que guardaste antes.',
+        'Quien abre tiene hasta 3 tiradas, y las que usa son las que tienen como mucho los demás en esa ronda: si se planta en la primera, todos tienen una sola tirada. Al llegar a tu límite, te quedas con lo que tienes.',
+      ],
+    },
+    {
+      titulo: 'Las jugadas',
+      texto: [
+        'De menor a mayor: nada, pareja, doble pareja, trío, full (un trío y una pareja), escalera (A-K-Q-J-10 o K-Q-J-10-9), póquer (cuatro iguales) y repóquer (cinco iguales). La escalera gana al full.',
+      ],
+      ejemplos: ['jugadas'],
+    },
+    {
+      titulo: 'Los desempates',
+      texto: [
+        'Con la misma jugada gana la de figura más alta: un trío de K gana a un trío de Q. Si la figura es la misma, decide la segunda figura (la pareja menor en la doble pareja, la pareja en el full) y luego los dados sueltos, de mayor a menor.',
+        'Si al terminar la ronda dos o más tienen la mejor jugada, iguales en todo, juegan un desempate: cada uno tira los cinco dados una sola vez, y gana el mejor. Si vuelven a empatar, se repite.',
+      ],
+      ejemplos: ['desempate'],
+    },
+    {
+      titulo: 'Ases comodín',
+      texto: [
+        'Es una opción. Cada as vale por la figura que más te convenga, o como as: con K, K, K, A y 9 tienes póquer de K. Con comodín se puede formar cualquier jugada, también el full y la escalera.',
+      ],
+    },
+    {
+      titulo: 'La partida',
+      texto: [
+        'Quien gana una ronda suma una ronda ganada. Gana la partida quien llega antes a las rondas elegidas: 2, 3 o 5.',
+      ],
+    },
+    {
+      titulo: 'En la mesa',
+      texto: [
+        'Toca un dado para guardarlo o soltarlo; los guardados se levantan. «Tirar» tira los demás y dice cuántas tiradas te quedan, y «Plantarse» te deja con lo que tienes. En la lista de la ronda ves la jugada de cada uno y quién va ganando. Al terminar la ronda sale un resumen con todas las jugadas.',
+      ],
+    },
+    {
+      titulo: 'Consejos',
+      texto: [
+        'Guarda tu grupo más alto y vuelve a tirar el resto: con dos tiradas más, tres dados sueltos mejoran a menudo una pareja o un trío.',
+        'Si no abres, no te arriesgues: plántate en cuanto ganes a la mejor jugada de la mesa. Si abres, plantarte pronto con una buena jugada deja a los demás con menos tiradas para alcanzarte.',
+      ],
+    },
+    {
+      titulo: 'Un poco de historia',
+      plegada: true,
+      texto: [
+        'Los dados de póquer, con las figuras de la baraja en lugar de puntos, se usan al menos desde el siglo XIX, y en España son el juego de cubilete de bar por excelencia. Las reglas cambian de un sitio a otro, sobre todo el orden de la escalera y el full y lo que vale el as: aquí se siguen las de la Enciclopedia de los juegos de mesa.',
       ],
     },
   ],

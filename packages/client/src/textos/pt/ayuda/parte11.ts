@@ -894,6 +894,70 @@ export const PARTE11 = {
     },
   ],
 
+  poquerDados: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Joga-se com cinco dados de pôquer, cujas faces são 9, 10, J, Q, K e A, de 2 a 6 jogadores, cada um por si. Cada rodada é de quem consegue a melhor jogada, e ganha a partida quem vencer antes 2, 3 ou 5 rodadas.',
+      ],
+    },
+    {
+      titulo: 'A rodada e os lances',
+      texto: [
+        'Cada rodada é aberta por um jogador, e depois os outros jogam na sua vez. Quem abre muda de uma rodada para outra.',
+        'Na sua vez, você joga os cinco dados. Depois pode parar ou jogar de novo: guarda os dados que servem e joga os outros. Também pode jogar de novo um dado que guardou antes.',
+        'Quem abre tem até 3 lances, e os que usar são o máximo que os outros têm nessa rodada: se parar no primeiro, todos têm um só lance. Ao chegar ao seu limite, você fica com o que tem.',
+      ],
+    },
+    {
+      titulo: 'As jogadas',
+      texto: [
+        'Da menor para a maior: nada, par, dois pares, trinca, full (uma trinca e um par), sequência (A-K-Q-J-10 ou K-Q-J-10-9), quadra e quina. A sequência ganha do full.',
+      ],
+      ejemplos: ['jugadas'],
+    },
+    {
+      titulo: 'Os desempates',
+      texto: [
+        'Com a mesma jogada, ganha a de figura mais alta: uma trinca de K ganha de uma trinca de Q. Se a figura for a mesma, decide a segunda figura (o par menor nos dois pares, o par no full) e depois os dados soltos, do maior para o menor.',
+        'Se no fim da rodada dois ou mais tiverem a melhor jogada, iguais em tudo, jogam um desempate: cada um joga os cinco dados uma só vez, e ganha o melhor. Se empatarem de novo, repete-se.',
+      ],
+      ejemplos: ['desempate'],
+    },
+    {
+      titulo: 'Ases coringa',
+      texto: [
+        'É uma opção. Cada ás vale pela figura que mais convier, ou como ás: com K, K, K, A e 9 você tem quadra de K. Com coringa dá para formar qualquer jogada, inclusive o full e a sequência.',
+      ],
+    },
+    {
+      titulo: 'A partida',
+      texto: [
+        'Quem ganha uma rodada soma uma rodada ganha. Ganha a partida quem chegar antes ao número de rodadas escolhido: 2, 3 ou 5.',
+      ],
+    },
+    {
+      titulo: 'Na mesa',
+      texto: [
+        'Toque num dado para guardá-lo ou soltá-lo; os guardados ficam levantados. "Jogar" joga os outros e mostra quantos lances restam, e "Parar" fica com o que você tem. Na lista da rodada você vê a jogada de cada um e quem está na frente. No fim da rodada aparece um resumo com todas as jogadas.',
+      ],
+    },
+    {
+      titulo: 'Dicas',
+      texto: [
+        'Guarde seu grupo mais alto e jogue de novo o resto: com mais dois lances, três dados soltos muitas vezes melhoram um par ou uma trinca.',
+        'Se você não abre, não arrisque: pare assim que ganhar da melhor jogada da mesa. Se abre, parar cedo com uma boa jogada deixa os outros com menos lances para alcançar você.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'Os dados de pôquer, com as figuras do baralho no lugar dos pontos, são usados pelo menos desde o século XIX, e na Espanha são o jogo de copo de dados típico dos bares. As regras mudam de um lugar para outro, sobretudo a ordem da sequência e do full e o valor do ás: aqui seguimos as da Enciclopedia de los juegos de mesa.',
+      ],
+    },
+  ],
+
   generala: [
     {
       titulo: 'O objetivo',

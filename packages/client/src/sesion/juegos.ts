@@ -225,6 +225,12 @@ import {
   type ConfigGenerala,
   type EstadoGenerala,
   type VistaGenerala,
+  poquerDados,
+  CONFIG_POQUER_DADOS_POR_DEFECTO,
+  type AccionPoquerDados,
+  type ConfigPoquerDados,
+  type EstadoPoquerDados,
+  type VistaPoquerDados,
   reversi,
   CONFIG_REVERSI_POR_DEFECTO,
   type AccionReversi,
@@ -827,6 +833,7 @@ export type IdJuego =
   | 'trenMexicano'
   | 'garrafina'
   | 'generala'
+  | 'poquerDados'
   | 'reversi'
   | 'molino'
   | 'damas'
@@ -941,6 +948,7 @@ export const ID_JUEGOS: readonly IdJuego[] = [
   'trenMexicano',
   'garrafina',
   'generala',
+  'poquerDados',
   'reversi',
   'molino',
   'damas',
@@ -2912,6 +2920,28 @@ export const DEF_GENERALA: DefGenerala = {
   },
 };
 
+export type DefPoquerDados = DefJuego<
+  ConfigPoquerDados,
+  EstadoPoquerDados,
+  AccionPoquerDados,
+  VistaPoquerDados
+>;
+
+export const DEF_POQUER_DADOS: DefPoquerDados = {
+  id: 'poquerDados',
+  nombre: T.menu.poquerDados,
+  juego: poquerDados,
+  configPorDefecto: CONFIG_POQUER_DADOS_POR_DEFECTO,
+  ia: IAS.poquerDados,
+  // Cada tirada de los rivales, para verla; el cierre de la ronda lo detiene la mesa con su resumen.
+  pausaTras(antes, despues) {
+    if (despues.resultadosRondas.length > antes.resultadosRondas.length) return 0;
+    const accion = despues.ultimaAccion;
+    if (accion === null || accion === antes.ultimaAccion) return 0;
+    return accion.asiento !== despues.asiento ? PAUSA_GENERALA_MS : 0;
+  },
+};
+
 export type DefReversi = DefJuego<ConfigReversi, EstadoReversi, AccionReversi, VistaReversi>;
 
 /** Tiempo para ver la ficha del rival y las que voltea. */
@@ -3254,6 +3284,7 @@ export const JUEGOS = {
   trenMexicano: DEF_TREN_MEXICANO,
   garrafina: DEF_GARRAFINA,
   generala: DEF_GENERALA,
+  poquerDados: DEF_POQUER_DADOS,
   reversi: DEF_REVERSI,
   molino: DEF_MOLINO,
   damas: DEF_DAMAS,

@@ -15,6 +15,7 @@ import {
   puestasTren,
   ponerEnBrazo,
   puestasGarrafina,
+  compararJugadasPoquer,
   type Brazo,
   type DestinoTren,
   type Tren,
@@ -22,6 +23,7 @@ import {
   type FichaDomino,
 } from '@juegos/engine';
 import type { IdJuego } from '../../sesion/juegos';
+import { textoDadosPoquer, textoJugadaPoquer } from '../../tablero/jugada-poquer';
 import { T } from '../../textos';
 import type { EjemplosJuego } from '../tipos';
 
@@ -133,6 +135,46 @@ export const JUGADAS_GENERALA: readonly (readonly [readonly number[], CategoriaG
   [[6, 6, 6, 6, 6], 'generala'],
 ];
 const FULL = [3, 3, 5, 5, 5];
+
+/** Una mano de cada jugada del Póquer de dados, de menor a mayor (1 es el 9 y 6 el A). */
+export const JUGADAS_POQUER_EJEMPLO: readonly (readonly number[])[] = [
+  [6, 4, 3, 2, 1],
+  [5, 5, 4, 3, 1],
+  [6, 6, 1, 1, 3],
+  [4, 4, 4, 6, 2],
+  [3, 3, 3, 1, 1],
+  [5, 4, 3, 2, 1],
+  [2, 2, 2, 2, 6],
+  [6, 6, 6, 6, 6],
+];
+/** Parejas de jugadas iguales del ejemplo de los desempates. */
+export const DESEMPATES_POQUER: readonly (readonly [readonly number[], readonly number[]])[] = [
+  [
+    [5, 5, 5, 1, 2],
+    [4, 4, 4, 6, 3],
+  ],
+  [
+    [5, 5, 5, 6, 6],
+    [5, 5, 5, 4, 4],
+  ],
+  [
+    [6, 6, 5, 4, 1],
+    [6, 6, 5, 3, 2],
+  ],
+  [
+    [6, 6, 5, 4, 1],
+    [4, 6, 1, 5, 6],
+  ],
+];
+/** Quién gana un desempate del ejemplo. */
+function ganaDesempate(a: readonly number[], b: readonly number[]) {
+  const d = compararJugadasPoquer(a, b, false);
+  const textos = E.poquerDados.desempate;
+  if (d === 0) return textos.empate;
+  return d > 0
+    ? textos.ganaPrimero(textoJugadaPoquer(a, false))
+    : textos.ganaSegundo(textoJugadaPoquer(b, false));
+}
 const puntosJugada = (dados: readonly number[], c: CategoriaGenerala, servida = false) =>
   T.ayuda.puntos(puntosGenerala(dados, c, servida, hojaVaciaGenerala()));
 
@@ -233,6 +275,26 @@ export const TABLERO: Partial<Record<IdJuego, EjemplosJuego>> = {
       marcada: rev('f3'),
       efecto: 'voltea',
       explicacion: E.reversi.voltear.explicacion,
+    },
+  },
+  poquerDados: {
+    jugadas: {
+      tipo: 'tabla',
+      descripcion: E.poquerDados.jugadas.descripcion,
+      titulo: E.poquerDados.jugadas.titulo,
+      filas: JUGADAS_POQUER_EJEMPLO.map((dados) => [
+        textoDadosPoquer(dados),
+        textoJugadaPoquer(dados, false),
+      ]),
+    },
+    desempate: {
+      tipo: 'tabla',
+      descripcion: E.poquerDados.desempate.descripcion,
+      titulo: E.poquerDados.desempate.titulo,
+      filas: DESEMPATES_POQUER.map(([a, b]) => [
+        E.poquerDados.desempate.contra(textoDadosPoquer(a), textoDadosPoquer(b)),
+        ganaDesempate(a, b),
+      ]),
     },
   },
   generala: {

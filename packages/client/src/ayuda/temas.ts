@@ -642,6 +642,11 @@ const TEMAS: Partial<Record<IdJuego, Readonly<Record<string, number>>>> = {
     'triunfo-gastado': 3,
   },
   // Tirar y apuntar: las casillas.
+  // Las tiradas y las jugadas.
+  poquerDados: {
+    accion: 1,
+    jugada: 2,
+  },
   generala: {
     accion: 2,
     jugada: 2,

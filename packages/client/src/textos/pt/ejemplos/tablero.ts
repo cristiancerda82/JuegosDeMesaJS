@@ -50,6 +50,21 @@ export const TABLERO = {
       explicacion: 'As duas brancas presas viram ao mesmo tempo.',
     },
   },
+  poquerDados: {
+    jugadas: {
+      descripcion: 'Uma mão de cada jogada, da mais baixa à mais alta.',
+      titulo: 'As jogadas',
+    },
+    desempate: {
+      descripcion:
+        'Com a mesma jogada decidem a figura, a segunda figura e os dados soltos; se tudo for igual, joga-se de novo.',
+      titulo: 'Desempates',
+      contra: (a: string, b: string) => `${a} contra ${b}`,
+      ganaPrimero: (j: string) => `Ganha o primeiro (${j})`,
+      ganaSegundo: (j: string) => `Ganha o segundo (${j})`,
+      empate: 'Empate: lance de desempate',
+    },
+  },
   generala: {
     jugadas: {
       descripcion: 'O que vale cada jogada na sua casa.',

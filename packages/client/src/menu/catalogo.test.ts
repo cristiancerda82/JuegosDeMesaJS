@@ -53,7 +53,7 @@ describe('catálogo del menú', () => {
       'backgammon',
       'ajedrez',
     ]);
-    expect(juegosDeFamilia('dados')).toEqual(['generala']);
+    expect(juegosDeFamilia('dados')).toEqual(['generala', 'poquerDados']);
   });
 
   it('cada juego de cartas tiene al menos una baraja, descripción y tres cartas', () => {

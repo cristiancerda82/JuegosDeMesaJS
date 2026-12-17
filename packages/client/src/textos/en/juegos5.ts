@@ -545,6 +545,62 @@ export const JUEGOS5 = {
     puntosMano: (p: number) => `The hand is worth ${plural(p, 'point', 'points')}`,
     finMano: (k: number) => `End of hand ${k}`,
   },
+  poquerDados: {
+    figuras: ['9', '10', 'J', 'Q', 'K', 'A'],
+    jugadas: {
+      nada: 'Nothing',
+      pareja: 'One pair',
+      doblePareja: 'Two pair',
+      trio: 'Three of a kind',
+      full: 'Full house',
+      escalera: 'Straight',
+      poker: 'Four of a kind',
+      repoker: 'Five of a kind',
+    } as Record<string, string>,
+    jugada: (j: string, a: string, b: string) =>
+      ({
+        nada: `Nothing, ${a} high`,
+        pareja: `Pair of ${a}s`,
+        doblePareja: `Two pair, ${a}s and ${b}s`,
+        trio: `Three ${a}s`,
+        full: `Full house, ${a}s over ${b}s`,
+        escalera: `Straight to the ${a}`,
+        poker: `Four ${a}s`,
+        repoker: `Five ${a}s`,
+      })[j] ?? j,
+    tuTurno: 'Your turn: roll the five dice',
+    guarda: 'Tap the dice you keep and roll again, or stand',
+    tuTurnoDesempate: 'Tiebreak: roll the five dice once',
+    turnoDe: (q: string) => `${q}’s turn`,
+    tirarPrimera: 'Roll the dice',
+    quedan: (n: number) => `Roll (${n} left)`,
+    plantarse: 'Stand',
+    abre: (q: string) => `${q} opens`,
+    abresTu: 'You open',
+    limite: (n: number) => (n === 1 ? 'One roll' : `Up to ${n} rolls`),
+    aRondas: (n: number) => `First to ${n} rounds`,
+    ronda: (k: number) => `Round ${k}`,
+    desempate: (quienes: string) => `Tiebreak between ${quienes}: one roll each`,
+    y: ' and ',
+    tira: (q: string) => `${q} rolls the dice`,
+    sePlanta: (q: string, j: string) => `${q} stands with ${j}`,
+    termina: (q: string, j: string) => `${q} ends with ${j}`,
+    tuJugada: (j: string) => `You have ${j}`,
+    jugadores: 'This round',
+    sinJugar: 'Not rolled yet',
+    vaGanando: 'Leading',
+    dado: (figura: string, guardado: boolean) =>
+      `Die${figura ? `: ${figura}` : ' not rolled'}${guardado ? ', kept' : ''}`,
+    finRonda: (k: number) => `End of round ${k}`,
+    ganasRonda: 'You win the round!',
+    ganaRonda: (q: string) => `${q} wins the round`,
+    trasDesempate: 'after the tiebreak',
+    vuelta: 'Round',
+    vueltaDesempate: (k: number) => (k === 1 ? 'Tiebreak' : `Tiebreak ${k}`),
+    siguienteRonda: 'Next round',
+    clasificacion: 'Rounds won',
+    rondasN: (n: number) => plural(n, 'round', 'rounds'),
+  },
   generala: {
     categorias: {
       n1: 'Ones',
@@ -923,6 +979,7 @@ export const JUEGOS5 = {
   | 'matador'
   | 'trenMexicano'
   | 'garrafina'
+  | 'poquerDados'
   | 'generala'
   | 'reversi'
   | 'molino'

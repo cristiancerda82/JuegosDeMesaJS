@@ -528,6 +528,62 @@ export const JUEGOS5 = {
     puntosMano: (p: number) => `A mão vale ${p === 1 ? '1 ponto' : `${p} pontos`}`,
     finMano: (k: number) => `Fim da mão ${k}`,
   },
+  poquerDados: {
+    figuras: ['9', '10', 'J', 'Q', 'K', 'A'],
+    jugadas: {
+      nada: 'Nada',
+      pareja: 'Par',
+      doblePareja: 'Dois pares',
+      trio: 'Trinca',
+      full: 'Full',
+      escalera: 'Sequência',
+      poker: 'Quadra',
+      repoker: 'Quina',
+    } as Record<string, string>,
+    jugada: (j: string, a: string, b: string) =>
+      ({
+        nada: `Nada, com ${a} mais alto`,
+        pareja: `Par de ${a}`,
+        doblePareja: `Dois pares de ${a} e ${b}`,
+        trio: `Trinca de ${a}`,
+        full: `Full de ${a} e ${b}`,
+        escalera: `Sequência até o ${a}`,
+        poker: `Quadra de ${a}`,
+        repoker: `Quina de ${a}`,
+      })[j] ?? j,
+    tuTurno: 'Sua vez: jogue os cinco dados',
+    guarda: 'Toque nos dados que vai guardar e jogue de novo, ou pare',
+    tuTurnoDesempate: 'Desempate: jogue os cinco dados uma vez',
+    turnoDe: (q: string) => `Vez de ${q}`,
+    tirarPrimera: 'Jogar os dados',
+    quedan: (n: number) => `Jogar (${n === 1 ? 'resta 1' : `restam ${n}`})`,
+    plantarse: 'Parar',
+    abre: (q: string) => `${q} abre`,
+    abresTu: 'Você abre',
+    limite: (n: number) => (n === 1 ? 'Um lance' : `Até ${n} lances`),
+    aRondas: (n: number) => `A ${n} rodadas`,
+    ronda: (k: number) => `Rodada ${k}`,
+    desempate: (quienes: string) => `Desempate entre ${quienes}: um lance cada um`,
+    y: ' e ',
+    tira: (q: string) => `${q} joga os dados`,
+    sePlanta: (q: string, j: string) => `${q} para com ${j}`,
+    termina: (q: string, j: string) => `${q} termina com ${j}`,
+    tuJugada: (j: string) => `Você tem ${j}`,
+    jugadores: 'A rodada',
+    sinJugar: 'Ainda não jogou',
+    vaGanando: 'Na frente',
+    dado: (figura: string, guardado: boolean) =>
+      `Dado${figura ? `: ${figura}` : ' sem jogar'}${guardado ? ', guardado' : ''}`,
+    finRonda: (k: number) => `Fim da rodada ${k}`,
+    ganasRonda: 'Você ganha a rodada!',
+    ganaRonda: (q: string) => `${q} ganha a rodada`,
+    trasDesempate: 'depois do desempate',
+    vuelta: 'Rodada',
+    vueltaDesempate: (k: number) => (k === 1 ? 'Desempate' : `Desempate ${k}`),
+    siguienteRonda: 'Próxima rodada',
+    clasificacion: 'Rodadas ganhas',
+    rondasN: (n: number) => (n === 1 ? '1 rodada' : `${n} rodadas`),
+  },
   generala: {
     categorias: {
       n1: 'Uns',
@@ -894,6 +950,7 @@ export const JUEGOS5 = {
   | 'matador'
   | 'trenMexicano'
   | 'garrafina'
+  | 'poquerDados'
   | 'generala'
   | 'reversi'
   | 'molino'
