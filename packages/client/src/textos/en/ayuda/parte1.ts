@@ -28,6 +28,7 @@ export const PARTE1 = {
     domino: 'How to play Dominoes',
     matador: 'How to play Matador',
     trenMexicano: 'How to play Mexican Train',
+    garrafina: 'How to play Garrafina',
     generala: 'How to play Generala',
     reversi: 'How to play Reversi',
     molino: 'How to play Nine Men’s Morris',

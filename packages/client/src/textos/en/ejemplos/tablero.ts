@@ -134,6 +134,27 @@ export const TABLERO = {
       ],
     },
   },
+  garrafina: {
+    donde: {
+      descripcion:
+        'With 4 players and the 6-6 in the centre: your arm ends in 2; opponent 3, who plays before you, passed and their free arm ends in 5; opponent 1 also passed and theirs ends in 4, and opponent 2’s is not free and ends in 1. With the hand 2-3, 5-0, 4-0 and 1-3:',
+      titulo: 'Where you can play',
+      propio: (n: number) => `Your arm (${n})`,
+      vecino: (n: number) => `Opponent 3, on your left, free (${n})`,
+      derecha: (n: number) => `Opponent 1, on your right, free (${n})`,
+      cerrado: (n: number) => `Opponent 2, not free (${n})`,
+      ninguna: 'None',
+    },
+    cierre: {
+      descripcion:
+        'A blocked cross among three: everyone passes in a row, and whoever has the fewest points in hand wins and scores everyone else’s.',
+      titulo: 'The blocked cross',
+      tu: 'You: 1-2',
+      rival1: 'Opponent 1: 5-5',
+      rival2: 'Opponent 2: 6-4 and 3-3',
+      ganas: 'You win and score',
+    },
+  },
   cuatroEnRaya: {
     linea: {
       descripcion:

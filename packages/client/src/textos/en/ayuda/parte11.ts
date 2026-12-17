@@ -822,6 +822,78 @@ export const PARTE11 = {
     },
   ],
 
+  garrafina: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'It is a cross-shaped dominoes game with the 28 tiles of the double six, for 3 or 4 players, each on their own. One arm per player comes out of the double in the centre, and each player grows their own. Whoever wins the hand scores the points of everyone else’s tiles, and the game is played to 50, 100 or 200 points.',
+      ],
+    },
+    {
+      titulo: 'The deal and the lead',
+      texto: [
+        'Each player gets 7 tiles. With 3 players, 7 are left over and form the stock: they are not drawn.',
+        'In the first hand, whoever has the 6-6 leads (with 3, if it is in the stock, whoever has the highest double) and places it in the centre. In the following hands, the lead passes to the next player, who leads with any double they like; if they have none, it passes on again. After the lead, the player to the right of whoever led plays, and so on in order.',
+      ],
+    },
+    {
+      titulo: 'The arms',
+      texto: [
+        'Your arm comes out of the double in the centre: its first tile must have that number, and each tile matches the end of your arm.',
+        'If you can play on your arm, you must. You can also play on the arm of your neighbour on the left (the player before you) if it is free, but that is optional: if that is your only play, you can still pass. You never play on the other arms.',
+      ],
+      ejemplos: ['donde'],
+    },
+    {
+      titulo: 'Passing and free arms',
+      texto: [
+        'If you can’t play on your arm, you pass, and your arm is left free until the end of the hand: from then on the player to your right can also play on it. Even if you play on your arm again, it stays free.',
+      ],
+    },
+    {
+      titulo: 'The swap',
+      texto: [
+        'It is an option for 3 players only. Right after placing the double, the leader can swap the tiles they have left for the stock, or keep their own. If they don’t, each of the others can do it on their first turn, before playing, as long as nobody has swapped: there is only one swap per hand.',
+        'Whoever swaps sees the stock, which is their old tiles. If they don’t win the hand, it counts double.',
+      ],
+    },
+    {
+      titulo: 'The end of the hand',
+      texto: [
+        'The hand ends when someone plays their last tile (domino), and they win it. It also ends when everyone passes in a row (the cross is blocked): whoever has the fewest points in hand wins, and if the lowest are tied, nobody does.',
+        'The winner scores the points of the tiles the others have left; the stock doesn’t count.',
+      ],
+      ejemplos: ['cierre'],
+    },
+    {
+      titulo: 'The game',
+      texto: [
+        'The game ends at the end of the hand in which someone reaches the target, and whoever has the most points wins.',
+      ],
+    },
+    {
+      titulo: 'At the table',
+      texto: [
+        'At the top is the double in the centre, and below it one row per arm: yours and your opponents’, with their last tiles and the end highlighted. A green dot marks the free arms.',
+        'Tap a highlighted tile to play it; if it matches your arm and your neighbour’s, choose which. When you can, the “Pass” button appears and, with the swap, “Swap for the stock”.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'Shed heavy tiles early and keep tiles that follow your arm: if you have to pass, your arm is left free for the player on your right.',
+        'Your neighbour’s free arm is an extra way out: use it so you don’t have to pass, or to keep the tiles that follow your arm.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'Garrafina is a Spanish dominoes variant in which the tiles form a cross around the lead double, as board-game manuals describe it. Its rules, especially the swap, which originally came with betting, vary from place to place: here they follow the Enciclopedia de los juegos de mesa.',
+      ],
+    },
+  ],
+
   generala: [
     {
       titulo: 'The goal',

@@ -12,6 +12,7 @@ export type IdJuegoTablero =
   | 'domino'
   | 'matador'
   | 'trenMexicano'
+  | 'garrafina'
   | 'generala'
   | 'reversi'
   | 'molino'
@@ -204,6 +205,15 @@ export const MINIATURAS: Readonly<Record<IdJuegoTablero, Miniatura>> = {
       [12, 5],
       [5, 9],
       [9, 3],
+    ],
+  },
+  // Dos brazos que salen del doble central.
+  garrafina: {
+    tipo: 'domino',
+    fichas: [
+      [2, 6],
+      [6, 6],
+      [6, 4],
     ],
   },
   reversi: reversi(),

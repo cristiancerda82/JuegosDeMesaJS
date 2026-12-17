@@ -127,6 +127,27 @@ export const TABLERO = {
       ],
     },
   },
+  garrafina: {
+    donde: {
+      descripcion:
+        'Com 4 jogadores e o 6-6 no centro: seu braço termina em 2; o rival 3, que joga antes de você, passou e seu braço livre termina em 5; o rival 1 também passou e o dele termina em 4, e o do rival 2 não está livre e termina em 1. Com a mão 2-3, 5-0, 4-0 e 1-3:',
+      titulo: 'Onde se pode jogar',
+      propio: (n: number) => `Seu braço (${n})`,
+      vecino: (n: number) => `Rival 3, à sua esquerda, livre (${n})`,
+      derecha: (n: number) => `Rival 1, à sua direita, livre (${n})`,
+      cerrado: (n: number) => `Rival 2, não livre (${n})`,
+      ninguna: 'Nenhuma',
+    },
+    cierre: {
+      descripcion:
+        'Uma cruz fechada entre três: todos passam seguidos, e quem tem menos pontos na mão ganha e marca os dos outros.',
+      titulo: 'A cruz fechada',
+      tu: 'Você: 1-2',
+      rival1: 'Rival 1: 5-5',
+      rival2: 'Rival 2: 6-4 e 3-3',
+      ganas: 'Você ganha e marca',
+    },
+  },
   cuatroEnRaya: {
     linea: {
       descripcion:

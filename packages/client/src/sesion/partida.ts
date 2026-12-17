@@ -191,6 +191,10 @@ import {
   type ConfigTrenMexicano,
   type EstadoTrenMexicano,
   type VistaTrenMexicano,
+  type AccionGarrafina,
+  type ConfigGarrafina,
+  type EstadoGarrafina,
+  type VistaGarrafina,
   type AccionGenerala,
   type ConfigGenerala,
   type EstadoGenerala,
@@ -534,6 +538,7 @@ import {
   DEF_DOMINO,
   DEF_MATADOR,
   DEF_TREN_MEXICANO,
+  DEF_GARRAFINA,
   DEF_GENERALA,
   DEF_REVERSI,
   DEF_MOLINO,
@@ -766,6 +771,12 @@ export type SesionTrenMexicano = SesionMesa<
   EstadoTrenMexicano,
   AccionTrenMexicano,
   VistaTrenMexicano
+>;
+export type SesionGarrafina = SesionMesa<
+  ConfigGarrafina,
+  EstadoGarrafina,
+  AccionGarrafina,
+  VistaGarrafina
 >;
 export type SesionReversi = SesionMesa<ConfigReversi, EstadoReversi, AccionReversi, VistaReversi>;
 export type SesionMolino = SesionMesa<ConfigMolino, EstadoMolino, AccionMolino, VistaMolino>;
@@ -1070,6 +1081,7 @@ export type Partida =
   | { readonly id: 'domino'; readonly sesion: SesionDomino }
   | { readonly id: 'matador'; readonly sesion: SesionMatador }
   | { readonly id: 'trenMexicano'; readonly sesion: SesionTrenMexicano }
+  | { readonly id: 'garrafina'; readonly sesion: SesionGarrafina }
   | { readonly id: 'generala'; readonly sesion: SesionGenerala }
   | { readonly id: 'reversi'; readonly sesion: SesionReversi }
   | { readonly id: 'molino'; readonly sesion: SesionMolino }
@@ -1182,6 +1194,7 @@ export type ConfigJuego =
   | ConfigDomino
   | ConfigMatador
   | ConfigTrenMexicano
+  | ConfigGarrafina
   | ConfigGenerala
   | ConfigReversi
   | ConfigMolino
@@ -1395,6 +1408,8 @@ function conDef<R>(id: IdJuego, hacer: <C, E, A, V>(def: DefJuego<C, E, A, V>) =
       return hacer(DEF_MATADOR);
     case 'trenMexicano':
       return hacer(DEF_TREN_MEXICANO);
+    case 'garrafina':
+      return hacer(DEF_GARRAFINA);
     case 'generala':
       return hacer(DEF_GENERALA);
     case 'reversi':

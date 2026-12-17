@@ -488,6 +488,46 @@ export const JUEGOS5 = {
     cierre: 'Ninguém pode jogar: a mão fecha',
     finMano: (k: number, t: number) => `Fim da mão ${k} de ${t}`,
   },
+  garrafina: {
+    tuBrazo: 'Seu braço',
+    brazoDe: (q: string) => `Braço de ${q}`,
+    enSuBrazo: 'no próprio braço',
+    enTuBrazo: 'no seu braço',
+    enBrazoDe: (q: string) => `no braço de ${q}`,
+    tuTurno: 'Sua vez: jogue uma peça no seu braço',
+    tuTurnoVecino: 'Sua vez: jogue no seu braço ou no braço livre do seu vizinho',
+    puedesPasar: 'Você só pode jogar no braço livre do seu vizinho: jogue ou passe',
+    debesPasar: 'Você não pode jogar no seu braço: passe, e seu braço fica livre',
+    sales: 'Você sai: toque no duplo com que sai',
+    eligeBrazo: 'Escolha em qual braço a coloca',
+    trueque:
+      'Você pode trocar suas peças pelo monte: se trocar e não ganhar a mão, ela vale o dobro',
+    cambiar: 'Trocar pelo monte',
+    quedarse: 'Ficar com as minhas',
+    sale: (q: string, f: string) => `${q} sai com o ${f}`,
+    pone: (q: string, f: string, donde: string) => `${q} joga o ${f} ${donde}`,
+    pasa: (q: string) => `${q} passa e deixa seu braço livre`,
+    cambia: (q: string) => `${q} troca suas peças pelo monte`,
+    seQueda: (q: string) => `${q} fica com suas peças`,
+    centro: (n: number) => `Centro: o duplo ${n}`,
+    sinSalir: 'Ninguém saiu ainda',
+    brazos: 'Os braços',
+    filaBrazo: (b: string, n: number, extremo: number, libre: boolean) =>
+      `${b}: ${n === 1 ? '1 peça' : `${n} peças`}, ponta ${extremo}${libre ? ', livre' : ''}`,
+    libre: 'Livre: o jogador à direita pode jogar nele',
+    vacio: (n: number) => `Sai do ${n}`,
+    monton: (n: number) => `Monte: ${n}`,
+    aPuntos: (p: number) => `A ${p}`,
+    dominoTuyo: 'Dominó! Você ganha a mão',
+    dominoDe: (q: string) => `Dominó de ${q}: ganha a mão`,
+    cierreGana: (q: string) => `Cruz fechada: ganha ${q}, com menos pontos`,
+    cierreGanas: 'Cruz fechada: você ganha, com menos pontos',
+    cierreEmpate: 'Cruz fechada e empatada: ninguém marca',
+    doble: (q: string) => `${q} trocou e não ganhou: a mão vale o dobro`,
+    dobleTuyo: 'Você trocou e não ganhou: a mão vale o dobro',
+    puntosMano: (p: number) => `A mão vale ${p === 1 ? '1 ponto' : `${p} pontos`}`,
+    finMano: (k: number) => `Fim da mão ${k}`,
+  },
   generala: {
     categorias: {
       n1: 'Uns',
@@ -853,6 +893,7 @@ export const JUEGOS5 = {
   | 'domino'
   | 'matador'
   | 'trenMexicano'
+  | 'garrafina'
   | 'generala'
   | 'reversi'
   | 'molino'

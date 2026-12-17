@@ -16,6 +16,7 @@
   import { FACTOR_PAUSAS } from '../ajustes';
   import type { SesionMesa } from '../sesion/sesion-mesa';
   import FichaDominoSvg from '../tablero/FichaDomino.svelte';
+  import FilaFichas from '../tablero/FilaFichas.svelte';
   import { T } from '../textos';
   import { nombreNumerado } from './bazas/asientos';
 
@@ -118,27 +119,6 @@
     return T.trenMexicano.pone(quien, a.ficha, dondePone(hecha.asiento, a.tren));
   });
 
-  // ── Las fichas de cada tren que caben en su fila ───────────────────────────
-
-  let anchoFichas = $state(240);
-  /** Anchura de una ficha en un tren: los dobles van atravesados. */
-  const anchura = (izq: number, der: number) => (izq === der ? U : 2 * U);
-
-  /** Las últimas fichas del tren que caben, y si quedan más por delante. */
-  function ultimas(t: Tren) {
-    let ocupado = 0;
-    let desde = t.fichas.length;
-    while (desde > 0) {
-      const f = t.fichas[desde - 1]!;
-      // Si no caben todas, se reserva sitio para los puntos suspensivos.
-      const reserva = desde > 1 ? U : 0;
-      if (ocupado + anchura(f.izq, f.der) + reserva > anchoFichas) break;
-      ocupado += anchura(f.izq, f.der);
-      desde--;
-    }
-    return { fichas: t.fichas.slice(desde), cortado: desde > 0 };
-  }
-
   // ── Resumen al terminar cada mano ──────────────────────────────────────────
 
   /** Manos terminadas ya vistas; `null` hasta la primera lectura (al retomar una partida). */
@@ -191,7 +171,7 @@
   <section class="trenes" aria-label={T.trenMexicano.trenes}>
     {#each filas as d (d)}
       {@const t = trenDe(d)}
-      {@const { fichas, cortado } = ultimas(t)}
+
       {@const porCubrir = vista.dobleAbierto?.tren === d}
       {@const extremo = extremoTren(t, vista.estacion)}
       <div
@@ -215,20 +195,7 @@
             </span>
           {/if}
         </span>
-        <span class="fichas" bind:clientWidth={anchoFichas}>
-          {#if cortado}<span class="mas" aria-hidden="true">…</span>{/if}
-          {#each fichas as l, i (l.ficha)}
-            <span
-              class="en-tren"
-              class:doble={l.izq === l.der}
-              class:extremo={i === fichas.length - 1}
-              data-testid="tren-{d}-{l.ficha}"
-            >
-              {@render ficha(l.izq, l.der, l.izq === l.der)}
-            </span>
-          {/each}
-          {#if fichas.length === 0}<span class="vacio suave">{T.trenMexicano.sale(vista.estacion)}</span>{/if}
-        </span>
+        <FilaFichas fichas={t.fichas} u={U} testid="tren-{d}" vacio={T.trenMexicano.sale(vista.estacion)} />
       </div>
     {/each}
   </section>
@@ -419,43 +386,6 @@
   .datos {
     padding-left: 6px;
     font-size: 0.72rem;
-  }
-
-  .fichas {
-    display: flex;
-    align-items: center;
-    flex: 1 1 auto;
-    min-width: 0;
-    height: calc(var(--u) * 2);
-    overflow: hidden;
-  }
-
-  .mas {
-    width: var(--u);
-    text-align: center;
-    color: var(--texto-suave);
-  }
-
-  .en-tren {
-    display: block;
-    flex: 0 0 auto;
-    width: calc(var(--u) * 2);
-    height: var(--u);
-  }
-
-  .en-tren.doble {
-    width: var(--u);
-    height: calc(var(--u) * 2);
-  }
-
-  .en-tren.extremo {
-    outline: 2px solid var(--acento);
-    outline-offset: 1px;
-    border-radius: 3px;
-  }
-
-  .vacio {
-    font-size: 0.75rem;
   }
 
   .puestas {

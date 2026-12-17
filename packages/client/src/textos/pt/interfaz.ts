@@ -92,6 +92,9 @@ export const INTERFAZ = {
     trenMexicano: 'Trem mexicano',
     trenMexicanoDesc:
       'Dominó duplo 12 de 2 a 8 jogadores: aumente seu trem a partir da estação, use o mexicano e os trens abertos e termine com menos pontos.',
+    garrafina: 'Garrafina',
+    garrafinaDesc:
+      'Dominó em cruz de 3 ou 4 jogadores: aumente seu braço a partir do duplo central, aproveite o braço livre do seu vizinho e ganhe a mão para marcar os pontos dos outros.',
     matador: 'Matador',
     matadorDesc:
       'Dominó de somar: cada peça soma 7 com a ponta que toca, e as matadoras entram em qualquer lugar. Bata ou feche o jogo e chegue a 100.',
@@ -582,6 +585,9 @@ export const INTERFAZ = {
     manosTren: 'Partida',
     manosTrenCompleta: '13 mãos, do duplo 12 ao duplo branco',
     manosTrenCorta: 'Curta: 7 mãos, do duplo 12 ao duplo 6',
+    truequeGarrafina: 'Troca',
+    truequeGarrafinaDesc:
+      'Depois da saída, uma vez por mão, é possível trocar as peças pelo monte; se quem troca não ganha a mão, ela vale o dobro.',
     roboDomino: 'Sem peça que encaixe',
     roboHastaPoder: 'Compra até poder jogar',
     roboUna: 'Compra uma: se encaixar, joga; se não, passa',

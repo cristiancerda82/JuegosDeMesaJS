@@ -213,6 +213,12 @@ import {
   type ConfigTrenMexicano,
   type EstadoTrenMexicano,
   type VistaTrenMexicano,
+  garrafina,
+  CONFIG_GARRAFINA_POR_DEFECTO,
+  type AccionGarrafina,
+  type ConfigGarrafina,
+  type EstadoGarrafina,
+  type VistaGarrafina,
   generala,
   CONFIG_GENERALA_POR_DEFECTO,
   type AccionGenerala,
@@ -819,6 +825,7 @@ export type IdJuego =
   | 'domino'
   | 'matador'
   | 'trenMexicano'
+  | 'garrafina'
   | 'generala'
   | 'reversi'
   | 'molino'
@@ -932,6 +939,7 @@ export const ID_JUEGOS: readonly IdJuego[] = [
   'domino',
   'matador',
   'trenMexicano',
+  'garrafina',
   'generala',
   'reversi',
   'molino',
@@ -2863,6 +2871,28 @@ export const DEF_TREN_MEXICANO: DefTrenMexicano = {
   },
 };
 
+export type DefGarrafina = DefJuego<
+  ConfigGarrafina,
+  EstadoGarrafina,
+  AccionGarrafina,
+  VistaGarrafina
+>;
+
+export const DEF_GARRAFINA: DefGarrafina = {
+  id: 'garrafina',
+  nombre: T.menu.garrafina,
+  juego: garrafina,
+  configPorDefecto: CONFIG_GARRAFINA_POR_DEFECTO,
+  ia: IAS.garrafina,
+  // Como en el Dominó: cada jugada de los rivales, para verla.
+  pausaTras(antes, despues) {
+    if (despues.resultadosManos.length > antes.resultadosManos.length) return 0;
+    const accion = despues.ultimaAccion;
+    if (accion === null || accion === antes.ultimaAccion) return 0;
+    return accion.asiento !== despues.asiento ? PAUSA_DOMINO_MS : 0;
+  },
+};
+
 export type DefGenerala = DefJuego<ConfigGenerala, EstadoGenerala, AccionGenerala, VistaGenerala>;
 
 /** Tiempo para ver cada tirada de los rivales y lo que apuntan. */
@@ -3222,6 +3252,7 @@ export const JUEGOS = {
   domino: DEF_DOMINO,
   matador: DEF_MATADOR,
   trenMexicano: DEF_TREN_MEXICANO,
+  garrafina: DEF_GARRAFINA,
   generala: DEF_GENERALA,
   reversi: DEF_REVERSI,
   molino: DEF_MOLINO,

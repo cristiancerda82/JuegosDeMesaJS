@@ -46,6 +46,7 @@ describe('catálogo del menú', () => {
       'domino',
       'matador',
       'trenMexicano',
+      'garrafina',
       'reversi',
       'molino',
       'damas',

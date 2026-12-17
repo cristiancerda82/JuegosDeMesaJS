@@ -210,6 +210,7 @@
       partida.id !== 'domino' &&
       partida.id !== 'matador' &&
       partida.id !== 'trenMexicano' &&
+      partida.id !== 'garrafina' &&
       partida.id !== 'generala' &&
       partida.id !== 'reversi' &&
       partida.id !== 'molino' &&
@@ -785,8 +786,24 @@
           {/each}
         </tbody>
       </table>
-    {:else if partida.id === 'trenMexicano'}
+    {:else if partida.id === 'garrafina'}
       {@const vista = partida.sesion.vista}
+      {@const n = vista.config.jugadores}
+      <!-- Gana quien más suma: de más a menos. -->
+      {@const orden = vista.marcador.map((_, b) => b).sort((x, y) => vista.marcador[y]! - vista.marcador[x]!)}
+      <table data-testid="clasificacion-garrafina">
+        <caption>{T.domino.clasificacion}</caption>
+        <tbody>
+          {#each orden as b (b)}
+            {@const puntos = vista.marcador[b]!}
+            <tr>
+              <th scope="row">{nombreNumerado(b, n, yo, partida.sesion.red, T.brisca.rivalN, T.brisca.rival)}</th>
+              <td data-testid="puntos-bando-{b}">{T.domino.puntos(puntos)}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    {:else if partida.id === 'trenMexicano'}      {@const vista = partida.sesion.vista}
       {@const n = vista.config.jugadores}
       <!-- Gana quien menos suma: de menos a más. -->
       {@const orden = vista.marcador.map((_, b) => b).sort((x, y) => vista.marcador[x]! - vista.marcador[y]!)}

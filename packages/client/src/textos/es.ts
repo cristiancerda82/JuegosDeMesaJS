@@ -175,6 +175,9 @@ export const ES = {
     trenMexicano: 'Tren mexicano',
     trenMexicanoDesc:
       'Dominó de doble 12 de 2 a 8 jugadores: alarga tu tren desde la estación, usa el mexicano y los trenes abiertos, y termina con menos puntos.',
+    garrafina: 'Garrafina',
+    garrafinaDesc:
+      'Dominó en cruz de 3 o 4 jugadores: alarga tu brazo desde el doble central, aprovecha el brazo libre de tu vecino y gana la mano para sumar los puntos de los demás.',
     matador: 'Matador',
     matadorDesc:
       'Dominó de sumar: cada ficha suma 7 con el extremo que toca, y las matadoras entran en cualquier parte. Domina o cierra y llega a 100.',
@@ -669,6 +672,9 @@ export const ES = {
     manosTren: 'Partida',
     manosTrenCompleta: '13 manos, del doble 12 al doble blanco',
     manosTrenCorta: 'Corta: 7 manos, del doble 12 al doble 6',
+    truequeGarrafina: 'Trueque',
+    truequeGarrafinaDesc:
+      'Tras la salida, una vez por mano, se pueden cambiar las fichas por el montón; si quien cambia no gana la mano, vale el doble.',
     roboDomino: 'Si no tiene ficha que case',
     roboHastaPoder: 'Roba hasta poder poner',
     roboUna: 'Roba una: si casa, la pone; si no, pasa',
@@ -3127,6 +3133,47 @@ export const ES = {
     dominoDe: (q: string) => `Dominó de ${q}: se queda sin fichas`,
     cierre: 'Nadie puede poner: se cierra la mano',
     finMano: (k: number, t: number) => `Fin de la mano ${k} de ${t}`,
+  },
+
+  garrafina: {
+    tuBrazo: 'Tu brazo',
+    brazoDe: (q: string) => `Brazo de ${q}`,
+    enSuBrazo: 'en su brazo',
+    enTuBrazo: 'en tu brazo',
+    enBrazoDe: (q: string) => `en el brazo de ${q}`,
+    tuTurno: 'Tu turno: pon una ficha en tu brazo',
+    tuTurnoVecino: 'Tu turno: pon en tu brazo o en el brazo libre de tu vecino',
+    puedesPasar: 'Solo puedes poner en el brazo libre de tu vecino: pon o pasa',
+    debesPasar: 'No puedes poner en tu brazo: pasa y tu brazo queda libre',
+    sales: 'Sales tú: toca el doble con el que sales',
+    eligeBrazo: 'Elige en qué brazo la pones',
+    trueque:
+      'Puedes cambiar tus fichas por el montón: si cambias y no ganas la mano, vale el doble',
+    cambiar: 'Cambiar por el montón',
+    quedarse: 'Quedarme',
+    sale: (q: string, f: string) => `${q} sale con el ${f}`,
+    pone: (q: string, f: string, donde: string) => `${q} pone el ${f} ${donde}`,
+    pasa: (q: string) => `${q} pasa y deja su brazo libre`,
+    cambia: (q: string) => `${q} cambia sus fichas por el montón`,
+    seQueda: (q: string) => `${q} se queda con sus fichas`,
+    centro: (n: number) => `Centro: el doble ${n}`,
+    sinSalir: 'Aún no ha salido nadie',
+    brazos: 'Los brazos',
+    filaBrazo: (b: string, n: number, extremo: number, libre: boolean) =>
+      `${b}: ${n === 1 ? '1 ficha' : `${n} fichas`}, extremo ${extremo}${libre ? ', libre' : ''}`,
+    libre: 'Libre: el jugador de su derecha puede poner en él',
+    vacio: (n: number) => `Sale del ${n}`,
+    monton: (n: number) => `Montón: ${n}`,
+    aPuntos: (p: number) => `A ${p}`,
+    dominoTuyo: '¡Dominó! Ganas la mano',
+    dominoDe: (q: string) => `Dominó de ${q}: gana la mano`,
+    cierreGana: (q: string) => `Cruz cerrada: gana ${q}, con menos puntos`,
+    cierreGanas: 'Cruz cerrada: ganas tú, con menos puntos',
+    cierreEmpate: 'Cruz cerrada con empate: nadie suma',
+    doble: (q: string) => `${q} cambió y no ganó: la mano vale el doble`,
+    dobleTuyo: 'Cambiaste y no ganaste: la mano vale el doble',
+    puntosMano: (p: number) => `La mano vale ${p === 1 ? '1 punto' : `${p} puntos`}`,
+    finMano: (k: number) => `Fin de la mano ${k}`,
   },
 
   cuatroEnRaya: {

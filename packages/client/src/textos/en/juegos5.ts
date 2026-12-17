@@ -505,6 +505,46 @@ export const JUEGOS5 = {
     cierre: 'No one can play: the hand is blocked',
     finMano: (k: number, t: number) => `End of hand ${k} of ${t}`,
   },
+  garrafina: {
+    tuBrazo: 'Your arm',
+    brazoDe: (q: string) => `${q}’s arm`,
+    enSuBrazo: 'on their own arm',
+    enTuBrazo: 'on your arm',
+    enBrazoDe: (q: string) => `on ${q}’s arm`,
+    tuTurno: 'Your turn: play a tile on your arm',
+    tuTurnoVecino: 'Your turn: play on your arm or on your neighbour’s free arm',
+    puedesPasar: 'You can only play on your neighbour’s free arm: play or pass',
+    debesPasar: 'You can’t play on your arm: pass, and your arm is left free',
+    sales: 'You lead: tap the double you lead with',
+    eligeBrazo: 'Choose which arm to play it on',
+    trueque:
+      'You can swap your tiles for the stock: if you swap and don’t win the hand, it counts double',
+    cambiar: 'Swap for the stock',
+    quedarse: 'Keep mine',
+    sale: (q: string, f: string) => `${verbo(q, 'lead', 'leads')} with the ${f}`,
+    pone: (q: string, f: string, donde: string) => `${verbo(q, 'play', 'plays')} the ${f} ${donde}`,
+    pasa: (q: string) => `${verbo(q, 'pass', 'passes')} and leaves their arm free`,
+    cambia: (q: string) => `${verbo(q, 'swap', 'swaps')} their tiles for the stock`,
+    seQueda: (q: string) => `${verbo(q, 'keep', 'keeps')} their tiles`,
+    centro: (n: number) => `Centre: double ${n}`,
+    sinSalir: 'No one has led yet',
+    brazos: 'Arms',
+    filaBrazo: (b: string, n: number, extremo: number, libre: boolean) =>
+      `${b}: ${n === 1 ? '1 tile' : `${n} tiles`}, end ${extremo}${libre ? ', free' : ''}`,
+    libre: 'Free: the player to their right can play on it',
+    vacio: (n: number) => `Starts from ${n}`,
+    monton: (n: number) => `Stock: ${n}`,
+    aPuntos: (p: number) => `To ${p}`,
+    dominoTuyo: 'Domino! You win the hand',
+    dominoDe: (q: string) => `Domino for ${q}: they win the hand`,
+    cierreGana: (q: string) => `Blocked cross: ${q} wins, with the fewest points`,
+    cierreGanas: 'Blocked cross: you win, with the fewest points',
+    cierreEmpate: 'Blocked cross and tied: nobody scores',
+    doble: (q: string) => `${q} swapped and didn’t win: the hand counts double`,
+    dobleTuyo: 'You swapped and didn’t win: the hand counts double',
+    puntosMano: (p: number) => `The hand is worth ${plural(p, 'point', 'points')}`,
+    finMano: (k: number) => `End of hand ${k}`,
+  },
   generala: {
     categorias: {
       n1: 'Ones',
@@ -882,6 +922,7 @@ export const JUEGOS5 = {
   | 'domino'
   | 'matador'
   | 'trenMexicano'
+  | 'garrafina'
   | 'generala'
   | 'reversi'
   | 'molino'

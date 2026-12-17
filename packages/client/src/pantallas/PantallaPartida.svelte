@@ -62,6 +62,7 @@
   import MesaDomino from '../mesas/MesaDomino.svelte';
   import MesaMatador from '../mesas/MesaMatador.svelte';
   import MesaTrenMexicano from '../mesas/MesaTrenMexicano.svelte';
+  import MesaGarrafina from '../mesas/MesaGarrafina.svelte';
   import MesaGenerala from '../mesas/MesaGenerala.svelte';
   import MesaReversi from '../mesas/MesaReversi.svelte';
   import MesaMolino from '../mesas/MesaMolino.svelte';
@@ -301,6 +302,8 @@
     <MesaMatador sesion={partida.sesion} />
   {:else if partida.id === 'trenMexicano'}
     <MesaTrenMexicano sesion={partida.sesion} />
+  {:else if partida.id === 'garrafina'}
+    <MesaGarrafina sesion={partida.sesion} />
   {:else if partida.id === 'generala'}
     <MesaGenerala sesion={partida.sesion} />
   {:else if partida.id === 'reversi'}

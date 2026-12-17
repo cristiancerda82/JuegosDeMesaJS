@@ -197,6 +197,9 @@ import { reconstruirTrenMexicano } from '../../src/ia/reconstruir/tren-mexicano'
 import { CONFIG_DOMINO_POR_DEFECTO, domino } from '../../src/juegos/domino';
 import { CONFIG_MATADOR_POR_DEFECTO, matador } from '../../src/juegos/matador';
 import { trenMexicano } from '../../src/juegos/tren-mexicano';
+import { iaGarrafinaBasica } from '../../src/ia/garrafina-basica';
+import { reconstruirGarrafina } from '../../src/ia/reconstruir/garrafina';
+import { garrafina } from '../../src/juegos/garrafina';
 import { iaBostonBasica } from '../../src/ia/boston-basica';
 import { reconstruirBoston } from '../../src/ia/reconstruir/boston';
 import { boston } from '../../src/juegos/boston';
@@ -2414,5 +2417,14 @@ describirReconstruccion(trenMexicano, reconstruirTrenMexicano, {
     { jugadores: 6, manos: 7 },
   ],
   base: iaTrenMexicanoBasica,
+  partidas: 2,
+});
+
+describirReconstruccion(garrafina, reconstruirGarrafina, {
+  configs: [
+    { jugadores: 3, puntosPartida: 50, trueque: true },
+    { jugadores: 4, puntosPartida: 50 },
+  ],
+  base: iaGarrafinaBasica,
   partidas: 2,
 });

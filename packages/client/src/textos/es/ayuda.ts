@@ -38,6 +38,7 @@ export const AYUDA = {
     domino: 'Cómo se juega al Dominó',
     matador: 'Cómo se juega al Matador',
     trenMexicano: 'Cómo se juega al Tren mexicano',
+    garrafina: 'Cómo se juega a la Garrafina',
     generala: 'Cómo se juega a la Generala',
     reversi: 'Cómo se juega al Reversi',
     molino: 'Cómo se juega al Molino',
@@ -4848,6 +4849,78 @@ export const AYUDA = {
       plegada: true,
       texto: [
         'El Tren mexicano es un dominó de doble 12 que se hizo popular en Estados Unidos y Canadá en la segunda mitad del siglo XX. Pese al nombre, no está claro que venga de México, y sus reglas cambian mucho de una casa a otra: aquí se usan las más habituales.',
+      ],
+    },
+  ],
+
+  garrafina: [
+    {
+      titulo: 'El objetivo',
+      texto: [
+        'Es un dominó en cruz con las 28 fichas del doble 6, de 3 o 4 jugadores, cada uno por su cuenta. Del doble del centro sale un brazo por jugador, y cada uno alarga el suyo. Quien gana la mano suma los puntos de las fichas de los demás, y la partida es a 50, 100 o 200 puntos.',
+      ],
+    },
+    {
+      titulo: 'El reparto y la salida',
+      texto: [
+        'Cada uno recibe 7 fichas. A 3 sobran 7, que forman el montón: no se roban.',
+        'En la primera mano sale quien tiene el 6-6 (a 3, si está en el montón, quien tiene el doble más alto), y lo pone en el centro. En las siguientes, la salida pasa al jugador siguiente, que sale con el doble que quiera; si no tiene ninguno, pasa al siguiente. Después de la salida juega el de la derecha de quien salió, y así en orden.',
+      ],
+    },
+    {
+      titulo: 'Los brazos',
+      texto: [
+        'Tu brazo sale del doble del centro: la primera ficha tiene que tener su número, y cada una casa con el extremo de tu brazo.',
+        'Si puedes poner en tu brazo, tienes que poner. Además puedes poner en el brazo de tu vecino de la izquierda (el que juega antes que tú) si está libre, pero eso es voluntario: si solo puedes poner ahí, también puedes pasar. En los demás brazos no se pone.',
+      ],
+      ejemplos: ['donde'],
+    },
+    {
+      titulo: 'Pasar y los brazos libres',
+      texto: [
+        'Si no puedes poner en tu brazo, pasas, y tu brazo queda libre hasta el final de la mano: desde entonces el jugador de tu derecha también puede poner en él. Aunque vuelvas a poner en tu brazo, sigue libre.',
+      ],
+    },
+    {
+      titulo: 'El trueque',
+      texto: [
+        'Es una opción solo a 3. Quien sale, nada más poner el doble, puede cambiar las fichas que le quedan por las del montón, o quedarse con las suyas. Si no cambia, cada uno de los demás puede hacerlo en su primer turno, antes de poner, mientras nadie haya cambiado: solo hay un trueque por mano.',
+        'Quien cambia ve el montón, que son sus fichas de antes. Si no gana la mano, la mano vale el doble.',
+      ],
+    },
+    {
+      titulo: 'El fin de la mano',
+      texto: [
+        'La mano termina cuando alguien pone su última ficha (dominó), y la gana él. También termina cuando todos pasan seguidos (la cruz está cerrada): la gana quien tiene menos puntos en la mano y, si los de menos empatan, nadie.',
+        'Quien gana suma los puntos de las fichas que les quedan a los demás; el montón no cuenta.',
+      ],
+      ejemplos: ['cierre'],
+    },
+    {
+      titulo: 'La partida',
+      texto: [
+        'La partida termina al acabar la mano en la que alguien llega a los puntos de la partida, y gana quien tiene más.',
+      ],
+    },
+    {
+      titulo: 'En la mesa',
+      texto: [
+        'Arriba está el doble del centro, y debajo una fila por brazo: el tuyo y los de los rivales, con sus últimas fichas y el extremo marcado. Un punto verde marca los brazos libres.',
+        'Toca una ficha marcada para ponerla; si casa en tu brazo y en el de tu vecino, elige en cuál. Cuando puedes, salen los botones «Pasar» y, con el trueque, «Cambiar por el montón».',
+      ],
+    },
+    {
+      titulo: 'Consejos',
+      texto: [
+        'Suelta pronto las fichas pesadas y quédate con fichas que sigan tu brazo: si tienes que pasar, tu brazo queda libre para el de tu derecha.',
+        'El brazo libre de tu vecino es una salida de más: úsalo para no tener que pasar, o para guardarte las fichas que siguen tu brazo.',
+      ],
+    },
+    {
+      titulo: 'Un poco de historia',
+      plegada: true,
+      texto: [
+        'La Garrafina es una variante española del dominó en la que las fichas forman una cruz alrededor del doble de la salida, y así la recogen los manuales de juegos de mesa. Sus reglas, sobre todo las del trueque, que en origen iba con apuestas, cambian de un sitio a otro: aquí se siguen las de la Enciclopedia de los juegos de mesa.',
       ],
     },
   ],

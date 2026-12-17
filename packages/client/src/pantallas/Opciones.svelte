@@ -4,6 +4,7 @@
     PUNTOS_DEFECTO_DOMINO,
     PUNTOS_DEFECTO_MATADOR,
     PUNTOS_MATADOR,
+    PUNTOS_GARRAFINA,
     PUNTOS_PARTIDA_DOMINO,
     type PuntuacionDomino,
     fichasPorMano,
@@ -86,6 +87,7 @@
     ConfigDomino,
     ConfigMatador,
     ConfigTrenMexicano,
+    ConfigGarrafina,
     ConfigGenerala,
     ConfigReversi,
     ConfigMolino,
@@ -295,6 +297,11 @@
     if (fichas === 6 && matadorConfig.jugadores > 4) matadorConfig.jugadores = 2;
   });
   let trenConfig: Editable<ConfigTrenMexicano> = $state({ ...JUEGOS.trenMexicano.configPorDefecto, manos: 13 });
+  let garrafinaConfig: Editable<ConfigGarrafina> = $state({ ...JUEGOS.garrafina.configPorDefecto, trueque: false });
+  /** El trueque es solo con 3 jugadores (change juego-garrafina). */
+  $effect(() => {
+    if (garrafinaConfig.jugadores !== 3) garrafinaConfig.trueque = false;
+  });
   let generalaConfig: Editable<ConfigGenerala> = $state({ ...JUEGOS.generala.configPorDefecto });
   let reversiConfig: Editable<ConfigReversi> = $state({ ...JUEGOS.reversi.configPorDefecto });
   let molinoConfig: Editable<ConfigMolino> = $state({ ...JUEGOS.molino.configPorDefecto });
@@ -520,6 +527,7 @@
       },
       matador: matadorConfig,
       trenMexicano: trenConfig,
+      garrafina: garrafinaConfig,
       ecarte: ecarteConfig,
       tysiacha: tysiachaConfig,
       sheepshead: sheepsheadConfig,
@@ -1094,6 +1102,21 @@
       <Eleccion titulo={T.opciones.manosTren} testid="tren-manos">
         <label><input type="radio" bind:group={trenConfig.manos} value={13} data-testid="tren-manos-13" /> {T.opciones.manosTrenCompleta}</label>
         <label><input type="radio" bind:group={trenConfig.manos} value={7} data-testid="tren-manos-7" /> {T.opciones.manosTrenCorta}</label>
+      </Eleccion>
+    {:else if juego === 'garrafina'}
+      <Eleccion titulo={T.opciones.jugadores} testid="garrafina-jugadores">
+        <label><input type="radio" bind:group={garrafinaConfig.jugadores} value={3} data-testid="garrafina-3" /> {T.opciones.tresJugadores}</label>
+        <label><input type="radio" bind:group={garrafinaConfig.jugadores} value={4} data-testid="garrafina-4" /> {T.opciones.cuatroSinParejas}</label>
+      </Eleccion>
+      {#if garrafinaConfig.jugadores === 3}
+        <Interruptor titulo={T.opciones.truequeGarrafina} descripcion={T.opciones.truequeGarrafinaDesc}>
+          <input type="checkbox" role="switch" bind:checked={garrafinaConfig.trueque} data-testid="garrafina-trueque" />
+        </Interruptor>
+      {/if}
+      <Eleccion titulo={T.opciones.puntosPartida} testid="garrafina-puntos">
+        {#each PUNTOS_GARRAFINA as p (p)}
+          <label><input type="radio" bind:group={garrafinaConfig.puntosPartida} value={p} data-testid="garrafina-puntos-{p}" /> {T.opciones.puntosN(p)}</label>
+        {/each}
       </Eleccion>
     {:else if juego === 'escaleraCuarenta'}
       <Eleccion titulo={T.opciones.jugadores}>

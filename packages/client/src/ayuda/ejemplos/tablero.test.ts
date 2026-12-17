@@ -16,6 +16,9 @@ import {
   type EstadoMatador,
   trenMexicano,
   type EstadoTrenMexicano,
+  garrafina,
+  ponerEnBrazo,
+  type EstadoGarrafina,
   ponerFicha,
   puntosFicha,
   type EnLinea,
@@ -33,6 +36,7 @@ import { posicionEjemplo } from '../posicion-tablero';
 import { verificador } from './comprobar';
 import {
   CIERRE_ELLOS,
+  CIERRE_GARRAFINA,
   CIERRE_MATADOR,
   CIERRE_NOSOTROS,
   EXTREMOS_SUMA_MATADOR,
@@ -315,6 +319,37 @@ test('Tren mexicano: dónde se puede poner y el doble por cubrir, como en el mot
     { tipo: 'poner', ficha: '7-4', tren: 0 },
   ]);
   expect(tablero.ejemplo('trenMexicano', 'doble', 'tabla').filas).toHaveLength(4);
+});
+
+test('Garrafina: dónde se puede poner y la cruz cerrada, como en el motor', () => {
+  const donde = tablero.ejemplo('garrafina', 'donde', 'tabla');
+  // En tu brazo y en el libre del vecino de la izquierda; nunca en el libre de la derecha ni en un cerrado.
+  const ninguna = T.ayuda.ejemplos.garrafina.donde.ninguna;
+  expect(donde.filas.map((f) => f[1])).toEqual(['2-3', '5-0', ninguna, ninguna]);
+
+  // A 3, con todos los brazos cerrados: tú pasas, la cruz se cierra y ganas con menos puntos.
+  const cierre = tablero.ejemplo('garrafina', 'cierre', 'tabla');
+  const r = garrafina.crear({ jugadores: 3, puntosPartida: 100 }, 'ejemplo-garrafina');
+  if (!r.ok) throw new Error(r.error);
+  const brazo = (f: '6-0' | '6-1' | '6-2') => ({
+    fichas: ponerEnBrazo({ fichas: [], libre: false }, f, '6-6'),
+    libre: false,
+  });
+  const e: EstadoGarrafina = {
+    ...r.valor,
+    centro: '6-6',
+    fase: 'jugar',
+    turno: 0,
+    brazos: [brazo('6-0'), brazo('6-1'), brazo('6-2')],
+    manos: CIERRE_GARRAFINA.map((m) => [...m]),
+    pasesSeguidos: 2,
+  };
+  expect(garrafina.accionesLegales(e, 0)).toEqual([{ tipo: 'pasar' }]);
+  const tras = garrafina.transicion(e, 0, { tipo: 'pasar' });
+  const res = tras.resultadosManos[0]!;
+  expect(res.motivo).toBe('cierre');
+  expect(res.ganador).toBe(0);
+  expect(cierre.filas[3]![1]).toContain(`= ${res.puntos}`);
 });
 
 test('Generala: lo que vale cada jugada y el full servido, como en el motor', () => {

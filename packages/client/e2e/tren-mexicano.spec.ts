@@ -288,5 +288,5 @@ test('Tren mexicano en red: los dos ven su mano y los trenes', async ({ browser 
     }
   }
   for (const p of [ana, luis])
-    await expect(p.locator('.en-tren')).toHaveCount(1, { timeout: 30_000 });
+    await expect(p.locator('.en-fila')).toHaveCount(1, { timeout: 30_000 });
 });

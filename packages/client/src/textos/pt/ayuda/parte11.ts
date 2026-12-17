@@ -822,6 +822,78 @@ export const PARTE11 = {
     },
   ],
 
+  garrafina: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'É um dominó em cruz com as 28 peças do duplo 6, de 3 ou 4 jogadores, cada um por si. Do duplo do centro sai um braço por jogador, e cada um aumenta o seu. Quem ganha a mão marca os pontos das peças dos outros, e a partida é a 50, 100 ou 200 pontos.',
+      ],
+    },
+    {
+      titulo: 'A distribuição e a saída',
+      texto: [
+        'Cada um recebe 7 peças. Com 3 jogadores sobram 7, que formam o monte: não se compra dele.',
+        'Na primeira mão sai quem tem o 6-6 (com 3, se estiver no monte, quem tem o duplo mais alto) e o coloca no centro. Nas seguintes, a saída passa ao jogador seguinte, que sai com o duplo que quiser; se não tiver nenhum, passa ao seguinte. Depois da saída joga quem está à direita de quem saiu, e assim por diante.',
+      ],
+    },
+    {
+      titulo: 'Os braços',
+      texto: [
+        'Seu braço sai do duplo do centro: a primeira peça tem de ter o número dele, e cada peça encaixa na ponta do seu braço.',
+        'Se puder jogar no seu braço, você tem de jogar. Também pode jogar no braço do seu vizinho da esquerda (quem joga antes de você) se estiver livre, mas isso é opcional: se só puder jogar ali, também pode passar. Nos outros braços não se joga.',
+      ],
+      ejemplos: ['donde'],
+    },
+    {
+      titulo: 'Passar e os braços livres',
+      texto: [
+        'Se não puder jogar no seu braço, você passa, e seu braço fica livre até o fim da mão: a partir daí o jogador à sua direita também pode jogar nele. Mesmo que volte a jogar no seu braço, ele continua livre.',
+      ],
+    },
+    {
+      titulo: 'A troca',
+      texto: [
+        'É uma opção só com 3 jogadores. Quem sai, logo depois de colocar o duplo, pode trocar as peças que lhe restam pelas do monte, ou ficar com as suas. Se não trocar, cada um dos outros pode fazê-lo na sua primeira vez, antes de jogar, enquanto ninguém tiver trocado: só há uma troca por mão.',
+        'Quem troca vê o monte, que são as suas peças de antes. Se não ganhar a mão, ela vale o dobro.',
+      ],
+    },
+    {
+      titulo: 'O fim da mão',
+      texto: [
+        'A mão termina quando alguém joga a última peça (dominó), e esse jogador ganha. Também termina quando todos passam seguidos (a cruz está fechada): ganha quem tem menos pontos na mão e, se os que têm menos empatarem, ninguém.',
+        'Quem ganha marca os pontos das peças que restam aos outros; o monte não conta.',
+      ],
+      ejemplos: ['cierre'],
+    },
+    {
+      titulo: 'A partida',
+      texto: [
+        'A partida termina no fim da mão em que alguém chega aos pontos da partida, e ganha quem tem mais.',
+      ],
+    },
+    {
+      titulo: 'Na mesa',
+      texto: [
+        'Em cima está o duplo do centro e, embaixo, uma fila por braço: o seu e os dos rivais, com as últimas peças e a ponta destacada. Um ponto verde marca os braços livres.',
+        'Toque numa peça destacada para jogá-la; se encaixar no seu braço e no do seu vizinho, escolha em qual. Quando puder, aparecem os botões «Passar» e, com a troca, «Trocar pelo monte».',
+      ],
+    },
+    {
+      titulo: 'Dicas',
+      texto: [
+        'Livre-se cedo das peças pesadas e fique com peças que sigam seu braço: se tiver de passar, seu braço fica livre para quem está à sua direita.',
+        'O braço livre do seu vizinho é uma saída a mais: use-o para não ter de passar, ou para guardar as peças que seguem seu braço.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'A Garrafina é uma variante espanhola do dominó em que as peças formam uma cruz em volta do duplo da saída, como a descrevem os manuais de jogos de mesa. As regras, sobretudo as da troca, que na origem tinha apostas, mudam de um lugar para outro: aqui se seguem as da Enciclopedia de los juegos de mesa.',
+      ],
+    },
+  ],
+
   generala: [
     {
       titulo: 'O objetivo',

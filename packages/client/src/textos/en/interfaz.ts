@@ -92,6 +92,9 @@ export const INTERFAZ = {
     trenMexicano: 'Mexican Train',
     trenMexicanoDesc:
       'Double-twelve dominoes for 2 to 8 players: grow your train from the station, use the Mexican train and the open trains, and finish with the fewest points.',
+    garrafina: 'Garrafina',
+    garrafinaDesc:
+      'Cross dominoes for 3 or 4 players: grow your arm from the centre double, use your neighbour’s free arm, and win the hand to score everyone else’s points.',
     matador: 'Matador',
     matadorDesc:
       'Dominoes by addition: each tile must add up to 7 with the end it touches, and the matadors fit anywhere. Go out or block the game and reach 100.',
@@ -583,6 +586,9 @@ export const INTERFAZ = {
     manosTren: 'Game',
     manosTrenCompleta: '13 hands, from double 12 to double blank',
     manosTrenCorta: 'Short: 7 hands, from double 12 to double 6',
+    truequeGarrafina: 'Swap',
+    truequeGarrafinaDesc:
+      'After the lead, once per hand, a player can swap their tiles for the stock; if whoever swaps doesn’t win the hand, it counts double.',
     roboDomino: 'With no tile that matches',
     roboHastaPoder: 'Draw until you can play',
     roboUna: 'Draw one: play it if it matches, otherwise pass',

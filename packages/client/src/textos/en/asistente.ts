@@ -154,6 +154,12 @@ const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>>
   domino: { poner: 'play the highlighted tile', robar: 'draw from the boneyard' },
   matador: { poner: 'play the highlighted tile', robar: 'draw from the boneyard' },
   trenMexicano: { poner: 'play the highlighted tile', robar: 'draw from the boneyard' },
+  garrafina: {
+    salir: 'lead with the highlighted double',
+    poner: 'play the highlighted tile',
+    cambiar: 'swap your tiles for the stock',
+    quedarse: 'keep your tiles',
+  },
   cuatroEnRaya: { soltar: 'drop your disc in the highlighted column' },
   euchre: { pedir: 'order the dealer to pick up the top card' },
   pesca: { pedir: 'ask another player for cards' },
@@ -287,6 +293,12 @@ const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> 
   domino: { poner: 'you shed points and keep numbers to answer with' },
   matador: { poner: 'you shed points, keep your matadors and make it hard for the next player' },
   trenMexicano: { poner: 'you shed points and grow your train while you can' },
+  garrafina: {
+    salir: 'it is your heaviest double',
+    poner: 'you shed points and keep tiles to follow your arm',
+    cambiar: 'you have nothing to start your arm with',
+    quedarse: 'you can start your arm with your tiles',
+  },
   cuatroEnRaya: { soltar: 'it leaves you best placed, looking several moves ahead' },
   euchre: { pedir: 'that trump leaves you with good tricks', pasar: 'that trump doesn’t suit you' },
   pesca: { pedir: 'they probably have cards of that rank and you complete a book' },
@@ -622,6 +634,12 @@ const ACCIONES_RIVAL_JUEGO: Partial<
   domino: { poner: ['plays a tile', 'they shed points or block one of your numbers'] },
   matador: { poner: ['plays a tile', 'they shed points or leave you a hard number'] },
   trenMexicano: { poner: ['plays a tile', 'they shed points or grow their train'] },
+  garrafina: {
+    salir: ['leads with a double'],
+    poner: ['plays a tile', 'they shed points or grow their arm'],
+    cambiar: ['swaps their tiles for the stock', 'they couldn’t start their arm'],
+    quedarse: ['keeps their tiles'],
+  },
   cuatroEnRaya: { soltar: ['drops a disc', 'they are building their line or blocking yours'] },
   euchre: {
     pedir: ['orders the dealer to pick up the top card', 'that trump suits them'],
@@ -890,6 +908,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Matador: get rid of heavy tiles early and save the matadors for when you have nothing else; a blank on an end can only be covered with a matador.',
   trenMexicano:
     'Mexican Train: play on your own train whenever you can so you don’t have to open it, get rid of heavy tiles and the doubles you can cover early, and make use of the other players’ open trains.',
+  garrafina:
+    'Garrafina: play on your arm whenever you can, shed heavy tiles early and keep tiles that follow your arm; if your neighbour passes, their free arm gives you another way out.',
   generala:
     'Generala: keep the dice of the number that repeats most and don’t cross out the generala or four of a kind too early. If you must cross out, start with the ones.',
   reversi:

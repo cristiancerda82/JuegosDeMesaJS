@@ -13,6 +13,9 @@ import {
   puestasMatador,
   ponerEnTren,
   puestasTren,
+  ponerEnBrazo,
+  puestasGarrafina,
+  type Brazo,
   type DestinoTren,
   type Tren,
   type CategoriaGenerala,
@@ -80,6 +83,46 @@ export const fichasDondeTren = (d: DestinoTren): FichaDomino[] =>
 
 const extremoDonde = (d: DestinoTren) =>
   (d === 'mexicano' ? MESA_DONDE_TREN.mexicano : MESA_DONDE_TREN.trenes[d]!).fichas.at(-1)!.der;
+
+/** La mano del ejemplo de dónde se puede poner en la Garrafina. */
+export const MANO_DONDE_GARRAFINA: readonly FichaDomino[] = ['2-3', '5-0', '4-0', '1-3'];
+
+const brazoCon = (ficha: FichaDomino, libre: boolean): Brazo => ({
+  fichas: ponerEnBrazo({ fichas: [], libre }, ficha, '6-6'),
+  libre,
+});
+
+/**
+ * La cruz del ejemplo, a 4 con el 6-6 en el centro: tu brazo (el 0) termina en 2, el del rival 1
+ * (a tu derecha) está libre y termina en 4, el del rival 2 no está libre y termina en 1, y el del
+ * rival 3 (a tu izquierda, el que juega antes que tú) está libre y termina en 5.
+ */
+export const MESA_DONDE_GARRAFINA = {
+  config: { jugadores: 4 as const, puntosPartida: 100 as const },
+  centro: '6-6' as FichaDomino,
+  brazos: [
+    brazoCon('6-2', false),
+    brazoCon('6-4', true),
+    brazoCon('6-1', false),
+    brazoCon('6-5', true),
+  ],
+};
+
+/** Los brazos del ejemplo, en el orden de la tabla. */
+export const BRAZOS_DONDE_GARRAFINA = [0, 3, 1, 2] as const;
+
+/** Las fichas de la mano que se pueden poner en ese brazo. */
+export const fichasDondeGarrafina = (b: number): FichaDomino[] =>
+  puestasGarrafina(MESA_DONDE_GARRAFINA, MANO_DONDE_GARRAFINA, 0)
+    .filter((a) => a.brazo === b)
+    .map((a) => a.ficha);
+
+/** Las manos del ejemplo de la cruz cerrada: la tuya y las de los dos rivales. */
+export const CIERRE_GARRAFINA: readonly (readonly FichaDomino[])[] = [
+  ['1-2'],
+  ['5-5'],
+  ['6-4', '3-3'],
+];
 
 /** Los dados de cada jugada del ejemplo de la Generala y la casilla en la que se apuntan. */
 export const JUGADAS_GENERALA: readonly (readonly [readonly number[], CategoriaGenerala])[] = [
@@ -293,6 +336,36 @@ export const TABLERO: Partial<Record<IdJuego, EjemplosJuego>> = {
       descripcion: E.trenMexicano.doble.descripcion,
       titulo: E.trenMexicano.doble.titulo,
       filas: E.trenMexicano.doble.filas.map(([a, b]) => [a!, b!]),
+    },
+  },
+  garrafina: {
+    donde: {
+      tipo: 'tabla',
+      descripcion: E.garrafina.donde.descripcion,
+      titulo: E.garrafina.donde.titulo,
+      filas: BRAZOS_DONDE_GARRAFINA.map((b, i) => {
+        const textos = E.garrafina.donde;
+        const rotulo = [textos.propio, textos.vecino, textos.derecha, textos.cerrado][i]!;
+        const fichas = fichasDondeGarrafina(b);
+        const extremo = MESA_DONDE_GARRAFINA.brazos[b]!.fichas.at(-1)!.der;
+        return [rotulo(extremo), fichas.length > 0 ? fichas.join(', ') : textos.ninguna];
+      }),
+    },
+    cierre: {
+      tipo: 'tabla',
+      descripcion: E.garrafina.cierre.descripcion,
+      titulo: E.garrafina.cierre.titulo,
+      filas: [
+        [E.garrafina.cierre.tu, T.ayuda.puntos(puntosMano(CIERRE_GARRAFINA[0]!))],
+        [E.garrafina.cierre.rival1, T.ayuda.puntos(puntosMano(CIERRE_GARRAFINA[1]!))],
+        [E.garrafina.cierre.rival2, T.ayuda.puntos(puntosMano(CIERRE_GARRAFINA[2]!))],
+        [
+          E.garrafina.cierre.ganas,
+          `${CIERRE_GARRAFINA.slice(1)
+            .map((m) => puntosMano(m))
+            .join(' + ')} = ${CIERRE_GARRAFINA.slice(1).reduce((s, m) => s + puntosMano(m), 0)}`,
+        ],
+      ],
     },
   },
   cuatroEnRaya: {
