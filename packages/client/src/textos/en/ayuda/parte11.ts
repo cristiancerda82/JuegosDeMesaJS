@@ -1127,6 +1127,14 @@ export const PARTE11 = {
       ejemplo: 'servida',
     },
     {
+      titulo: 'Yacht',
+      texto: [
+        'In the options you can choose the Yacht rules: you play the same way, with 5 dice and up to 3 rolls, but the sheet has 12 boxes. Ones to sixes are as in the Generala. The full house scores the sum of the five dice and four of a kind the sum of the four equal ones. The little straight (1 to 5) and the big straight (2 to 6) score 30 each, “choice” scores the sum of the dice, whatever they are, and the Yacht (five of a kind) scores 50.',
+        'In the Yacht there are no natural rolls and no bonus: what comes out on the first roll is worth the same, and the total is the sum of the boxes.',
+      ],
+      ejemplo: 'yacht',
+    },
+    {
       titulo: 'At the table',
       texto: [
         'Press “Roll the dice”. Tap the dice you want to keep (they rise and are marked) and roll again. In your column of the sheet, each free box shows the points it would give you; tap it to score.',

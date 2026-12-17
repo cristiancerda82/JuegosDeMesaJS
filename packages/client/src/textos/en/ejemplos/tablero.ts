@@ -121,6 +121,10 @@ export const TABLERO = {
       titulo: 'The full house, natural or not',
       etiquetas: ['Full house on the second roll', 'Natural full house'],
     },
+    yacht: {
+      descripcion: 'What each roll is worth in the Yacht boxes.',
+      titulo: 'The Yacht boxes',
+    },
   },
   domino: {
     puntos: {

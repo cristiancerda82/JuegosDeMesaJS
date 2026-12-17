@@ -5161,6 +5161,14 @@ export const AYUDA = {
       ejemplo: 'servida',
     },
     {
+      titulo: 'El Yacht',
+      texto: [
+        'En las opciones puedes elegir las reglas del Yacht: se juega igual, con 5 dados y hasta 3 tiradas, pero la hoja tiene 12 casillas. Del 1 al 6, como en la Generala. El full vale la suma de los cinco dados y el póker, la de los cuatro iguales. La escalera menor (1 a 5) y la mayor (2 a 6) valen 30 cada una, «a elegir» vale la suma de los dados, sean los que sean, y el Yacht (cinco iguales) vale 50.',
+        'En el Yacht no hay jugadas servidas ni bono: lo que sale en la primera tirada vale lo mismo, y el total es la suma de las casillas.',
+      ],
+      ejemplo: 'yacht',
+    },
+    {
       titulo: 'En la mesa',
       texto: [
         'Pulsa «Tirar los dados». Toca los dados que quieras guardar (suben y se marcan) y vuelve a tirar. En tu columna de la hoja, cada casilla libre muestra los puntos que te daría; tócala para apuntar.',

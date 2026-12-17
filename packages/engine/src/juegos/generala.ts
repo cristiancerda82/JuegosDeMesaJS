@@ -21,14 +21,45 @@ export const CATEGORIAS_GENERALA = [
   'dobleGenerala',
 ] as const;
 
-export type CategoriaGenerala = (typeof CATEGORIAS_GENERALA)[number];
-export type HojaGenerala = Readonly<Record<CategoriaGenerala, number | null>>;
+/** Las casillas del Yacht, en el orden clásico (change opcion-yacht-generala). */
+export const CATEGORIAS_YACHT = [
+  'n1',
+  'n2',
+  'n3',
+  'n4',
+  'n5',
+  'n6',
+  'full',
+  'poker',
+  'escaleraMenor',
+  'escaleraMayor',
+  'eleccion',
+  'yacht',
+] as const;
+
+export type CategoriaGenerala =
+  (typeof CATEGORIAS_GENERALA)[number] | (typeof CATEGORIAS_YACHT)[number];
+/** La hoja de un jugador: solo las casillas de sus reglas, `null` mientras están libres. */
+export type HojaGenerala = Readonly<Partial<Record<CategoriaGenerala, number | null>>>;
 
 export interface ConfigGenerala {
   readonly jugadores: 2 | 3 | 4;
   /** Una generala servida gana la partida en el acto. */
   readonly servidaGana: boolean;
+  /** Las reglas de la hoja; sin ella, las de la Generala. */
+  readonly reglas?: ReglasGenerala;
 }
+
+export type ReglasGenerala = 'generala' | 'yacht';
+
+export const reglasGenerala = (c: Pick<ConfigGenerala, 'reglas'>): ReglasGenerala =>
+  c.reglas ?? 'generala';
+
+/** Las casillas de la hoja con las reglas de la partida. */
+export const categoriasGenerala = (
+  c: Pick<ConfigGenerala, 'reglas'>,
+): readonly CategoriaGenerala[] =>
+  reglasGenerala(c) === 'yacht' ? CATEGORIAS_YACHT : CATEGORIAS_GENERALA;
 
 export const CONFIG_GENERALA_POR_DEFECTO: ConfigGenerala = { jugadores: 2, servidaGana: true };
 
@@ -71,11 +102,8 @@ export interface VistaGenerala extends Omit<EstadoGenerala, 'azar' | 'turno'> {
 
 // ── Puntos ───────────────────────────────────────────────────────────────────
 
-export const hojaVaciaGenerala = (): HojaGenerala =>
-  Object.fromEntries(CATEGORIAS_GENERALA.map((c) => [c, null])) as Record<
-    CategoriaGenerala,
-    number | null
-  >;
+export const hojaVaciaGenerala = (c: Pick<ConfigGenerala, 'reglas'> = {}): HojaGenerala =>
+  Object.fromEntries(categoriasGenerala(c).map((k) => [k, null])) as HojaGenerala;
 
 const cuentas = (dados: readonly number[]) => {
   const c = [0, 0, 0, 0, 0, 0, 0];
@@ -83,10 +111,11 @@ const cuentas = (dados: readonly number[]) => {
   return c;
 };
 
-export const esEscalera = (dados: readonly number[]) => {
-  const s = [...dados].sort().join('');
-  return s === '12345' || s === '23456';
-};
+const ordenados = (dados: readonly number[]) => [...dados].sort().join('');
+export const esEscaleraMenor = (dados: readonly number[]) => ordenados(dados) === '12345';
+export const esEscaleraMayor = (dados: readonly number[]) => ordenados(dados) === '23456';
+export const esEscalera = (dados: readonly number[]) =>
+  esEscaleraMenor(dados) || esEscaleraMayor(dados);
 export const esFull = (dados: readonly number[]) => {
   const c = cuentas(dados)
     .filter((n) => n > 0)
@@ -100,6 +129,32 @@ export const esGenerala = (dados: readonly number[]) =>
 /** Valor extra de una escalera, un full o un póker servidos. */
 export const EXTRA_SERVIDA = 5;
 
+const suma = (dados: readonly number[]) => dados.reduce((s, d) => s + d, 0);
+
+/** Lo que vale cada casilla con las reglas del Yacht (sin servidas ni bono). */
+function puntosYacht(dados: readonly number[], categoria: CategoriaGenerala): number {
+  switch (categoria) {
+    case 'full':
+      return esFull(dados) ? suma(dados) : 0;
+    case 'poker': {
+      const v = cuentas(dados).findIndex((n) => n >= 4);
+      return v > 0 ? 4 * v : 0;
+    }
+    case 'escaleraMenor':
+      return esEscaleraMenor(dados) ? 30 : 0;
+    case 'escaleraMayor':
+      return esEscaleraMayor(dados) ? 30 : 0;
+    case 'eleccion':
+      return suma(dados);
+    case 'yacht':
+      return esGenerala(dados) ? 50 : 0;
+    default: {
+      const n = Number(categoria.slice(1));
+      return dados.filter((d) => d === n).length * n;
+    }
+  }
+}
+
 /**
  * Lo que vale apuntar esos dados en esa casilla (0 si no forman la jugada: tachar). `servida`
  * es que se apunta tras la primera tirada. La generala servida que gana se trata aparte.
@@ -109,7 +164,9 @@ export function puntosGenerala(
   categoria: CategoriaGenerala,
   servida: boolean,
   hoja: HojaGenerala,
+  reglas: ReglasGenerala = 'generala',
 ): number {
+  if (reglas === 'yacht') return puntosYacht(dados, categoria);
   const extra = servida ? EXTRA_SERVIDA : 0;
   switch (categoria) {
     case 'escalera':
@@ -130,13 +187,18 @@ export function puntosGenerala(
 }
 
 export const totalGenerala = (hoja: HojaGenerala) =>
-  CATEGORIAS_GENERALA.reduce((s, c) => s + (hoja[c] ?? 0), 0);
+  Object.values(hoja).reduce<number>((s, p) => s + (p ?? 0), 0);
 
 /** ¿Gana la partida apuntar esta generala? Servida, con la opción y con la generala libre. */
 export const ganaServida = (
   e: Pick<EstadoGenerala, 'config' | 'tiradas' | 'dados'>,
   hoja: HojaGenerala,
-) => e.config.servidaGana && e.tiradas === 1 && esGenerala(e.dados) && hoja.generala === null;
+) =>
+  reglasGenerala(e.config) === 'generala' &&
+  e.config.servidaGana &&
+  e.tiradas === 1 &&
+  esGenerala(e.dados) &&
+  hoja.generala === null;
 
 /** Todas las formas de guardar dados al volver a tirar: los subconjuntos de índices menos el total. */
 const GUARDAR: readonly (readonly number[])[] = Array.from(
@@ -146,7 +208,7 @@ const GUARDAR: readonly (readonly number[])[] = Array.from(
 
 // ── Reglas ───────────────────────────────────────────────────────────────────
 
-const llena = (hoja: HojaGenerala) => CATEGORIAS_GENERALA.every((c) => hoja[c] !== null);
+const llena = (hoja: HojaGenerala) => Object.values(hoja).every((p) => p !== null);
 const terminada = (e: EstadoGenerala) => e.servida !== null || e.hojas.every(llena);
 
 export const generala: Juego<ConfigGenerala, EstadoGenerala, AccionGenerala, VistaGenerala> = {
@@ -154,6 +216,9 @@ export const generala: Juego<ConfigGenerala, EstadoGenerala, AccionGenerala, Vis
 
   crear(config, semilla) {
     if (![2, 3, 4].includes(config.jugadores)) return error('La Generala es de 2 a 4 jugadores');
+    if (!['generala', 'yacht'].includes(reglasGenerala(config))) {
+      return error('Las reglas son las de la Generala o las del Yacht');
+    }
     return ok({
       config,
       azar: crearAzar(semilla),
@@ -161,7 +226,7 @@ export const generala: Juego<ConfigGenerala, EstadoGenerala, AccionGenerala, Vis
       guardados: [],
       tiradas: 0,
       turno: 0,
-      hojas: Array.from({ length: config.jugadores }, hojaVaciaGenerala),
+      hojas: Array.from({ length: config.jugadores }, () => hojaVaciaGenerala(config)),
       servida: null,
       ultimaAccion: null,
     });
@@ -176,7 +241,7 @@ export const generala: Juego<ConfigGenerala, EstadoGenerala, AccionGenerala, Vis
     const acciones: AccionGenerala[] = [];
     if (e.tiradas < TIRADAS_GENERALA)
       for (const guardar of GUARDAR) acciones.push({ tipo: 'tirar', guardar });
-    for (const categoria of CATEGORIAS_GENERALA) {
+    for (const categoria of categoriasGenerala(e.config)) {
       if (hoja[categoria] === null) acciones.push({ tipo: 'anotar', categoria });
     }
     return acciones;
@@ -199,7 +264,13 @@ export const generala: Juego<ConfigGenerala, EstadoGenerala, AccionGenerala, Vis
     if (accion.categoria === 'generala' && ganaServida(e, hoja)) {
       return { ...e, servida: asiento, ultimaAccion: { asiento, accion, puntos: null } };
     }
-    const puntos = puntosGenerala(e.dados, accion.categoria, e.tiradas === 1, hoja);
+    const puntos = puntosGenerala(
+      e.dados,
+      accion.categoria,
+      e.tiradas === 1,
+      hoja,
+      reglasGenerala(e.config),
+    );
     const hojas = e.hojas.map((h, a) => (a === asiento ? { ...h, [accion.categoria]: puntos } : h));
     return {
       ...e,

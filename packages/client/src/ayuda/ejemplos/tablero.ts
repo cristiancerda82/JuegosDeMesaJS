@@ -140,6 +140,15 @@ export const JUGADAS_GENERALA: readonly (readonly [readonly number[], CategoriaG
   [[6, 6, 6, 6, 6], 'generala'],
 ];
 const FULL = [3, 3, 5, 5, 5];
+/** Los dados de cada jugada del ejemplo del Yacht y la casilla en la que se apuntan. */
+export const JUGADAS_YACHT: readonly (readonly [readonly number[], CategoriaGenerala])[] = [
+  [[3, 3, 5, 5, 5], 'full'],
+  [[4, 4, 4, 4, 2], 'poker'],
+  [[1, 2, 3, 4, 5], 'escaleraMenor'],
+  [[2, 3, 4, 5, 6], 'escaleraMayor'],
+  [[6, 5, 3, 2, 1], 'eleccion'],
+  [[6, 6, 6, 6, 6], 'yacht'],
+];
 
 /** Una mano de cada jugada del Póquer de dados, de menor a mayor (1 es el 9 y 6 el A). */
 export const JUGADAS_POQUER_EJEMPLO: readonly (readonly number[])[] = [
@@ -278,6 +287,8 @@ export function puntosTurnoFarkle(): (number | null)[] {
 
 const puntosJugada = (dados: readonly number[], c: CategoriaGenerala, servida = false) =>
   T.ayuda.puntos(puntosGenerala(dados, c, servida, hojaVaciaGenerala()));
+const puntosYacht = (dados: readonly number[], c: CategoriaGenerala) =>
+  T.ayuda.puntos(puntosGenerala(dados, c, false, hojaVaciaGenerala({ reglas: 'yacht' }), 'yacht'));
 
 /** Ejemplos de las guías de los juegos de tablero. */
 /** Casilla del Reversi por su nombre: «d3». */
@@ -475,6 +486,15 @@ export const TABLERO: Partial<Record<IdJuego, EjemplosJuego>> = {
         [E.generala.servida.etiquetas[0]!, puntosJugada(FULL, 'full')],
         [E.generala.servida.etiquetas[1]!, puntosJugada(FULL, 'full', true)],
       ],
+    },
+    yacht: {
+      tipo: 'tabla',
+      descripcion: E.generala.yacht.descripcion,
+      titulo: E.generala.yacht.titulo,
+      filas: JUGADAS_YACHT.map(([dados, c]) => [
+        `${T.generala.categorias[c]!} (${dados.join(' ')})`,
+        puntosYacht(dados, c),
+      ]),
     },
   },
   domino: {

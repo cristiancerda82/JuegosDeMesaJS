@@ -1,21 +1,23 @@
 import {
-  CATEGORIAS_GENERALA,
+  categoriasGenerala,
   esEscalera,
   esFull,
   esGenerala,
   esPoker,
   ganaServida,
   puntosGenerala,
+  reglasGenerala,
   TIRADAS_GENERALA,
   type AccionGenerala,
   type CategoriaGenerala,
+  type ConfigGenerala,
   type HojaGenerala,
   type VistaGenerala,
 } from '../juegos/generala';
 import type { Agente } from './agente';
 
 /** Lo que suele aportar cada casilla (design de juego-generala, decisión 3). */
-export const VALOR_MEDIO_GENERALA: Readonly<Record<CategoriaGenerala, number>> = {
+export const VALOR_MEDIO_GENERALA: Readonly<Partial<Record<CategoriaGenerala, number>>> = {
   n1: 2,
   n2: 5,
   n3: 8,
@@ -29,18 +31,44 @@ export const VALOR_MEDIO_GENERALA: Readonly<Record<CategoriaGenerala, number>> =
   dobleGenerala: 3,
 };
 
+/** Lo que suele aportar cada casilla del Yacht (design de opcion-yacht-generala, decisión 4). */
+export const VALOR_MEDIO_YACHT: Readonly<Partial<Record<CategoriaGenerala, number>>> = {
+  n1: 2,
+  n2: 5,
+  n3: 8,
+  n4: 11,
+  n5: 14,
+  n6: 17,
+  full: 15,
+  poker: 10,
+  escaleraMenor: 12,
+  escaleraMayor: 12,
+  eleccion: 22,
+  yacht: 10,
+};
+
+/** Lo que suele valer una casilla con las reglas de la partida. */
+export const valorMedioGenerala = (config: Pick<ConfigGenerala, 'reglas'>, c: CategoriaGenerala) =>
+  (reglasGenerala(config) === 'yacht' ? VALOR_MEDIO_YACHT : VALOR_MEDIO_GENERALA)[c] ?? 0;
+
 /** Lo que vale apuntar en una casilla frente a lo que suele valer; la generala que gana, lo máximo. */
 export function rindeGenerala(vista: VistaGenerala, categoria: CategoriaGenerala): number {
   const hoja = vista.hojas[vista.turno ?? vista.asiento ?? 0]!;
   if (categoria === 'generala' && ganaServida(vista, hoja)) return 10_000;
-  const puntos = puntosGenerala(vista.dados, categoria, vista.tiradas === 1, hoja);
+  const puntos = puntosGenerala(
+    vista.dados,
+    categoria,
+    vista.tiradas === 1,
+    hoja,
+    reglasGenerala(vista.config),
+  );
   // Tachar: se pierde lo que la casilla suele valer.
-  return puntos - VALOR_MEDIO_GENERALA[categoria];
+  return puntos - valorMedioGenerala(vista.config, categoria);
 }
 
 /** La mejor casilla para apuntar ahora. */
 export function mejorCasillaGenerala(vista: VistaGenerala, hoja: HojaGenerala): CategoriaGenerala {
-  const libres = CATEGORIAS_GENERALA.filter((c) => hoja[c] === null);
+  const libres = categoriasGenerala(vista.config).filter((c) => hoja[c] === null);
   return libres.reduce((mejor, c) =>
     rindeGenerala(vista, c) > rindeGenerala(vista, mejor) ? c : mejor,
   );
@@ -51,7 +79,10 @@ export function guardarGenerala(dados: readonly number[], hoja: HojaGenerala): n
   const cuenta = [0, 0, 0, 0, 0, 0, 0];
   for (const d of dados) cuenta[d]!++;
   const max = Math.max(...cuenta);
-  if (hoja.escalera === null && max < 3) {
+  // Alguna escalera libre: la de la Generala o la menor o la mayor del Yacht.
+  const escaleraLibre =
+    hoja.escalera === null || hoja.escaleraMenor === null || hoja.escaleraMayor === null;
+  if (escaleraLibre && max < 3) {
     for (const tramo of [
       [2, 3, 4, 5],
       [1, 2, 3, 4],

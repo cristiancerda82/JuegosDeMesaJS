@@ -1127,6 +1127,14 @@ export const PARTE11 = {
       ejemplo: 'servida',
     },
     {
+      titulo: 'O Yacht',
+      texto: [
+        'Nas opções você pode escolher as regras do Yacht: joga-se igual, com 5 dados e até 3 lançamentos, mas a folha tem 12 casas. Do 1 ao 6, como na General. O full vale a soma dos cinco dados e a quadra, a dos quatro iguais. A sequência menor (1 a 5) e a maior (2 a 6) valem 30 cada uma, «à escolha» vale a soma dos dados, sejam quais forem, e o Yacht (cinco iguais) vale 50.',
+        'No Yacht não há jogadas servidas nem bônus: o que sai no primeiro lançamento vale o mesmo, e o total é a soma das casas.',
+      ],
+      ejemplo: 'yacht',
+    },
+    {
       titulo: 'Na mesa',
       texto: [
         'Toque em «Lançar os dados». Toque nos dados que quer guardar (sobem e ficam marcados) e lance de novo. Na sua coluna da folha, cada casa livre mostra os pontos que lhe daria; toque nela para marcar.',

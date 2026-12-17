@@ -116,6 +116,10 @@ export const TABLERO = {
       titulo: 'O full, servido ou não',
       etiquetas: ['Full no segundo lançamento', 'Full servido'],
     },
+    yacht: {
+      descripcion: 'Quanto vale cada jogada nas casas do Yacht.',
+      titulo: 'As casas do Yacht',
+    },
   },
   domino: {
     puntos: {

@@ -363,6 +363,7 @@ export const JUEGOS_CON_NIVELES: readonly JuegoConNiveles[] = [
   entrada('4 en raya', cuatroEnRaya, CONFIG_CUATRO_EN_RAYA_POR_DEFECTO, IAS.cuatroEnRaya, 2),
   entrada('Dominó', domino, CONFIG_DOMINO_POR_DEFECTO, IAS.domino, 'bandos'),
   entrada('Generala', generala, CONFIG_GENERALA_POR_DEFECTO, IAS.generala, 2),
+  entrada('Yacht', generala, { jugadores: 2, servidaGana: true, reglas: 'yacht' }, IAS.generala, 2),
   entrada('Reversi', reversi, CONFIG_REVERSI_POR_DEFECTO, IAS.reversi, 2),
   entrada('Molino', molino, CONFIG_MOLINO_POR_DEFECTO, IAS.molino, 2),
   entrada('Damas', damas, CONFIG_DAMAS_POR_DEFECTO, IAS.damas, 2),

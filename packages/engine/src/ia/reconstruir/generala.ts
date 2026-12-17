@@ -9,7 +9,7 @@ import {
   type VistaGenerala,
 } from '../../juegos/generala';
 import type { Asiento } from '../../motor/contrato';
-import { guardarGenerala, VALOR_MEDIO_GENERALA } from '../generala-basica';
+import { guardarGenerala, valorMedioGenerala } from '../generala-basica';
 import type { Simulable } from '../niveles';
 import { bonoPartida } from './comun';
 
@@ -65,7 +65,7 @@ export const SIMULABLE_GENERALA: Simulable<
     const ganado = totalGenerala(despues) - totalGenerala(antes);
     return (
       ganado -
-      (gastada ? VALOR_MEDIO_GENERALA[gastada] : 0) +
+      (gastada ? valorMedioGenerala(inicio.config, gastada) : 0) +
       bonoPartida(generala.resultado(final), asiento)
     );
   },

@@ -1,8 +1,9 @@
 <script lang="ts">
   import {
-    CATEGORIAS_GENERALA,
+    categoriasGenerala,
     ganaServida,
     puntosGenerala,
+    reglasGenerala,
     totalGenerala,
     TIRADAS_GENERALA,
     type AccionGenerala,
@@ -29,6 +30,9 @@
   const nombre = (a: Asiento) =>
     nombreNumerado(a, n, yo, sesion.red, T.brisca.rivalN, T.brisca.rival);
   /** Las columnas de la hoja: el jugador primero y después los demás por turno. */
+  /** Las casillas de la hoja con las reglas de la partida. */
+  const categorias = $derived(categoriasGenerala(vista.config));
+  const yacht = $derived(reglasGenerala(vista.config) === 'yacht');
   const columnas = $derived(Array.from({ length: n }, (_, k) => (yo + k) % n));
   const miTurno = $derived(vista.turno === yo && sesion.fin === null && !sesion.bloqueada);
   const tirado = $derived(vista.tiradas > 0);
@@ -66,7 +70,7 @@
   const puedeApuntar = (c: CategoriaGenerala) =>
     miTurno && tirado && sesion.legales.some((a) => a.tipo === 'anotar' && a.categoria === c);
   const posibles = (c: CategoriaGenerala) =>
-    puntosGenerala(vista.dados, c, vista.tiradas === 1, hojaMia);
+    puntosGenerala(vista.dados, c, vista.tiradas === 1, hojaMia, reglasGenerala(vista.config));
   const ganaria = (c: CategoriaGenerala) => c === 'generala' && ganaServida(vista, hojaMia);
 
   // ── Textos ─────────────────────────────────────────────────────────────────
@@ -89,6 +93,7 @@
 </script>
 
 <div class="generala">
+  {#if yacht}<p class="reglas" data-testid="reglas-yacht">{T.generala.yacht}</p>{/if}
   <p class="turno" role="status" data-testid="turno">{turno}</p>
 
   <div class="dados" data-testid="dados">
@@ -130,7 +135,7 @@
       </tr>
     </thead>
     <tbody>
-      {#each CATEGORIAS_GENERALA as c (c)}
+      {#each categorias as c (c)}
         <tr>
           <th scope="row">{T.generala.categorias[c]}</th>
           {#each columnas as a (a)}
@@ -165,6 +170,13 @@
 </div>
 
 <style>
+  .reglas {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--texto-suave);
+  }
+
   .generala {
     display: flex;
     flex-direction: column;

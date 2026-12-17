@@ -6,14 +6,21 @@ import { IAS } from '../../src/ia/ias';
 import {
   CONFIG_GENERALA_POR_DEFECTO,
   generala,
+  type ConfigGenerala,
   type AccionGenerala,
   type EstadoGenerala,
   type VistaGenerala,
 } from '../../src/juegos/generala';
 import { duelo, unoContraTodos } from './duelo';
 
-function tirado(dados: number[], tiradas: number): EstadoGenerala {
-  const r = generala.crear(CONFIG_GENERALA_POR_DEFECTO, 'ia-gen');
+const YACHT: ConfigGenerala = { jugadores: 2, servidaGana: true, reglas: 'yacht' };
+
+function tirado(
+  dados: number[],
+  tiradas: number,
+  config: ConfigGenerala = CONFIG_GENERALA_POR_DEFECTO,
+): EstadoGenerala {
+  const r = generala.crear(config, 'ia-gen');
   if (!r.ok) throw new Error(r.error);
   return { ...r.valor, dados, tiradas };
 }
@@ -52,5 +59,61 @@ describe('IA de la Generala', () => {
       'azar-gen',
     );
     expect(r.ganadas).toBeGreaterThan(180);
+  });
+});
+
+describe('IA del Yacht', () => {
+  it('apunta la escalera mayor', () => {
+    expect(decide(tirado([2, 3, 4, 5, 6], 1, YACHT))).toEqual({
+      tipo: 'anotar',
+      categoria: 'escaleraMayor',
+    });
+  });
+
+  it('apunta el Yacht, también la difícil', () => {
+    for (const ia of [iaGeneralaBasica, IAS.generala.dificil]) {
+      expect(decide(tirado([4, 4, 4, 4, 4], 2, YACHT), ia)).toEqual({
+        tipo: 'anotar',
+        categoria: 'yacht',
+      });
+    }
+  });
+
+  it('guarda una escalera casi hecha', () => {
+    expect(decide(tirado([1, 2, 3, 4, 6], 1, YACHT))).toEqual({
+      tipo: 'tirar',
+      guardar: [0, 1, 2, 3],
+    });
+  });
+
+  it('gana casi siempre a la aleatoria', () => {
+    const r = duelo(
+      generala,
+      YACHT,
+      IAS.generala.normal,
+      aleatorio<VistaGenerala, AccionGenerala>(),
+      200,
+      unoContraTodos(2),
+      'azar-yacht',
+    );
+    expect(r.ganadas).toBeGreaterThan(180);
+  });
+
+  it.each<[string, ConfigGenerala]>([
+    ['a 2', YACHT],
+    ['a 4', { jugadores: 4, servidaGana: false, reglas: 'yacht' }],
+  ])('las partidas terminan %s con todos los niveles', (_, config) => {
+    for (const ia of [IAS.generala.facil, IAS.generala.normal, IAS.generala.dificil]) {
+      const r = duelo(
+        generala,
+        config,
+        ia,
+        IAS.generala.normal,
+        1,
+        unoContraTodos(config.jugadores),
+        `fin-yacht-${config.jugadores}`,
+      );
+      expect(r.partidas).toBe(1);
+    }
   });
 });

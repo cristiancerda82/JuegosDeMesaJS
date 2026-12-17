@@ -115,6 +115,10 @@ export const TABLERO = {
       titulo: 'El full, servido o no',
       etiquetas: ['Full en la segunda tirada', 'Full servido'],
     },
+    yacht: {
+      descripcion: 'Lo que valen las jugadas en las casillas del Yacht.',
+      titulo: 'Las casillas del Yacht',
+    },
   },
   domino: {
     puntos: {

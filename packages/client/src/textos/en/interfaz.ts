@@ -478,6 +478,8 @@ export const INTERFAZ = {
     negras: 'Who plays black',
     servidaGana: 'A natural generala wins',
     servidaGanaDesc: 'Five of a kind on the first roll of a turn wins the game outright.',
+    reglasGenerala: 'Rules',
+    reglasGeneralaN: { generala: 'Generala', yacht: 'Yacht' } as Record<string, string>,
     volar: 'Fly with three pieces',
     volarDesc: 'With only three pieces left, they can move to any free point.',
     variante: 'Variant',

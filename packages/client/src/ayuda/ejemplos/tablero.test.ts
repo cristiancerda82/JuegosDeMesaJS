@@ -62,6 +62,7 @@ import {
   MESA_DONDE_TREN,
   FICHAS_PUNTOS,
   JUGADAS_GENERALA,
+  JUGADAS_YACHT,
   partidaPastor,
   TABLERO,
 } from './tablero';
@@ -462,6 +463,22 @@ test('Generala: lo que vale cada jugada y el full servido, como en el motor', ()
     T.ayuda.puntos(full(1)),
   ]);
   expect(full(1) - full(2)).toBe(5);
+});
+
+test('Yacht: lo que vale cada jugada en sus casillas, como en el motor', () => {
+  const yacht = tablero.ejemplo('generala', 'yacht', 'tabla');
+  const r = generala.crear({ jugadores: 2, servidaGana: true, reglas: 'yacht' }, 'ejemplo-yacht');
+  if (!r.ok) throw new Error(r.error);
+  JUGADAS_YACHT.forEach(([dados, categoria], i) => {
+    const tras = generala.transicion({ ...r.valor, dados, tiradas: 1 }, 0, {
+      tipo: 'anotar',
+      categoria,
+    });
+    expect(yacht.filas[i]![1]).toBe(T.ayuda.puntos(tras.hojas[0]![categoria]!));
+  });
+  expect(yacht.filas.map((f) => f[1])).toEqual(
+    [21, 16, 30, 30, 17, 50].map((n) => T.ayuda.puntos(n)),
+  );
 });
 
 test('Farkle: la puntuación y el turno con farkle, como en el motor', () => {

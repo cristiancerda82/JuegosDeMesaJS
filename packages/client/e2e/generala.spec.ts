@@ -1,5 +1,6 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
-import { abrirJuego, elegirJuegoDeSala, empezarRed } from './menu';
+import { esFull, generala, VERSION_MOTOR, type ConfigGenerala } from '@juegos/engine';
+import { abrirJuego, elegir, elegirJuegoDeSala, empezarRed } from './menu';
 
 // Generala (spec juego-generala y mesa-cliente).
 
@@ -136,4 +137,89 @@ test('Generala en red: el otro ve la tirada', async ({ browser }) => {
   await empieza.getByTestId('tirar').click();
   await expect(otro.getByTestId('aviso')).toContainText('tira los dados');
   expect(await valor(otro, 0)).toBe(await valor(empieza, 0));
+});
+
+// Yacht (change opcion-yacht-generala).
+
+const YACHT: ConfigGenerala = { jugadores: 2, servidaGana: true, reglas: 'yacht' };
+
+test('elegir el Yacht oculta la generala servida y da la hoja de 12 casillas', async ({ page }) => {
+  await page.goto('./?rapido');
+  await abrirJuego(page, 'generala');
+  await expect(page.getByTestId('generala-reglas-generala')).toBeChecked();
+  await elegir(page.getByTestId('generala-reglas-yacht'));
+  await expect(page.getByTestId('opcion-servida')).toHaveCount(0);
+  await page.getByTestId('empezar').click();
+  await expect(page.getByTestId('reglas-yacht')).toBeVisible();
+  const hoja = page.getByTestId('hoja-generala');
+  await expect(hoja.locator('tbody tr:not(.total)')).toHaveCount(12);
+  await expect(hoja).toContainText('Escalera mayor');
+  await expect(hoja).toContainText('A elegir');
+  await expect(hoja).not.toContainText('Doble generala');
+  await page.getByTestId('tirar').click();
+  await expect(page.getByTestId('anotar-eleccion')).toBeVisible();
+  await page.screenshot({ path: `test-results/yacht-mesa-${page.viewportSize()!.width}.png` });
+});
+
+test('apuntar un full del Yacht con lo que muestra la casilla', async ({ page }) => {
+  // Una semilla cuya primera tirada es un full.
+  let semilla = '';
+  let dados: readonly number[] = [];
+  for (let s = 0; semilla === '' && s < 5000; s++) {
+    const r = generala.crear(YACHT, `e2e-yacht-${s}`);
+    if (!r.ok) throw new Error(r.error);
+    const tras = generala.transicion(r.valor, 0, { tipo: 'tirar', guardar: [] });
+    if (esFull(tras.dados)) [semilla, dados] = [`e2e-yacht-${s}`, tras.dados];
+  }
+  await page.goto('./?rapido');
+  await page.evaluate((g) => localStorage.setItem('juegos-de-mesa/partida', JSON.stringify(g)), {
+    version: 1,
+    motor: VERSION_MOTOR,
+    juego: 'generala',
+    config: YACHT,
+    semilla,
+    jugadas: [{ asiento: 0, accion: { tipo: 'tirar', guardar: [] } }],
+    tiempoMs: 0,
+    nivel: 'normal',
+  });
+  await page.reload();
+  await page.getByRole('button', { name: 'Continuar' }).click();
+  const suma = String(dados.reduce((a, b) => a + b, 0));
+  await expect(page.getByTestId('anotar-full')).toHaveText(suma);
+  await page.getByTestId('anotar-full').click();
+  await expect(page.getByTestId('hoja-0-full')).toHaveText(suma);
+});
+
+test('el buscador encuentra la Generala por «yacht»', async ({ page }) => {
+  await page.goto('./?rapido');
+  await page.getByTestId('buscar').fill('yacht');
+  await expect(page.getByTestId('juego-generala')).toBeVisible();
+});
+
+test('la guía explica el Yacht con su ejemplo', async ({ page }) => {
+  await page.goto('./?rapido');
+  await abrirJuego(page, 'generala');
+  await page.getByTestId('ver-ayuda').click();
+  const guia = page.getByTestId('como-se-juega');
+  await expect(guia).toContainText('El Yacht');
+  await expect(guia.getByTestId('ejemplo-yacht')).toContainText('A elegir (6 5 3 2 1)');
+  await expect(guia.getByTestId('ejemplo-yacht')).toContainText('21 puntos');
+});
+
+test('Yacht en red: los dos tienen la hoja del Yacht', async ({ browser }) => {
+  const ana = await jugador(browser, 'Ana');
+  const luis = await jugador(browser, 'Luis');
+  await ana.getByTestId('crear-sala').click();
+  await elegirJuegoDeSala(ana, 'generala');
+  await elegir(ana.getByTestId('generala-reglas-yacht'));
+  await ana.getByTestId('empezar').click();
+  const codigo = (await ana.getByTestId('codigo-sala').textContent())!;
+  await luis.getByTestId('codigo').fill(codigo.toLowerCase());
+  await luis.getByTestId('unirse').click();
+  await expect(luis.getByTestId('sala-espera')).toBeVisible();
+  await empezarRed(ana);
+  for (const p of [ana, luis]) {
+    await expect(p.getByTestId('reglas-yacht')).toBeVisible();
+    await expect(p.getByTestId('hoja-generala').locator('tbody tr:not(.total)')).toHaveCount(12);
+  }
 });

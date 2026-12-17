@@ -445,6 +445,7 @@ const OTROS_NOMBRES: Partial<Record<IdJuego, readonly string[]>> = {
   trenMexicano: ['Mexican Train', 'Trem mexicano', 'Doble 12'],
   garrafina: ['Dominó en cruz', 'Cross dominoes', 'Dominó em cruz'],
   poquerDados: ['Dados de póquer', 'Poker dice', 'Dados de pôquer'],
+  generala: ['Yacht'],
   dudo: ['Dados mentirosos', "Liar's dice", 'Dado mentiroso'],
   farkle: ['Diez mil', 'Zilch', 'Dez mil', '10.000'],
 };

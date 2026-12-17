@@ -478,6 +478,8 @@ export const INTERFAZ = {
     negras: 'Quem joga com as pretas',
     servidaGana: 'A general servida ganha',
     servidaGanaDesc: 'Cinco iguais no primeiro lançamento do turno ganham a partida na hora.',
+    reglasGenerala: 'Regras',
+    reglasGeneralaN: { generala: 'General', yacht: 'Yacht' } as Record<string, string>,
     volar: 'Voar com três peças',
     volarDesc: 'Com só três peças, podem mover-se para qualquer ponto livre.',
     variante: 'Variante',

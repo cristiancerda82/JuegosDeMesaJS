@@ -307,7 +307,10 @@
   $effect(() => {
     if (garrafinaConfig.jugadores !== 3) garrafinaConfig.trueque = false;
   });
-  let generalaConfig: Editable<ConfigGenerala> = $state({ ...JUEGOS.generala.configPorDefecto });
+  let generalaConfig: Editable<ConfigGenerala> = $state({
+    ...JUEGOS.generala.configPorDefecto,
+    reglas: 'generala',
+  });
   let poquerConfig: Editable<ConfigPoquerDados> = $state({ ...JUEGOS.poquerDados.configPorDefecto, comodin: false });
   let dudoConfig: Editable<ConfigDudo> = $state({ ...JUEGOS.dudo.configPorDefecto, calzar: false });
   let farkleConfig: Editable<ConfigFarkle> = $state({ ...JUEGOS.farkle.configPorDefecto, robar: false });
@@ -1041,9 +1044,16 @@
           <label><input type="radio" bind:group={generalaConfig.jugadores} value={j} data-testid="generala-jugadores-{j}" /> {T.opciones.jugadoresN(j)}</label>
         {/each}
       </Eleccion>
-      <Interruptor titulo={T.opciones.servidaGana} descripcion={T.opciones.servidaGanaDesc}>
-        <input type="checkbox" role="switch" bind:checked={generalaConfig.servidaGana} data-testid="opcion-servida" />
-      </Interruptor>
+      <Eleccion titulo={T.opciones.reglasGenerala} testid="generala-reglas">
+        {#each ['generala', 'yacht'] as const as r (r)}
+          <label><input type="radio" bind:group={generalaConfig.reglas} value={r} data-testid="generala-reglas-{r}" /> {T.opciones.reglasGeneralaN[r]}</label>
+        {/each}
+      </Eleccion>
+      {#if generalaConfig.reglas !== 'yacht'}
+        <Interruptor titulo={T.opciones.servidaGana} descripcion={T.opciones.servidaGanaDesc}>
+          <input type="checkbox" role="switch" bind:checked={generalaConfig.servidaGana} data-testid="opcion-servida" />
+        </Interruptor>
+      {/if}
     {:else if juego === 'poquerDados'}
       <Eleccion titulo={T.opciones.jugadores} testid="poquer-jugadores">
         {#each [2, 3, 4, 5, 6] as const as j (j)}

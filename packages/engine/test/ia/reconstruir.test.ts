@@ -206,6 +206,9 @@ import { poquerDados } from '../../src/juegos/poquer-dados';
 import { iaFarkleBasica } from '../../src/ia/farkle-basica';
 import { reconstruirFarkle } from '../../src/ia/reconstruir/farkle';
 import { farkle } from '../../src/juegos/farkle';
+import { iaGeneralaBasica } from '../../src/ia/generala-basica';
+import { reconstruirGenerala } from '../../src/ia/reconstruir/generala';
+import { CONFIG_GENERALA_POR_DEFECTO, generala } from '../../src/juegos/generala';
 import { iaBostonBasica } from '../../src/ia/boston-basica';
 import { reconstruirBoston } from '../../src/ia/reconstruir/boston';
 import { boston } from '../../src/juegos/boston';
@@ -2450,5 +2453,11 @@ describirReconstruccion(farkle, reconstruirFarkle, {
     { jugadores: 5, meta: 5000, robar: true },
   ],
   base: iaFarkleBasica,
+  partidas: 2,
+});
+
+describirReconstruccion(generala, reconstruirGenerala, {
+  configs: [CONFIG_GENERALA_POR_DEFECTO, { jugadores: 3, servidaGana: false, reglas: 'yacht' }],
+  base: iaGeneralaBasica,
   partidas: 2,
 });

@@ -1,7 +1,11 @@
+import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
+  CATEGORIAS_GENERALA,
+  CATEGORIAS_YACHT,
   CONFIG_GENERALA_POR_DEFECTO,
   generala,
+  type ConfigGenerala,
   hojaVaciaGenerala,
   puntosGenerala,
   type EstadoGenerala,
@@ -29,6 +33,8 @@ describirContrato(generala, {
     CONFIG_GENERALA_POR_DEFECTO,
     { jugadores: 3, servidaGana: false },
     { jugadores: 4, servidaGana: true },
+    { jugadores: 2, servidaGana: true, reglas: 'yacht' },
+    { jugadores: 4, servidaGana: false, reglas: 'yacht' },
   ],
   cartasOcultas: () => [],
   pasosMaximos: 400,
@@ -164,5 +170,87 @@ describe('Vista de la Generala', () => {
     expect(v).not.toHaveProperty('azar');
     expect({ ...generala.vistaDe(e, 0), asiento: 1 }).toEqual(v);
     expect(v.dados).toEqual(e.dados);
+  });
+});
+
+const YACHT: ConfigGenerala = { jugadores: 2, servidaGana: true, reglas: 'yacht' };
+const yacht = (dados: string, categoria: Parameters<typeof puntosGenerala>[1], tiradas = 2) => {
+  const e = { ...nueva('yacht', YACHT), dados: [...dados].map(Number), tiradas };
+  return generala.transicion(e, 0, { tipo: 'anotar', categoria }).hojas[0]![categoria];
+};
+
+describe('Reglas del Yacht', () => {
+  it('sin la opción la hoja es la de la Generala', () => {
+    expect(Object.keys(nueva().hojas[0]!)).toEqual([...CATEGORIAS_GENERALA]);
+    expect(Object.keys(nueva('y', YACHT).hojas[0]!)).toEqual([...CATEGORIAS_YACHT]);
+    expect(generala.crear({ ...YACHT, reglas: 'otro' as 'yacht' }, 's').ok).toBe(false);
+  });
+
+  it('valen lo de la spec', () => {
+    expect(yacht('66622', 'full')).toBe(22);
+    expect(yacht('55553', 'poker')).toBe(20);
+    expect(yacht('44444', 'poker')).toBe(16);
+    expect(yacht('44444', 'full')).toBe(0);
+    expect(yacht('23456', 'escaleraMayor')).toBe(30);
+    expect(yacht('23456', 'escaleraMenor')).toBe(0);
+    expect(yacht('15243', 'escaleraMenor')).toBe(30);
+    expect(yacht('65321', 'eleccion')).toBe(17);
+    expect(yacht('33333', 'yacht')).toBe(50);
+    expect(yacht('33332', 'yacht')).toBe(0);
+    expect(yacht('44426', 'n4')).toBe(12);
+  });
+
+  it('no hay servidas: un full o un Yacht de la primera tirada valen lo mismo', () => {
+    expect(yacht('66622', 'full', 1)).toBe(22);
+    const e = { ...nueva('yacht', YACHT), dados: [5, 5, 5, 5, 5], tiradas: 1 };
+    const tras = generala.transicion(e, 0, { tipo: 'anotar', categoria: 'yacht' });
+    expect(tras.hojas[0]!.yacht).toBe(50);
+    expect(tras.servida).toBe(null);
+    expect(generala.resultado(tras)).toBe(null);
+  });
+
+  it('solo se apunta en las casillas del Yacht', () => {
+    const e = { ...nueva('yacht', YACHT), dados: [1, 2, 3, 4, 5], tiradas: 3 };
+    const casillas = generala
+      .accionesLegales(e, 0)
+      .flatMap((a) => (a.tipo === 'anotar' ? [a.categoria] : []));
+    expect(casillas).toEqual([...CATEGORIAS_YACHT]);
+  });
+
+  it('cada casilla vale lo que dice la tabla, y «a elegir» siempre la suma', () => {
+    fc.assert(
+      fc.property(fc.array(fc.integer({ min: 1, max: 6 }), { minLength: 5, maxLength: 5 }), (d) => {
+        const hoja = hojaVaciaGenerala(YACHT);
+        const p = (c: Parameters<typeof puntosGenerala>[1]) =>
+          puntosGenerala(d, c, false, hoja, 'yacht');
+        const suma = d.reduce((a, b) => a + b, 0);
+        const cuenta = (v: number) => d.filter((x) => x === v).length;
+        const ordenados = [...d].sort().join('');
+        const repetidos = [1, 2, 3, 4, 5, 6]
+          .map(cuenta)
+          .filter((n) => n > 0)
+          .sort();
+        expect(p('eleccion')).toBe(suma);
+        for (let v = 1; v <= 6; v++) expect(p(`n${v}` as 'n1')).toBe(v * cuenta(v));
+        expect(p('full')).toBe(repetidos.join() === '2,3' ? suma : 0);
+        const cuatro = [1, 2, 3, 4, 5, 6].find((v) => cuenta(v) >= 4);
+        expect(p('poker')).toBe(cuatro ? 4 * cuatro : 0);
+        expect(p('escaleraMenor')).toBe(ordenados === '12345' ? 30 : 0);
+        expect(p('escaleraMayor')).toBe(ordenados === '23456' ? 30 : 0);
+        expect(p('yacht')).toBe(repetidos.length === 1 ? 50 : 0);
+      }),
+    );
+  });
+
+  it('termina cuando todos han llenado sus 12 casillas', () => {
+    let e = nueva('fin-yacht', YACHT);
+    for (let paso = 0; paso < 200 && generala.resultado(e) === null; paso++) {
+      const acciones = generala.accionesLegales(e, e.turno);
+      const accion = acciones.find((a) => a.tipo === 'anotar') ?? acciones[0]!;
+      e = generala.transicion(e, e.turno, accion);
+    }
+    expect(e.hojas.every((h) => Object.values(h).length === 12)).toBe(true);
+    expect(e.hojas.every((h) => Object.values(h).every((p) => p !== null))).toBe(true);
+    expect(generala.resultado(e)).not.toBe(null);
   });
 });
