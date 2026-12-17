@@ -1,5 +1,9 @@
 import type { Textos } from '../../textos';
 
+/** Un número con separador de miles: «10.000». */
+const milesFarkle = (n: number, separador: string) =>
+  String(n).replace(/\B(?=(\d{3})+(?!\d))/g, separador);
+
 /** Português: menu, opções e a tela comum da partida. */
 export const INTERFAZ = {
   app: { titulo: 'Jogos de Cartas', subtitulo: 'Jogos de cartas para jogar em qualquer lugar' },
@@ -98,6 +102,9 @@ export const INTERFAZ = {
     dudo: 'Dudo',
     dudoDesc:
       'Cinco dados sob o copo de cada jogador, de 2 a 6: aposte quantos há de um número em toda a mesa, com os ases de coringa, ou duvide da aposta anterior. Quem perde todos os dados fica de fora.',
+    farkle: 'Farkle',
+    farkleDesc:
+      'Seis dados, de 2 a 6 jogadores: separe os que pontuam, jogue de novo o resto ou pare antes que um lance sem pontos zere a sua vez. Ganha quem chega antes a 10.000.',
     garrafina: 'Garrafina',
     garrafinaDesc:
       'Dominó em cruz de 3 ou 4 jogadores: aumente seu braço a partir do duplo central, aproveite o braço livre do seu vizinho e ganhe a mão para marcar os pontos dos outros.',
@@ -596,6 +603,11 @@ export const INTERFAZ = {
     calzar: 'Dizer que é exata',
     calzarDesc:
       'Na sua vez você pode dizer que a aposta é exata: se acertar, recupera um dado e, se não, perde um.',
+    metaFarkle: 'Meta',
+    metaFarkleN: (m: number) => `A ${milesFarkle(m, '.')} pontos`,
+    robarFarkle: 'Ficar com os pontos',
+    robarFarkleDesc:
+      'Depois de um farkle, o seguinte fica com os pontos perdidos se o seu primeiro lance pontuar.',
     truequeGarrafina: 'Troca',
     truequeGarrafinaDesc:
       'Depois da saída, uma vez por mão, é possível trocar as peças pelo monte; se quem troca não ganha a mão, ela vale o dobro.',

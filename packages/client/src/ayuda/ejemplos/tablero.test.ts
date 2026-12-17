@@ -21,6 +21,10 @@ import {
   JUGADAS_POQUER,
   valorJugadaPoquer,
   dudo,
+  farkle,
+  indicesCanonicosFarkle,
+  puntuaFarkle,
+  type EstadoFarkle,
   type EstadoDudo,
   ponerEnBrazo,
   type EstadoGarrafina,
@@ -47,6 +51,8 @@ import {
   APUESTA_DUDAR,
   CASOS_DUDAR,
   resultadoDudar,
+  puntosTurnoFarkle,
+  TURNO_FARKLE,
   CIERRE_MATADOR,
   CIERRE_NOSOTROS,
   EXTREMOS_SUMA_MATADOR,
@@ -456,6 +462,34 @@ test('Generala: lo que vale cada jugada y el full servido, como en el motor', ()
     T.ayuda.puntos(full(1)),
   ]);
   expect(full(1) - full(2)).toBe(5);
+});
+
+test('Farkle: la puntuación y el turno con farkle, como en el motor', () => {
+  const puntuacion = tablero.ejemplo('farkle', 'puntuacion', 'tabla');
+  expect(puntuacion.filas.map((f) => f[1])).toEqual([
+    ...['100', '50', '150', '200', '600', '1.000', '1.100', '250', '1.000'],
+    T.ayuda.ejemplos.farkle.puntuacion.no,
+  ]);
+
+  // Cada tirada que puntúa: plantarse con lo apartado apunta lo que dice el ejemplo.
+  expect(puntosTurnoFarkle()).toEqual([150, 350, null]);
+  let puntosTurno = 0;
+  TURNO_FARKLE.forEach(({ tirada, aparta }, k) => {
+    if (puntosTurnoFarkle()[k] === null) {
+      expect(puntuaFarkle(tirada)).toBe(false);
+      return;
+    }
+    const r = farkle.crear({ jugadores: 2, meta: 10000 }, 'ejemplo-farkle');
+    if (!r.ok) throw new Error(r.error);
+    const e: EstadoFarkle = { ...r.valor, dados: tirada, puntosTurno, entrado: [true, true] };
+    const apartar = indicesCanonicosFarkle(tirada, aparta);
+    expect(farkle.accionesLegales(e, 0)).toContainEqual({ tipo: 'plantarse', apartar });
+    const tras = farkle.transicion(e, 0, { tipo: 'plantarse', apartar });
+    expect(tras.marcador[0]).toBe(puntosTurnoFarkle()[k]);
+    puntosTurno = tras.marcador[0]!;
+  });
+  const turno = tablero.ejemplo('farkle', 'turno', 'tabla');
+  expect(turno.filas[2]![1]).toBe(T.ayuda.ejemplos.farkle.turno.farkle('350'));
 });
 
 test('todos los ejemplos de tablero están comprobados', () => {

@@ -958,6 +958,74 @@ export const PARTE11 = {
     },
   ],
 
+  farkle: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'It is played with six dice by 2 to 6 players, each for themselves. On your turn you roll the dice, set aside the ones that score and decide whether to keep rolling or bank. The first to reach 10,000 points (or 5,000 in the short game) wins.',
+      ],
+    },
+    {
+      titulo: 'The turn',
+      texto: [
+        'You start by rolling all six dice. From each roll you must set aside at least one scoring die, and you can set aside as many of the scoring ones as you like. Then you choose: roll the remaining dice to add more, or bank and score the turn’s points.',
+        'If you set aside all six, you roll all six again and keep adding in the same turn.',
+      ],
+    },
+    {
+      titulo: 'Scoring',
+      texto: [
+        'Each 1 is worth 100 and each 5 is worth 50. Three of a kind from the same roll are worth 100 times their number (three 4s are 400), except three 1s, which are worth 1,000. A straight from 1 to 6 is worth 1,000. Other single dice don’t score and can’t be set aside.',
+        'Only what comes up in the same roll counts: two 2s from one roll and one from the next are not three of a kind.',
+      ],
+      ejemplos: ['puntuacion'],
+    },
+    {
+      titulo: 'The farkle',
+      texto: [
+        'If a roll has no scoring die, it is a farkle: you lose the turn’s points and the turn passes to the next player.',
+        'Three farkles in a row also take 1,000 points off your score, which never goes below 0, and the count starts again. Banking resets it.',
+      ],
+      ejemplos: ['turno'],
+    },
+    {
+      titulo: 'Getting on the board',
+      texto: [
+        'To score for the first time you need at least 500 points in one turn. Until then you can’t bank with less and you keep rolling. Once you’re on the board, you can bank with any amount.',
+      ],
+    },
+    {
+      titulo: 'Keeping the points',
+      texto: [
+        'This is an option: after a farkle, the next player can keep the lost points. If their first roll scores, they add them to their turn; if it is a farkle, those are lost too.',
+      ],
+    },
+    {
+      titulo: 'The end',
+      texto: ['The game ends as soon as someone reaches the target when banking, and they win.'],
+    },
+    {
+      titulo: 'At the table',
+      texto: [
+        'At the top are everyone’s scores, with who isn’t on the board yet and their farkles in a row. Tap the dice you want to set aside: below you can see what they’re worth. “Roll” sets aside your choice and rolls the rest, and “Bank” adds it to your score; the buttons only light up if your choice scores. The dice set aside this turn stay in view.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'Set aside only what you need when you have many dice left: sometimes it is better to set aside a 1 and roll five than to set aside a 1 and a 5 and roll four.',
+        'With one or two dice left to roll, a farkle is very likely: bank if you already have a few hundred points. With all six dice back, keep rolling.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'It is a dice game of uncertain origin played in many countries under names such as Ten Thousand, Zilch or Hot dice, each with its own scoring. Here we follow the most widespread one, with 500 to get on the board and the penalty for three farkles, and keeping the points as an option.',
+      ],
+    },
+  ],
+
   dudo: [
     {
       titulo: 'The goal',

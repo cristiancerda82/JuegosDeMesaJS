@@ -156,6 +156,11 @@ const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>>
     dudar: 'duda de la apuesta',
     calzar: 'calza la apuesta',
   },
+  farkle: {
+    tirar: 'tira los seis dados',
+    seguir: 'aparta lo que puntúa y sigue tirando',
+    plantarse: 'aparta lo que puntúa y plántate',
+  },
   generala: { tirar: 'vuelve a tirar', anotar: 'apunta en la casilla resaltada' },
   domino: { poner: 'pon la ficha resaltada', robar: 'roba del pozo' },
   matador: { poner: 'pon la ficha resaltada', robar: 'roba del pozo' },
@@ -300,6 +305,11 @@ const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> 
     apostar: 'es la apuesta más probable con tus dados',
     dudar: 'es más probable que la apuesta sea falsa',
     calzar: 'es probable que haya justo esos dados',
+  },
+  farkle: {
+    tirar: 'hay que empezar tirando',
+    seguir: 'te quedan dados de sobra para sumar más',
+    plantarse: 'con los dados que quedan, el farkle es muy probable',
   },
   generala: {
     tirar: 'aún puedes mejorar la jugada',
@@ -644,6 +654,11 @@ const ACCIONES_RIVAL_JUEGO: Partial<
     dudar: ['duda de la apuesta', 'cree que no hay tantos'],
     calzar: ['calza la apuesta', 'cree que hay justo esos'],
   },
+  farkle: {
+    tirar: ['tira los dados', 'empieza su turno'],
+    seguir: ['sigue tirando', 'cree que puede sumar más'],
+    plantarse: ['se planta', 'no quiere arriesgar lo del turno'],
+  },
   generala: {
     tirar: ['vuelve a tirar', 'busca una jugada mejor'],
     anotar: ['apunta en su hoja', 'es lo que más le rinde'],
@@ -928,6 +943,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Garrafina: pon siempre que puedas en tu brazo, suelta pronto las fichas pesadas y quédate con fichas que sigan tu brazo; si tu vecino pasa, su brazo libre te da otra salida.',
   poquerDados:
     'Póquer de dados: guarda tu grupo más alto y vuelve a tirar el resto. Si no abres, plántate en cuanto ganes a la mejor jugada de la mesa; si abres, plantarte pronto con una buena jugada deja a los demás con menos tiradas.',
+  farkle:
+    'Farkle: aparta los 1, los 5 y los tríos; con muchos dados por tirar, a veces conviene apartar solo un 1. Con uno o dos dados, plántate si ya tienes unos cientos, y no olvides que para entrar hacen falta 500 en un turno.',
   dudo: 'Dudo: cuenta tus dados del número y tus ases, y espera un tercio de los dados ocultos; duda cuando la apuesta pasa mucho de eso. Al subir, apuesta al número del que más tienes, y fíjate en lo que apuestan los demás: suelen tener algo de lo que dicen.',
   generala:
     'Generala: guarda los dados del número que más se repite y no taches pronto la generala ni el póker. Si tienes que tachar, empieza por los unos.',

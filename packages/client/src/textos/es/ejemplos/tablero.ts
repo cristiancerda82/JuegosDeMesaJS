@@ -65,6 +65,20 @@ export const TABLERO = {
       empate: 'Empate: tirada de desempate',
     },
   },
+  farkle: {
+    puntuacion: {
+      descripcion: 'Lo que valen unos dados apartados de una misma tirada.',
+      titulo: 'La puntuación',
+      no: 'No se puede apartar: el 3 no puntúa',
+    },
+    turno: {
+      descripcion: 'Un turno que termina en farkle.',
+      titulo: 'Un turno',
+      fila: (k: number, dados: string) => `Tirada ${k}: ${dados}`,
+      aparta: (dados: string, total: string) => `Aparta ${dados}: ${total} en el turno`,
+      farkle: (total: string) => `¡Farkle! Pierde los ${total} del turno`,
+    },
+  },
   dudo: {
     subidas: {
       descripcion: 'Si una apuesta puede subir a otra, en una ronda normal con 20 dados.',

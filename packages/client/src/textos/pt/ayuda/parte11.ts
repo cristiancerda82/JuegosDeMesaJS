@@ -958,6 +958,74 @@ export const PARTE11 = {
     },
   ],
 
+  farkle: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Joga-se com seis dados, de 2 a 6 jogadores, cada um por si. Na sua vez você joga os dados, separa os que pontuam e decide se continua jogando ou se para. Ganha quem chega antes a 10.000 pontos (ou a 5.000 na partida curta).',
+      ],
+    },
+    {
+      titulo: 'A vez',
+      texto: [
+        'Você começa jogando os seis dados. De cada lance é preciso separar pelo menos um dado que pontue, e você pode separar quantos quiser dos que pontuam. Depois você escolhe: jogar os dados que sobram para somar mais ou parar e marcar os pontos da vez.',
+        'Se você separar os seis, joga os seis de novo e continua somando na mesma vez.',
+      ],
+    },
+    {
+      titulo: 'A pontuação',
+      texto: [
+        'Cada 1 vale 100 e cada 5 vale 50. Três dados iguais de um mesmo lance valem 100 vezes o seu número (três 4 são 400), menos três 1, que valem 1.000. A sequência do 1 ao 6 vale 1.000. Os outros dados soltos não pontuam e não podem ser separados.',
+        'Só conta o que sai num mesmo lance: dois 2 de um lance e um do seguinte não são uma trinca.',
+      ],
+      ejemplos: ['puntuacion'],
+    },
+    {
+      titulo: 'O farkle',
+      texto: [
+        'Se um lance não tem nenhum dado que pontue, é um farkle: você perde os pontos da vez e a vez passa para o seguinte.',
+        'Três farkles seguidos tiram também 1.000 pontos do placar, que nunca fica abaixo de 0, e a contagem recomeça. Parar a zera.',
+      ],
+      ejemplos: ['turno'],
+    },
+    {
+      titulo: 'A entrada',
+      texto: [
+        'Para marcar pela primeira vez você precisa de pelo menos 500 pontos numa vez. Até lá não pode parar com menos e continua jogando. Depois de entrar, pode parar com qualquer valor.',
+      ],
+    },
+    {
+      titulo: 'Ficar com os pontos',
+      texto: [
+        'É uma opção: depois de um farkle, o seguinte pode ficar com os pontos perdidos. Se o seu primeiro lance pontuar, ele os soma aos da sua vez; se for farkle, eles também se perdem.',
+      ],
+    },
+    {
+      titulo: 'O final',
+      texto: ['A partida termina assim que alguém chega à meta ao parar, e ganha.'],
+    },
+    {
+      titulo: 'Na mesa',
+      texto: [
+        'No alto fica o placar de todos, com quem ainda não entrou e os seus farkles seguidos. Toque os dados que quer separar: embaixo você vê quanto valem. “Jogar” separa o escolhido e joga o resto, e “Parar” soma ao placar; os botões só se ativam se o escolhido pontuar. Os dados separados na vez ficam à vista.',
+      ],
+    },
+    {
+      titulo: 'Dicas',
+      texto: [
+        'Separe só o necessário quando ainda tiver muitos dados: às vezes é melhor separar um 1 e jogar cinco do que separar um 1 e um 5 e jogar quatro.',
+        'Com um ou dois dados para jogar, o farkle é muito provável: pare se já tiver algumas centenas de pontos. Com os seis dados de novo, continue jogando.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'É um jogo de dados de origem incerta que se joga em muitos países com nomes como Dez mil, Zilch ou Hot dice, cada um com a sua pontuação. Aqui segue-se a mais difundida, com a entrada de 500 e a penalidade dos três farkles, e ficar com os pontos como opção.',
+      ],
+    },
+  ],
+
   dudo: [
     {
       titulo: 'O objetivo',

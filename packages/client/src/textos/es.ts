@@ -10,6 +10,10 @@ function formatoValor(medios: number): string {
 
 /** Un número con el signo menos tipográfico, como en el resto de marcadores. */
 const conSigno = (n: number) => (n < 0 ? `−${-n}` : `${n}`);
+
+/** Un número con separador de miles: «10.000». */
+const milesFarkle = (n: number, separador: string) =>
+  String(n).replace(/\B(?=(\d{3})+(?!\d))/g, separador);
 const fichasConSigno = (n: number) =>
   n === 1 || n === -1 ? `${conSigno(n)} ficha` : `${conSigno(n)} fichas`;
 
@@ -181,6 +185,9 @@ export const ES = {
     dudo: 'Dudo',
     dudoDesc:
       'Cinco dados bajo el cubilete por jugador, de 2 a 6: apuesta cuántos hay de un número en toda la mesa, con los ases de comodín, o duda de la apuesta del anterior. Quien pierde todos sus dados queda fuera.',
+    farkle: 'Farkle',
+    farkleDesc:
+      'Seis dados, de 2 a 6 jugadores: aparta los que puntúan, sigue tirando el resto o plántate antes de que una tirada sin puntos te deje el turno a cero. Gana quien llega antes a 10.000.',
     garrafina: 'Garrafina',
     garrafinaDesc:
       'Dominó en cruz de 3 o 4 jugadores: alarga tu brazo desde el doble central, aprovecha el brazo libre de tu vecino y gana la mano para sumar los puntos de los demás.',
@@ -683,6 +690,11 @@ export const ES = {
     calzar: 'Calzar',
     calzarDesc:
       'En tu turno puedes decir que la apuesta es exacta: si aciertas recuperas un dado y, si no, pierdes uno.',
+    metaFarkle: 'Meta',
+    metaFarkleN: (m: number) => `A ${milesFarkle(m, '.')} puntos`,
+    robarFarkle: 'Quedarse con los puntos',
+    robarFarkleDesc:
+      'Tras un farkle, el siguiente se queda con los puntos que se perdieron si su primera tirada puntúa.',
     truequeGarrafina: 'Trueque',
     truequeGarrafinaDesc:
       'Tras la salida, una vez por mano, se pueden cambiar las fichas por el montón; si quien cambia no gana la mano, vale el doble.',
@@ -3302,6 +3314,47 @@ export const ES = {
     quedasFuera: 'Te quedas fuera',
     siguienteRonda: 'Siguiente ronda',
     clasificacion: 'Clasificación',
+  },
+
+  farkle: {
+    numero: (n: number) => milesFarkle(n, '.'),
+    puntos: (n: number) => `${milesFarkle(n, '.')} puntos`,
+    aMeta: (m: number) => `Partida a ${milesFarkle(m, '.')}`,
+    conRobar: 'Con bote',
+    marcador: 'Marcador',
+    sinEntrar: 'sin entrar',
+    farklesN: (n: number) => (n === 1 ? '1 farkle' : `${n} farkles`),
+    apartados: 'Apartados en el turno',
+    puntosTurno: (n: number) => `Turno: ${milesFarkle(n, '.')}`,
+    tirada: 'La tirada',
+    dado: (valor: number, elegido: boolean) => `Dado: ${valor}${elegido ? ', elegido' : ''}`,
+    tuTurnoTirar: 'Tu turno: tira los seis dados',
+    tuTurnoElegir: 'Tu turno: toca los dados que apartas',
+    turnoDe: (q: string) => `Turno de ${q}`,
+    elige: 'Elige al menos un dado que puntúe',
+    noPuntua: 'Algún dado elegido no puntúa',
+    eleccion: (n: number) => `Lo elegido vale ${milesFarkle(n, '.')}`,
+    faltaEntrada: 'Para plantarte por primera vez necesitas 500 en el turno',
+    tirar: (n: number) => (n === 1 ? 'Tirar 1 dado' : `Tirar ${n} dados`),
+    plantarse: (n: number) => `Plantarse (+${milesFarkle(n, '.')})`,
+    planta: (q: string, n: number) => `${q} se planta y apunta ${milesFarkle(n, '.')}`,
+    plantas: (n: number) => `Te plantas y apuntas ${milesFarkle(n, '.')}`,
+    farkle: (q: string, n: number) =>
+      n > 0
+        ? `¡Farkle! ${q} pierde los ${milesFarkle(n, '.')} del turno`
+        : `¡Farkle! ${q} no apunta nada`,
+    farkleTuyo: (n: number) =>
+      n > 0 ? `¡Farkle! Pierdes los ${milesFarkle(n, '.')} del turno` : '¡Farkle! No apuntas nada',
+    penalizacion: (q: string) => `Tres farkles seguidos: ${q} pierde 1.000 puntos`,
+    penalizacionTuya: 'Tres farkles seguidos: pierdes 1.000 puntos',
+    boteDe: (q: string, n: number) =>
+      `Si la primera tirada de ${q} puntúa, se queda con esos ${milesFarkle(n, '.')}`,
+    boteTuyo: (n: number) =>
+      `Si tu primera tirada puntúa, te quedas con esos ${milesFarkle(n, '.')}`,
+    cobra: (q: string, n: number) => `${q} se queda con los ${milesFarkle(n, '.')} del bote`,
+    cobras: (n: number) => `Te quedas con los ${milesFarkle(n, '.')} del bote`,
+    dadosCalientes: '¡Todos los dados puntuaron! Se vuelven a tirar los seis',
+    clasificacion: 'Puntos',
   },
 
   cuatroEnRaya: {

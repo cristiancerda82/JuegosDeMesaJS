@@ -42,6 +42,7 @@ export const AYUDA = {
     generala: 'Cómo se juega a la Generala',
     poquerDados: 'Cómo se juega al Póquer de dados',
     dudo: 'Cómo se juega al Dudo',
+    farkle: 'Cómo se juega al Farkle',
     reversi: 'Cómo se juega al Reversi',
     molino: 'Cómo se juega al Molino',
     damas: 'Cómo se juega a las Damas',
@@ -4987,6 +4988,74 @@ export const AYUDA = {
       plegada: true,
       texto: [
         'Los dados de póquer, con las figuras de la baraja en lugar de puntos, se usan al menos desde el siglo XIX, y en España son el juego de cubilete de bar por excelencia. Las reglas cambian de un sitio a otro, sobre todo el orden de la escalera y el full y lo que vale el as: aquí se siguen las de la Enciclopedia de los juegos de mesa.',
+      ],
+    },
+  ],
+
+  farkle: [
+    {
+      titulo: 'El objetivo',
+      texto: [
+        'Se juega con seis dados, de 2 a 6 jugadores, cada uno por su cuenta. En tu turno tiras los dados, apartas los que puntúan y decides si sigues tirando o te plantas. Gana quien llega antes a 10.000 puntos (o a 5.000 en la partida corta).',
+      ],
+    },
+    {
+      titulo: 'El turno',
+      texto: [
+        'Empiezas tirando los seis dados. De cada tirada tienes que apartar al menos un dado que puntúe, y puedes apartar todos los que quieras de los que puntúan. Después eliges: tirar los dados que quedan para sumar más o plantarte y apuntar los puntos del turno.',
+        'Si apartas los seis, vuelves a tirar los seis y sigues sumando en el mismo turno.',
+      ],
+    },
+    {
+      titulo: 'La puntuación',
+      texto: [
+        'Cada 1 vale 100 y cada 5 vale 50. Tres dados iguales de una misma tirada valen 100 por su número (tres 4 son 400), salvo tres 1, que valen 1.000. La escalera del 1 al 6 vale 1.000. Los demás dados sueltos no puntúan y no se pueden apartar.',
+        'Solo cuenta lo que sale en una misma tirada: dos 2 de una tirada y uno de la siguiente no son un trío.',
+      ],
+      ejemplos: ['puntuacion'],
+    },
+    {
+      titulo: 'El farkle',
+      texto: [
+        'Si una tirada no tiene ningún dado que puntúe, es un farkle: pierdes los puntos del turno y pasa el turno al siguiente.',
+        'Tres farkles seguidos quitan además 1.000 puntos del marcador, que nunca baja de 0, y la cuenta vuelve a empezar. Plantarse la pone a cero.',
+      ],
+      ejemplos: ['turno'],
+    },
+    {
+      titulo: 'La entrada',
+      texto: [
+        'Para apuntar por primera vez necesitas al menos 500 puntos en un turno. Hasta entonces no puedes plantarte con menos y sigues tirando. Una vez dentro, te puedes plantar con lo que sea.',
+      ],
+    },
+    {
+      titulo: 'Quedarse con los puntos',
+      texto: [
+        'Es una opción: tras un farkle, el siguiente puede quedarse con los puntos que se perdieron. Si su primera tirada puntúa, se los suma a los de su turno; si es farkle, se pierden también.',
+      ],
+    },
+    {
+      titulo: 'El final',
+      texto: ['La partida termina en cuanto alguien llega a la meta al plantarse, y gana él.'],
+    },
+    {
+      titulo: 'En la mesa',
+      texto: [
+        'Arriba está el marcador de todos, con quién no ha entrado aún y sus farkles seguidos. Toca los dados que quieres apartar: abajo ves lo que valen. «Tirar» aparta lo elegido y tira el resto, y «Plantarse» lo suma al marcador; los botones solo se activan si lo elegido puntúa. Los dados apartados del turno se quedan a la vista.',
+      ],
+    },
+    {
+      titulo: 'Consejos',
+      texto: [
+        'Aparta solo lo necesario cuando te quedan muchos dados: a veces es mejor apartar un 1 y tirar cinco que apartar un 1 y un 5 y tirar cuatro.',
+        'Con uno o dos dados por tirar, el farkle es muy probable: plántate si ya tienes unos cientos de puntos. Con los seis dados de nuevo, sigue tirando.',
+      ],
+    },
+    {
+      titulo: 'Un poco de historia',
+      plegada: true,
+      texto: [
+        'Es un juego de dados de origen incierto que se juega en muchos países con nombres como Diez mil, Zilch o Hot dice, cada uno con su propia puntuación. Aquí se sigue la más extendida, con la entrada de 500 y la penalización de los tres farkles, y quedarse con los puntos como opción.',
       ],
     },
   ],

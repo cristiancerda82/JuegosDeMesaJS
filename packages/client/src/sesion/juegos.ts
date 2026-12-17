@@ -237,6 +237,12 @@ import {
   type ConfigDudo,
   type EstadoDudo,
   type VistaDudo,
+  farkle,
+  CONFIG_FARKLE_POR_DEFECTO,
+  type AccionFarkle,
+  type ConfigFarkle,
+  type EstadoFarkle,
+  type VistaFarkle,
   reversi,
   CONFIG_REVERSI_POR_DEFECTO,
   type AccionReversi,
@@ -841,6 +847,7 @@ export type IdJuego =
   | 'generala'
   | 'poquerDados'
   | 'dudo'
+  | 'farkle'
   | 'reversi'
   | 'molino'
   | 'damas'
@@ -957,6 +964,7 @@ export const ID_JUEGOS: readonly IdJuego[] = [
   'generala',
   'poquerDados',
   'dudo',
+  'farkle',
   'reversi',
   'molino',
   'damas',
@@ -2970,6 +2978,28 @@ export const DEF_DUDO: DefDudo = {
   },
 };
 
+export type DefFarkle = DefJuego<ConfigFarkle, EstadoFarkle, AccionFarkle, VistaFarkle>;
+
+/** Tiempo para ver cada tirada de los rivales. */
+const PAUSA_FARKLE_MS = 900;
+/** Un farkle se mira un poco más. */
+const PAUSA_FARKLE_PERDIDO_MS = 1500;
+
+export const DEF_FARKLE: DefFarkle = {
+  id: 'farkle',
+  nombre: T.menu.farkle,
+  juego: farkle,
+  configPorDefecto: CONFIG_FARKLE_POR_DEFECTO,
+  ia: IAS.farkle,
+  // Cada tirada, para verla, y más el farkle; también el propio, que pasa el turno.
+  pausaTras(antes, despues) {
+    const accion = despues.ultimaAccion;
+    if (accion === null || accion === antes.ultimaAccion) return 0;
+    if (accion.farkle) return PAUSA_FARKLE_PERDIDO_MS;
+    return accion.asiento !== despues.asiento ? PAUSA_FARKLE_MS : 0;
+  },
+};
+
 export type DefReversi = DefJuego<ConfigReversi, EstadoReversi, AccionReversi, VistaReversi>;
 
 /** Tiempo para ver la ficha del rival y las que voltea. */
@@ -3314,6 +3344,7 @@ export const JUEGOS = {
   generala: DEF_GENERALA,
   poquerDados: DEF_POQUER_DADOS,
   dudo: DEF_DUDO,
+  farkle: DEF_FARKLE,
   reversi: DEF_REVERSI,
   molino: DEF_MOLINO,
   damas: DEF_DAMAS,

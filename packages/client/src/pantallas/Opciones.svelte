@@ -6,6 +6,7 @@
     PUNTOS_MATADOR,
     PUNTOS_GARRAFINA,
     RONDAS_POQUER,
+    METAS_FARKLE,
     PUNTOS_PARTIDA_DOMINO,
     type PuntuacionDomino,
     fichasPorMano,
@@ -92,6 +93,7 @@
     ConfigGenerala,
     ConfigPoquerDados,
     ConfigDudo,
+    ConfigFarkle,
     ConfigReversi,
     ConfigMolino,
     ConfigDamas,
@@ -308,6 +310,7 @@
   let generalaConfig: Editable<ConfigGenerala> = $state({ ...JUEGOS.generala.configPorDefecto });
   let poquerConfig: Editable<ConfigPoquerDados> = $state({ ...JUEGOS.poquerDados.configPorDefecto, comodin: false });
   let dudoConfig: Editable<ConfigDudo> = $state({ ...JUEGOS.dudo.configPorDefecto, calzar: false });
+  let farkleConfig: Editable<ConfigFarkle> = $state({ ...JUEGOS.farkle.configPorDefecto, robar: false });
   let reversiConfig: Editable<ConfigReversi> = $state({ ...JUEGOS.reversi.configPorDefecto });
   let molinoConfig: Editable<ConfigMolino> = $state({ ...JUEGOS.molino.configPorDefecto });
   let damasConfig: Editable<ConfigDamas> = $state({ ...JUEGOS.damas.configPorDefecto });
@@ -513,6 +516,7 @@
       generala: generalaConfig,
       poquerDados: poquerConfig,
       dudo: dudoConfig,
+      farkle: farkleConfig,
       reversi: reversiConfig,
       molino: molinoConfig,
       damas: damasConfig,
@@ -1062,6 +1066,20 @@
       </Eleccion>
       <Interruptor titulo={T.opciones.calzar} descripcion={T.opciones.calzarDesc}>
         <input type="checkbox" role="switch" bind:checked={dudoConfig.calzar} data-testid="dudo-calzar" />
+      </Interruptor>
+    {:else if juego === 'farkle'}
+      <Eleccion titulo={T.opciones.jugadores} testid="farkle-jugadores">
+        {#each [2, 3, 4, 5, 6] as const as j (j)}
+          <label><input type="radio" bind:group={farkleConfig.jugadores} value={j} data-testid="farkle-jugadores-{j}" /> {T.opciones.jugadoresN(j)}</label>
+        {/each}
+      </Eleccion>
+      <Eleccion titulo={T.opciones.metaFarkle} testid="farkle-meta">
+        {#each METAS_FARKLE as m (m)}
+          <label><input type="radio" bind:group={farkleConfig.meta} value={m} data-testid="farkle-meta-{m}" /> {T.opciones.metaFarkleN(m)}</label>
+        {/each}
+      </Eleccion>
+      <Interruptor titulo={T.opciones.robarFarkle} descripcion={T.opciones.robarFarkleDesc}>
+        <input type="checkbox" role="switch" bind:checked={farkleConfig.robar} data-testid="farkle-robar" />
       </Interruptor>
     {:else if juego === 'domino'}
       {#if !dominoGanaPierde}

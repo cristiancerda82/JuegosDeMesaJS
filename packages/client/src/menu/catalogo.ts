@@ -388,6 +388,7 @@ export const CATALOGO: Readonly<Record<IdJuego, EntradaCatalogo>> = {
   generala: entradaTablero('dados', T.menu.generalaDesc, 'generala'),
   poquerDados: entradaTablero('dados', T.menu.poquerDadosDesc, 'poquerDados'),
   dudo: entradaTablero('dados', T.menu.dudoDesc, 'dudo'),
+  farkle: entradaTablero('dados', T.menu.farkleDesc, 'farkle'),
 };
 
 /** Juegos de una familia, en el orden del catálogo. */
@@ -445,6 +446,7 @@ const OTROS_NOMBRES: Partial<Record<IdJuego, readonly string[]>> = {
   garrafina: ['Dominó en cruz', 'Cross dominoes', 'Dominó em cruz'],
   poquerDados: ['Dados de póquer', 'Poker dice', 'Dados de pôquer'],
   dudo: ['Dados mentirosos', "Liar's dice", 'Dado mentiroso'],
+  farkle: ['Diez mil', 'Zilch', 'Dez mil', '10.000'],
 };
 
 /**

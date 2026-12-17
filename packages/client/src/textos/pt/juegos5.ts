@@ -1,6 +1,10 @@
 import type { Textos } from '../../textos';
 import { PALOS_FRANCESES, plural, TU } from './comun';
 
+/** Un número con separador de miles: «10.000». */
+const milesFarkle = (n: number, separador: string) =>
+  String(n).replace(/\B(?=(\d{3})+(?!\d))/g, separador);
+
 type Puja = { tipo: string; bazas?: number; palo?: string };
 
 const SIMBOLO_PUJA: Readonly<Record<string, string>> = {
@@ -384,6 +388,44 @@ export const JUEGOS5 = {
     cumple: 'Contrato cumprido',
     noCumple: 'Contrato não cumprido',
     siguienteMano: 'Próxima mão',
+    clasificacion: 'Pontos',
+  },
+  farkle: {
+    numero: (n: number) => milesFarkle(n, '.'),
+    puntos: (n: number) => `${milesFarkle(n, '.')} pontos`,
+    aMeta: (m: number) => `Partida a ${milesFarkle(m, '.')}`,
+    conRobar: 'Com pote',
+    marcador: 'Placar',
+    sinEntrar: 'sem entrar',
+    farklesN: (n: number) => (n === 1 ? '1 farkle' : `${n} farkles`),
+    apartados: 'Separados na vez',
+    puntosTurno: (n: number) => `Vez: ${milesFarkle(n, '.')}`,
+    tirada: 'O lance',
+    dado: (valor: number, elegido: boolean) => `Dado: ${valor}${elegido ? ', escolhido' : ''}`,
+    tuTurnoTirar: 'Sua vez: jogue os seis dados',
+    tuTurnoElegir: 'Sua vez: toque os dados que você separa',
+    turnoDe: (q: string) => `Vez de ${q}`,
+    elige: 'Escolha pelo menos um dado que pontue',
+    noPuntua: 'Algum dado escolhido não pontua',
+    eleccion: (n: number) => `O escolhido vale ${milesFarkle(n, '.')}`,
+    faltaEntrada: 'Para marcar pela primeira vez você precisa de 500 na vez',
+    tirar: (n: number) => (n === 1 ? 'Jogar 1 dado' : `Jogar ${n} dados`),
+    plantarse: (n: number) => `Parar (+${milesFarkle(n, '.')})`,
+    planta: (q: string, n: number) => `${q} para e marca ${milesFarkle(n, '.')}`,
+    plantas: (n: number) => `Você para e marca ${milesFarkle(n, '.')}`,
+    farkle: (q: string, n: number) =>
+      n > 0 ? `Farkle! ${q} perde os ${milesFarkle(n, '.')} da vez` : `Farkle! ${q} não marca nada`,
+    farkleTuyo: (n: number) =>
+      n > 0 ? `Farkle! Você perde os ${milesFarkle(n, '.')} da vez` : 'Farkle! Você não marca nada',
+    penalizacion: (q: string) => `Três farkles seguidos: ${q} perde 1.000 pontos`,
+    penalizacionTuya: 'Três farkles seguidos: você perde 1.000 pontos',
+    boteDe: (q: string, n: number) =>
+      `Se o primeiro lance de ${q} pontuar, fica com esses ${milesFarkle(n, '.')}`,
+    boteTuyo: (n: number) =>
+      `Se o seu primeiro lance pontuar, você fica com esses ${milesFarkle(n, '.')}`,
+    cobra: (q: string, n: number) => `${q} fica com os ${milesFarkle(n, '.')} do pote`,
+    cobras: (n: number) => `Você fica com os ${milesFarkle(n, '.')} do pote`,
+    dadosCalientes: 'Todos os dados pontuaram! Os seis são jogados de novo',
     clasificacion: 'Pontos',
   },
   dudo: {
@@ -1007,6 +1049,7 @@ export const JUEGOS5 = {
   | 'garrafina'
   | 'poquerDados'
   | 'dudo'
+  | 'farkle'
   | 'generala'
   | 'reversi'
   | 'molino'

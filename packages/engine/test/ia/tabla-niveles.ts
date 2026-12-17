@@ -102,6 +102,7 @@ import { trenMexicano } from '../../src/juegos/tren-mexicano';
 import { garrafina } from '../../src/juegos/garrafina';
 import { poquerDados } from '../../src/juegos/poquer-dados';
 import { dudo } from '../../src/juegos/dudo';
+import { farkle } from '../../src/juegos/farkle';
 import { CONFIG_GENERALA_POR_DEFECTO, generala } from '../../src/juegos/generala';
 import { CONFIG_REVERSI_POR_DEFECTO, reversi } from '../../src/juegos/reversi';
 import { CONFIG_MOLINO_POR_DEFECTO, molino } from '../../src/juegos/molino';
@@ -418,4 +419,6 @@ export const JUEGOS_CON_NIVELES: readonly JuegoConNiveles[] = [
   ),
   entrada('Dudo a 2', dudo, { jugadores: 2 }, IAS.dudo, 2),
   entrada('Dudo a 6 con calzar', dudo, { jugadores: 6, calzar: true }, IAS.dudo, 6),
+  entrada('Farkle a 2', farkle, { jugadores: 2, meta: 5000 }, IAS.farkle, 2),
+  entrada('Farkle a 6 con robar', farkle, { jugadores: 6, meta: 5000, robar: true }, IAS.farkle, 6),
 ];

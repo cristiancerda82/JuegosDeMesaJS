@@ -1,6 +1,10 @@
 import type { Textos } from '../../textos';
 import { PALOS_FRANCESES, plural, TU, verbo } from './comun';
 
+/** Un número con separador de miles: «10.000». */
+const milesFarkle = (n: number, separador: string) =>
+  String(n).replace(/\B(?=(\d{3})+(?!\d))/g, separador);
+
 type Puja = { tipo: string; bazas?: number; palo?: string };
 
 const SIMBOLO_PUJA: Readonly<Record<string, string>> = {
@@ -399,6 +403,45 @@ export const JUEGOS5 = {
     cumple: 'Contract made',
     noCumple: 'Contract failed',
     siguienteMano: 'Next hand',
+    clasificacion: 'Points',
+  },
+  farkle: {
+    numero: (n: number) => milesFarkle(n, ','),
+    puntos: (n: number) => `${milesFarkle(n, ',')} points`,
+    aMeta: (m: number) => `Game to ${milesFarkle(m, ',')}`,
+    conRobar: 'With the pot',
+    marcador: 'Scores',
+    sinEntrar: 'not on the board',
+    farklesN: (n: number) => (n === 1 ? '1 farkle' : `${n} farkles`),
+    apartados: 'Set aside this turn',
+    puntosTurno: (n: number) => `Turn: ${milesFarkle(n, ',')}`,
+    tirada: 'The roll',
+    dado: (valor: number, elegido: boolean) => `Die: ${valor}${elegido ? ', chosen' : ''}`,
+    tuTurnoTirar: 'Your turn: roll the six dice',
+    tuTurnoElegir: 'Your turn: tap the dice you set aside',
+    turnoDe: (q: string) => `${q}’s turn`,
+    elige: 'Choose at least one scoring die',
+    noPuntua: 'One of the chosen dice doesn’t score',
+    eleccion: (n: number) => `Your choice is worth ${milesFarkle(n, ',')}`,
+    faltaEntrada: 'To bank for the first time you need 500 in the turn',
+    tirar: (n: number) => (n === 1 ? 'Roll 1 die' : `Roll ${n} dice`),
+    plantarse: (n: number) => `Bank (+${milesFarkle(n, ',')})`,
+    planta: (q: string, n: number) => `${q} banks ${milesFarkle(n, ',')}`,
+    plantas: (n: number) => `You bank ${milesFarkle(n, ',')}`,
+    farkle: (q: string, n: number) =>
+      n > 0
+        ? `Farkle! ${q} loses the turn’s ${milesFarkle(n, ',')}`
+        : `Farkle! ${q} scores nothing`,
+    farkleTuyo: (n: number) =>
+      n > 0 ? `Farkle! You lose the turn’s ${milesFarkle(n, ',')}` : 'Farkle! You score nothing',
+    penalizacion: (q: string) => `Three farkles in a row: ${q} loses 1,000 points`,
+    penalizacionTuya: 'Three farkles in a row: you lose 1,000 points',
+    boteDe: (q: string, n: number) =>
+      `If ${q}’s first roll scores, they keep those ${milesFarkle(n, ',')}`,
+    boteTuyo: (n: number) => `If your first roll scores, you keep those ${milesFarkle(n, ',')}`,
+    cobra: (q: string, n: number) => `${q} keeps the ${milesFarkle(n, ',')} in the pot`,
+    cobras: (n: number) => `You keep the ${milesFarkle(n, ',')} in the pot`,
+    dadosCalientes: 'Every die scored! All six are rolled again',
     clasificacion: 'Points',
   },
   dudo: {
@@ -1036,6 +1079,7 @@ export const JUEGOS5 = {
   | 'garrafina'
   | 'poquerDados'
   | 'dudo'
+  | 'farkle'
   | 'generala'
   | 'reversi'
   | 'molino'

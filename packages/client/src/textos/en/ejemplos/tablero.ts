@@ -64,6 +64,20 @@ export const TABLERO = {
       empate: 'Tie: a tiebreak roll',
     },
   },
+  farkle: {
+    puntuacion: {
+      descripcion: 'What some dice set aside from the same roll are worth.',
+      titulo: 'Scoring',
+      no: 'Can’t be set aside: the 3 doesn’t score',
+    },
+    turno: {
+      descripcion: 'A turn that ends in a farkle.',
+      titulo: 'A turn',
+      fila: (k: number, dados: string) => `Roll ${k}: ${dados}`,
+      aparta: (dados: string, total: string) => `Sets aside ${dados}: ${total} this turn`,
+      farkle: (total: string) => `Farkle! Loses the turn’s ${total}`,
+    },
+  },
   dudo: {
     subidas: {
       descripcion: 'Whether one bid can raise another, in a normal round with 20 dice.',

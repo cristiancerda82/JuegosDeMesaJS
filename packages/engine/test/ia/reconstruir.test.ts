@@ -203,6 +203,9 @@ import { garrafina } from '../../src/juegos/garrafina';
 import { iaPoquerDadosBasica } from '../../src/ia/poquer-dados-basica';
 import { reconstruirPoquerDados } from '../../src/ia/reconstruir/poquer-dados';
 import { poquerDados } from '../../src/juegos/poquer-dados';
+import { iaFarkleBasica } from '../../src/ia/farkle-basica';
+import { reconstruirFarkle } from '../../src/ia/reconstruir/farkle';
+import { farkle } from '../../src/juegos/farkle';
 import { iaBostonBasica } from '../../src/ia/boston-basica';
 import { reconstruirBoston } from '../../src/ia/reconstruir/boston';
 import { boston } from '../../src/juegos/boston';
@@ -2438,5 +2441,14 @@ describirReconstruccion(poquerDados, reconstruirPoquerDados, {
     { jugadores: 5, rondas: 2, comodin: true },
   ],
   base: iaPoquerDadosBasica,
+  partidas: 2,
+});
+
+describirReconstruccion(farkle, reconstruirFarkle, {
+  configs: [
+    { jugadores: 2, meta: 5000 },
+    { jugadores: 5, meta: 5000, robar: true },
+  ],
+  base: iaFarkleBasica,
   partidas: 2,
 });

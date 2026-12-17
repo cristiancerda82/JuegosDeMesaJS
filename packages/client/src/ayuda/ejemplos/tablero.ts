@@ -19,6 +19,8 @@ import {
   apuestaLegalDudo,
   contarDudo,
   type ApuestaDudo,
+  puntosFarkle,
+  puntuaFarkle,
   type Brazo,
   type DestinoTren,
   type Tren,
@@ -242,6 +244,38 @@ export function resultadoDudar(accion: 'dudar' | 'calzar', hay: number) {
 }
 const apuestaDudo = (a: ApuestaDudo) => T.dudo.apuesta(a.cantidad, a.cara);
 
+/** Los dados apartados del ejemplo de la puntuación del Farkle. */
+export const PUNTUACION_FARKLE: readonly (readonly number[])[] = [
+  [1],
+  [5],
+  [1, 5],
+  [2, 2, 2],
+  [6, 6, 6],
+  [1, 1, 1],
+  [1, 1, 1, 1],
+  [2, 2, 2, 5],
+  [1, 2, 3, 4, 5, 6],
+  [3, 5],
+];
+/** El turno del ejemplo del Farkle: cada tirada y lo que se aparta (nada si es farkle). */
+export const TURNO_FARKLE: readonly {
+  readonly tirada: readonly number[];
+  readonly aparta: readonly number[];
+}[] = [
+  { tirada: [1, 3, 3, 4, 5, 6], aparta: [1, 5] },
+  { tirada: [2, 2, 2, 6], aparta: [2, 2, 2] },
+  { tirada: [4], aparta: [] },
+];
+/** Los puntos del turno tras cada tirada del ejemplo, o `null` si fue farkle. */
+export function puntosTurnoFarkle(): (number | null)[] {
+  let total = 0;
+  return TURNO_FARKLE.map(({ tirada, aparta }) => {
+    if (!puntuaFarkle(tirada)) return null;
+    total += puntosFarkle(aparta)!;
+    return total;
+  });
+}
+
 const puntosJugada = (dados: readonly number[], c: CategoriaGenerala, servida = false) =>
   T.ayuda.puntos(puntosGenerala(dados, c, servida, hojaVaciaGenerala()));
 
@@ -362,6 +396,32 @@ export const TABLERO: Partial<Record<IdJuego, EjemplosJuego>> = {
         E.poquerDados.desempate.contra(textoDadosPoquer(a), textoDadosPoquer(b)),
         ganaDesempate(a, b),
       ]),
+    },
+  },
+  farkle: {
+    puntuacion: {
+      tipo: 'tabla',
+      descripcion: E.farkle.puntuacion.descripcion,
+      titulo: E.farkle.puntuacion.titulo,
+      filas: PUNTUACION_FARKLE.map((dados) => {
+        const p = puntosFarkle(dados);
+        return [dados.join(' '), p === null ? E.farkle.puntuacion.no : T.farkle.numero(p)];
+      }),
+    },
+    turno: {
+      tipo: 'tabla',
+      descripcion: E.farkle.turno.descripcion,
+      titulo: E.farkle.turno.titulo,
+      filas: TURNO_FARKLE.map(({ tirada, aparta }, k) => {
+        const total = puntosTurnoFarkle()[k];
+        const antes = k === 0 ? 0 : (puntosTurnoFarkle()[k - 1] ?? 0);
+        return [
+          E.farkle.turno.fila(k + 1, tirada.join(' ')),
+          total === null || total === undefined
+            ? E.farkle.turno.farkle(T.farkle.numero(antes))
+            : E.farkle.turno.aparta(aparta.join(' '), T.farkle.numero(total)),
+        ];
+      }),
     },
   },
   dudo: {

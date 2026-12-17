@@ -65,6 +65,20 @@ export const TABLERO = {
       empate: 'Empate: lance de desempate',
     },
   },
+  farkle: {
+    puntuacion: {
+      descripcion: 'O que valem alguns dados separados de um mesmo lance.',
+      titulo: 'A pontuação',
+      no: 'Não dá para separar: o 3 não pontua',
+    },
+    turno: {
+      descripcion: 'Uma vez que termina em farkle.',
+      titulo: 'Uma vez',
+      fila: (k: number, dados: string) => `Lance ${k}: ${dados}`,
+      aparta: (dados: string, total: string) => `Separa ${dados}: ${total} na vez`,
+      farkle: (total: string) => `Farkle! Perde os ${total} da vez`,
+    },
+  },
   dudo: {
     subidas: {
       descripcion: 'Se uma aposta pode subir outra, numa rodada normal com 20 dados.',

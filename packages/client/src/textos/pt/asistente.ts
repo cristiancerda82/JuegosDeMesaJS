@@ -156,6 +156,11 @@ const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>>
     dudar: 'duvide da aposta',
     calzar: 'diga que a aposta é exata',
   },
+  farkle: {
+    tirar: 'jogue os seis dados',
+    seguir: 'separe o que pontua e continue jogando',
+    plantarse: 'separe o que pontua e pare',
+  },
   generala: { tirar: 'lance de novo', anotar: 'marque na casa destacada' },
   domino: { poner: 'jogue a peça destacada', robar: 'compre do monte' },
   matador: { poner: 'jogue a peça destacada', robar: 'compre do monte' },
@@ -300,6 +305,11 @@ const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> 
     apostar: 'é a aposta mais provável com os seus dados',
     dudar: 'é mais provável que a aposta seja falsa',
     calzar: 'é provável que haja exatamente esses dados',
+  },
+  farkle: {
+    tirar: 'é preciso começar jogando',
+    seguir: 'ainda sobram dados para somar mais',
+    plantarse: 'com os dados que sobram, o farkle é muito provável',
   },
   generala: { tirar: 'ainda dá para melhorar a jogada', anotar: 'é a casa que mais rende agora' },
   domino: { poner: 'você se livra de pontos e fica com números para responder' },
@@ -642,6 +652,11 @@ const ACCIONES_RIVAL_JUEGO: Partial<
     dudar: ['duvida da aposta', 'acha que não há tantos'],
     calzar: ['diz que a aposta é exata', 'acha que há exatamente esses'],
   },
+  farkle: {
+    tirar: ['joga os dados', 'começa a sua vez'],
+    seguir: ['continua jogando', 'acha que pode somar mais'],
+    plantarse: ['para', 'não quer arriscar os pontos da vez'],
+  },
   generala: {
     tirar: ['lança de novo', 'procura uma jogada melhor'],
     anotar: ['marca na sua folha', 'é o que mais lhe rende'],
@@ -926,6 +941,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Garrafina: jogue no seu braço sempre que puder, livre-se cedo das peças pesadas e fique com peças que sigam seu braço; se seu vizinho passar, o braço livre dele dá outra saída.',
   poquerDados:
     'Pôquer de dados: guarde seu grupo mais alto e jogue de novo o resto. Se você não abre, pare assim que ganhar da melhor jogada da mesa; se abre, parar cedo com uma boa jogada deixa os outros com menos lances.',
+  farkle:
+    'Farkle: separe os 1, os 5 e as trincas; com muitos dados para jogar, às vezes vale separar só um 1. Com um ou dois dados, pare se já tiver algumas centenas, e lembre que para entrar são precisos 500 numa vez.',
   dudo: 'Dudo: conte os seus dados do número e os seus ases, e espere um terço dos dados ocultos; duvide quando a aposta passa muito disso. Ao subir, aposte no número que você mais tem, e repare no que os outros apostam: costumam ter algo do que dizem.',
   generala:
     'General: guarde os dados do número que mais se repete e não risque cedo a general nem a quadra. Se tiver de riscar, comece pelos uns.',

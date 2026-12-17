@@ -1,5 +1,9 @@
 import type { Textos } from '../../textos';
 
+/** Un número con separador de miles: «10.000». */
+const milesFarkle = (n: number, separador: string) =>
+  String(n).replace(/\B(?=(\d{3})+(?!\d))/g, separador);
+
 /** English: menu, options and the common game screen. */
 export const INTERFAZ = {
   app: { titulo: 'Card Games', subtitulo: 'Card games to play anywhere' },
@@ -98,6 +102,9 @@ export const INTERFAZ = {
     dudo: 'Dudo',
     dudoDesc:
       'Five dice under each player’s cup, for 2 to 6: bid how many of a number there are on the whole table, with aces wild, or doubt the last bid. Lose all your dice and you’re out.',
+    farkle: 'Farkle',
+    farkleDesc:
+      'Six dice, for 2 to 6 players: set aside the ones that score, roll the rest again or bank before a roll with no points wipes out your turn. The first to 10,000 wins.',
     garrafina: 'Garrafina',
     garrafinaDesc:
       'Cross dominoes for 3 or 4 players: grow your arm from the centre double, use your neighbour’s free arm, and win the hand to score everyone else’s points.',
@@ -597,6 +604,11 @@ export const INTERFAZ = {
     calzar: 'Call it exact',
     calzarDesc:
       'On your turn you can say the bid is exact: if you’re right you win back a die, and if not you lose one.',
+    metaFarkle: 'Target',
+    metaFarkleN: (m: number) => `To ${milesFarkle(m, ',')} points`,
+    robarFarkle: 'Keep the points',
+    robarFarkleDesc:
+      'After a farkle, the next player keeps the lost points if their first roll scores.',
     truequeGarrafina: 'Swap',
     truequeGarrafinaDesc:
       'After the lead, once per hand, a player can swap their tiles for the stock; if whoever swaps doesn’t win the hand, it counts double.',
