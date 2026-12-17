@@ -151,6 +151,11 @@ const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>>
   },
   reversi: { poner: 'jogue na casa destacada' },
   poquerDados: { tirar: 'guarde os dados da sua jogada e jogue de novo', plantarse: 'pare' },
+  dudo: {
+    apostar: 'faça a aposta destacada',
+    dudar: 'duvide da aposta',
+    calzar: 'diga que a aposta é exata',
+  },
   generala: { tirar: 'lance de novo', anotar: 'marque na casa destacada' },
   domino: { poner: 'jogue a peça destacada', robar: 'compre do monte' },
   matador: { poner: 'jogue a peça destacada', robar: 'compre do monte' },
@@ -290,6 +295,11 @@ const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> 
   poquerDados: {
     tirar: 'você ainda pode melhorar sua jogada',
     plantarse: 'sua jogada já basta',
+  },
+  dudo: {
+    apostar: 'é a aposta mais provável com os seus dados',
+    dudar: 'é mais provável que a aposta seja falsa',
+    calzar: 'é provável que haja exatamente esses dados',
   },
   generala: { tirar: 'ainda dá para melhorar a jogada', anotar: 'é a casa que mais rende agora' },
   domino: { poner: 'você se livra de pontos e fica com números para responder' },
@@ -627,6 +637,11 @@ const ACCIONES_RIVAL_JUEGO: Partial<
     tirar: ['joga os dados', 'busca uma jogada melhor'],
     plantarse: ['para', 'a jogada já basta'],
   },
+  dudo: {
+    apostar: ['aposta', 'acha que há pelo menos esses'],
+    dudar: ['duvida da aposta', 'acha que não há tantos'],
+    calzar: ['diz que a aposta é exata', 'acha que há exatamente esses'],
+  },
   generala: {
     tirar: ['lança de novo', 'procura uma jogada melhor'],
     anotar: ['marca na sua folha', 'é o que mais lhe rende'],
@@ -911,6 +926,7 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Garrafina: jogue no seu braço sempre que puder, livre-se cedo das peças pesadas e fique com peças que sigam seu braço; se seu vizinho passar, o braço livre dele dá outra saída.',
   poquerDados:
     'Pôquer de dados: guarde seu grupo mais alto e jogue de novo o resto. Se você não abre, pare assim que ganhar da melhor jogada da mesa; se abre, parar cedo com uma boa jogada deixa os outros com menos lances.',
+  dudo: 'Dudo: conte os seus dados do número e os seus ases, e espere um terço dos dados ocultos; duvide quando a aposta passa muito disso. Ao subir, aposte no número que você mais tem, e repare no que os outros apostam: costumam ter algo do que dizem.',
   generala:
     'General: guarde os dados do número que mais se repete e não risque cedo a general nem a quadra. Se tiver de riscar, comece pelos uns.',
   reversi:

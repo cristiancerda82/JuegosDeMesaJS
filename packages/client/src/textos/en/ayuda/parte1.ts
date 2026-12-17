@@ -31,6 +31,7 @@ export const PARTE1 = {
     garrafina: 'How to play Garrafina',
     generala: 'How to play Generala',
     poquerDados: 'How to play Poker dice',
+    dudo: 'How to play Dudo',
     reversi: 'How to play Reversi',
     molino: 'How to play Nine Men’s Morris',
     damas: 'How to play Draughts',

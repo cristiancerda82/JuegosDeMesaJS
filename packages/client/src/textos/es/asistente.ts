@@ -151,6 +151,11 @@ const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>>
   },
   reversi: { poner: 'pon en la casilla resaltada' },
   poquerDados: { tirar: 'guarda los dados de tu jugada y vuelve a tirar', plantarse: 'plántate' },
+  dudo: {
+    apostar: 'haz la apuesta resaltada',
+    dudar: 'duda de la apuesta',
+    calzar: 'calza la apuesta',
+  },
   generala: { tirar: 'vuelve a tirar', anotar: 'apunta en la casilla resaltada' },
   domino: { poner: 'pon la ficha resaltada', robar: 'roba del pozo' },
   matador: { poner: 'pon la ficha resaltada', robar: 'roba del pozo' },
@@ -290,6 +295,11 @@ const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> 
   poquerDados: {
     tirar: 'aún puedes mejorar tu jugada',
     plantarse: 'tu jugada ya basta',
+  },
+  dudo: {
+    apostar: 'es la apuesta más probable con tus dados',
+    dudar: 'es más probable que la apuesta sea falsa',
+    calzar: 'es probable que haya justo esos dados',
   },
   generala: {
     tirar: 'aún puedes mejorar la jugada',
@@ -629,6 +639,11 @@ const ACCIONES_RIVAL_JUEGO: Partial<
     tirar: ['tira los dados', 'busca una jugada mejor'],
     plantarse: ['se planta', 'le basta su jugada'],
   },
+  dudo: {
+    apostar: ['apuesta', 'cree que hay al menos esos'],
+    dudar: ['duda de la apuesta', 'cree que no hay tantos'],
+    calzar: ['calza la apuesta', 'cree que hay justo esos'],
+  },
   generala: {
     tirar: ['vuelve a tirar', 'busca una jugada mejor'],
     anotar: ['apunta en su hoja', 'es lo que más le rinde'],
@@ -913,6 +928,7 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Garrafina: pon siempre que puedas en tu brazo, suelta pronto las fichas pesadas y quédate con fichas que sigan tu brazo; si tu vecino pasa, su brazo libre te da otra salida.',
   poquerDados:
     'Póquer de dados: guarda tu grupo más alto y vuelve a tirar el resto. Si no abres, plántate en cuanto ganes a la mejor jugada de la mesa; si abres, plantarte pronto con una buena jugada deja a los demás con menos tiradas.',
+  dudo: 'Dudo: cuenta tus dados del número y tus ases, y espera un tercio de los dados ocultos; duda cuando la apuesta pasa mucho de eso. Al subir, apuesta al número del que más tienes, y fíjate en lo que apuestan los demás: suelen tener algo de lo que dicen.',
   generala:
     'Generala: guarda los dados del número que más se repite y no taches pronto la generala ni el póker. Si tienes que tachar, empieza por los unos.',
   reversi:

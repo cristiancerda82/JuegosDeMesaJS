@@ -958,6 +958,78 @@ export const PARTE11 = {
     },
   ],
 
+  dudo: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Cada jogador tem cinco dados sob o seu copo e só vê os seus. Joga-se de 2 a 6, cada um por si. Aposta-se quantos dados de um número há em toda a mesa e quem erra perde um dado. Ganha o último que ainda tiver dados.',
+      ],
+    },
+    {
+      titulo: 'A rodada',
+      texto: [
+        'No começo de cada rodada, todos jogam os dados ao mesmo tempo. Quem abre faz a primeira aposta e depois, na sua vez, cada um sobe a aposta anterior ou duvida dela.',
+        'Uma aposta diz uma quantidade e um número: “cinco quatros” quer dizer que, contando os dados de todos, há pelo menos cinco quatros.',
+      ],
+    },
+    {
+      titulo: 'As apostas',
+      texto: [
+        'Para subir é preciso apostar mais dados do mesmo número, ou a mesma quantidade ou mais de um número maior: depois de quatro cincos valem quatro seis ou cinco três, mas não quatro três.',
+        'A quantidade nunca passa dos dados que há na mesa.',
+      ],
+      ejemplos: ['subidas'],
+    },
+    {
+      titulo: 'Os ases',
+      texto: [
+        'Os ases (os uns) são coringa: contam para o número apostado. Por isso há mais de cada número, e menos ases.',
+        'Para passar a apostar ases basta a metade da quantidade, arredondando para cima: depois de cinco quatros valem três ases. Para voltar dos ases para outro número é preciso o dobro mais um: depois de três ases, sete. Quem abre não pode começar com ases.',
+      ],
+      ejemplos: ['contar'],
+    },
+    {
+      titulo: 'Duvidar e dizer que é exata',
+      texto: [
+        'Se você acha que a aposta é falsa, diga “Duvido!”: levantam-se os copos e contam-se os dados do número, com os ases. Se houver pelo menos os apostados, quem duvidou perde um dado; se não, quem apostou. Quem perde o dado abre a rodada seguinte.',
+        'Dizer que é exata é uma opção: na sua vez você diz que a aposta é exata. Se houver exatamente esses, você recupera um dado (nunca mais de cinco) e, se não, perde um. Nos dois casos você abre a rodada seguinte.',
+      ],
+      ejemplos: ['dudar'],
+    },
+    {
+      titulo: 'A rodada palafico',
+      texto: [
+        'Na primeira vez que um jogador fica com um só dado, a rodada seguinte é palafico: ele a abre e pode começar com ases, os ases não são coringa e ninguém pode mudar de número, só subir a quantidade. Cada jogador só tem uma na partida.',
+      ],
+    },
+    {
+      titulo: 'O final',
+      texto: [
+        'Quem perde o último dado fica de fora, e a rodada seguinte é aberta pelo seguinte à sua esquerda. A partida termina quando só um jogador ainda tem dados, e ele ganha.',
+      ],
+    },
+    {
+      titulo: 'Na mesa',
+      texto: [
+        'Embaixo você vê os seus dados; de cada adversário, só quantos lhe restam. Escolha a quantidade com “−” e “+” e o número tocando num dado: só se podem escolher apostas válidas. “Apostar” faz a aposta, “Duvido!” duvida e, com a opção, “Exata” diz que é exata. No fim da rodada aparece um resumo com os dados de todos e os que contam marcados.',
+      ],
+    },
+    {
+      titulo: 'Dicas',
+      texto: [
+        'Conte os seus dados do número e os seus ases, e espere um terço dos dados que você não vê: com 15 dados ocultos, uns cinco de cada número. Duvide quando a aposta passa muito disso.',
+        'Ao subir, aposte no número que você mais tem, e repare no que os outros apostam: costumam ter algo do que dizem, embora às vezes blefem.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'O Dudo é um jogo de dados de blefe muito popular no Chile, no Peru e na Bolívia, onde também é chamado de cacho, como o copo. Jogos parecidos, com dados ocultos e apostas sobre o que há na mesa, são conhecidos em muitos lugares como dado mentiroso. Aqui seguem-se as regras da Enciclopedia de los juegos de mesa, com os ases coringa, a palafico e dizer que é exata como opção, como se joga hoje.',
+      ],
+    },
+  ],
+
   generala: [
     {
       titulo: 'O objetivo',

@@ -958,6 +958,78 @@ export const PARTE11 = {
     },
   ],
 
+  dudo: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'Each player has five dice under their cup and sees only their own. It is played by 2 to 6, each for themselves. You bid how many dice of a number there are on the whole table, and whoever gets it wrong loses a die. The last player with dice wins.',
+      ],
+    },
+    {
+      titulo: 'The round',
+      texto: [
+        'At the start of each round, everyone rolls their dice at once. Whoever opens makes the first bid and then, in turn, each player raises the last bid or doubts it.',
+        'A bid says a quantity and a number: “five fours” means that, counting everyone’s dice, there are at least five fours.',
+      ],
+    },
+    {
+      titulo: 'Bidding',
+      texto: [
+        'To raise you must bid more dice of the same number, or the same quantity or more of a higher number: after four fives, four sixes or five threes are allowed, but not four threes.',
+        'The quantity can never be more than the dice on the table.',
+      ],
+      ejemplos: ['subidas'],
+    },
+    {
+      titulo: 'Aces',
+      texto: [
+        'Aces (the ones) are wild: they count towards the number bid. That is why there are more of each number, and fewer aces.',
+        'To switch to aces, half the quantity is enough, rounded up: after five fours, three aces will do. To switch back from aces to another number you need double plus one: after three aces, seven. Whoever opens cannot start with aces.',
+      ],
+      ejemplos: ['contar'],
+    },
+    {
+      titulo: 'Doubting and calling it exact',
+      texto: [
+        'If you think the bid is false, say “Dudo!”: the cups are lifted and the dice of that number are counted, with the aces. If there are at least as many as bid, whoever doubted loses a die; if not, whoever bid. Whoever loses the die opens the next round.',
+        'Calling it exact is an option: on your turn you say the bid is exact. If there are exactly that many, you win back a die (never more than five), and if not you lose one. Either way you open the next round.',
+      ],
+      ejemplos: ['dudar'],
+    },
+    {
+      titulo: 'The palafico round',
+      texto: [
+        'The first time a player is down to a single die, the next round is palafico: they open it and may start with aces, aces aren’t wild and nobody may change the number, only raise the quantity. Each player gets it only once per game.',
+      ],
+    },
+    {
+      titulo: 'The end',
+      texto: [
+        'Whoever loses their last die is out, and the next round is opened by the player to their left. The game ends when only one player has dice left, and they win.',
+      ],
+    },
+    {
+      titulo: 'At the table',
+      texto: [
+        'At the bottom you see your dice; for each opponent, only how many they have left. Choose the quantity with “−” and “+” and the number by tapping a die: only legal bids can be chosen. “Bid” makes the bid, “Dudo!” doubts and, with the option, “Exact” calls it exact. At the end of the round a summary shows everyone’s dice, with the ones that count marked.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'Count your dice of the number and your aces, and expect a third of the dice you can’t see: with 15 hidden dice, about five of each number. Doubt when the bid goes well beyond that.',
+        'When you raise, bid on the number you have most of, and watch what the others bid: they usually have some of what they say, though sometimes they’re bluffing.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'Dudo is a bluffing dice game that is very popular in Chile, Peru and Bolivia, where it is also called cacho, like the cup. Similar games, with hidden dice and bids on what is on the table, are known in many places as liar’s dice. Here the rules follow the Enciclopedia de los juegos de mesa, with aces wild, the palafico and calling it exact as an option, as it is played today.',
+      ],
+    },
+  ],
+
   generala: [
     {
       titulo: 'The goal',

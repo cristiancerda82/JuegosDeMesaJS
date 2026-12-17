@@ -41,6 +41,7 @@ export const AYUDA = {
     garrafina: 'Cómo se juega a la Garrafina',
     generala: 'Cómo se juega a la Generala',
     poquerDados: 'Cómo se juega al Póquer de dados',
+    dudo: 'Cómo se juega al Dudo',
     reversi: 'Cómo se juega al Reversi',
     molino: 'Cómo se juega al Molino',
     damas: 'Cómo se juega a las Damas',
@@ -4986,6 +4987,78 @@ export const AYUDA = {
       plegada: true,
       texto: [
         'Los dados de póquer, con las figuras de la baraja en lugar de puntos, se usan al menos desde el siglo XIX, y en España son el juego de cubilete de bar por excelencia. Las reglas cambian de un sitio a otro, sobre todo el orden de la escalera y el full y lo que vale el as: aquí se siguen las de la Enciclopedia de los juegos de mesa.',
+      ],
+    },
+  ],
+
+  dudo: [
+    {
+      titulo: 'El objetivo',
+      texto: [
+        'Cada jugador tiene cinco dados bajo su cubilete y solo ve los suyos. Se juega de 2 a 6, cada uno por su cuenta. Se apuesta cuántos dados de un número hay en toda la mesa y, quien se equivoca, pierde un dado. Gana el último que conserva dados.',
+      ],
+    },
+    {
+      titulo: 'La ronda',
+      texto: [
+        'Al empezar cada ronda, todos tiran sus dados a la vez. Quien abre hace la primera apuesta y después, por turnos, cada uno sube la apuesta anterior o duda de ella.',
+        'Una apuesta dice una cantidad y un número: «cinco cuatros» quiere decir que, contando los dados de todos, hay al menos cinco cuatros.',
+      ],
+    },
+    {
+      titulo: 'Las apuestas',
+      texto: [
+        'Para subir hay que apostar más dados del mismo número, o los mismos o más de un número mayor: tras cuatro cincos valen cuatro seises o cinco treses, pero no cuatro treses.',
+        'La cantidad nunca pasa de los dados que hay en la mesa.',
+      ],
+      ejemplos: ['subidas'],
+    },
+    {
+      titulo: 'Los ases',
+      texto: [
+        'Los ases (los unos) son comodín: cuentan para el número apostado. Por eso hay más de cada número, y menos ases.',
+        'Para pasar a apostar ases basta la mitad de la cantidad, redondeando hacia arriba: tras cinco cuatros valen tres ases. Para volver de ases a otro número hace falta el doble más uno: tras tres ases, siete. Quien abre no puede empezar con ases.',
+      ],
+      ejemplos: ['contar'],
+    },
+    {
+      titulo: 'Dudar y calzar',
+      texto: [
+        'Si crees que la apuesta es falsa, di «¡Dudo!»: se levantan los cubiletes y se cuentan los dados del número, con los ases. Si hay al menos los apostados, pierde un dado quien duda; si no, quien apostó. Quien pierde el dado abre la ronda siguiente.',
+        'Calzar es una opción: en tu turno dices que la apuesta es exacta. Si hay justo esos, recuperas un dado (nunca más de cinco) y, si no, pierdes uno. En los dos casos abres tú la ronda siguiente.',
+      ],
+      ejemplos: ['dudar'],
+    },
+    {
+      titulo: 'La ronda palafico',
+      texto: [
+        'La primera vez que un jugador se queda con un solo dado, la ronda siguiente es palafico: la abre él y puede empezar con ases, los ases no son comodín y nadie puede cambiar de número, solo subir la cantidad. A cada jugador le toca una sola vez en la partida.',
+      ],
+    },
+    {
+      titulo: 'El final',
+      texto: [
+        'Quien pierde su último dado se queda fuera, y la ronda siguiente la abre el siguiente a su izquierda. La partida termina cuando solo un jugador conserva dados, y lo gana él.',
+      ],
+    },
+    {
+      titulo: 'En la mesa',
+      texto: [
+        'Abajo ves tus dados; de cada rival, solo cuántos le quedan. Elige la cantidad con «−» y «+» y el número tocando un dado: solo se pueden elegir apuestas legales. «Apostar» hace la apuesta, «¡Dudo!» duda y, con la opción, «Calzo» calza. Al terminar la ronda sale un resumen con los dados de todos y los que cuentan marcados.',
+      ],
+    },
+    {
+      titulo: 'Consejos',
+      texto: [
+        'Cuenta tus dados del número y tus ases, y espera un tercio de los dados que no ves: con 15 dados ocultos, unos cinco de cada número. Duda cuando la apuesta pasa mucho de eso.',
+        'Al subir, apuesta al número del que más tienes, y fíjate en lo que apuestan los demás: suelen tener algo de lo que dicen, aunque a veces van de farol.',
+      ],
+    },
+    {
+      titulo: 'Un poco de historia',
+      plegada: true,
+      texto: [
+        'El Dudo es un juego de dados de farol muy popular en Chile, Perú y Bolivia, donde también se le llama cacho, como el cubilete. Juegos parecidos, con dados ocultos y apuestas sobre lo que hay en la mesa, se conocen en muchos sitios como dados mentirosos. Aquí se siguen las reglas de la Enciclopedia de los juegos de mesa, con los ases de comodín, el palafico y calzar como opción, como se juega hoy.',
       ],
     },
   ],

@@ -16,6 +16,9 @@ import {
   ponerEnBrazo,
   puestasGarrafina,
   compararJugadasPoquer,
+  apuestaLegalDudo,
+  contarDudo,
+  type ApuestaDudo,
   type Brazo,
   type DestinoTren,
   type Tren,
@@ -175,6 +178,70 @@ function ganaDesempate(a: readonly number[], b: readonly number[]) {
     ? textos.ganaPrimero(textoJugadaPoquer(a, false))
     : textos.ganaSegundo(textoJugadaPoquer(b, false));
 }
+/** Subidas del ejemplo del Dudo: la apuesta anterior y la nueva. */
+export const SUBIDAS_DUDO: readonly (readonly [ApuestaDudo, ApuestaDudo])[] = [
+  [
+    { cantidad: 4, cara: 5 },
+    { cantidad: 4, cara: 6 },
+  ],
+  [
+    { cantidad: 4, cara: 5 },
+    { cantidad: 5, cara: 3 },
+  ],
+  [
+    { cantidad: 4, cara: 5 },
+    { cantidad: 4, cara: 3 },
+  ],
+  [
+    { cantidad: 5, cara: 4 },
+    { cantidad: 3, cara: 1 },
+  ],
+  [
+    { cantidad: 5, cara: 4 },
+    { cantidad: 2, cara: 1 },
+  ],
+  [
+    { cantidad: 3, cara: 1 },
+    { cantidad: 7, cara: 2 },
+  ],
+  [
+    { cantidad: 3, cara: 1 },
+    { cantidad: 6, cara: 6 },
+  ],
+  [
+    { cantidad: 3, cara: 1 },
+    { cantidad: 4, cara: 1 },
+  ],
+];
+/** Los dados de dos jugadores del ejemplo de contar. */
+export const MESA_DUDO: readonly (readonly number[])[] = [
+  [4, 4, 1, 2, 6],
+  [1, 3, 5, 5, 4],
+];
+/** Lo que se cuenta en el ejemplo: la cara y si los ases son comodín. */
+export const CUENTAS_DUDO: readonly (readonly [number, boolean])[] = [
+  [4, true],
+  [5, true],
+  [1, true],
+  [4, false],
+];
+/** La apuesta del ejemplo de dudar y calzar, y cuántos hay en cada caso. */
+export const APUESTA_DUDAR: ApuestaDudo = { cantidad: 5, cara: 4 };
+export const CASOS_DUDAR: readonly (readonly ['dudar' | 'calzar', number])[] = [
+  ['dudar', 6],
+  ['dudar', 5],
+  ['dudar', 4],
+  ['calzar', 5],
+  ['calzar', 6],
+];
+/** Quién pierde o gana un dado en cada caso, como en el motor. */
+export function resultadoDudar(accion: 'dudar' | 'calzar', hay: number) {
+  const t = E.dudo.dudar;
+  if (accion === 'dudar') return hay >= APUESTA_DUDAR.cantidad ? t.pierdeDuda : t.pierdeApuesta;
+  return hay === APUESTA_DUDAR.cantidad ? t.calzaBien : t.calzaMal;
+}
+const apuestaDudo = (a: ApuestaDudo) => T.dudo.apuesta(a.cantidad, a.cara);
+
 const puntosJugada = (dados: readonly number[], c: CategoriaGenerala, servida = false) =>
   T.ayuda.puntos(puntosGenerala(dados, c, servida, hojaVaciaGenerala()));
 
@@ -294,6 +361,39 @@ export const TABLERO: Partial<Record<IdJuego, EjemplosJuego>> = {
       filas: DESEMPATES_POQUER.map(([a, b]) => [
         E.poquerDados.desempate.contra(textoDadosPoquer(a), textoDadosPoquer(b)),
         ganaDesempate(a, b),
+      ]),
+    },
+  },
+  dudo: {
+    subidas: {
+      tipo: 'tabla',
+      descripcion: E.dudo.subidas.descripcion,
+      titulo: E.dudo.subidas.titulo,
+      filas: SUBIDAS_DUDO.map(([a, b]) => [
+        E.dudo.subidas.fila(apuestaDudo(a), apuestaDudo(b)),
+        apuestaLegalDudo(a, b, { palafico: false, total: 20 })
+          ? E.dudo.subidas.si
+          : E.dudo.subidas.no,
+      ]),
+    },
+    contar: {
+      tipo: 'tabla',
+      descripcion: E.dudo.contar.descripcion(
+        MESA_DUDO.map((d) => d.join(' ')).join(E.dudo.contar.y),
+      ),
+      titulo: E.dudo.contar.titulo,
+      filas: CUENTAS_DUDO.map(([cara, comodin]) => [
+        E.dudo.contar.fila(T.dudo.numeros[cara - 1]!, comodin),
+        String(contarDudo(MESA_DUDO.flat(), cara, comodin)),
+      ]),
+    },
+    dudar: {
+      tipo: 'tabla',
+      descripcion: E.dudo.dudar.descripcion(apuestaDudo(APUESTA_DUDAR)),
+      titulo: E.dudo.dudar.titulo,
+      filas: CASOS_DUDAR.map(([accion, hay]) => [
+        E.dudo.dudar.caso(accion === 'calzar', hay),
+        resultadoDudar(accion, hay),
       ]),
     },
   },

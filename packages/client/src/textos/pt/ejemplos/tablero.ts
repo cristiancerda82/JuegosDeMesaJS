@@ -65,6 +65,31 @@ export const TABLERO = {
       empate: 'Empate: lance de desempate',
     },
   },
+  dudo: {
+    subidas: {
+      descripcion: 'Se uma aposta pode subir outra, numa rodada normal com 20 dados.',
+      titulo: 'As subidas',
+      fila: (a: string, b: string) => `De ${a} para ${b}`,
+      si: 'Pode',
+      no: 'Não pode',
+    },
+    contar: {
+      descripcion: (mesa: string) => `Dois jogadores levantam os copos: ${mesa}.`,
+      titulo: 'Contar os dados',
+      y: ' e ',
+      fila: (numeros: string, comodin: boolean) =>
+        comodin ? `Os ${numeros}, com os ases` : `Os ${numeros} na rodada palafico`,
+    },
+    dudar: {
+      descripcion: (a: string) => `A aposta é ${a}, contando os ases.`,
+      titulo: 'Duvidar e dizer que é exata',
+      caso: (calza: boolean, hay: number) => `${calza ? 'Diz que é exata' : 'Duvida'} e há ${hay}`,
+      pierdeDuda: 'Quem duvidou perde um dado',
+      pierdeApuesta: 'Quem apostou perde um dado',
+      calzaBien: 'Quem disse que era exata recupera um dado',
+      calzaMal: 'Quem disse que era exata perde um dado',
+    },
+  },
   generala: {
     jugadas: {
       descripcion: 'O que vale cada jogada na sua casa.',

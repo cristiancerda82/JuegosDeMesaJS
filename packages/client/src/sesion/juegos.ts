@@ -231,6 +231,12 @@ import {
   type ConfigPoquerDados,
   type EstadoPoquerDados,
   type VistaPoquerDados,
+  dudo,
+  CONFIG_DUDO_POR_DEFECTO,
+  type AccionDudo,
+  type ConfigDudo,
+  type EstadoDudo,
+  type VistaDudo,
   reversi,
   CONFIG_REVERSI_POR_DEFECTO,
   type AccionReversi,
@@ -834,6 +840,7 @@ export type IdJuego =
   | 'garrafina'
   | 'generala'
   | 'poquerDados'
+  | 'dudo'
   | 'reversi'
   | 'molino'
   | 'damas'
@@ -949,6 +956,7 @@ export const ID_JUEGOS: readonly IdJuego[] = [
   'garrafina',
   'generala',
   'poquerDados',
+  'dudo',
   'reversi',
   'molino',
   'damas',
@@ -2942,6 +2950,26 @@ export const DEF_POQUER_DADOS: DefPoquerDados = {
   },
 };
 
+export type DefDudo = DefJuego<ConfigDudo, EstadoDudo, AccionDudo, VistaDudo>;
+
+/** Tiempo para leer la apuesta de cada rival. */
+const PAUSA_DUDO_MS = 900;
+
+export const DEF_DUDO: DefDudo = {
+  id: 'dudo',
+  nombre: T.menu.dudo,
+  juego: dudo,
+  configPorDefecto: CONFIG_DUDO_POR_DEFECTO,
+  ia: IAS.dudo,
+  // Cada apuesta de los rivales, para leerla; el cierre de la ronda lo detiene la mesa con su resumen.
+  pausaTras(antes, despues) {
+    if (despues.resultadosRondas.length > antes.resultadosRondas.length) return 0;
+    const accion = despues.ultimaAccion;
+    if (accion === null || accion === antes.ultimaAccion) return 0;
+    return accion.asiento !== despues.asiento ? PAUSA_DUDO_MS : 0;
+  },
+};
+
 export type DefReversi = DefJuego<ConfigReversi, EstadoReversi, AccionReversi, VistaReversi>;
 
 /** Tiempo para ver la ficha del rival y las que voltea. */
@@ -3285,6 +3313,7 @@ export const JUEGOS = {
   garrafina: DEF_GARRAFINA,
   generala: DEF_GENERALA,
   poquerDados: DEF_POQUER_DADOS,
+  dudo: DEF_DUDO,
   reversi: DEF_REVERSI,
   molino: DEF_MOLINO,
   damas: DEF_DAMAS,

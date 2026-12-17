@@ -95,6 +95,9 @@ export const INTERFAZ = {
     poquerDados: 'Poker dice',
     poquerDadosDesc:
       'Five dice showing 9, 10, J, Q, K and A, for 2 to 6 players: up to three rolls for the best hand, from a pair to five of a kind, and the first to win the rounds takes the game.',
+    dudo: 'Dudo',
+    dudoDesc:
+      'Five dice under each player’s cup, for 2 to 6: bid how many of a number there are on the whole table, with aces wild, or doubt the last bid. Lose all your dice and you’re out.',
     garrafina: 'Garrafina',
     garrafinaDesc:
       'Cross dominoes for 3 or 4 players: grow your arm from the centre double, use your neighbour’s free arm, and win the hand to score everyone else’s points.',
@@ -591,6 +594,9 @@ export const INTERFAZ = {
     manosTrenCorta: 'Short: 7 hands, from double 12 to double 6',
     asesComodin: 'Aces wild',
     asesComodinDesc: 'Each ace counts as whichever figure suits its owner best.',
+    calzar: 'Call it exact',
+    calzarDesc:
+      'On your turn you can say the bid is exact: if you’re right you win back a die, and if not you lose one.',
     truequeGarrafina: 'Swap',
     truequeGarrafinaDesc:
       'After the lead, once per hand, a player can swap their tiles for the stock; if whoever swaps doesn’t win the hand, it counts double.',

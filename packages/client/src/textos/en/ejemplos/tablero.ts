@@ -64,6 +64,32 @@ export const TABLERO = {
       empate: 'Tie: a tiebreak roll',
     },
   },
+  dudo: {
+    subidas: {
+      descripcion: 'Whether one bid can raise another, in a normal round with 20 dice.',
+      titulo: 'Raising',
+      fila: (a: string, b: string) => `From ${a} to ${b}`,
+      si: 'Allowed',
+      no: 'Not allowed',
+    },
+    contar: {
+      descripcion: (mesa: string) => `Two players lift their cups: ${mesa}.`,
+      titulo: 'Counting the dice',
+      y: ' and ',
+      fila: (numeros: string, comodin: boolean) =>
+        comodin ? `The ${numeros}, with the aces` : `The ${numeros} in a palafico round`,
+    },
+    dudar: {
+      descripcion: (a: string) => `The bid is ${a}, counting the aces.`,
+      titulo: 'Doubting and calling it exact',
+      caso: (calza: boolean, hay: number) =>
+        `${calza ? 'Calls it exact' : 'Doubts'} and there are ${hay}`,
+      pierdeDuda: 'Whoever doubted loses a die',
+      pierdeApuesta: 'Whoever bid loses a die',
+      calzaBien: 'Whoever called it wins back a die',
+      calzaMal: 'Whoever called it loses a die',
+    },
+  },
   generala: {
     jugadas: {
       descripcion: 'What each combination is worth in its box.',

@@ -65,6 +65,7 @@
   import MesaGarrafina from '../mesas/MesaGarrafina.svelte';
   import MesaGenerala from '../mesas/MesaGenerala.svelte';
   import MesaPoquerDados from '../mesas/MesaPoquerDados.svelte';
+  import MesaDudo from '../mesas/MesaDudo.svelte';
   import MesaReversi from '../mesas/MesaReversi.svelte';
   import MesaMolino from '../mesas/MesaMolino.svelte';
   import MesaDamas from '../mesas/MesaDamas.svelte';
@@ -309,6 +310,8 @@
     <MesaGenerala sesion={partida.sesion} />
   {:else if partida.id === 'poquerDados'}
     <MesaPoquerDados sesion={partida.sesion} />
+  {:else if partida.id === 'dudo'}
+    <MesaDudo sesion={partida.sesion} />
   {:else if partida.id === 'reversi'}
     <MesaReversi sesion={partida.sesion} />
   {:else if partida.id === 'molino'}

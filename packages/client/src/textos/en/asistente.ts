@@ -151,6 +151,11 @@ const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>>
   },
   reversi: { poner: 'play the highlighted square' },
   poquerDados: { tirar: 'keep the dice of your hand and roll again', plantarse: 'stand' },
+  dudo: {
+    apostar: 'make the highlighted bid',
+    dudar: 'doubt the bid',
+    calzar: 'call the bid exact',
+  },
   generala: { tirar: 'roll again', anotar: 'score in the highlighted box' },
   domino: { poner: 'play the highlighted tile', robar: 'draw from the boneyard' },
   matador: { poner: 'play the highlighted tile', robar: 'draw from the boneyard' },
@@ -290,6 +295,11 @@ const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> 
   poquerDados: {
     tirar: 'you can still improve your hand',
     plantarse: 'your hand is already enough',
+  },
+  dudo: {
+    apostar: 'it’s the likeliest bid with your dice',
+    dudar: 'the bid is more likely to be false',
+    calzar: 'there are likely to be exactly that many',
   },
   generala: {
     tirar: 'you can still improve the roll',
@@ -636,6 +646,11 @@ const ACCIONES_RIVAL_JUEGO: Partial<
     tirar: ['rolls the dice', 'looking for a better hand'],
     plantarse: ['stands', 'their hand is enough'],
   },
+  dudo: {
+    apostar: ['bids', 'thinks there are at least that many'],
+    dudar: ['doubts the bid', 'thinks there aren’t that many'],
+    calzar: ['calls the bid exact', 'thinks there are exactly that many'],
+  },
   generala: {
     tirar: ['rolls again', 'they are after a better combination'],
     anotar: ['scores on their sheet', 'it pays them most'],
@@ -921,6 +936,7 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Garrafina: play on your arm whenever you can, shed heavy tiles early and keep tiles that follow your arm; if your neighbour passes, their free arm gives you another way out.',
   poquerDados:
     'Poker dice: keep your highest group and roll the rest again. If you are not opening, stand as soon as you beat the best hand on the table; if you open, standing early with a good hand leaves the others fewer rolls.',
+  dudo: 'Dudo: count your dice of the number and your aces, and expect a third of the hidden dice; doubt when the bid goes well beyond that. When you raise, bid on the number you have most of, and watch what the others bid: they usually have some of what they say.',
   generala:
     'Generala: keep the dice of the number that repeats most and don’t cross out the generala or four of a kind too early. If you must cross out, start with the ones.',
   reversi:

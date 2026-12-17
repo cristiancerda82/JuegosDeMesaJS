@@ -90,6 +90,7 @@ import { CONFIG_MATADOR_POR_DEFECTO, matador } from './juegos/matador';
 import { CONFIG_TREN_MEXICANO_POR_DEFECTO, trenMexicano } from './juegos/tren-mexicano';
 import { CONFIG_GARRAFINA_POR_DEFECTO, garrafina } from './juegos/garrafina';
 import { CONFIG_POQUER_DADOS_POR_DEFECTO, poquerDados } from './juegos/poquer-dados';
+import { CONFIG_DUDO_POR_DEFECTO, dudo } from './juegos/dudo';
 import { CONFIG_GENERALA_POR_DEFECTO, generala } from './juegos/generala';
 import { CONFIG_REVERSI_POR_DEFECTO, reversi } from './juegos/reversi';
 import { CONFIG_MOLINO_POR_DEFECTO, molino } from './juegos/molino';
@@ -203,6 +204,7 @@ export const IDS_JUEGOS_EN_RED = [
   'trenMexicano',
   'garrafina',
   'poquerDados',
+  'dudo',
   'generala',
   'reversi',
   'molino',
@@ -360,6 +362,7 @@ export const JUEGOS_EN_RED: Readonly<Record<IdJuegoRed, JuegoEnRed>> = {
   trenMexicano: entrada(trenMexicano, IAS.trenMexicano, CONFIG_TREN_MEXICANO_POR_DEFECTO),
   garrafina: entrada(garrafina, IAS.garrafina, CONFIG_GARRAFINA_POR_DEFECTO),
   poquerDados: entrada(poquerDados, IAS.poquerDados, CONFIG_POQUER_DADOS_POR_DEFECTO),
+  dudo: entrada(dudo, IAS.dudo, CONFIG_DUDO_POR_DEFECTO),
   generala: entrada(generala, IAS.generala, CONFIG_GENERALA_POR_DEFECTO),
   reversi: entrada(reversi, IAS.reversi, CONFIG_REVERSI_POR_DEFECTO),
   molino: entrada(molino, IAS.molino, CONFIG_MOLINO_POR_DEFECTO),

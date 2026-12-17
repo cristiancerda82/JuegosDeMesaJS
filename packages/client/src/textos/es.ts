@@ -178,6 +178,9 @@ export const ES = {
     poquerDados: 'Póquer de dados',
     poquerDadosDesc:
       'Cinco dados con 9, 10, J, Q, K y A, de 2 a 6 jugadores: hasta tres tiradas para la mejor jugada, de la pareja al repóquer, y gana quien gana antes las rondas.',
+    dudo: 'Dudo',
+    dudoDesc:
+      'Cinco dados bajo el cubilete por jugador, de 2 a 6: apuesta cuántos hay de un número en toda la mesa, con los ases de comodín, o duda de la apuesta del anterior. Quien pierde todos sus dados queda fuera.',
     garrafina: 'Garrafina',
     garrafinaDesc:
       'Dominó en cruz de 3 o 4 jugadores: alarga tu brazo desde el doble central, aprovecha el brazo libre de tu vecino y gana la mano para sumar los puntos de los demás.',
@@ -677,6 +680,9 @@ export const ES = {
     manosTrenCorta: 'Corta: 7 manos, del doble 12 al doble 6',
     asesComodin: 'Ases comodín',
     asesComodinDesc: 'Cada as vale por la figura que más le convenga a quien lo tiene.',
+    calzar: 'Calzar',
+    calzarDesc:
+      'En tu turno puedes decir que la apuesta es exacta: si aciertas recuperas un dado y, si no, pierdes uno.',
     truequeGarrafina: 'Trueque',
     truequeGarrafinaDesc:
       'Tras la salida, una vez por mano, se pueden cambiar las fichas por el montón; si quien cambia no gana la mano, vale el doble.',
@@ -3238,6 +3244,64 @@ export const ES = {
     siguienteRonda: 'Siguiente ronda',
     clasificacion: 'Rondas ganadas',
     rondasN: (n: number) => (n === 1 ? '1 ronda' : `${n} rondas`),
+  },
+
+  dudo: {
+    /** Cada número en plural y en singular, del 1 (el as) al 6. */
+    numeros: ['ases', 'doses', 'treses', 'cuatros', 'cincos', 'seises'],
+    numero: ['as', 'dos', 'tres', 'cuatro', 'cinco', 'seis'],
+    /** Una apuesta: «5 cuatros», «1 as». */
+    apuesta: (cantidad: number, cara: number) =>
+      `${cantidad} ${(cantidad === 1 ? ['as', 'dos', 'tres', 'cuatro', 'cinco', 'seis'] : ['ases', 'doses', 'treses', 'cuatros', 'cincos', 'seises'])[cara - 1] ?? ''}`,
+    tuTurnoAbres: 'Tu turno: abre la ronda con una apuesta',
+    tuTurno: 'Tu turno: sube la apuesta o duda',
+    tuTurnoCalzar: 'Tu turno: sube la apuesta, duda o calza',
+    turnoDe: (q: string) => `Turno de ${q}`,
+    ronda: (k: number) => `Ronda ${k}`,
+    enLaMesa: (n: number) => `${n} dados en la mesa`,
+    abre: (q: string) => `Abre ${q}`,
+    abresTu: 'Abres tú',
+    palafico: (q: string) =>
+      `Ronda palafico de ${q}: los ases no son comodín y nadie cambia de número`,
+    palaficoTuyo:
+      'Tu ronda palafico: puedes abrir con ases, no son comodín y nadie cambia de número',
+    jugadores: 'Los jugadores',
+    dadosN: (n: number) => (n === 1 ? '1 dado' : `${n} dados`),
+    fuera: 'Fuera',
+    apuestaActual: 'Apuesta en curso',
+    sinApuesta: 'Aún no hay apuesta',
+    apuestaDe: (a: string, q: string) => `${a}, de ${q}`,
+    apuestasRonda: 'Apuestas de la ronda',
+    tusDados: 'Tus dados',
+    dado: (numero: string) => `Dado: ${numero}`,
+    selector: 'Tu apuesta',
+    cantidad: 'Cantidad',
+    menos: 'Uno menos',
+    mas: 'Uno más',
+    aNumero: (numeros: string) => `Apostar a ${numeros}`,
+    apostar: (a: string) => `Apostar ${a}`,
+    dudar: '¡Dudo!',
+    calzar: 'Calzo',
+    apuestaRival: (q: string, a: string) => `${q} apuesta ${a}`,
+    duda: (q: string) => `${q} duda`,
+    calza: (q: string) => `${q} calza`,
+    finRonda: (k: number) => `Fin de la ronda ${k}`,
+    dudaDe: (q: string, a: string, de: string) => `${q} duda de ${a}, la apuesta de ${de}`,
+    dudasDe: (a: string, de: string) => `Dudas de ${a}, la apuesta de ${de}`,
+    calzaA: (q: string, a: string, de: string) => `${q} calza ${a}, la apuesta de ${de}`,
+    calzasA: (a: string, de: string) => `Calzas ${a}, la apuesta de ${de}`,
+    hay: (a: string) => `Había ${a}`,
+    noHay: 'No había ninguno',
+    conAses: 'contando los ases',
+    sinAses: 'sin contar los ases',
+    pierdeDado: (q: string) => `${q} pierde un dado`,
+    pierdesDado: 'Pierdes un dado',
+    aciertaCalzar: (q: string) => `${q} acierta y recupera un dado`,
+    aciertasCalzar: 'Aciertas y recuperas un dado',
+    quedaFuera: (q: string) => `${q} se queda fuera`,
+    quedasFuera: 'Te quedas fuera',
+    siguienteRonda: 'Siguiente ronda',
+    clasificacion: 'Clasificación',
   },
 
   cuatroEnRaya: {

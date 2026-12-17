@@ -203,6 +203,10 @@ import {
   type ConfigPoquerDados,
   type EstadoPoquerDados,
   type VistaPoquerDados,
+  type AccionDudo,
+  type ConfigDudo,
+  type EstadoDudo,
+  type VistaDudo,
   type AccionReversi,
   type ConfigReversi,
   type EstadoReversi,
@@ -545,6 +549,7 @@ import {
   DEF_GARRAFINA,
   DEF_GENERALA,
   DEF_POQUER_DADOS,
+  DEF_DUDO,
   DEF_REVERSI,
   DEF_MOLINO,
   DEF_DAMAS,
@@ -816,6 +821,7 @@ export type SesionPoquerDados = SesionMesa<
   AccionPoquerDados,
   VistaPoquerDados
 >;
+export type SesionDudo = SesionMesa<ConfigDudo, EstadoDudo, AccionDudo, VistaDudo>;
 
 export type SesionGenerala = SesionMesa<
   ConfigGenerala,
@@ -1096,6 +1102,7 @@ export type Partida =
   | { readonly id: 'garrafina'; readonly sesion: SesionGarrafina }
   | { readonly id: 'generala'; readonly sesion: SesionGenerala }
   | { readonly id: 'poquerDados'; readonly sesion: SesionPoquerDados }
+  | { readonly id: 'dudo'; readonly sesion: SesionDudo }
   | { readonly id: 'reversi'; readonly sesion: SesionReversi }
   | { readonly id: 'molino'; readonly sesion: SesionMolino }
   | { readonly id: 'damas'; readonly sesion: SesionDamas }
@@ -1210,6 +1217,7 @@ export type ConfigJuego =
   | ConfigGarrafina
   | ConfigGenerala
   | ConfigPoquerDados
+  | ConfigDudo
   | ConfigReversi
   | ConfigMolino
   | ConfigDamas
@@ -1428,6 +1436,8 @@ function conDef<R>(id: IdJuego, hacer: <C, E, A, V>(def: DefJuego<C, E, A, V>) =
       return hacer(DEF_GENERALA);
     case 'poquerDados':
       return hacer(DEF_POQUER_DADOS);
+    case 'dudo':
+      return hacer(DEF_DUDO);
     case 'reversi':
       return hacer(DEF_REVERSI);
     case 'molino':

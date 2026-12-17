@@ -213,6 +213,7 @@
       partida.id !== 'garrafina' &&
       partida.id !== 'generala' &&
       partida.id !== 'poquerDados' &&
+      partida.id !== 'dudo' &&
       partida.id !== 'reversi' &&
       partida.id !== 'molino' &&
       partida.id !== 'damas' &&
@@ -799,6 +800,23 @@
             <tr>
               <th scope="row">{nombreNumerado(b, n, yo, partida.sesion.red, T.brisca.rivalN, T.brisca.rival)}</th>
               <td data-testid="rondas-{b}">{T.poquerDados.rondasN(vista.rondasGanadas[b]!)}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    {:else if partida.id === 'dudo'}
+      {@const vista = partida.sesion.vista}
+      {@const n = vista.config.jugadores}
+      <!-- Primero los que conservan dados, de más a menos, y luego los eliminados, del último al primero. -->
+      {@const vivos = vista.cuantos.map((_, b) => b).filter((b) => vista.cuantos[b]! > 0).sort((x, y) => vista.cuantos[y]! - vista.cuantos[x]!)}
+      {@const orden = [...vivos, ...[...vista.eliminados].reverse()]}
+      <table data-testid="clasificacion-dudo">
+        <caption>{T.dudo.clasificacion}</caption>
+        <tbody>
+          {#each orden as b (b)}
+            <tr>
+              <th scope="row">{nombreNumerado(b, n, yo, partida.sesion.red, T.brisca.rivalN, T.brisca.rival)}</th>
+              <td data-testid="dados-{b}">{vista.cuantos[b]! > 0 ? T.dudo.dadosN(vista.cuantos[b]!) : T.dudo.fuera}</td>
             </tr>
           {/each}
         </tbody>

@@ -15,6 +15,7 @@ export type IdJuegoTablero =
   | 'garrafina'
   | 'generala'
   | 'poquerDados'
+  | 'dudo'
   | 'reversi'
   | 'molino'
   | 'damas'
@@ -228,4 +229,6 @@ export const MINIATURAS: Readonly<Record<IdJuegoTablero, Miniatura>> = {
   generala: { tipo: 'dados', valores: [5, 5, 5] },
   // Tres ases: camino del repóquer.
   poquerDados: { tipo: 'dados', valores: [6, 6, 6], figuras: true },
+  // Un as y dos cincos: el as cuenta como cinco.
+  dudo: { tipo: 'dados', valores: [1, 5, 5] },
 };

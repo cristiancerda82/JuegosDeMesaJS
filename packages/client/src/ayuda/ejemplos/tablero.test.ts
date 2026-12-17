@@ -20,6 +20,8 @@ import {
   compararJugadasPoquer,
   JUGADAS_POQUER,
   valorJugadaPoquer,
+  dudo,
+  type EstadoDudo,
   ponerEnBrazo,
   type EstadoGarrafina,
   ponerFicha,
@@ -42,6 +44,9 @@ import {
   CIERRE_GARRAFINA,
   DESEMPATES_POQUER,
   JUGADAS_POQUER_EJEMPLO,
+  APUESTA_DUDAR,
+  CASOS_DUDAR,
+  resultadoDudar,
   CIERRE_MATADOR,
   CIERRE_NOSOTROS,
   EXTREMOS_SUMA_MATADOR,
@@ -381,6 +386,51 @@ test('Póquer de dados: las jugadas en orden y los desempates, como en el motor'
   });
   expect(desempate.filas[0]![1]).toBe(textos.ganaPrimero('Trío de K'));
   expect(desempate.filas[3]![1]).toBe(textos.empate);
+});
+
+test('Dudo: las subidas, la cuenta con los ases y quién pierde el dado, como en el motor', () => {
+  const subidas = tablero.ejemplo('dudo', 'subidas', 'tabla');
+  const t = T.ayuda.ejemplos.dudo;
+  // Las de la spec: subir el número, pasar a ases y volver de ases.
+  expect(subidas.filas.map((f) => f[1])).toEqual(
+    [true, true, false, true, false, true, false, true].map((si) =>
+      si ? t.subidas.si : t.subidas.no,
+    ),
+  );
+  expect(subidas.filas[3]![0]).toBe(t.subidas.fila('5 cuatros', '3 ases'));
+
+  const contar = tablero.ejemplo('dudo', 'contar', 'tabla');
+  expect(contar.filas.map((f) => f[1])).toEqual(['5', '4', '2', '3']);
+
+  // Quién pierde o recupera un dado, jugando la ronda en el motor con esa mesa.
+  const dudar = tablero.ejemplo('dudo', 'dudar', 'tabla');
+  CASOS_DUDAR.forEach(([accion, hay], i) => {
+    const r = dudo.crear({ jugadores: 2, calzar: true }, 'ejemplo-dudo');
+    if (!r.ok) throw new Error(r.error);
+    // El asiento 0 tiene `hay` cuatros (sin ases) entre los dos, y apuesta; el 1 duda o calza.
+    const todos = [...Array<number>(hay).fill(4), ...Array<number>(10 - hay).fill(6)];
+    const conMesa: EstadoDudo = {
+      ...r.valor,
+      dados: [todos.slice(0, 5), todos.slice(5, 9)],
+    };
+    const tras = dudo.transicion(
+      dudo.transicion(conMesa, 0, { tipo: 'apostar', ...APUESTA_DUDAR }),
+      1,
+      { tipo: accion },
+    );
+    const ronda = tras.resultadosRondas.at(-1)!;
+    expect(ronda.hay).toBe(Math.min(hay, 9));
+    const esperado =
+      ronda.gana === 1
+        ? t.dudar.calzaBien
+        : ronda.pierde === 1
+          ? accion === 'dudar'
+            ? t.dudar.pierdeDuda
+            : t.dudar.calzaMal
+          : t.dudar.pierdeApuesta;
+    expect(resultadoDudar(accion, hay)).toBe(esperado);
+    expect(dudar.filas[i]![1]).toBe(esperado);
+  });
 });
 
 test('Generala: lo que vale cada jugada y el full servido, como en el motor', () => {

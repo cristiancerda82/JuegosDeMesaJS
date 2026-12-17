@@ -401,6 +401,61 @@ export const JUEGOS5 = {
     siguienteMano: 'Next hand',
     clasificacion: 'Points',
   },
+  dudo: {
+    numeros: ['aces', 'twos', 'threes', 'fours', 'fives', 'sixes'],
+    numero: ['ace', 'two', 'three', 'four', 'five', 'six'],
+    apuesta: (cantidad: number, cara: number) =>
+      `${cantidad} ${(cantidad === 1 ? ['ace', 'two', 'three', 'four', 'five', 'six'] : ['aces', 'twos', 'threes', 'fours', 'fives', 'sixes'])[cara - 1] ?? ''}`,
+    tuTurnoAbres: 'Your turn: open the round with a bid',
+    tuTurno: 'Your turn: raise the bid or call dudo',
+    tuTurnoCalzar: 'Your turn: raise the bid, call dudo or call it exact',
+    turnoDe: (q: string) => `${q}’s turn`,
+    ronda: (k: number) => `Round ${k}`,
+    enLaMesa: (n: number) => `${n} dice on the table`,
+    abre: (q: string) => `${q} opens`,
+    abresTu: 'You open',
+    palafico: (q: string) =>
+      `Palafico round for ${q}: aces aren’t wild and nobody changes the number`,
+    palaficoTuyo:
+      'Your palafico round: you may open with aces, they aren’t wild and nobody changes the number',
+    jugadores: 'The players',
+    dadosN: (n: number) => (n === 1 ? '1 die' : `${n} dice`),
+    fuera: 'Out',
+    apuestaActual: 'Current bid',
+    sinApuesta: 'No bid yet',
+    apuestaDe: (a: string, q: string) => `${a}, by ${q}`,
+    apuestasRonda: 'Bids this round',
+    tusDados: 'Your dice',
+    dado: (numero: string) => `Die: ${numero}`,
+    selector: 'Your bid',
+    cantidad: 'Quantity',
+    menos: 'One fewer',
+    mas: 'One more',
+    aNumero: (numeros: string) => `Bid on ${numeros}`,
+    apostar: (a: string) => `Bid ${a}`,
+    dudar: 'Dudo!',
+    calzar: 'Exact',
+    apuestaRival: (q: string, a: string) => `${q} bids ${a}`,
+    duda: (q: string) => `${q} calls dudo`,
+    calza: (q: string) => `${q} calls it exact`,
+    finRonda: (k: number) => `End of round ${k}`,
+    dudaDe: (q: string, a: string, de: string) => `${q} doubts ${a}, the bid by ${de}`,
+    dudasDe: (a: string, de: string) => `You doubt ${a}, the bid by ${de}`,
+    calzaA: (q: string, a: string, de: string) => `${q} calls ${a} exact, the bid by ${de}`,
+    calzasA: (a: string, de: string) => `You call ${a} exact, the bid by ${de}`,
+    hay: (a: string) => `There were ${a}`,
+    noHay: 'There were none',
+    conAses: 'counting the aces',
+    sinAses: 'not counting the aces',
+    pierdeDado: (q: string) => `${q} loses a die`,
+    pierdesDado: 'You lose a die',
+    aciertaCalzar: (q: string) => `${q} is right and wins back a die`,
+    aciertasCalzar: 'You’re right and win back a die',
+    quedaFuera: (q: string) => `${q} is out`,
+    quedasFuera: 'You’re out',
+    siguienteRonda: 'Next round',
+    clasificacion: 'Standings',
+  },
   cuatroEnRaya: {
     tablero: 'Four in a Row board',
     colores: ['red', 'yellow'],
@@ -980,6 +1035,7 @@ export const JUEGOS5 = {
   | 'trenMexicano'
   | 'garrafina'
   | 'poquerDados'
+  | 'dudo'
   | 'generala'
   | 'reversi'
   | 'molino'

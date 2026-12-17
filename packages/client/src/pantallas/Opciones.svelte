@@ -91,6 +91,7 @@
     ConfigGarrafina,
     ConfigGenerala,
     ConfigPoquerDados,
+    ConfigDudo,
     ConfigReversi,
     ConfigMolino,
     ConfigDamas,
@@ -306,6 +307,7 @@
   });
   let generalaConfig: Editable<ConfigGenerala> = $state({ ...JUEGOS.generala.configPorDefecto });
   let poquerConfig: Editable<ConfigPoquerDados> = $state({ ...JUEGOS.poquerDados.configPorDefecto, comodin: false });
+  let dudoConfig: Editable<ConfigDudo> = $state({ ...JUEGOS.dudo.configPorDefecto, calzar: false });
   let reversiConfig: Editable<ConfigReversi> = $state({ ...JUEGOS.reversi.configPorDefecto });
   let molinoConfig: Editable<ConfigMolino> = $state({ ...JUEGOS.molino.configPorDefecto });
   let damasConfig: Editable<ConfigDamas> = $state({ ...JUEGOS.damas.configPorDefecto });
@@ -510,6 +512,7 @@
       cuatroEnRaya: cuatroConfig,
       generala: generalaConfig,
       poquerDados: poquerConfig,
+      dudo: dudoConfig,
       reversi: reversiConfig,
       molino: molinoConfig,
       damas: damasConfig,
@@ -1050,6 +1053,15 @@
       </Eleccion>
       <Interruptor titulo={T.opciones.asesComodin} descripcion={T.opciones.asesComodinDesc}>
         <input type="checkbox" role="switch" bind:checked={poquerConfig.comodin} data-testid="poquer-comodin" />
+      </Interruptor>
+    {:else if juego === 'dudo'}
+      <Eleccion titulo={T.opciones.jugadores} testid="dudo-jugadores">
+        {#each [2, 3, 4, 5, 6] as const as j (j)}
+          <label><input type="radio" bind:group={dudoConfig.jugadores} value={j} data-testid="dudo-jugadores-{j}" /> {T.opciones.jugadoresN(j)}</label>
+        {/each}
+      </Eleccion>
+      <Interruptor titulo={T.opciones.calzar} descripcion={T.opciones.calzarDesc}>
+        <input type="checkbox" role="switch" bind:checked={dudoConfig.calzar} data-testid="dudo-calzar" />
       </Interruptor>
     {:else if juego === 'domino'}
       {#if !dominoGanaPierde}

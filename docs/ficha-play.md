@@ -20,7 +20,7 @@ Si cambia el número de juegos, hay que actualizarlo en las tres descripciones.
 
 **Descripción completa:**
 
-> 101 juegos de naipes, el 4 en raya, el Dominó, el Matador, el Tren mexicano, la Garrafina, la Generala, el Póquer de dados, el Reversi, el Molino, las Damas, el Backgammon y el Ajedrez en una sola app, con la baraja española y la francesa:
+> 101 juegos de naipes, el 4 en raya, el Dominó, el Matador, el Tren mexicano, la Garrafina, la Generala, el Póquer de dados, el Dudo, el Reversi, el Molino, las Damas, el Backgammon y el Ajedrez en una sola app, con la baraja española y la francesa:
 > juega contra la IA sin conexión o con tus amigos en red.
 >
 > **Juegos de bazas:** Brisca, Tute, Guiñote, Mus, Butifarra, Bridge, Picas, Corazones, Euchre,
@@ -52,7 +52,7 @@ Si cambia el número de juegos, hay que actualizarlo en las tres descripciones.
 
 **Descripción completa:**
 
-> 101 card games, Four in a Row, Dominoes, Matador, Mexican Train, Garrafina, Generala, Poker dice, Reversi, Nine Men’s Morris, Draughts, Backgammon and Chess in one app, with French and Spanish decks: play against
+> 101 card games, Four in a Row, Dominoes, Matador, Mexican Train, Garrafina, Generala, Poker dice, Dudo, Reversi, Nine Men’s Morris, Draughts, Backgammon and Chess in one app, with French and Spanish decks: play against
 > the AI offline or with your friends online.
 >
 > **Trick-taking games:** Hearts, Spades, Euchre, Bridge, Whist, Oh Hell, Brisca, Tute
@@ -85,7 +85,7 @@ Si cambia el número de juegos, hay que actualizarlo en las tres descripciones.
 
 **Descripción completa:**
 
-> 101 jogos de cartas, o Quatro em Linha, o Dominó, o Matador, o Trem mexicano, a Garrafina, a General, o Pôquer de dados, o Reversi, a Trilha, as Damas, o Gamão e o Xadrez em um só app, com baralho francês e espanhol:
+> 101 jogos de cartas, o Quatro em Linha, o Dominó, o Matador, o Trem mexicano, a Garrafina, a General, o Pôquer de dados, o Dudo, o Reversi, a Trilha, as Damas, o Gamão e o Xadrez em um só app, com baralho francês e espanhol:
 > jogue contra a IA sem internet ou com seus amigos online.
 >
 > **Jogos de vazas:** Truco, Copas, Spades, Sueca, Brisca, Tute, Bridge, Whist e muitos mais.

@@ -95,6 +95,9 @@ export const INTERFAZ = {
     poquerDados: 'Pôquer de dados',
     poquerDadosDesc:
       'Cinco dados com 9, 10, J, Q, K e A, de 2 a 6 jogadores: até três lances para a melhor jogada, do par à quina, e ganha quem vencer antes as rodadas.',
+    dudo: 'Dudo',
+    dudoDesc:
+      'Cinco dados sob o copo de cada jogador, de 2 a 6: aposte quantos há de um número em toda a mesa, com os ases de coringa, ou duvide da aposta anterior. Quem perde todos os dados fica de fora.',
     garrafina: 'Garrafina',
     garrafinaDesc:
       'Dominó em cruz de 3 ou 4 jogadores: aumente seu braço a partir do duplo central, aproveite o braço livre do seu vizinho e ganhe a mão para marcar os pontos dos outros.',
@@ -590,6 +593,9 @@ export const INTERFAZ = {
     manosTrenCorta: 'Curta: 7 mãos, do duplo 12 ao duplo 6',
     asesComodin: 'Ases coringa',
     asesComodinDesc: 'Cada ás vale pela figura que mais convier a quem o tem.',
+    calzar: 'Dizer que é exata',
+    calzarDesc:
+      'Na sua vez você pode dizer que a aposta é exata: se acertar, recupera um dado e, se não, perde um.',
     truequeGarrafina: 'Troca',
     truequeGarrafinaDesc:
       'Depois da saída, uma vez por mão, é possível trocar as peças pelo monte; se quem troca não ganha a mão, ela vale o dobro.',

@@ -386,6 +386,61 @@ export const JUEGOS5 = {
     siguienteMano: 'Próxima mão',
     clasificacion: 'Pontos',
   },
+  dudo: {
+    numeros: ['ases', 'dois', 'três', 'quatros', 'cincos', 'seis'],
+    numero: ['ás', 'dois', 'três', 'quatro', 'cinco', 'seis'],
+    apuesta: (cantidad: number, cara: number) =>
+      `${cantidad} ${(cantidad === 1 ? ['ás', 'dois', 'três', 'quatro', 'cinco', 'seis'] : ['ases', 'dois', 'três', 'quatros', 'cincos', 'seis'])[cara - 1] ?? ''}`,
+    tuTurnoAbres: 'Sua vez: abra a rodada com uma aposta',
+    tuTurno: 'Sua vez: suba a aposta ou duvide',
+    tuTurnoCalzar: 'Sua vez: suba a aposta, duvide ou diga que é exata',
+    turnoDe: (q: string) => `Vez de ${q}`,
+    ronda: (k: number) => `Rodada ${k}`,
+    enLaMesa: (n: number) => `${n} dados na mesa`,
+    abre: (q: string) => `${q} abre`,
+    abresTu: 'Você abre',
+    palafico: (q: string) =>
+      `Rodada palafico de ${q}: os ases não são coringa e ninguém muda de número`,
+    palaficoTuyo:
+      'Sua rodada palafico: você pode abrir com ases, eles não são coringa e ninguém muda de número',
+    jugadores: 'Os jogadores',
+    dadosN: (n: number) => (n === 1 ? '1 dado' : `${n} dados`),
+    fuera: 'Fora',
+    apuestaActual: 'Aposta atual',
+    sinApuesta: 'Ainda não há aposta',
+    apuestaDe: (a: string, q: string) => `${a}, de ${q}`,
+    apuestasRonda: 'Apostas da rodada',
+    tusDados: 'Seus dados',
+    dado: (numero: string) => `Dado: ${numero}`,
+    selector: 'Sua aposta',
+    cantidad: 'Quantidade',
+    menos: 'Um a menos',
+    mas: 'Um a mais',
+    aNumero: (numeros: string) => `Apostar em ${numeros}`,
+    apostar: (a: string) => `Apostar ${a}`,
+    dudar: 'Duvido!',
+    calzar: 'Exata',
+    apuestaRival: (q: string, a: string) => `${q} aposta ${a}`,
+    duda: (q: string) => `${q} duvida`,
+    calza: (q: string) => `${q} diz que é exata`,
+    finRonda: (k: number) => `Fim da rodada ${k}`,
+    dudaDe: (q: string, a: string, de: string) => `${q} duvida de ${a}, a aposta de ${de}`,
+    dudasDe: (a: string, de: string) => `Você duvida de ${a}, a aposta de ${de}`,
+    calzaA: (q: string, a: string, de: string) => `${q} diz que ${a} é exata, a aposta de ${de}`,
+    calzasA: (a: string, de: string) => `Você diz que ${a} é exata, a aposta de ${de}`,
+    hay: (a: string) => `Havia ${a}`,
+    noHay: 'Não havia nenhum',
+    conAses: 'contando os ases',
+    sinAses: 'sem contar os ases',
+    pierdeDado: (q: string) => `${q} perde um dado`,
+    pierdesDado: 'Você perde um dado',
+    aciertaCalzar: (q: string) => `${q} acerta e recupera um dado`,
+    aciertasCalzar: 'Você acerta e recupera um dado',
+    quedaFuera: (q: string) => `${q} fica de fora`,
+    quedasFuera: 'Você fica de fora',
+    siguienteRonda: 'Próxima rodada',
+    clasificacion: 'Classificação',
+  },
   cuatroEnRaya: {
     tablero: 'Tabuleiro do Quatro em Linha',
     colores: ['vermelhas', 'amarelas'],
@@ -951,6 +1006,7 @@ export const JUEGOS5 = {
   | 'trenMexicano'
   | 'garrafina'
   | 'poquerDados'
+  | 'dudo'
   | 'generala'
   | 'reversi'
   | 'molino'

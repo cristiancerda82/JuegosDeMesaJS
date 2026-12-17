@@ -179,6 +179,7 @@ import { iaMatadorBasica } from './matador-basica';
 import { iaTrenMexicanoBasica } from './tren-mexicano-basica';
 import { iaGarrafinaBasica } from './garrafina-basica';
 import { iaPoquerDadosBasica } from './poquer-dados-basica';
+import { iaDudoBasica, iaDudoExperta } from './dudo-basica';
 import { iaGeneralaBasica } from './generala-basica';
 import { iaReversiBasica, iaReversiDificil } from './reversi-basica';
 import { iaMolinoBasica, iaMolinoDificil } from './molino-basica';
@@ -403,6 +404,12 @@ export const IAS = {
   trenMexicano: niveles(iaTrenMexicanoBasica, SIMULABLE_TREN_MEXICANO),
   garrafina: niveles(iaGarrafinaBasica, SIMULABLE_GARRAFINA),
   poquerDados: niveles(iaPoquerDadosBasica, SIMULABLE_POQUER_DADOS),
+  // En el Dudo, como en el Mentiroso, la simulación no ve los faroles: el difícil calcula.
+  dudo: {
+    facil: conErrores(iaDudoBasica, ERRORES_FACIL),
+    normal: iaDudoBasica,
+    dificil: iaDudoExperta,
+  },
   // Sin nada oculto: el difícil simula las tiradas que faltan con dados al azar.
   generala: niveles(iaGeneralaBasica, SIMULABLE_GENERALA),
   reversi: {
