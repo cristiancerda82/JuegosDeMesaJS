@@ -2393,7 +2393,11 @@ describe('Reconstrucción del Crapette', () => {
 });
 
 describirReconstruccion(domino, reconstruirDomino, {
-  configs: [CONFIG_DOMINO_POR_DEFECTO, { jugadores: 2, parejas: false, puntosPartida: 50 }],
+  configs: [
+    CONFIG_DOMINO_POR_DEFECTO,
+    { jugadores: 2, parejas: false, puntosPartida: 50 },
+    { jugadores: 3, parejas: false, puntosPartida: 50, puntuacion: 'ganaPierde' },
+  ],
   base: iaDominoBasica,
   partidas: 3,
 });

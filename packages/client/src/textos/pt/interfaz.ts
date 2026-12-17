@@ -595,6 +595,7 @@ export const INTERFAZ = {
       cinco: 'Sempre cinco: as pontas em múltiplo de 5',
       tresCinco: 'Três e cincos: pontos por cada 3 e cada 5',
       bergen: 'Bergen: as duas pontas iguais',
+      ganaPierde: 'Ganha-perde: ganha quem fica com mais pontos',
     },
     blackLady:
       'Com 3, 5 ou 6 jogadores (Black Lady) tiram-se alguns dois para distribuir por igual e não há passe.',

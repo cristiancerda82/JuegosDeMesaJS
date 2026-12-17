@@ -386,6 +386,13 @@ export const JUEGOS_CON_NIVELES: readonly JuegoConNiveles[] = [
     IAS.domino,
     2,
   ),
+  entrada(
+    'Dominó Gana-pierde a 3',
+    domino,
+    { jugadores: 3, parejas: false, puntosPartida: 100, puntuacion: 'ganaPierde' },
+    IAS.domino,
+    3,
+  ),
   entrada('Matador', matador, CONFIG_MATADOR_POR_DEFECTO, IAS.matador, 2),
   entrada(
     'Matador de doble 9 a 3',

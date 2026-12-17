@@ -127,6 +127,13 @@
   }
 
   const motivoResumen = (r: VistaDomino['resultadosManos'][number]) => {
+    // En el Gana-pierde gana el peor juego, haya dominó o cierre (change gana-pierde-domino).
+    if (vista.config.puntuacion === 'ganaPierde') {
+      const fin = r.motivo === 'domino' && r.quien !== null ? T.domino.dominoDe(nombre(r.quien)) : T.domino.cierre;
+      return r.ganador === null
+        ? T.domino.peorEmpatado(fin)
+        : T.domino.ganaPeor(fin, nombreBando(r.ganador), r.puntos);
+    }
     if (r.ganador === null) return T.domino.cierreEmpatado;
     const quien = r.motivo === 'domino' && r.quien !== null ? nombre(r.quien) : nombreBando(r.ganador);
     return r.motivo === 'domino'

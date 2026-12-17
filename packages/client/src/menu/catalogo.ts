@@ -427,7 +427,16 @@ const OTROS_NOMBRES: Partial<Record<IdJuego, readonly string[]>> = {
   guinote: ['Guiñote arrastrado'],
   mus: ['Mus individual'],
   brisca: ['Brisca al revés', 'Brisca a ciegas'],
-  domino: ['Dominó cubano', 'Capicúa', 'Siempre cinco', 'Muggins', 'Treses y cincos', 'Bergen'],
+  domino: [
+    'Dominó cubano',
+    'Capicúa',
+    'Siempre cinco',
+    'Muggins',
+    'Treses y cincos',
+    'Bergen',
+    'Gana-pierde',
+    'Dominó a perder',
+  ],
   matador: ['Todo sietes', 'All Sevens'],
   trenMexicano: ['Mexican Train', 'Trem mexicano', 'Doble 12'],
 };

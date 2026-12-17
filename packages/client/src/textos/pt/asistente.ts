@@ -298,10 +298,31 @@ const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> 
   spiteMalice: { jugar: 'aproxima você de esvaziar seu monte, que é o que ganha a partida' },
 };
 
-/** A razão de uma ação pelo tipo, se houver. */
-function razonDe(d: Datos, juego?: IdJuego): string | null {
+/** La razón de una acción cuando una variante de reglas la cambia (como el Gana-pierde del Dominó). */
+const RAZONES_VARIANTE: readonly {
+  readonly juego: IdJuego;
+  readonly activa: (config: Record<string, unknown>) => boolean;
+  readonly razones: Readonly<Record<string, string>>;
+}[] = [
+  {
+    juego: 'domino',
+    activa: (c) => c.puntuacion === 'ganaPierde',
+    razones: {
+      poner: 'você guarda as peças pesadas: no Ganha-perde ganha quem fica com mais pontos',
+    },
+  },
+];
+
+/** La razón de una acción por su tipo, si la hay. */
+function razonDe(d: Datos, juego?: IdJuego, config?: unknown): string | null {
   const { tipo } = tipoYDetalle(d);
-  return (juego && RAZONES_JUEGO[juego]?.[tipo]) ?? RAZONES[tipo] ?? null;
+  const variante =
+    juego && typeof config === 'object' && config !== null
+      ? RAZONES_VARIANTE.find(
+          (v) => v.juego === juego && v.activa(config as Record<string, unknown>),
+        )?.razones[tipo]
+      : undefined;
+  return variante ?? (juego && RAZONES_JUEGO[juego]?.[tipo]) ?? RAZONES[tipo] ?? null;
 }
 
 /** A jogada no imperativo; os tipos sem nome se escrevem como estão («noQuiero» → «no quiero»). */
@@ -369,7 +390,7 @@ function jugada(d: Datos, juego?: IdJuego): string {
 }
 
 /** Frase da sugestão: o que jogar e por quê. */
-function fraseMotivo(codigo: CodigoMotivo, d: Datos, juego?: IdJuego): string {
+function fraseMotivo(codigo: CodigoMotivo, d: Datos, juego?: IdJuego, config?: unknown): string {
   const c = carta(d);
   switch (codigo) {
     case 'unica':
@@ -407,16 +428,16 @@ function fraseMotivo(codigo: CodigoMotivo, d: Datos, juego?: IdJuego): string {
     case 'sin-captura':
       return `Jogue ${c}: você não pode capturar nada que valha a pena, e é a carta que menos arrisca na mesa.`;
     case 'mejor-media': {
-      const razon = razonDe(d, juego);
+      const razon = razonDe(d, juego, config);
       return `${jugada(d, juego)}: ${razon ? `${razon}. Além disso, ` : ''}eu a testei em ${d['total']} distribuições possíveis das cartas que você não vê e é a que sai melhor em média.`;
     }
     case 'mejor-simulada': {
-      const razon = razonDe(d, juego);
+      const razon = razonDe(d, juego, config);
       return `${jugada(d, juego)}: ${razon ? `${razon}. Além disso, ` : ''}eu a testei em ${d['total']} distribuições possíveis das cartas que você não vê, e ela sai melhor que as outras em ${d['ganadas']}.`;
     }
     case 'accion':
     case 'jugada': {
-      const razon = razonDe(d, juego);
+      const razon = razonDe(d, juego, config);
       if (razon) return `${jugada(d, juego)}: ${razon}.`;
       return c
         ? `Jogue ${c}: nenhuma carta ganha esta jogada com clareza, e esta é a que melhor deixa você para o resto da mão.`
@@ -906,6 +927,12 @@ const CONSEJOS_VARIANTE: readonly {
   readonly activa: (config: Record<string, unknown>) => boolean;
   readonly frase: string;
 }[] = [
+  {
+    juego: 'domino',
+    activa: (c) => c.puntuacion === 'ganaPierde',
+    frase:
+      'No Ganha-perde é ao contrário: livre-se das peças leves, guarde os duplos e as pesadas, e deixe números que você não possa cobrir para passar sem jogar.',
+  },
   {
     juego: 'ochoLoco',
     activa: (c) => c.cartasEspeciales === true,

@@ -7,6 +7,7 @@ import {
   puntosFicha,
   puntosJugadaDomino,
   puntuacionDe,
+  puntuaDuranteMano,
   type AccionDomino,
   type PuntuacionDomino,
   type VistaDomino,
@@ -21,7 +22,7 @@ const AHOGA = 8;
  * Peso de los puntos de la jugada (design de puntuacion-domino, decisión 10): en Siempre cinco
  * los puntos ya son grandes; en Treses y cincos y en Bergen son pocos y pesan más.
  */
-const PUNTUA: Record<Exclude<PuntuacionDomino, 'clasica'>, number> = {
+const PUNTUA: Record<Exclude<PuntuacionDomino, 'clasica' | 'ganaPierde'>, number> = {
   cinco: 4,
   tresCinco: 10,
   bergen: 10,
@@ -41,13 +42,19 @@ export function valorPuestaDomino(
   const resto = (vista.miMano ?? []).filter((f) => f !== accion.ficha);
   const linea = ponerFicha(vista.linea, accion.ficha, accion.lado);
   const nuevo = accion.lado === 'izq' ? linea[0]!.izq : linea.at(-1)!.der;
-  let valor = puntosFicha(accion.ficha) + (esDoble(accion.ficha) ? DOBLE : 0);
-  // Fuera de la clásica, los puntos de la jugada van por delante de lo demás.
   const puntuacion = puntuacionDe(vista.config);
-  if (puntuacion !== 'clasica') valor += PUNTUA[puntuacion] * puntosJugadaDomino(puntuacion, linea);
-  valor += CONTROL * resto.filter((f) => numerosFicha(f).includes(nuevo)).length;
+  const peso = puntosFicha(accion.ficha) + (esDoble(accion.ficha) ? DOBLE : 0);
+  // En el Gana-pierde se sueltan las ligeras y se guardan los dobles y las pesadas.
+  let valor = puntuacion === 'ganaPierde' ? -peso : peso;
+  // Con puntos durante la mano, los de la jugada van por delante de lo demás.
+  if (puntuaDuranteMano(puntuacion))
+    valor += PUNTUA[puntuacion] * puntosJugadaDomino(puntuacion, linea);
+  // En el Gana-pierde también al revés: no tener respuesta deja pasar y guardar los puntos, y
+  // ahogar al siguiente le ayuda a guardar los suyos.
+  const signo = puntuacion === 'ganaPierde' ? -1 : 1;
+  valor += signo * CONTROL * resto.filter((f) => numerosFicha(f).includes(nuevo)).length;
   const siguiente = (yo + 1) % n;
-  if (vista.noTiene[siguiente]?.includes(nuevo)) valor += AHOGA;
+  if (vista.noTiene[siguiente]?.includes(nuevo)) valor += signo * AHOGA;
   if (vista.config.parejas && vista.noTiene[(yo + 2) % n]?.includes(nuevo)) valor -= AHOGA;
   // Una ficha que deja los dos extremos iguales a un número que tengo me da el control.
   const ext = extremosDomino(linea);

@@ -76,6 +76,15 @@ export const TABLERO = {
       ganan: 'Ganan',
       nosotrosSuman: (n: number) => `Nosotros, que suman ${n}`,
     },
+    ganaPierde: {
+      descripcion:
+        'Una mano del Gana-pierde entre tres en la que el rival 1 dominó: gana quien se queda con más puntos en la mano y suma los de los demás.',
+      titulo: 'Gana-pierde: quién gana la mano',
+      tu: 'Tú: 6-6 y 5-4',
+      rival1: 'Rival 1: dominó, sin fichas',
+      rival2: 'Rival 2: 3-1',
+      ganas: 'Ganas tú y sumas',
+    },
   },
   matador: {
     suma: {

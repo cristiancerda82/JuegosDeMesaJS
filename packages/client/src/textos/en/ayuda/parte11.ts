@@ -654,6 +654,14 @@ export const PARTE11 = {
       ],
     },
     {
+      titulo: 'Win-lose',
+      texto: [
+        'With the Win-lose scoring, the goal is turned around: whoever is left with the most points in hand wins the hand and scores everyone else’s. Going out doesn’t win: whoever plays their last tile is left with 0. If the highest are tied, nobody scores.',
+        'It is played with double six, with 3 or 4 players, each on their own, with 7 tiles each. In the next hand, the winner of the previous one leads. You play to 50, 100 or 200.',
+      ],
+      ejemplos: ['ganaPierde'],
+    },
+    {
       titulo: 'At the table',
       texto: [
         'On your turn, your tiles that match are highlighted: tap one to play it. If it matches both ends, choose which one to play it next to. If you have none, press “Draw” or “Pass”. The line bends into rows when it doesn’t fit.',

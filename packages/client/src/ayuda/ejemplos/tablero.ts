@@ -29,6 +29,8 @@ export const FICHAS_PUNTOS: readonly FichaDomino[] = ['6-6', '3-5', '0-4', '0-0'
 /** Las manos del ejemplo del cierre: las de nuestra pareja y las de la otra. */
 export const CIERRE_NOSOTROS: readonly FichaDomino[] = ['1-1', '0-2'];
 export const CIERRE_ELLOS: readonly FichaDomino[] = ['5-5', '4-4', '2-2', '3-3'];
+/** Las manos al final del ejemplo del Gana-pierde: la tuya, la del rival que dominó y la del otro. */
+export const MANOS_GANA_PIERDE: readonly (readonly FichaDomino[])[] = [['6-6', '5-4'], [], ['3-1']];
 
 /** La mano del ejemplo de lo que se puede poner en el Matador, y los extremos que se prueban. */
 export const MANO_SUMA_MATADOR: readonly FichaDomino[] = ['2-4', '3-3', '6-1', '0-0'];
@@ -225,6 +227,22 @@ export const TABLERO: Partial<Record<IdJuego, EjemplosJuego>> = {
         [E.domino.cierre.nosotros, T.ayuda.puntos(puntosMano(CIERRE_NOSOTROS))],
         [E.domino.cierre.ellos, T.ayuda.puntos(puntosMano(CIERRE_ELLOS))],
         [E.domino.cierre.ganan, E.domino.cierre.nosotrosSuman(puntosMano(CIERRE_ELLOS))],
+      ],
+    },
+    ganaPierde: {
+      tipo: 'tabla',
+      descripcion: E.domino.ganaPierde.descripcion,
+      titulo: E.domino.ganaPierde.titulo,
+      filas: [
+        [E.domino.ganaPierde.tu, T.ayuda.puntos(puntosMano(MANOS_GANA_PIERDE[0]!))],
+        [E.domino.ganaPierde.rival1, T.ayuda.puntos(puntosMano(MANOS_GANA_PIERDE[1]!))],
+        [E.domino.ganaPierde.rival2, T.ayuda.puntos(puntosMano(MANOS_GANA_PIERDE[2]!))],
+        [
+          E.domino.ganaPierde.ganas,
+          `${MANOS_GANA_PIERDE.slice(1)
+            .map((m) => puntosMano(m))
+            .join(' + ')} = ${MANOS_GANA_PIERDE.slice(1).reduce((s, m) => s + puntosMano(m), 0)}`,
+        ],
       ],
     },
   },

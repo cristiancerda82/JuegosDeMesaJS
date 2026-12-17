@@ -183,6 +183,58 @@ describe('IA del Dominó', () => {
     }
   });
 
+  describe('Gana-pierde', () => {
+    const GP = {
+      jugadores: 3,
+      parejas: false,
+      puntosPartida: 100,
+      puntuacion: 'ganaPierde',
+    } as const;
+
+    it('se guarda la pesada', () => {
+      const base = estado({});
+      const e: EstadoDomino = {
+        ...base,
+        config: GP,
+        manos: [f('5-5 0-5'), f('1-1'), f('2-2')],
+        noTiene: [[], [], []],
+        linea: linea('6-5'),
+      };
+      expect(decide(e)).toEqual({ tipo: 'poner', ficha: '0-5', lado: 'der' });
+    });
+
+    it('a 3 gana claramente al azar', () => {
+      const r = duelo(
+        domino,
+        GP,
+        IAS.domino.normal,
+        aleatorio<VistaDomino, AccionDomino>(),
+        200,
+        unoContraTodos(3),
+        'azar-gana-pierde',
+      );
+      expect(r.ganadas).toBeGreaterThan(90);
+    });
+
+    it('las partidas terminan a 3 y a 4, con cada modo de robo y nivel', () => {
+      for (const jugadores of [3, 4] as const)
+        for (const robo of ['hastaPoder', 'una', 'sinRobo'] as const)
+          for (const ia of [IAS.domino.facil, IAS.domino.normal, IAS.domino.dificil]) {
+            const config: ConfigDomino = { ...GP, jugadores, puntosPartida: 50, robo };
+            const r = duelo(
+              domino,
+              config,
+              ia,
+              IAS.domino.normal,
+              1,
+              unoContraTodos(jugadores),
+              `fin-gp-${JSON.stringify(config)}`,
+            );
+            expect(r.partidas).toBe(1);
+          }
+    });
+  });
+
   it('las partidas terminan con todas las opciones y niveles', () => {
     const configs: ConfigDomino[] = [];
     for (const fichas of [6, 9] as const)
@@ -239,6 +291,10 @@ describe('Reconstrucción del Dominó', () => {
       { jugadores: 3, parejas: false, puntosPartida: 31, puntuacion: 'tresCinco', robo: 'una' },
     ],
     ['Bergen', { jugadores: 2, parejas: false, puntosPartida: 10, puntuacion: 'bergen' }],
+    [
+      'Gana-pierde',
+      { jugadores: 4, parejas: false, puntosPartida: 50, puntuacion: 'ganaPierde', robo: 'una' },
+    ],
   ] as const)('con %s da la misma vista en mitad de la mano y se puede acabar', (_, config) => {
     const r = domino.crear(config, `rec-${config.jugadores}`);
     if (!r.ok) throw new Error(r.error);

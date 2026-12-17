@@ -4682,6 +4682,14 @@ export const AYUDA = {
       ],
     },
     {
+      titulo: 'El Gana-pierde',
+      texto: [
+        'Con la puntuación Gana-pierde, el objetivo se da la vuelta: gana la mano quien se queda con más puntos en la mano, y suma los de los demás. Dominar no sirve para ganar: quien pone su última ficha se queda con 0. Si empatan los que más tienen, nadie suma.',
+        'Se juega con doble 6, de 3 o 4 jugadores, cada uno por su cuenta, con 7 fichas cada uno. En la mano siguiente sale quien ganó la anterior. Se juega a 50, 100 o 200.',
+      ],
+      ejemplos: ['ganaPierde'],
+    },
+    {
       titulo: 'En la mesa',
       texto: [
         'Cuando te toca, tus fichas que casan se marcan: toca una para ponerla. Si casa con los dos extremos, elige junto a cuál la pones. Si no tienes ninguna, pulsa «Robar» o «Pasar». La línea se dobla en filas cuando no cabe.',

@@ -301,10 +301,31 @@ const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> 
   spiteMalice: { jugar: 'te acerca a vaciar tu montón, que es lo que gana la partida' },
 };
 
+/** La razón de una acción cuando una variante de reglas la cambia (como el Gana-pierde del Dominó). */
+const RAZONES_VARIANTE: readonly {
+  readonly juego: IdJuego;
+  readonly activa: (config: Record<string, unknown>) => boolean;
+  readonly razones: Readonly<Record<string, string>>;
+}[] = [
+  {
+    juego: 'domino',
+    activa: (c) => c.puntuacion === 'ganaPierde',
+    razones: {
+      poner: 'te guardas las fichas pesadas: en el Gana-pierde gana quien se queda con más puntos',
+    },
+  },
+];
+
 /** La razón de una acción por su tipo, si la hay. */
-function razonDe(d: Datos, juego?: IdJuego): string | null {
+function razonDe(d: Datos, juego?: IdJuego, config?: unknown): string | null {
   const { tipo } = tipoYDetalle(d);
-  return (juego && RAZONES_JUEGO[juego]?.[tipo]) ?? RAZONES[tipo] ?? null;
+  const variante =
+    juego && typeof config === 'object' && config !== null
+      ? RAZONES_VARIANTE.find(
+          (v) => v.juego === juego && v.activa(config as Record<string, unknown>),
+        )?.razones[tipo]
+      : undefined;
+  return variante ?? (juego && RAZONES_JUEGO[juego]?.[tipo]) ?? RAZONES[tipo] ?? null;
 }
 
 /** Nombre de la jugada en imperativo; los tipos sin nombre se escriben tal cual («noQuiero» → «no quiero»). */
@@ -370,7 +391,7 @@ function jugada(d: Datos, juego?: IdJuego): string {
 }
 
 /** Frase de la sugerencia: qué jugar y por qué. */
-function fraseMotivo(codigo: CodigoMotivo, d: Datos, juego?: IdJuego): string {
+function fraseMotivo(codigo: CodigoMotivo, d: Datos, juego?: IdJuego, config?: unknown): string {
   const c = carta(d);
   switch (codigo) {
     case 'unica':
@@ -408,16 +429,16 @@ function fraseMotivo(codigo: CodigoMotivo, d: Datos, juego?: IdJuego): string {
     case 'sin-captura':
       return `Juega ${c}: no puedes recoger nada que valga la pena, y es la carta que menos arriesgas en la mesa.`;
     case 'mejor-media': {
-      const razon = razonDe(d, juego);
+      const razon = razonDe(d, juego, config);
       return `${jugada(d, juego)}: ${razon ? `${razon}. Además, ` : ''}la he probado en ${d['total']} repartos posibles de las cartas que no ves y es la que mejor sale de media.`;
     }
     case 'mejor-simulada': {
-      const razon = razonDe(d, juego);
+      const razon = razonDe(d, juego, config);
       return `${jugada(d, juego)}: ${razon ? `${razon}. Además, ` : ''}la he probado en ${d['total']} repartos posibles de las cartas que no ves, y sale mejor que las demás en ${d['ganadas']}.`;
     }
     case 'accion':
     case 'jugada': {
-      const razon = razonDe(d, juego);
+      const razon = razonDe(d, juego, config);
       if (razon) return `${jugada(d, juego)}: ${razon}.`;
       return c
         ? `Juega ${c}: ninguna carta gana esta jugada con claridad, y esta es la que mejor te deja para el resto de la mano.`
@@ -908,6 +929,12 @@ const CONSEJOS_VARIANTE: readonly {
   readonly activa: (config: Record<string, unknown>) => boolean;
   readonly frase: string;
 }[] = [
+  {
+    juego: 'domino',
+    activa: (c) => c.puntuacion === 'ganaPierde',
+    frase:
+      'En el Gana-pierde, al revés: suelta las fichas ligeras, guárdate los dobles y las pesadas, y deja números que no puedas cubrir para pasar sin poner.',
+  },
   {
     juego: 'ochoLoco',
     activa: (c) => c.cartasEspeciales === true,

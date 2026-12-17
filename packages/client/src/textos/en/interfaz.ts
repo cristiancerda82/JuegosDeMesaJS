@@ -596,6 +596,7 @@ export const INTERFAZ = {
       cinco: 'All Fives: the ends add up to a multiple of 5',
       tresCinco: 'Fives and Threes: points for each 3 and each 5',
       bergen: 'Bergen: both ends the same',
+      ganaPierde: 'Win-lose: whoever is left with the most points wins',
     },
     blackLady:
       'With 3, 5 or 6 players (Black Lady) some twos are removed to deal evenly and there is no pass.',

@@ -42,7 +42,7 @@
 
   const asistencia = $derived(sesion.asistido ? sesion.asistencia : null);
   const frase = $derived(
-    asistencia ? fraseMotivo(asistencia.motivo.codigo, asistencia.motivo.datos, juego) : null,
+    asistencia ? fraseMotivo(asistencia.motivo.codigo, asistencia.motivo.datos, juego, sesion.config) : null,
   );
   const consejo = $derived(
     sesion.asistido && sesion.consejo ? consejoDe(juego, sesion.consejo, sesion.config) : null,

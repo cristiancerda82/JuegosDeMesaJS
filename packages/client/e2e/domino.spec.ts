@@ -49,7 +49,7 @@ async function esperar(page: Page): Promise<'turno' | 'mano' | 'fin'> {
 async function jugar(page: Page) {
   const ficha = page.locator('.ficha-mano.jugable').first();
   if (await ficha.isVisible()) {
-    await ficha.click();
+    await ficha.click({ timeout: 10_000 });
     const izq = page.getByTestId('extremo-izq');
     if (await izq.isVisible()) await izq.click();
     return;
@@ -453,4 +453,59 @@ test('Dominó cubano en red: los dos tienen 10 fichas y ven la misma línea', as
   });
   const primera = await ana.locator('.en-linea').first().getAttribute('data-testid');
   await expect(luis.getByTestId(primera!)).toBeVisible();
+});
+
+// ── Change gana-pierde-domino ─────────────────────────────────────────────────
+
+test('con el Gana-pierde se juega con doble 6, de 3 o 4, sin capicúa y a 100', async ({ page }) => {
+  await page.goto('./?rapido');
+  await abrirJuego(page, 'domino');
+  await elegir(page.getByTestId('domino-fichas-9'));
+  await elegir(page.getByTestId('domino-6'));
+  await elegir(page.getByTestId('domino-puntuacion-ganaPierde'));
+  // Vuelve al doble 6 y a 4 cada uno por su cuenta, sin elegir fichas, parejas ni 2.
+  await expect(page.getByTestId('domino-fichas')).toHaveCount(0);
+  await expect(page.getByTestId('domino-4p')).toHaveCount(0);
+  await expect(page.getByTestId('domino-2')).toHaveCount(0);
+  await expect(page.getByTestId('domino-4i')).toBeChecked();
+  await expect(page.getByTestId('domino-capicua')).toHaveCount(0);
+  await expect(page.getByTestId('domino-puntos-100')).toBeChecked();
+  await expect(page.getByTestId('domino-puntos-50')).toBeAttached();
+  await page.screenshot({
+    path: `test-results/domino-opciones-gana-pierde-${page.viewportSize()!.width}.png`,
+  });
+});
+
+test('en el Gana-pierde la mano termina con su resumen, y gana quien tiene más puntos', async ({
+  page,
+}) => {
+  test.setTimeout(300_000);
+  await empezar(page, 'rapido&semilla=domino-gana-pierde', async (p) => {
+    await elegir(p.getByTestId('domino-puntuacion-ganaPierde'));
+    await elegir(p.getByTestId('domino-3'));
+  });
+  await expect(mano(page)).toHaveCount(7);
+  // Quien gana la mano sale en la siguiente: si eres tú, tus fichas jugables quedan detrás del
+  // resumen, así que se mira antes si ya ha salido.
+  const panel = page.getByTestId('panel-mano');
+  for (let i = 0; i < 100; i++) {
+    const estado = await esperar(page);
+    if (estado !== 'turno' || (await panel.isVisible())) break;
+    await jugar(page).catch(() => undefined);
+  }
+  await expect(page.getByTestId('panel-mano')).toBeVisible();
+  await expect(page.getByTestId('motivo-mano')).toContainText('Gana-pierde');
+  await expect(page.getByTestId('tantos-mano')).toHaveCount(0);
+  await page.screenshot({
+    path: `test-results/domino-gana-pierde-resumen-${page.viewportSize()!.width}.png`,
+  });
+});
+
+test('la guía explica el Gana-pierde con su ejemplo', async ({ page }) => {
+  await page.goto('./?rapido');
+  await abrirJuego(page, 'domino');
+  await page.getByTestId('ver-ayuda').click();
+  const guia = page.getByTestId('como-se-juega');
+  await expect(guia).toContainText('El Gana-pierde');
+  await expect(guia.getByTestId('ejemplo-ganaPierde')).toContainText('0 + 4 = 4');
 });

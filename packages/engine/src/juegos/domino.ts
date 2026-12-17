@@ -16,26 +16,37 @@ export type JuegoFichasDomino = 6 | 9;
 /** Qué hace quien no puede poner (change opciones-domino). */
 export type RoboDomino = 'hastaPoder' | 'una' | 'sinRobo';
 export const ROBOS_DOMINO: readonly RoboDomino[] = ['hastaPoder', 'una', 'sinRobo'];
-/** Cómo se puntúa (change puntuacion-domino): solo al final, o también con los extremos. */
-export type PuntuacionDomino = 'clasica' | 'cinco' | 'tresCinco' | 'bergen';
+/**
+ * Cómo se puntúa (change puntuacion-domino): solo al final, o también con los extremos. El
+ * Gana-pierde (change gana-pierde-domino) puntúa al final, y gana quien se queda con más puntos.
+ */
+export type PuntuacionDomino = 'clasica' | 'cinco' | 'tresCinco' | 'bergen' | 'ganaPierde';
 export const PUNTUACIONES_DOMINO: readonly PuntuacionDomino[] = [
   'clasica',
   'cinco',
   'tresCinco',
   'bergen',
+  'ganaPierde',
 ];
+/** ¿Se puntúa también durante la mano, con los extremos? */
+export const puntuaDuranteMano = (
+  p: PuntuacionDomino,
+): p is Exclude<PuntuacionDomino, 'clasica' | 'ganaPierde'> =>
+  p === 'cinco' || p === 'tresCinco' || p === 'bergen';
 /** Los puntos de la partida que admite cada puntuación. */
 export const PUNTOS_PARTIDA_DOMINO: Record<PuntuacionDomino, readonly number[]> = {
   clasica: PUNTOS_DOMINO,
   cinco: [100, 150, 200],
   tresCinco: [31, 61, 121],
   bergen: [10, 15, 21],
+  ganaPierde: [50, 100, 200],
 };
 export const PUNTOS_DEFECTO_DOMINO: Record<PuntuacionDomino, number> = {
   clasica: 100,
   cinco: 100,
   tresCinco: 61,
   bergen: 15,
+  ganaPierde: 100,
 };
 
 export interface ConfigDomino {
@@ -71,6 +82,7 @@ export function fichasPorMano(
   if ((c.fichas ?? 6) === 9) return c.jugadores === 6 ? 9 : 10;
   switch (puntuacionDe(c)) {
     case 'clasica':
+    case 'ganaPierde':
       return FICHAS_MANO_DOMINO;
     case 'bergen':
       return 6;
@@ -281,6 +293,7 @@ export function puntosJugadaDomino(
   if (linea.length === 0) return 0;
   switch (puntuacion) {
     case 'clasica':
+    case 'ganaPierde':
       return 0;
     case 'cinco': {
       const suma = valorExtremos(linea);
@@ -308,7 +321,7 @@ const redondear5 = (x: number) => Math.round(x / 5) * 5;
  * `puntosBando` es lo que le queda a cada bando y `ganador`, el bando que gana la mano.
  */
 function puntosFinMano(
-  puntuacion: Exclude<PuntuacionDomino, 'clasica'>,
+  puntuacion: Exclude<PuntuacionDomino, 'clasica' | 'ganaPierde'>,
   puntosBando: readonly number[],
   motivo: ResultadoManoDomino['motivo'],
   ganador: number,
@@ -337,6 +350,13 @@ function ganadorCierre(
   }
   const menor = Math.min(...con.map((b) => puntosBando[b]!));
   con = con.filter((b) => puntosBando[b] === menor);
+  return con.length === 1 ? con[0]! : null;
+}
+
+/** En el Gana-pierde gana la mano el bando con más puntos en la mano; si empatan, nadie. */
+function ganadorGanaPierde(puntosBando: readonly number[]): number | null {
+  const mayor = Math.max(...puntosBando);
+  const con = puntosBando.flatMap((p, b) => (p === mayor ? [b] : []));
   return con.length === 1 ? con[0]! : null;
 }
 
@@ -457,12 +477,14 @@ function cerrarMano(
     doblesBando[bandoDomino(config, a)]! += m.filter(esDoble).length;
   });
   const ganador =
-    motivo === 'domino'
-      ? bandoDomino(config, quien!)
-      : ganadorCierre(puntuacion, puntosBando, doblesBando);
+    puntuacion === 'ganaPierde'
+      ? ganadorGanaPierde(puntosBando)
+      : motivo === 'domino'
+        ? bandoDomino(config, quien!)
+        : ganadorCierre(puntuacion, puntosBando, doblesBando);
   let puntos: number;
   if (ganador === null) puntos = 0;
-  else if (puntuacion === 'clasica') {
+  else if (!puntuaDuranteMano(puntuacion)) {
     const sencillos = puntosBando.reduce((s, p, b) => (b === ganador ? s : s + p), 0);
     puntos = capicua ? sencillos * 2 : sencillos;
   } else puntos = puntosFinMano(puntuacion, puntosBando, motivo, ganador);
@@ -473,7 +495,7 @@ function cerrarMano(
     quien,
     puntos,
     ...(capicua ? { capicua: true } : {}),
-    ...(puntuacion !== 'clasica' ? { tantos: [...tantosDe(e)] } : {}),
+    ...(puntuaDuranteMano(puntuacion) ? { tantos: [...tantosDe(e)] } : {}),
     manos: e.manos.map((m) => [...m]),
     marcadorTras: marcador,
   };
@@ -483,7 +505,8 @@ function cerrarMano(
   // En la mano siguiente sale quien ganó: el que dominó o, en el cierre, el del bando ganador
   // con menos puntos; sin ganador, el siguiente al que salió.
   let sale: Asiento;
-  if (motivo === 'domino') sale = quien!;
+  // En el Gana-pierde, quien domina no gana: sale el ganador, como en un cierre.
+  if (motivo === 'domino' && puntuacion !== 'ganaPierde') sale = quien!;
   else if (ganador === null) sale = (e.salida + 1) % config.jugadores;
   else {
     const delBando = e.manos
@@ -517,6 +540,9 @@ export const domino: Juego<ConfigDomino, EstadoDomino, AccionDomino, VistaDomino
     if (typeof capicuaDe(config) !== 'boolean') return error('La capicúa es sí o no');
     if (capicuaDe(config) && puntuacion !== 'clasica') {
       return error('La capicúa es solo de la puntuación clásica');
+    }
+    if (puntuacion === 'ganaPierde' && (fichas !== 6 || config.parejas || config.jugadores < 3)) {
+      return error('El Gana-pierde es con doble 6, de 3 o 4 jugadores, cada uno por su cuenta');
     }
     const n = config.parejas ? 2 : config.jugadores;
     return ok(

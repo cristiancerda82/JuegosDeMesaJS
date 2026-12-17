@@ -450,6 +450,11 @@ export const JUEGOS5 = {
     ganaCierre: (quien: string, puntos: number) =>
       `Blocked: ${quien} wins, with ${plural(puntos, 'point', 'points')}`,
     cierreEmpatado: 'Blocked and tied: nobody scores',
+    dominoDe: (quien: string) => `${quien} went out`,
+    cierre: 'Blocked',
+    ganaPeor: (fin: string, quien: string, puntos: number) =>
+      `Win-lose (${fin}): ${quien} wins, left with the most points, and scores ${plural(puntos, 'point', 'points')}`,
+    peorEmpatado: (fin: string) => `Win-lose (${fin}): the highest are tied and nobody scores`,
     capicua: 'Capicúa! The points count double',
     debesPonerRobada: 'The tile you drew matches: play it',
     haceN: (n: number) => `Scores ${plural(n, 'point', 'points')}`,

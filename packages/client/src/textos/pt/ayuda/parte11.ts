@@ -654,6 +654,14 @@ export const PARTE11 = {
       ],
     },
     {
+      titulo: 'O Ganha-perde',
+      texto: [
+        'Com a pontuação Ganha-perde, o objetivo se inverte: ganha a mão quem fica com mais pontos na mão, e marca os dos outros. Bater não serve para ganhar: quem joga a última peça fica com 0. Se os que têm mais empatarem, ninguém marca.',
+        'Joga-se com duplo 6, de 3 ou 4 jogadores, cada um por si, com 7 peças cada um. Na mão seguinte sai quem ganhou a anterior. Joga-se a 50, 100 ou 200.',
+      ],
+      ejemplos: ['ganaPierde'],
+    },
+    {
       titulo: 'Na mesa',
       texto: [
         'Na sua vez, as suas peças que encaixam ficam destacadas: toque numa para jogá-la. Se encaixar nas duas pontas, escolha junto a qual a coloca. Se não tiver nenhuma, toque em «Comprar» ou «Passar». A linha dobra em filas quando não cabe.',

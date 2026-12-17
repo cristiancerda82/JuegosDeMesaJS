@@ -273,8 +273,14 @@
     dominoPuntuacionPrevia = puntuacion;
     dominoConfig.puntosPartida = PUNTOS_DEFECTO_DOMINO[puntuacion];
     dominoConfig.robo = puntuacion === 'bergen' ? 'una' : 'hastaPoder';
+    // El Gana-pierde es con doble 6, de 3 o 4 cada uno por su cuenta (change gana-pierde-domino).
+    if (puntuacion === 'ganaPierde') {
+      dominoConfig.fichas = 6;
+      if (dominoModo !== '3' && dominoModo !== '4i') dominoModo = '4i';
+    }
   });
   const dominoClasica = $derived((dominoConfig.puntuacion ?? 'clasica') === 'clasica');
+  const dominoGanaPierde = $derived(dominoConfig.puntuacion === 'ganaPierde');
   let matadorConfig: Editable<ConfigMatador> = $state({ ...JUEGOS.matador.configPorDefecto, fichas: 6 });
   /**
    * Al cambiar de fichas, los puntos vuelven a los suyos (100 con doble 6, 200 con doble 9) y, con
@@ -304,9 +310,14 @@
   let omahaConfig: Editable<ConfigOmaha> = $state({ ...JUEGOS.omaha.configPorDefecto });
   /** Jugadores del Dominó: «4p» en parejas, «4i» cada uno por su cuenta; «5» y «6», con doble 9. */
   let dominoModo: '2' | '3' | '4p' | '4i' | '5' | '6' = $state('4p');
-  /** Con doble 6 no se puede jugar de 5 o 6: se vuelve a 4 en parejas (change opciones-domino). */
+  /**
+   * Con doble 6 no se puede jugar de 5 o 6: se vuelve a 4 en parejas (change opciones-domino), o
+   * a 4 cada uno por su cuenta en el Gana-pierde.
+   */
   $effect(() => {
-    if ((dominoConfig.fichas ?? 6) === 6 && (dominoModo === '5' || dominoModo === '6')) dominoModo = '4p';
+    if ((dominoConfig.fichas ?? 6) === 6 && (dominoModo === '5' || dominoModo === '6')) {
+      dominoModo = dominoConfig.puntuacion === 'ganaPierde' ? '4i' : '4p';
+    }
   });
   const dominoJugadores = $derived(
     (dominoModo === '4p' || dominoModo === '4i' ? 4 : Number(dominoModo)) as ConfigDomino['jugadores'],
@@ -1015,13 +1026,17 @@
         <input type="checkbox" role="switch" bind:checked={generalaConfig.servidaGana} data-testid="opcion-servida" />
       </Interruptor>
     {:else if juego === 'domino'}
-      <Eleccion titulo={T.opciones.fichasDomino} testid="domino-fichas">
-        <label><input type="radio" bind:group={dominoConfig.fichas} value={6} data-testid="domino-fichas-6" /> {T.opciones.dobleSeis}</label>
-        <label><input type="radio" bind:group={dominoConfig.fichas} value={9} data-testid="domino-fichas-9" /> {T.opciones.dobleNueve}</label>
-      </Eleccion>
+      {#if !dominoGanaPierde}
+        <Eleccion titulo={T.opciones.fichasDomino} testid="domino-fichas">
+          <label><input type="radio" bind:group={dominoConfig.fichas} value={6} data-testid="domino-fichas-6" /> {T.opciones.dobleSeis}</label>
+          <label><input type="radio" bind:group={dominoConfig.fichas} value={9} data-testid="domino-fichas-9" /> {T.opciones.dobleNueve}</label>
+        </Eleccion>
+      {/if}
       <Eleccion titulo={T.opciones.jugadores} testid="domino-jugadores">
-        <label><input type="radio" bind:group={dominoModo} value="4p" data-testid="domino-4p" /> {T.opciones.cuatroJugadores}</label>
-        <label><input type="radio" bind:group={dominoModo} value="2" data-testid="domino-2" /> {T.opciones.dosJugadores}</label>
+        {#if !dominoGanaPierde}
+          <label><input type="radio" bind:group={dominoModo} value="4p" data-testid="domino-4p" /> {T.opciones.cuatroJugadores}</label>
+          <label><input type="radio" bind:group={dominoModo} value="2" data-testid="domino-2" /> {T.opciones.dosJugadores}</label>
+        {/if}
         <label><input type="radio" bind:group={dominoModo} value="3" data-testid="domino-3" /> {T.opciones.tresJugadores}</label>
         <label><input type="radio" bind:group={dominoModo} value="4i" data-testid="domino-4i" /> {T.opciones.cuatroSinParejas}</label>
         {#if (dominoConfig.fichas ?? 6) === 9}
@@ -1030,7 +1045,7 @@
         {/if}
       </Eleccion>
       <Eleccion titulo={T.opciones.puntuacionDomino} testid="domino-puntuacion">
-        {#each ['clasica', 'cinco', 'tresCinco', 'bergen'] as const as p (p)}
+        {#each ['clasica', 'cinco', 'tresCinco', 'bergen', 'ganaPierde'] as const as p (p)}
           <label><input type="radio" bind:group={dominoConfig.puntuacion} value={p} data-testid="domino-puntuacion-{p}" /> {T.opciones.puntuacionesDomino[p]}</label>
         {/each}
       </Eleccion>

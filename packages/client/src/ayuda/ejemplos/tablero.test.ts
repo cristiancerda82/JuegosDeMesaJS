@@ -38,6 +38,7 @@ import {
   EXTREMOS_SUMA_MATADOR,
   MANO_SUMA_MATADOR,
   MANO_DONDE_TREN,
+  MANOS_GANA_PIERDE,
   MESA_DONDE_TREN,
   FICHAS_PUNTOS,
   JUGADAS_GENERALA,
@@ -207,6 +208,33 @@ test('Dominó: los puntos de las fichas y el cierre se calculan como en el motor
   expect(res.motivo).toBe('cierre');
   expect(res.ganador).toBe(0);
   expect(tablero0.filas[2]![1]).toContain(String(res.puntos));
+});
+
+test('Dominó: en el Gana-pierde gana quien se queda con más puntos, como en el motor', () => {
+  const tabla = tablero.ejemplo('domino', 'ganaPierde', 'tabla');
+  const r = domino.crear(
+    { ...CONFIG_DOMINO_POR_DEFECTO, jugadores: 3, parejas: false, puntuacion: 'ganaPierde' },
+    'ejemplo-gana-pierde',
+  );
+  if (!r.ok) throw new Error(r.error);
+  // El rival 1 domina con el 1-0; tú te quedas con el 6-6 y el 5-4, y el rival 2 con el 3-1.
+  const linea = (['2-2', '2-1'] as const).reduce(
+    (l, f) => ponerFicha(l, f, 'der'),
+    [] as EnLinea[],
+  );
+  const e: EstadoDomino = {
+    ...r.valor,
+    manos: [MANOS_GANA_PIERDE[0]!, ['1-0'], MANOS_GANA_PIERDE[2]!],
+    linea,
+    turno: 1,
+    salidaObligada: null,
+  };
+  const tras = domino.transicion(e, 1, { tipo: 'poner', ficha: '1-0', lado: 'der' });
+  const res = tras.resultadosManos[0]!;
+  expect(res.motivo).toBe('domino');
+  expect(res.quien).toBe(1);
+  expect(res.ganador).toBe(0);
+  expect(tabla.filas[3]![1]).toContain(`= ${res.puntos}`);
 });
 
 test('Matador: lo que se puede poner y el cierre por diferencias, como en el motor', () => {

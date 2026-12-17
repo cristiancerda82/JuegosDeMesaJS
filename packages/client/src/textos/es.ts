@@ -682,6 +682,7 @@ export const ES = {
       cinco: 'Siempre cinco: los extremos en múltiplo de 5',
       tresCinco: 'Treses y cincos: puntos por cada 3 y cada 5',
       bergen: 'Bergen: los dos extremos iguales',
+      ganaPierde: 'Gana-pierde: gana quien se queda con más puntos',
     },
     blackLady:
       'Con 3, 5 o 6 jugadores (Black Lady) se quitan algunos doses para repartir igual y no hay pase.',
@@ -3070,6 +3071,11 @@ export const ES = {
     ganaCierre: (quien: string, puntos: number) =>
       `Cierre: gana ${quien}, con ${puntos === 1 ? '1 punto' : `${puntos} puntos`}`,
     cierreEmpatado: 'Cierre empatado: nadie suma',
+    dominoDe: (quien: string) => `Dominó de ${quien}`,
+    cierre: 'Cierre',
+    ganaPeor: (fin: string, quien: string, puntos: number) =>
+      `Gana-pierde (${fin}): gana ${quien}, que se quedó con más puntos, y suma ${puntos === 1 ? '1 punto' : `${puntos} puntos`}`,
+    peorEmpatado: (fin: string) => `Gana-pierde (${fin}): empatan los que más tienen y nadie suma`,
     capicua: '¡Capicúa! Los puntos valen el doble',
     debesPonerRobada: 'La ficha que has robado casa: ponla',
     haceN: (n: number) => (n === 1 ? 'Hace 1 punto' : `Hace ${n} puntos`),

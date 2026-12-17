@@ -8,6 +8,7 @@ import {
   numerosFicha,
   puntosMano,
   puntuacionDe,
+  puntuaDuranteMano,
   type AccionDomino,
   type ConfigDomino,
   type EstadoDomino,
@@ -99,7 +100,7 @@ export const SIMULABLE_DOMINO: Simulable<ConfigDomino, EstadoDomino, AccionDomin
     const r = final.resultadosManos[inicio.resultadosManos.length];
     const puntuacion = puntuacionDe(final.config);
     let valor: number;
-    if (puntuacion !== 'clasica') {
+    if (puntuaDuranteMano(puntuacion)) {
       // Con puntos durante la mano: lo que gana mi bando en el marcador menos lo que gana el
       // rival que más gana, y sin terminar la mano, una estimación del final a su escala.
       const ganado = final.marcador.map((p, b) => p - (inicio.marcador[b] ?? 0));
@@ -119,6 +120,13 @@ export const SIMULABLE_DOMINO: Simulable<ConfigDomino, EstadoDomino, AccionDomin
         (s, m, a) => s + (bandoDomino(final.config, a) === bando ? -1 : 1) * puntosMano(m),
         0,
       );
+      // En el Gana-pierde, al revés: lo propio menos la media de los demás.
+      if (puntuacion === 'ganaPierde') {
+        const n = final.manos.length;
+        const mio = puntosMano(final.manos[asiento]!);
+        const otros = final.manos.reduce((s, m) => s + puntosMano(m), 0) - mio;
+        valor = mio - otros / (n - 1);
+      }
     }
     return valor + bonoPartida(domino.resultado(final), asiento);
   },

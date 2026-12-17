@@ -433,6 +433,11 @@ export const JUEGOS5 = {
     ganaCierre: (quien: string, puntos: number) =>
       `Jogo fechado: ganha ${quien}, com ${puntos === 1 ? '1 ponto' : `${puntos} pontos`}`,
     cierreEmpatado: 'Jogo fechado e empatado: ninguém marca',
+    dominoDe: (quien: string) => `${quien} bateu`,
+    cierre: 'Jogo fechado',
+    ganaPeor: (fin: string, quien: string, puntos: number) =>
+      `Ganha-perde (${fin}): ganha ${quien}, que ficou com mais pontos, e marca ${puntos === 1 ? '1 ponto' : `${puntos} pontos`}`,
+    peorEmpatado: (fin: string) => `Ganha-perde (${fin}): os que têm mais empatam e ninguém marca`,
     capicua: 'Capicua! Os pontos valem o dobro',
     debesPonerRobada: 'A peça que você comprou encaixa: jogue-a',
     haceN: (n: number) => (n === 1 ? 'Faz 1 ponto' : `Faz ${n} pontos`),

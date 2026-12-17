@@ -81,6 +81,15 @@ export const TABLERO = {
       ganan: 'Winners',
       nosotrosSuman: (n: number) => `Us, scoring ${n}`,
     },
+    ganaPierde: {
+      descripcion:
+        'A Win-lose hand among three where opponent 1 went out: whoever is left with the most points in hand wins and scores everyone else’s.',
+      titulo: 'Win-lose: who wins the hand',
+      tu: 'You: 6-6 and 5-4',
+      rival1: 'Opponent 1: went out, no tiles',
+      rival2: 'Opponent 2: 3-1',
+      ganas: 'You win and score',
+    },
   },
   matador: {
     suma: {
