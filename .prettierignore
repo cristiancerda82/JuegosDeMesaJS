@@ -6,3 +6,4 @@ packages/client/src/cartas/temas/propios/vendor/
 packages/movil/android/
 packages/movil/assets/
 packages/server/src/realchess3d/board/
+packages/server/src/realchess3d/plano/

@@ -29,7 +29,7 @@ export const APP_POR_DEFECTO: IdApp = 'juegos-de-mesa';
  */
 export const IDS_JUEGOS_DE_APP: Readonly<Record<IdApp, readonly string[]>> = {
   'juegos-de-mesa': IDS_JUEGOS_EN_RED,
-  realchess3d: ['cubo'],
+  realchess3d: ['cubo', 'plano'],
 };
 
 const esApp = (x: unknown): x is IdApp => (IDS_APPS as readonly unknown[]).includes(x);
@@ -110,6 +110,8 @@ export interface SalaAbierta {
   readonly asientos: number;
   /** Milisegundos para que empiece sola. */
   readonly quedanMs: number;
+  /** Las opciones de la sala, solo en las de RealChess3d: su web dice qué variante se juega. */
+  readonly config?: unknown;
 }
 
 /** Un jugador de la lista de «Jugar en red». */

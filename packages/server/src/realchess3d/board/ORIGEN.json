@@ -1,9 +1,9 @@
 {
   "repositorio": "RealChess3d",
   "carpeta": "src/board",
-  "commit": "8ff0579a685631d9bdc70eddf7dab93240bae9eb",
+  "commit": "dd639a8b95b53a1f228832bcb835f6d5ffee8c6c",
   "cambiosSinCommit": false,
-  "fecha": "2026-12-16T13:32:05.047Z",
+  "fecha": "2026-12-18T12:06:09.112Z",
   "archivos": [
     "configuracion.js",
     "cpu.js",

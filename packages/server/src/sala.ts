@@ -232,6 +232,7 @@ export class Sala {
       ocupados,
       asientos: this.#jugadores.length,
       quedanMs,
+      ...(this.app === 'realchess3d' ? { config: this.config } : {}),
     };
   }
 

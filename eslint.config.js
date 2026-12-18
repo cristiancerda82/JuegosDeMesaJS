@@ -17,6 +17,8 @@ export default tseslint.config(
       'packages/movil/android/',
       // Motor del cubo de RealChess3d: copia sin cambios de otro repositorio (salas-de-realchess3d).
       'packages/server/src/realchess3d/board/',
+      // Tablero plano de RealChess3d, con sus variantes: otra copia sin cambios (variantes-planas-en-red).
+      'packages/server/src/realchess3d/plano/',
     ],
   },
   js.configs.recommended,
