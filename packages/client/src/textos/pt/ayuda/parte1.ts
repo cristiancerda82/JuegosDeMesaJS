@@ -33,6 +33,7 @@ export const PARTE1 = {
     poquerDados: 'Como jogar Pôquer de dados',
     dudo: 'Como jogar Dudo',
     farkle: 'Como jogar Farkle',
+    cerdo: 'Como jogar Porco',
     reversi: 'Como jogar Reversi',
     molino: 'Como jogar Trilha',
     damas: 'Como jogar Damas',

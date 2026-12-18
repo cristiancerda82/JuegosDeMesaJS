@@ -105,6 +105,9 @@ export const INTERFAZ = {
     farkle: 'Farkle',
     farkleDesc:
       'Seis dados, de 2 a 6 jogadores: separe os que pontuam, jogue de novo o resto ou pare antes que um lance sem pontos zere a sua vez. Ganha quem chega antes a 10.000.',
+    cerdo: 'Porco',
+    cerdoDesc:
+      'Um ou dois dados, de 2 a 6 jogadores: jogue quantas vezes quiser somando o que sai e pare antes que um 1 zere a sua vez. Quando alguém chega a 100, quem falta na rodada joga a sua vez e ganha quem tem mais.',
     garrafina: 'Garrafina',
     garrafinaDesc:
       'Dominó em cruz de 3 ou 4 jogadores: aumente seu braço a partir do duplo central, aproveite o braço livre do seu vizinho e ganhe a mão para marcar os pontos dos outros.',
@@ -610,6 +613,10 @@ export const INTERFAZ = {
     robarFarkle: 'Ficar com os pontos',
     robarFarkleDesc:
       'Depois de um farkle, o seguinte fica com os pontos perdidos se o seu primeiro lance pontuar.',
+    metaCerdo: 'Meta',
+    metaCerdoN: (m: number) => `A ${m} pontos`,
+    dadosCerdo: 'Dados',
+    dadosCerdoN: (n: number) => (n === 1 ? 'Um dado' : 'Dois dados: dois uns zeram o placar'),
     truequeGarrafina: 'Troca',
     truequeGarrafinaDesc:
       'Depois da saída, uma vez por mão, é possível trocar as peças pelo monte; se quem troca não ganha a mão, ela vale o dobro.',

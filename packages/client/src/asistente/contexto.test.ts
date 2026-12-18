@@ -128,8 +128,8 @@ function medir(id: IdJuego, def: Def, semilla: string, parar?: (m: Medida) => bo
 }
 
 describe('modo asistido en cada juego con IA', () => {
-  it('hay 104 juegos con IA', () => {
-    expect(CON_IA).toHaveLength(104);
+  it('hay 105 juegos con IA', () => {
+    expect(CON_IA).toHaveLength(105);
   });
 
   const tiempos: string[] = [];

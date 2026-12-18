@@ -7,6 +7,7 @@
     PUNTOS_GARRAFINA,
     RONDAS_POQUER,
     METAS_FARKLE,
+    METAS_CERDO,
     PUNTOS_PARTIDA_DOMINO,
     type PuntuacionDomino,
     fichasPorMano,
@@ -94,6 +95,7 @@
     ConfigPoquerDados,
     ConfigDudo,
     ConfigFarkle,
+    ConfigCerdo,
     ConfigReversi,
     ConfigMolino,
     ConfigDamas,
@@ -314,6 +316,7 @@
   let poquerConfig: Editable<ConfigPoquerDados> = $state({ ...JUEGOS.poquerDados.configPorDefecto, comodin: false });
   let dudoConfig: Editable<ConfigDudo> = $state({ ...JUEGOS.dudo.configPorDefecto, calzar: false });
   let farkleConfig: Editable<ConfigFarkle> = $state({ ...JUEGOS.farkle.configPorDefecto, robar: false });
+  let cerdoConfig: Editable<ConfigCerdo> = $state({ ...JUEGOS.cerdo.configPorDefecto, dados: 1 });
   let reversiConfig: Editable<ConfigReversi> = $state({ ...JUEGOS.reversi.configPorDefecto });
   let molinoConfig: Editable<ConfigMolino> = $state({ ...JUEGOS.molino.configPorDefecto });
   let damasConfig: Editable<ConfigDamas> = $state({ ...JUEGOS.damas.configPorDefecto });
@@ -520,6 +523,7 @@
       poquerDados: poquerConfig,
       dudo: dudoConfig,
       farkle: farkleConfig,
+      cerdo: cerdoConfig,
       reversi: reversiConfig,
       molino: molinoConfig,
       damas: damasConfig,
@@ -1091,6 +1095,22 @@
       <Interruptor titulo={T.opciones.robarFarkle} descripcion={T.opciones.robarFarkleDesc}>
         <input type="checkbox" role="switch" bind:checked={farkleConfig.robar} data-testid="farkle-robar" />
       </Interruptor>
+    {:else if juego === 'cerdo'}
+      <Eleccion titulo={T.opciones.jugadores} testid="cerdo-jugadores">
+        {#each [2, 3, 4, 5, 6] as const as j (j)}
+          <label><input type="radio" bind:group={cerdoConfig.jugadores} value={j} data-testid="cerdo-jugadores-{j}" /> {T.opciones.jugadoresN(j)}</label>
+        {/each}
+      </Eleccion>
+      <Eleccion titulo={T.opciones.metaCerdo} testid="cerdo-meta">
+        {#each METAS_CERDO as m (m)}
+          <label><input type="radio" bind:group={cerdoConfig.meta} value={m} data-testid="cerdo-meta-{m}" /> {T.opciones.metaCerdoN(m)}</label>
+        {/each}
+      </Eleccion>
+      <Eleccion titulo={T.opciones.dadosCerdo} testid="cerdo-dados">
+        {#each [1, 2] as const as n (n)}
+          <label><input type="radio" bind:group={cerdoConfig.dados} value={n} data-testid="cerdo-dados-{n}" /> {T.opciones.dadosCerdoN(n)}</label>
+        {/each}
+      </Eleccion>
     {:else if juego === 'domino'}
       {#if !dominoGanaPierde}
         <Eleccion titulo={T.opciones.fichasDomino} testid="domino-fichas">

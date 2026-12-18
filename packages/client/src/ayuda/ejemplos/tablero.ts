@@ -21,6 +21,7 @@ import {
   type ApuestaDudo,
   puntosFarkle,
   puntuaFarkle,
+  primeroCerdo,
   type Brazo,
   type DestinoTren,
   type Tren,
@@ -285,6 +286,22 @@ export function puntosTurnoFarkle(): (number | null)[] {
   });
 }
 
+/** El turno del ejemplo del Cerdo, con un dado: lo que sale en cada tirada. */
+export const TURNO_CERDO: readonly number[] = [4, 6, 3, 1];
+/** Los puntos del turno tras cada tirada del ejemplo, o `null` si sale el 1. */
+export function puntosTurnoCerdo(): (number | null)[] {
+  let total = 0;
+  return TURNO_CERDO.map((dado) => (dado === 1 ? null : (total += dado)));
+}
+/** La última ronda del ejemplo del Cerdo, a 100: lo que tenía cada uno y lo que apunta. */
+export const FINAL_CERDO = { antes: [90, 80, 92], apunta: [12, 15, 14] } as const;
+/** Cómo queda el final del ejemplo: el marcador, el orden de llegada y quién gana. */
+export function finalCerdo() {
+  const marcador = FINAL_CERDO.antes.map((m, a) => m + FINAL_CERDO.apunta[a]!);
+  const llegada = marcador.flatMap((m, a) => (m >= 100 ? [a] : []));
+  return { marcador, llegada, ganador: primeroCerdo({ marcador, llegada }) };
+}
+
 const puntosJugada = (dados: readonly number[], c: CategoriaGenerala, servida = false) =>
   T.ayuda.puntos(puntosGenerala(dados, c, servida, hojaVaciaGenerala()));
 const puntosYacht = (dados: readonly number[], c: CategoriaGenerala) =>
@@ -433,6 +450,40 @@ export const TABLERO: Partial<Record<IdJuego, EjemplosJuego>> = {
             : E.farkle.turno.aparta(aparta.join(' '), T.farkle.numero(total)),
         ];
       }),
+    },
+  },
+  cerdo: {
+    turno: {
+      tipo: 'tabla',
+      descripcion: E.cerdo.turno.descripcion,
+      titulo: E.cerdo.turno.titulo,
+      filas: TURNO_CERDO.map((dado, k) => {
+        const total = puntosTurnoCerdo()[k];
+        const antes = k === 0 ? 0 : (puntosTurnoCerdo()[k - 1] ?? 0);
+        return [
+          E.cerdo.turno.fila(k + 1, dado),
+          total === null || total === undefined
+            ? E.cerdo.turno.uno(antes)
+            : E.cerdo.turno.suma(total),
+        ];
+      }),
+    },
+    final: {
+      tipo: 'tabla',
+      descripcion: E.cerdo.final.descripcion,
+      titulo: E.cerdo.final.titulo,
+      filas: [
+        ...FINAL_CERDO.antes.map((antes, a): [string, string] => [
+          E.cerdo.final.jugador(a + 1),
+          E.cerdo.final.fila(
+            antes,
+            FINAL_CERDO.apunta[a]!,
+            finalCerdo().marcador[a]!,
+            finalCerdo().llegada.includes(a),
+          ),
+        ]),
+        [E.cerdo.final.gana, E.cerdo.final.jugador(finalCerdo().ganador + 1)],
+      ],
     },
   },
   dudo: {

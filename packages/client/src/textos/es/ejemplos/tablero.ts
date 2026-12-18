@@ -79,6 +79,23 @@ export const TABLERO = {
       farkle: (total: string) => `¡Farkle! Pierde los ${total} del turno`,
     },
   },
+  cerdo: {
+    turno: {
+      descripcion: 'Un turno con un dado que termina en un 1.',
+      titulo: 'Un turno',
+      fila: (k: number, dado: number) => `Tirada ${k}: ${dado}`,
+      suma: (total: number) => `${total} en el turno`,
+      uno: (total: number) => `¡Un 1! Pierde los ${total} del turno`,
+    },
+    final: {
+      descripcion: 'La última ronda de una partida a 100 entre tres jugadores.',
+      titulo: 'El final',
+      jugador: (n: number) => `Jugador ${n}`,
+      fila: (antes: number, apunta: number, total: number, llega: boolean) =>
+        `Tenía ${antes} y se planta con ${apunta}: ${total}${llega ? ', llega a la meta' : ''}`,
+      gana: 'Gana',
+    },
+  },
   dudo: {
     subidas: {
       descripcion: 'Si una apuesta puede subir a otra, en una ronda normal con 20 dados.',

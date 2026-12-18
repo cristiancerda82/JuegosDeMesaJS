@@ -1026,6 +1026,57 @@ export const PARTE11 = {
     },
   ],
 
+  cerdo: [
+    {
+      titulo: 'The aim',
+      texto: [
+        'It is played with one die, by 2 to 6 players, each on their own. On your turn you roll the die as often as you like, adding up what comes up, and you bank to score those points. The winner is whoever has most when the round in which someone reaches 100 (or 50 in the short game) ends.',
+      ],
+    },
+    {
+      titulo: 'The turn',
+      texto: [
+        'You start by rolling. Each roll adds what comes up to the turn’s points, and then you choose: roll again to add more or bank and add the turn’s points to your score.',
+        'If you roll a 1, you lose the turn’s points and the turn passes to the next player. What you already had on your score is not lost.',
+      ],
+      ejemplos: ['turno'],
+    },
+    {
+      titulo: 'With two dice',
+      texto: [
+        'This is an option: you roll two dice and add them both. If a single 1 comes up, you lose the turn’s points; if both are 1s, your score also goes back to 0.',
+      ],
+    },
+    {
+      titulo: 'The end',
+      texto: [
+        'When someone banks and reaches the target, the players after them up to the last one at the table take their turn. Then the game ends and the highest score wins; in a tie, whoever reached the target first.',
+        'That way the first player does not win just for going first: those after them get their chance to overtake.',
+      ],
+      ejemplos: ['final'],
+    },
+    {
+      titulo: 'At the table',
+      texto: [
+        'At the top are everyone’s scores, with who has reached the target. In the middle you see the turn’s points and what the player would have if they banked. “Roll” rolls the die and “Bank” scores the turn; you can only bank after rolling.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'With one die, banking at about 20 in the turn is a good rule; with two dice, at about 15.',
+        'Take more risks if you are behind, and if a rival is close to the target, keep rolling: banking a little won’t save you. In the last round, don’t stop until you pass the leader.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'It is one of the simplest dice games. John Scarne was the first to describe it in print, in 1945, and today it is used in class to explain probability and to study optimal strategies. Here we follow the rules of the Spanish Encyclopaedia of Board Games, with a last round for the others, and two dice as an option.',
+      ],
+    },
+  ],
+
   dudo: [
     {
       titulo: 'The goal',

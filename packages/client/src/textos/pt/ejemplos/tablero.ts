@@ -79,6 +79,23 @@ export const TABLERO = {
       farkle: (total: string) => `Farkle! Perde os ${total} da vez`,
     },
   },
+  cerdo: {
+    turno: {
+      descripcion: 'Uma vez com um dado que termina num 1.',
+      titulo: 'Uma vez',
+      fila: (k: number, dado: number) => `Lance ${k}: ${dado}`,
+      suma: (total: number) => `${total} na vez`,
+      uno: (total: number) => `Um 1! Perde os ${total} da vez`,
+    },
+    final: {
+      descripcion: 'A última rodada de uma partida a 100 entre três jogadores.',
+      titulo: 'O final',
+      jugador: (n: number) => `Jogador ${n}`,
+      fila: (antes: number, apunta: number, total: number, llega: boolean) =>
+        `Tinha ${antes} e para com ${apunta}: ${total}${llega ? ', chega à meta' : ''}`,
+      gana: 'Ganha',
+    },
+  },
   dudo: {
     subidas: {
       descripcion: 'Se uma aposta pode subir outra, numa rodada normal com 20 dados.',

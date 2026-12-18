@@ -428,6 +428,34 @@ export const JUEGOS5 = {
     dadosCalientes: 'Todos os dados pontuaram! Os seis são jogados de novo',
     clasificacion: 'Pontos',
   },
+  cerdo: {
+    aMeta: (m: number) => `Partida a ${m}`,
+    conDosDados: 'Com dois dados',
+    marcador: 'Placar',
+    enMeta: 'na meta',
+    turnoActual: 'A vez',
+    puntosTurno: (n: number) => `Vez: ${n}`,
+    tendria: (n: number) => `Parando: ${n}`,
+    tirada: 'O lance',
+    dado: (valor: number) => `Dado: ${valor}`,
+    tuTurnoTirar: 'Sua vez: comece jogando',
+    tuTurnoSeguir: 'Sua vez: jogue de novo ou pare',
+    turnoDe: (q: string) => `Vez de ${q}`,
+    tirar: 'Jogar',
+    plantarse: (n: number) => `Parar (+${n})`,
+    planta: (q: string, n: number) => `${q} para e marca ${n}`,
+    plantas: (n: number) => `Você para e marca ${n}`,
+    uno: (q: string, n: number) =>
+      n > 0 ? `Um 1! ${q} perde os ${n} da vez` : `Um 1! ${q} não marca nada`,
+    unoTuyo: (n: number) =>
+      n > 0 ? `Um 1! Você perde os ${n} da vez` : 'Um 1! Você não marca nada',
+    dosUnos: (q: string) => `Dois uns! ${q} volta a 0`,
+    dosUnosTuyo: 'Dois uns! Você volta a 0',
+    ultimaRonda: (q: string) => `${q} chegou à meta: quem falta na rodada joga a última vez`,
+    ultimaRondaTuya: 'Você chegou à meta: quem falta na rodada joga a última vez',
+    puntos: (n: number) => `${n} pontos`,
+    clasificacion: 'Pontos',
+  },
   dudo: {
     numeros: ['ases', 'dois', 'três', 'quatros', 'cincos', 'seis'],
     numero: ['ás', 'dois', 'três', 'quatro', 'cinco', 'seis'],
@@ -1055,6 +1083,7 @@ export const JUEGOS5 = {
   | 'poquerDados'
   | 'dudo'
   | 'farkle'
+  | 'cerdo'
   | 'generala'
   | 'reversi'
   | 'molino'

@@ -182,6 +182,8 @@ import { iaPoquerDadosBasica } from './poquer-dados-basica';
 import { iaDudoBasica, iaDudoExperta } from './dudo-basica';
 import { iaFarkleBasica } from './farkle-basica';
 import { SIMULABLE_FARKLE } from './reconstruir/farkle';
+import { iaCerdoBasica } from './cerdo-basica';
+import { iaCerdoDificil } from './cerdo-dificil';
 import { iaGeneralaBasica } from './generala-basica';
 import { iaReversiBasica, iaReversiDificil } from './reversi-basica';
 import { iaMolinoBasica, iaMolinoDificil } from './molino-basica';
@@ -414,6 +416,12 @@ export const IAS = {
   },
   // Sin nada oculto: el difícil simula el resto del turno con dados al azar.
   farkle: niveles(iaFarkleBasica, SIMULABLE_FARKLE),
+  // La decisión es tirar o plantarse: el difícil sigue la estrategia del ritmo, sin simular.
+  cerdo: {
+    facil: conErrores(iaCerdoBasica, ERRORES_FACIL),
+    normal: iaCerdoBasica,
+    dificil: iaCerdoDificil,
+  },
   // Sin nada oculto: el difícil simula las tiradas que faltan con dados al azar.
   generala: niveles(iaGeneralaBasica, SIMULABLE_GENERALA),
   reversi: {

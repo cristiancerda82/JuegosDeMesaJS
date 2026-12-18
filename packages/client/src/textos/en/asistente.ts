@@ -161,6 +161,7 @@ const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>>
     seguir: 'set aside what scores and keep rolling',
     plantarse: 'set aside what scores and bank',
   },
+  cerdo: { tirar: 'roll', plantarse: 'bank' },
   generala: { tirar: 'roll again', anotar: 'score in the highlighted box' },
   domino: { poner: 'play the highlighted tile', robar: 'draw from the boneyard' },
   matador: { poner: 'play the highlighted tile', robar: 'draw from the boneyard' },
@@ -310,6 +311,10 @@ const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> 
     tirar: 'you have to start by rolling',
     seguir: 'you have plenty of dice left to add more',
     plantarse: 'with the dice left, a farkle is very likely',
+  },
+  cerdo: {
+    tirar: 'you still have few points this turn',
+    plantarse: 'you already have enough not to risk it on a 1',
   },
   generala: {
     tirar: 'you can still improve the roll',
@@ -666,6 +671,10 @@ const ACCIONES_RIVAL_JUEGO: Partial<
     seguir: ['keeps rolling', 'thinks they can add more'],
     plantarse: ['banks', 'doesn’t want to risk the turn’s points'],
   },
+  cerdo: {
+    tirar: ['rolls', 'thinks they can add more'],
+    plantarse: ['banks', 'doesn’t want to risk the turn’s points'],
+  },
   generala: {
     tirar: ['rolls again', 'they are after a better combination'],
     anotar: ['scores on their sheet', 'it pays them most'],
@@ -953,6 +962,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Poker dice: keep your highest group and roll the rest again. If you are not opening, stand as soon as you beat the best hand on the table; if you open, standing early with a good hand leaves the others fewer rolls.',
   farkle:
     'Farkle: set aside the 1s, the 5s and three of a kind; with many dice left to roll, it sometimes pays to set aside a single 1. With one or two dice, bank if you already have a few hundred, and remember you need 500 in one turn to get on the board.',
+  cerdo:
+    'Pig: bank when you have about 20 this turn (about 15 with two dice) and take more risks if you are behind. If a rival is close to the target, keep rolling, and in the last round don’t stop until you pass the leader.',
   dudo: 'Dudo: count your dice of the number and your aces, and expect a third of the hidden dice; doubt when the bid goes well beyond that. When you raise, bid on the number you have most of, and watch what the others bid: they usually have some of what they say.',
   generala:
     'Generala: keep the dice of the number that repeats most and don’t cross out the generala or four of a kind too early. If you must cross out, start with the ones.',

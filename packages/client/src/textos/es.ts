@@ -188,6 +188,9 @@ export const ES = {
     farkle: 'Farkle',
     farkleDesc:
       'Seis dados, de 2 a 6 jugadores: aparta los que puntúan, sigue tirando el resto o plántate antes de que una tirada sin puntos te deje el turno a cero. Gana quien llega antes a 10.000.',
+    cerdo: 'Cerdo',
+    cerdoDesc:
+      'Uno o dos dados, de 2 a 6 jugadores: tira las veces que quieras sumando lo que sale y plántate antes de que un 1 te deje el turno a cero. Cuando alguien llega a 100, los que faltan juegan su turno y gana quien tiene más.',
     garrafina: 'Garrafina',
     garrafinaDesc:
       'Dominó en cruz de 3 o 4 jugadores: alarga tu brazo desde el doble central, aprovecha el brazo libre de tu vecino y gana la mano para sumar los puntos de los demás.',
@@ -697,6 +700,10 @@ export const ES = {
     robarFarkle: 'Quedarse con los puntos',
     robarFarkleDesc:
       'Tras un farkle, el siguiente se queda con los puntos que se perdieron si su primera tirada puntúa.',
+    metaCerdo: 'Meta',
+    metaCerdoN: (m: number) => `A ${m} puntos`,
+    dadosCerdo: 'Dados',
+    dadosCerdoN: (n: number) => (n === 1 ? 'Un dado' : 'Dos dados: dos unos borran el marcador'),
     truequeGarrafina: 'Trueque',
     truequeGarrafinaDesc:
       'Tras la salida, una vez por mano, se pueden cambiar las fichas por el montón; si quien cambia no gana la mano, vale el doble.',
@@ -3361,6 +3368,36 @@ export const ES = {
     cobra: (q: string, n: number) => `${q} se queda con los ${milesFarkle(n, '.')} del bote`,
     cobras: (n: number) => `Te quedas con los ${milesFarkle(n, '.')} del bote`,
     dadosCalientes: '¡Todos los dados puntuaron! Se vuelven a tirar los seis',
+    clasificacion: 'Puntos',
+  },
+
+  cerdo: {
+    aMeta: (m: number) => `Partida a ${m}`,
+    conDosDados: 'Con dos dados',
+    marcador: 'Marcador',
+    enMeta: 'en la meta',
+    turnoActual: 'El turno',
+    puntosTurno: (n: number) => `Turno: ${n}`,
+    tendria: (n: number) => `Plantándose: ${n}`,
+    tirada: 'La tirada',
+    dado: (valor: number) => `Dado: ${valor}`,
+    tuTurnoTirar: 'Tu turno: empieza tirando',
+    tuTurnoSeguir: 'Tu turno: sigue tirando o plántate',
+    turnoDe: (q: string) => `Turno de ${q}`,
+    tirar: 'Tirar',
+    plantarse: (n: number) => `Plantarse (+${n})`,
+    planta: (q: string, n: number) => `${q} se planta y apunta ${n}`,
+    plantas: (n: number) => `Te plantas y apuntas ${n}`,
+    uno: (q: string, n: number) =>
+      n > 0 ? `¡Un 1! ${q} pierde los ${n} del turno` : `¡Un 1! ${q} no apunta nada`,
+    unoTuyo: (n: number) =>
+      n > 0 ? `¡Un 1! Pierdes los ${n} del turno` : '¡Un 1! No apuntas nada',
+    dosUnos: (q: string) => `¡Dos unos! ${q} se queda a 0`,
+    dosUnosTuyo: '¡Dos unos! Te quedas a 0',
+    ultimaRonda: (q: string) =>
+      `${q} llegó a la meta: los que faltan en la ronda juegan su último turno`,
+    ultimaRondaTuya: 'Llegaste a la meta: los que faltan en la ronda juegan su último turno',
+    puntos: (n: number) => `${n} puntos`,
     clasificacion: 'Puntos',
   },
 

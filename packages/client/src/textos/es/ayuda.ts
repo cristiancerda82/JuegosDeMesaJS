@@ -43,6 +43,7 @@ export const AYUDA = {
     poquerDados: 'Cómo se juega al Póquer de dados',
     dudo: 'Cómo se juega al Dudo',
     farkle: 'Cómo se juega al Farkle',
+    cerdo: 'Cómo se juega al Cerdo',
     reversi: 'Cómo se juega al Reversi',
     molino: 'Cómo se juega al Molino',
     damas: 'Cómo se juega a las Damas',
@@ -5056,6 +5057,57 @@ export const AYUDA = {
       plegada: true,
       texto: [
         'Es un juego de dados de origen incierto que se juega en muchos países con nombres como Diez mil, Zilch o Hot dice, cada uno con su propia puntuación. Aquí se sigue la más extendida, con la entrada de 500 y la penalización de los tres farkles, y quedarse con los puntos como opción.',
+      ],
+    },
+  ],
+
+  cerdo: [
+    {
+      titulo: 'El objetivo',
+      texto: [
+        'Se juega con un dado, de 2 a 6 jugadores, cada uno por su cuenta. En tu turno tiras el dado las veces que quieras sumando lo que sale, y te plantas para apuntar esos puntos. Gana quien tiene más cuando termina la ronda en la que alguien llega a 100 (o a 50 en la partida corta).',
+      ],
+    },
+    {
+      titulo: 'El turno',
+      texto: [
+        'Empiezas tirando. Cada tirada suma lo que sale a los puntos del turno, y después eliges: tirar otra vez para sumar más o plantarte y apuntar los puntos del turno en el marcador.',
+        'Si sale un 1, pierdes los puntos del turno y pasa el turno al siguiente. Lo que ya tenías en el marcador no se pierde.',
+      ],
+      ejemplos: ['turno'],
+    },
+    {
+      titulo: 'Con dos dados',
+      texto: [
+        'Es una opción: se tiran dos dados y se suman los dos. Si sale un solo 1, pierdes los puntos del turno; si salen dos unos, además tu marcador vuelve a 0.',
+      ],
+    },
+    {
+      titulo: 'El final',
+      texto: [
+        'Cuando alguien se planta y llega a la meta, los jugadores que le siguen hasta el último de la mesa juegan su turno. Después termina la partida y gana quien tiene más puntos; si empatan, quien llegó antes a la meta.',
+        'Así el primero no gana solo por empezar: los que vienen detrás tienen su oportunidad de pasarle.',
+      ],
+      ejemplos: ['final'],
+    },
+    {
+      titulo: 'En la mesa',
+      texto: [
+        'Arriba está el marcador de todos, con quién ha llegado a la meta. En medio ves los puntos del turno y lo que tendría quien juega si se planta. «Tirar» tira el dado y «Plantarse» apunta lo del turno; solo puedes plantarte después de tirar.',
+      ],
+    },
+    {
+      titulo: 'Consejos',
+      texto: [
+        'Con un dado, plantarse con unos 20 en el turno es una buena regla; con dos dados, con unos 15.',
+        'Arriesga más si vas por detrás, y si un rival está cerca de la meta, sigue tirando: plantarte con poco no te salvará. En la última ronda no pares hasta pasar al que va primero.',
+      ],
+    },
+    {
+      titulo: 'Un poco de historia',
+      plegada: true,
+      texto: [
+        'Es uno de los juegos de dados más sencillos. Lo describió por escrito por primera vez John Scarne en 1945, con el nombre inglés de Pig, y hoy se usa en clase para explicar la probabilidad y para estudiar estrategias óptimas. Aquí se siguen las reglas de la Enciclopedia de los juegos de mesa, con la última ronda para los demás, y los dos dados como opción.',
       ],
     },
   ],

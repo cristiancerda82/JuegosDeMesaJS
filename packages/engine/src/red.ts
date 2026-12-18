@@ -92,6 +92,7 @@ import { CONFIG_GARRAFINA_POR_DEFECTO, garrafina } from './juegos/garrafina';
 import { CONFIG_POQUER_DADOS_POR_DEFECTO, poquerDados } from './juegos/poquer-dados';
 import { CONFIG_DUDO_POR_DEFECTO, dudo } from './juegos/dudo';
 import { CONFIG_FARKLE_POR_DEFECTO, farkle } from './juegos/farkle';
+import { CONFIG_CERDO_POR_DEFECTO, cerdo } from './juegos/cerdo';
 import { CONFIG_GENERALA_POR_DEFECTO, generala } from './juegos/generala';
 import { CONFIG_REVERSI_POR_DEFECTO, reversi } from './juegos/reversi';
 import { CONFIG_MOLINO_POR_DEFECTO, molino } from './juegos/molino';
@@ -207,6 +208,7 @@ export const IDS_JUEGOS_EN_RED = [
   'poquerDados',
   'dudo',
   'farkle',
+  'cerdo',
   'generala',
   'reversi',
   'molino',
@@ -366,6 +368,7 @@ export const JUEGOS_EN_RED: Readonly<Record<IdJuegoRed, JuegoEnRed>> = {
   poquerDados: entrada(poquerDados, IAS.poquerDados, CONFIG_POQUER_DADOS_POR_DEFECTO),
   dudo: entrada(dudo, IAS.dudo, CONFIG_DUDO_POR_DEFECTO),
   farkle: entrada(farkle, IAS.farkle, CONFIG_FARKLE_POR_DEFECTO),
+  cerdo: entrada(cerdo, IAS.cerdo, CONFIG_CERDO_POR_DEFECTO),
   generala: entrada(generala, IAS.generala, CONFIG_GENERALA_POR_DEFECTO),
   reversi: entrada(reversi, IAS.reversi, CONFIG_REVERSI_POR_DEFECTO),
   molino: entrada(molino, IAS.molino, CONFIG_MOLINO_POR_DEFECTO),

@@ -24,6 +24,9 @@ import {
   farkle,
   indicesCanonicosFarkle,
   puntuaFarkle,
+  cerdo,
+  crearAzar,
+  type EstadoCerdo,
   type EstadoFarkle,
   type EstadoDudo,
   ponerEnBrazo,
@@ -53,6 +56,10 @@ import {
   resultadoDudar,
   puntosTurnoFarkle,
   TURNO_FARKLE,
+  finalCerdo,
+  FINAL_CERDO,
+  puntosTurnoCerdo,
+  TURNO_CERDO,
   CIERRE_MATADOR,
   CIERRE_NOSOTROS,
   EXTREMOS_SUMA_MATADOR,
@@ -507,6 +514,49 @@ test('Farkle: la puntuación y el turno con farkle, como en el motor', () => {
   });
   const turno = tablero.ejemplo('farkle', 'turno', 'tabla');
   expect(turno.filas[2]![1]).toBe(T.ayuda.ejemplos.farkle.turno.farkle('350'));
+});
+
+test('Cerdo: el turno con un 1 y la última ronda, como en el motor', () => {
+  const r = cerdo.crear({ jugadores: 3, meta: 100 }, 'ejemplo-cerdo');
+  if (!r.ok) throw new Error(r.error);
+  // El turno: cada dado suma hasta el 1, que lo pierde todo.
+  expect(puntosTurnoCerdo()).toEqual([4, 10, 13, null]);
+  // Cada dado del ejemplo, con el primer azar que lo saca.
+  const tirar = (e: EstadoCerdo, dado: number) => {
+    for (let i = 0; i < 1000; i++) {
+      const tras = cerdo.transicion({ ...e, azar: crearAzar(`d${i}`) }, e.turno, { tipo: 'tirar' });
+      if (tras.ultimaAccion!.tirada[0] === dado) return tras;
+    }
+    throw new Error('No sale ese dado');
+  };
+  let e: EstadoCerdo = r.valor;
+  TURNO_CERDO.forEach((dado, k) => {
+    e = tirar(e, dado);
+    const total = puntosTurnoCerdo()[k];
+    if (total === null) {
+      expect(e.ultimaAccion!.perdidos).toBe(13);
+      expect(e.turno).toBe(1);
+      expect(e.marcador[0]).toBe(0);
+    } else {
+      expect(e.puntosTurno).toBe(total);
+    }
+  });
+  const turno = tablero.ejemplo('cerdo', 'turno', 'tabla');
+  expect(turno.filas[3]![1]).toBe(T.ayuda.ejemplos.cerdo.turno.uno(13));
+
+  // La última ronda: cada uno se planta con lo del ejemplo, en orden.
+  let f: EstadoCerdo = { ...r.valor, marcador: [...FINAL_CERDO.antes] };
+  FINAL_CERDO.apunta.forEach((apunta, a) => {
+    expect(f.turno).toBe(a);
+    expect(cerdo.resultado(f)).toBe(null);
+    f = cerdo.transicion({ ...f, puntosTurno: apunta, tirado: true }, a, { tipo: 'plantarse' });
+  });
+  expect(f.marcador).toEqual(finalCerdo().marcador);
+  expect(f.llegada).toEqual(finalCerdo().llegada);
+  expect(cerdo.resultado(f)!.ganadores).toEqual([finalCerdo().ganador]);
+  expect(finalCerdo().ganador).toBe(2);
+  const final = tablero.ejemplo('cerdo', 'final', 'tabla');
+  expect(final.filas.at(-1)![1]).toBe(T.ayuda.ejemplos.cerdo.final.jugador(3));
 });
 
 test('todos los ejemplos de tablero están comprobados', () => {

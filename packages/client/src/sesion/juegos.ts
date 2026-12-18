@@ -243,6 +243,12 @@ import {
   type ConfigFarkle,
   type EstadoFarkle,
   type VistaFarkle,
+  cerdo,
+  CONFIG_CERDO_POR_DEFECTO,
+  type AccionCerdo,
+  type ConfigCerdo,
+  type EstadoCerdo,
+  type VistaCerdo,
   reversi,
   CONFIG_REVERSI_POR_DEFECTO,
   type AccionReversi,
@@ -848,6 +854,7 @@ export type IdJuego =
   | 'poquerDados'
   | 'dudo'
   | 'farkle'
+  | 'cerdo'
   | 'reversi'
   | 'molino'
   | 'damas'
@@ -965,6 +972,7 @@ export const ID_JUEGOS: readonly IdJuego[] = [
   'poquerDados',
   'dudo',
   'farkle',
+  'cerdo',
   'reversi',
   'molino',
   'damas',
@@ -3000,6 +3008,28 @@ export const DEF_FARKLE: DefFarkle = {
   },
 };
 
+export type DefCerdo = DefJuego<ConfigCerdo, EstadoCerdo, AccionCerdo, VistaCerdo>;
+
+/** Tiempo para ver cada tirada de los rivales. */
+const PAUSA_CERDO_MS = 700;
+/** Un 1 se mira un poco más. */
+const PAUSA_CERDO_UNO_MS = 1300;
+
+export const DEF_CERDO: DefCerdo = {
+  id: 'cerdo',
+  nombre: T.menu.cerdo,
+  juego: cerdo,
+  configPorDefecto: CONFIG_CERDO_POR_DEFECTO,
+  ia: IAS.cerdo,
+  // Cada tirada de los rivales, para verla, y más el 1; también el propio, que pasa el turno.
+  pausaTras(antes, despues) {
+    const accion = despues.ultimaAccion;
+    if (accion === null || accion === antes.ultimaAccion) return 0;
+    if (accion.uno) return PAUSA_CERDO_UNO_MS;
+    return accion.asiento !== despues.asiento ? PAUSA_CERDO_MS : 0;
+  },
+};
+
 export type DefReversi = DefJuego<ConfigReversi, EstadoReversi, AccionReversi, VistaReversi>;
 
 /** Tiempo para ver la ficha del rival y las que voltea. */
@@ -3345,6 +3375,7 @@ export const JUEGOS = {
   poquerDados: DEF_POQUER_DADOS,
   dudo: DEF_DUDO,
   farkle: DEF_FARKLE,
+  cerdo: DEF_CERDO,
   reversi: DEF_REVERSI,
   molino: DEF_MOLINO,
   damas: DEF_DAMAS,

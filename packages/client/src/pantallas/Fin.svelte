@@ -215,6 +215,7 @@
       partida.id !== 'poquerDados' &&
       partida.id !== 'dudo' &&
       partida.id !== 'farkle' &&
+      partida.id !== 'cerdo' &&
       partida.id !== 'reversi' &&
       partida.id !== 'molino' &&
       partida.id !== 'damas' &&
@@ -834,6 +835,25 @@
             <tr>
               <th scope="row">{nombreNumerado(b, n, yo, partida.sesion.red, T.brisca.rivalN, T.brisca.rival)}</th>
               <td data-testid="puntos-{b}">{T.farkle.puntos(vista.marcador[b]!)}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    {:else if partida.id === 'cerdo'}
+      {@const vista = partida.sesion.vista}
+      {@const n = vista.config.jugadores}
+      {@const ganador = fin.ganadores[0]}
+      <!-- De más a menos puntos, con el ganador primero (con empate, el que llegó antes). -->
+      {@const orden = vista.marcador
+        .map((_, b) => b)
+        .sort((x, y) => Number(y === ganador) - Number(x === ganador) || vista.marcador[y]! - vista.marcador[x]!)}
+      <table data-testid="clasificacion-cerdo">
+        <caption>{T.cerdo.clasificacion}</caption>
+        <tbody>
+          {#each orden as b (b)}
+            <tr>
+              <th scope="row">{nombreNumerado(b, n, yo, partida.sesion.red, T.brisca.rivalN, T.brisca.rival)}</th>
+              <td data-testid="puntos-{b}">{T.cerdo.puntos(vista.marcador[b]!)}</td>
             </tr>
           {/each}
         </tbody>

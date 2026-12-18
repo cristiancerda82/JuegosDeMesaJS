@@ -17,6 +17,7 @@ export type IdJuegoTablero =
   | 'poquerDados'
   | 'dudo'
   | 'farkle'
+  | 'cerdo'
   | 'reversi'
   | 'molino'
   | 'damas'
@@ -234,4 +235,6 @@ export const MINIATURAS: Readonly<Record<IdJuegoTablero, Miniatura>> = {
   dudo: { tipo: 'dados', valores: [1, 5, 5] },
   // Tres unos: 1.000 puntos.
   farkle: { tipo: 'dados', valores: [1, 1, 1] },
+  // Un 6 y un 1: lo que suma y lo que lo pierde todo.
+  cerdo: { tipo: 'dados', valores: [6, 1] },
 };

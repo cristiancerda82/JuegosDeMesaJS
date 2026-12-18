@@ -1026,6 +1026,57 @@ export const PARTE11 = {
     },
   ],
 
+  cerdo: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Joga-se com um dado, de 2 a 6 jogadores, cada um por si. Na sua vez você joga o dado quantas vezes quiser somando o que sai, e para para marcar esses pontos. Ganha quem tem mais quando termina a rodada em que alguém chega a 100 (ou a 50 na partida curta).',
+      ],
+    },
+    {
+      titulo: 'A vez',
+      texto: [
+        'Você começa jogando. Cada lance soma o que sai aos pontos da vez, e depois você escolhe: jogar de novo para somar mais ou parar e marcar os pontos da vez no placar.',
+        'Se sair um 1, você perde os pontos da vez e a vez passa ao seguinte. O que você já tinha no placar não se perde.',
+      ],
+      ejemplos: ['turno'],
+    },
+    {
+      titulo: 'Com dois dados',
+      texto: [
+        'É uma opção: jogam-se dois dados e somam-se os dois. Se sair um só 1, você perde os pontos da vez; se saírem dois uns, além disso o seu placar volta a 0.',
+      ],
+    },
+    {
+      titulo: 'O final',
+      texto: [
+        'Quando alguém para e chega à meta, os jogadores que vêm depois dele até o último da mesa jogam a sua vez. Depois a partida termina e ganha quem tem mais pontos; se empatarem, quem chegou antes à meta.',
+        'Assim o primeiro não ganha só por começar: os que vêm depois têm a chance de passá-lo.',
+      ],
+      ejemplos: ['final'],
+    },
+    {
+      titulo: 'Na mesa',
+      texto: [
+        'No alto está o placar de todos, com quem chegou à meta. No meio você vê os pontos da vez e o que teria quem joga se parasse. «Jogar» joga o dado e «Parar» marca os pontos da vez; você só pode parar depois de jogar.',
+      ],
+    },
+    {
+      titulo: 'Dicas',
+      texto: [
+        'Com um dado, parar com uns 20 na vez é uma boa regra; com dois dados, com uns 15.',
+        'Arrisque mais se estiver atrás, e se um rival estiver perto da meta, continue jogando: parar com pouco não vai salvar você. Na última rodada, não pare até passar quem vai na frente.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'É um dos jogos de dados mais simples. John Scarne foi o primeiro a descrevê-lo por escrito, em 1945, e hoje é usado em aula para explicar a probabilidade e para estudar estratégias ótimas. Aqui se seguem as regras da Enciclopédia dos jogos de mesa espanhola, com a última rodada para os outros, e os dois dados como opção.',
+      ],
+    },
+  ],
+
   dudo: [
     {
       titulo: 'O objetivo',

@@ -161,6 +161,7 @@ const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>>
     seguir: 'aparta lo que puntúa y sigue tirando',
     plantarse: 'aparta lo que puntúa y plántate',
   },
+  cerdo: { tirar: 'tira', plantarse: 'plántate' },
   generala: { tirar: 'vuelve a tirar', anotar: 'apunta en la casilla resaltada' },
   domino: { poner: 'pon la ficha resaltada', robar: 'roba del pozo' },
   matador: { poner: 'pon la ficha resaltada', robar: 'roba del pozo' },
@@ -310,6 +311,10 @@ const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> 
     tirar: 'hay que empezar tirando',
     seguir: 'te quedan dados de sobra para sumar más',
     plantarse: 'con los dados que quedan, el farkle es muy probable',
+  },
+  cerdo: {
+    tirar: 'aún llevas pocos puntos en el turno',
+    plantarse: 'ya llevas bastante para arriesgarlo a un 1',
   },
   generala: {
     tirar: 'aún puedes mejorar la jugada',
@@ -659,6 +664,10 @@ const ACCIONES_RIVAL_JUEGO: Partial<
     seguir: ['sigue tirando', 'cree que puede sumar más'],
     plantarse: ['se planta', 'no quiere arriesgar lo del turno'],
   },
+  cerdo: {
+    tirar: ['tira', 'cree que puede sumar más'],
+    plantarse: ['se planta', 'no quiere arriesgar lo del turno'],
+  },
   generala: {
     tirar: ['vuelve a tirar', 'busca una jugada mejor'],
     anotar: ['apunta en su hoja', 'es lo que más le rinde'],
@@ -945,6 +954,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Póquer de dados: guarda tu grupo más alto y vuelve a tirar el resto. Si no abres, plántate en cuanto ganes a la mejor jugada de la mesa; si abres, plantarte pronto con una buena jugada deja a los demás con menos tiradas.',
   farkle:
     'Farkle: aparta los 1, los 5 y los tríos; con muchos dados por tirar, a veces conviene apartar solo un 1. Con uno o dos dados, plántate si ya tienes unos cientos, y no olvides que para entrar hacen falta 500 en un turno.',
+  cerdo:
+    'Cerdo: plántate cuando lleves unos 20 en el turno (unos 15 con dos dados) y arriesga más si vas por detrás. Si un rival está cerca de la meta, sigue tirando, y en la última ronda no pares hasta pasar al que va primero.',
   dudo: 'Dudo: cuenta tus dados del número y tus ases, y espera un tercio de los dados ocultos; duda cuando la apuesta pasa mucho de eso. Al subir, apuesta al número del que más tienes, y fíjate en lo que apuestan los demás: suelen tener algo de lo que dicen.',
   generala:
     'Generala: guarda los dados del número que más se repite y no taches pronto la generala ni el póker. Si tienes que tachar, empieza por los unos.',

@@ -444,6 +444,34 @@ export const JUEGOS5 = {
     dadosCalientes: 'Every die scored! All six are rolled again',
     clasificacion: 'Points',
   },
+  cerdo: {
+    aMeta: (m: number) => `Game to ${m}`,
+    conDosDados: 'With two dice',
+    marcador: 'Scores',
+    enMeta: 'reached the target',
+    turnoActual: 'This turn',
+    puntosTurno: (n: number) => `Turn: ${n}`,
+    tendria: (n: number) => `If banked: ${n}`,
+    tirada: 'The roll',
+    dado: (valor: number) => `Die: ${valor}`,
+    tuTurnoTirar: 'Your turn: start by rolling',
+    tuTurnoSeguir: 'Your turn: roll again or bank',
+    turnoDe: (q: string) => `${q}’s turn`,
+    tirar: 'Roll',
+    plantarse: (n: number) => `Bank (+${n})`,
+    planta: (q: string, n: number) => `${q} banks ${n}`,
+    plantas: (n: number) => `You bank ${n}`,
+    uno: (q: string, n: number) =>
+      n > 0 ? `A 1! ${q} loses the turn’s ${n}` : `A 1! ${q} scores nothing`,
+    unoTuyo: (n: number) => (n > 0 ? `A 1! You lose the turn’s ${n}` : 'A 1! You score nothing'),
+    dosUnos: (q: string) => `Snake eyes! ${q} goes back to 0`,
+    dosUnosTuyo: 'Snake eyes! You go back to 0',
+    ultimaRonda: (q: string) =>
+      `${q} reached the target: the rest of the round take their last turn`,
+    ultimaRondaTuya: 'You reached the target: the rest of the round take their last turn',
+    puntos: (n: number) => `${n} points`,
+    clasificacion: 'Points',
+  },
   dudo: {
     numeros: ['aces', 'twos', 'threes', 'fours', 'fives', 'sixes'],
     numero: ['ace', 'two', 'three', 'four', 'five', 'six'],
@@ -1085,6 +1113,7 @@ export const JUEGOS5 = {
   | 'poquerDados'
   | 'dudo'
   | 'farkle'
+  | 'cerdo'
   | 'generala'
   | 'reversi'
   | 'molino'

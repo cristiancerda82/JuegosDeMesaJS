@@ -105,6 +105,9 @@ export const INTERFAZ = {
     farkle: 'Farkle',
     farkleDesc:
       'Six dice, for 2 to 6 players: set aside the ones that score, roll the rest again or bank before a roll with no points wipes out your turn. The first to 10,000 wins.',
+    cerdo: 'Pig',
+    cerdoDesc:
+      'One or two dice, for 2 to 6 players: roll as often as you like, adding up what comes up, and bank before a 1 wipes out your turn. When someone reaches 100, the rest of the round take their turn and the highest score wins.',
     garrafina: 'Garrafina',
     garrafinaDesc:
       'Cross dominoes for 3 or 4 players: grow your arm from the centre double, use your neighbour’s free arm, and win the hand to score everyone else’s points.',
@@ -611,6 +614,10 @@ export const INTERFAZ = {
     robarFarkle: 'Keep the points',
     robarFarkleDesc:
       'After a farkle, the next player keeps the lost points if their first roll scores.',
+    metaCerdo: 'Target',
+    metaCerdoN: (m: number) => `To ${m} points`,
+    dadosCerdo: 'Dice',
+    dadosCerdoN: (n: number) => (n === 1 ? 'One die' : 'Two dice: snake eyes wipe out your score'),
     truequeGarrafina: 'Swap',
     truequeGarrafinaDesc:
       'After the lead, once per hand, a player can swap their tiles for the stock; if whoever swaps doesn’t win the hand, it counts double.',

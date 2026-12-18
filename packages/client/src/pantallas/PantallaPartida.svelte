@@ -67,6 +67,7 @@
   import MesaPoquerDados from '../mesas/MesaPoquerDados.svelte';
   import MesaDudo from '../mesas/MesaDudo.svelte';
   import MesaFarkle from '../mesas/MesaFarkle.svelte';
+  import MesaCerdo from '../mesas/MesaCerdo.svelte';
   import MesaReversi from '../mesas/MesaReversi.svelte';
   import MesaMolino from '../mesas/MesaMolino.svelte';
   import MesaDamas from '../mesas/MesaDamas.svelte';
@@ -315,6 +316,8 @@
     <MesaDudo sesion={partida.sesion} />
   {:else if partida.id === 'farkle'}
     <MesaFarkle sesion={partida.sesion} />
+  {:else if partida.id === 'cerdo'}
+    <MesaCerdo sesion={partida.sesion} />
   {:else if partida.id === 'reversi'}
     <MesaReversi sesion={partida.sesion} />
   {:else if partida.id === 'molino'}

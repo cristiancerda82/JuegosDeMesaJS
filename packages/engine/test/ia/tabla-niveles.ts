@@ -103,6 +103,7 @@ import { garrafina } from '../../src/juegos/garrafina';
 import { poquerDados } from '../../src/juegos/poquer-dados';
 import { dudo } from '../../src/juegos/dudo';
 import { farkle } from '../../src/juegos/farkle';
+import { cerdo } from '../../src/juegos/cerdo';
 import { CONFIG_GENERALA_POR_DEFECTO, generala } from '../../src/juegos/generala';
 import { CONFIG_REVERSI_POR_DEFECTO, reversi } from '../../src/juegos/reversi';
 import { CONFIG_MOLINO_POR_DEFECTO, molino } from '../../src/juegos/molino';
@@ -422,4 +423,15 @@ export const JUEGOS_CON_NIVELES: readonly JuegoConNiveles[] = [
   entrada('Dudo a 6 con calzar', dudo, { jugadores: 6, calzar: true }, IAS.dudo, 6),
   entrada('Farkle a 2', farkle, { jugadores: 2, meta: 5000 }, IAS.farkle, 2),
   entrada('Farkle a 6 con robar', farkle, { jugadores: 6, meta: 5000, robar: true }, IAS.farkle, 6),
+  // La ventaja de la difícil es pequeña: su prueba de fuerza, con 1.000 partidas, está en
+  // cerdo-basica.test.ts.
+  entrada('Cerdo a 2', cerdo, { jugadores: 2, meta: 50 }, IAS.cerdo, 2, false),
+  entrada(
+    'Cerdo a 6 con dos dados',
+    cerdo,
+    { jugadores: 6, meta: 50, dados: 2 },
+    IAS.cerdo,
+    6,
+    false,
+  ),
 ];

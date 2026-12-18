@@ -657,6 +657,11 @@ const TEMAS: Partial<Record<IdJuego, Readonly<Record<string, number>>>> = {
     accion: 2,
     jugada: 2,
   },
+  // Cuándo plantarse.
+  cerdo: {
+    accion: 2,
+    jugada: 2,
+  },
   generala: {
     accion: 2,
     jugada: 2,
