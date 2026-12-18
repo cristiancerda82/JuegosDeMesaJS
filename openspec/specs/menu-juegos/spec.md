@@ -18,8 +18,8 @@ Cada juego de la suite MUST pertenecer a una sola familia, y el menú principal 
 | Captura | Escoba, Scopa, Casino, Cuarenta, Pishti, Pesca, Casita robada, Cirulla |
 | Descarte | Ocho loco, Culo, Big Two, Durak, Cinquillo, Cuatro seises, Sevens, Mentiroso, Burro, Burro de bazas, Kings Corner, Spite & Malice, Crapette, Tamalou, Eleusis |
 | Envite y apuestas | Mus, Truco, Truc, Texas Hold'em, Póker de cinco cartas, Blackjack, Siete y media, Treinta y uno, Rams, Giley, Póker chino, Omaha |
-| Tablero | 4 en raya, Dominó, Reversi, Molino, Damas, Backgammon, Ajedrez |
-| Dados | Generala |
+| Tablero | 4 en raya, Dominó, Matador, Tren mexicano, Garrafina, Reversi, Molino, Damas, Backgammon, Ajedrez |
+| Dados | Generala, Póquer de dados, Dudo, Farkle, Cerdo |
 
 Al elegir una familia, el menú MUST mostrar sus juegos, cada uno con su nombre, su descripción y su muestra: tres cartas en los juegos de naipes, como hasta ahora, una miniatura de su tablero en los juegos de tablero y unos dados en los de dados. Las tarjetas de las familias «Tablero» y «Dados» MUST mostrar la miniatura de su primer juego. Desde ahí el jugador MUST poder abrir las opciones de un juego o volver a las familias. Al volver desde las opciones de un juego, el jugador MUST regresar a la vista de la que vino.
 
@@ -37,14 +37,20 @@ Al elegir una familia, el menú MUST mostrar sus juegos, cada uno con su nombre,
 
 #### Scenario: La familia «Tablero»
 - **WHEN** el jugador elige la familia «Tablero»
-- **THEN** ve el 4 en raya y el Dominó, cada uno con su miniatura, y al elegir el Dominó se abren sus opciones
+- **THEN** ve el 4 en raya, el Dominó, el Matador, el Tren mexicano y la Garrafina, cada uno con su miniatura
 
 #### Scenario: La familia «Dados»
 - **WHEN** el jugador elige la familia «Dados»
-- **THEN** ve la Generala con su miniatura de dados y, al elegirla, se abren sus opciones
+- **THEN** ve la Generala, el Póquer de dados, el Dudo, el Farkle y el Cerdo, cada uno con su miniatura de dados, y al elegir el Cerdo se abren sus opciones
 
 ### Requirement: Filtro por baraja
-El menú MUST ofrecer un filtro por baraja con tres valores: Todas (por defecto), Española y Francesa. Con Española o Francesa, el menú MUST mostrar solo los juegos que se juegan con esa baraja: el número de cada familia se recalcula y las familias que se quedan sin juegos no se muestran. Un juego que admite las dos barajas MUST aparecer con ambos filtros. El Tarot cuenta como francesa. Los juegos que no usan baraja, como los de tablero, MUST aparecer solo con «Todas». La búsqueda MUST seguir respetando el filtro. El filtro elegido MUST recordarse en el dispositivo.
+El menú MUST ofrecer un filtro por baraja con cuatro valores, en este orden: Todas (por defecto), Española, Francesa y Otros.
+
+Con Española o Francesa, el menú MUST mostrar solo los juegos que se juegan con esa baraja: el número de cada familia se recalcula y las familias que se quedan sin juegos no se muestran. Un juego que admite las dos barajas MUST aparecer con ambos filtros. El Tarot cuenta como francesa.
+
+Con Otros, el menú MUST mostrar solo los juegos que no usan baraja, como los de tablero y los de dados, con el mismo recálculo de familias. Esos juegos MUST aparecer con «Todas» y con «Otros», y no con Española ni con Francesa.
+
+La familia «Magia» sigue su propio requisito y aparece con todos los valores. La búsqueda MUST seguir respetando el filtro. El filtro elegido MUST recordarse en el dispositivo; un valor guardado que no es ninguno de los cuatro MUST leerse como «Todas».
 
 #### Scenario: Solo baraja española
 - **WHEN** el jugador elige el filtro «Española»
@@ -54,9 +60,21 @@ El menú MUST ofrecer un filtro por baraja con tres valores: Todas (por defecto)
 - **WHEN** el jugador elige el filtro «Francesa»
 - **THEN** la familia «Tablero» no se muestra, y vuelve a mostrarse al elegir «Todas»
 
+#### Scenario: Solo los juegos sin baraja
+- **WHEN** el jugador elige el filtro «Otros»
+- **THEN** el menú muestra las familias «Tablero» y «Dados», con todos sus juegos, y la familia «Magia», y ninguna familia de naipes
+
+#### Scenario: Buscar con «Otros»
+- **WHEN** con el filtro «Otros» el jugador escribe «domin»
+- **THEN** aparece el Dominó, y al escribir «tute» el menú dice que no hay juegos con ese nombre
+
 #### Scenario: El filtro se recuerda
-- **WHEN** el jugador elige «Francesa», cierra la aplicación y la vuelve a abrir
-- **THEN** el filtro sigue en «Francesa»
+- **WHEN** el jugador elige «Otros», cierra la aplicación y la vuelve a abrir
+- **THEN** el filtro sigue en «Otros»
+
+#### Scenario: Cabe en el móvil
+- **WHEN** el menú se muestra a 360 px de ancho
+- **THEN** los cuatro botones del filtro caben en una sola fila sin cortar su texto
 
 ### Requirement: Buscador de juegos
 El menú MUST tener un campo de búsqueda. Mientras tenga texto, el menú MUST mostrar, en lugar de las familias, una lista con los juegos cuyo nombre contiene ese texto, de cualquier familia y respetando el filtro por baraja. Cada juego MUST encontrarse por su nombre en el idioma activo y también por su nombre en español. La búsqueda MUST ignorar mayúsculas y tildes. Si ningún juego coincide, el menú MUST decirlo. Al borrar el texto, el menú vuelve a mostrar las familias.

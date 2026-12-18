@@ -2711,9 +2711,10 @@ La IA básica del Dominó MUST elegir entre sus jugadas con estas preferencias:
 - soltar los dobles y las fichas de más puntos;
 - quedarse con fichas de números variados, para tener respuesta en los turnos siguientes;
 - dejar en los extremos números que el jugador siguiente (si es rival) no tiene;
-- en parejas, no dejar números que su compañero no tiene.
+- en parejas, no dejar números que su compañero no tiene;
+- con Siempre cinco, Treses y cincos o Bergen, hacer los puntos que pueda con la jugada, por delante de las demás preferencias.
 
-Si no puede poner, MUST robar o pasar.
+Si no puede poner, MUST robar o pasar. Con «robar una», si la ficha robada casa, MUST ponerla. Las mismas preferencias MUST valer con doble 9 y con cualquier número de jugadores, de 2 a 6.
 
 #### Scenario: Suelta el doble
 - **WHEN** la IA puede poner el doble cinco o el 0-1 en el mismo extremo y nada más las distingue
@@ -2723,15 +2724,31 @@ Si no puede poner, MUST robar o pasar.
 - **WHEN** la IA puede dejar en un extremo un 4 o un 6, y se sabe que el rival siguiente no tiene cuatros
 - **THEN** deja el 4
 
+#### Scenario: Hace los puntos
+- **WHEN** en Siempre cinco la IA puede poner una ficha que deja los extremos en 10 u otra más pesada que no puntúa
+- **THEN** pone la que hace 10
+
 #### Scenario: Contra el azar
 - **WHEN** la IA básica juega 200 partidas contra la IA aleatoria
 - **THEN** gana claramente más de las que le corresponderían
 
+#### Scenario: Dominó cubano contra el azar
+- **WHEN** la IA básica juega con doble 9 contra cinco IA aleatorias, y con doble 9 a 2 contra una
+- **THEN** gana claramente más de las que le corresponderían
+
+#### Scenario: Puntuaciones contra el azar
+- **WHEN** la IA básica juega a 2 contra la IA aleatoria en Siempre cinco, en Treses y cincos y en Bergen
+- **THEN** en cada una gana claramente más de las que le corresponderían
+
+#### Scenario: Todas las opciones terminan
+- **WHEN** las IA juegan partidas con cada puntuación, con cada modo de robo, con y sin capicúa en la clásica, con doble 6 y doble 9 y de 2 a 6 jugadores
+- **THEN** todas las partidas terminan con solo jugadas legales
+
 ### Requirement: IA de la Generala nivel básico
 La IA básica de la Generala MUST:
-- tras la tercera tirada, o si ya tiene una jugada mayor (escalera, full, póker o generala) con su casilla libre, apuntar;
-- si no, guardar los dados del número que más se repite (a igualdad, el más alto con su casilla libre) o los de una escalera casi hecha si la escalera está libre, y volver a tirar;
-- al apuntar, elegir la casilla en la que los puntos superan más lo que esa casilla suele valer, y si tiene que tachar, tachar la que menos se pierde.
+- tras la tercera tirada, o si ya tiene una jugada mayor (escalera, full, póker o generala; con el Yacht, también las dos escaleras y el Yacht) con su casilla libre, apuntar;
+- si no, guardar los dados del número que más se repite (a igualdad, el más alto con su casilla libre) o los de una escalera casi hecha si una casilla de escalera está libre, y volver a tirar;
+- al apuntar, elegir la casilla en la que los puntos superan más lo que esa casilla suele valer con las reglas de la partida, y si tiene que tachar, tachar la que menos se pierde.
 
 #### Scenario: Apunta la generala
 - **WHEN** la IA saca cinco iguales con su generala libre
@@ -2743,6 +2760,14 @@ La IA básica de la Generala MUST:
 
 #### Scenario: Contra el azar
 - **WHEN** la IA básica juega 200 partidas contra la IA aleatoria
+- **THEN** gana casi todas
+
+#### Scenario: Escalera mayor del Yacht
+- **WHEN** con el Yacht la IA saca 2, 3, 4, 5 y 6 con su escalera mayor libre
+- **THEN** apunta 30 en la escalera mayor
+
+#### Scenario: Contra el azar en el Yacht
+- **WHEN** la IA básica juega 200 partidas de Yacht contra la IA aleatoria
 - **THEN** gana casi todas
 
 ### Requirement: IA del Reversi nivel básico
@@ -3078,3 +3103,147 @@ Con las dos variantes, la IA MUST cumplir las garantías de siempre. Al revés, 
 #### Scenario: Fuerza al revés
 - **WHEN** la IA difícil juega la Brisca al revés contra la normal
 - **THEN** gana más partidas de las que le tocarían
+
+### Requirement: IA del Matador nivel básico
+La IA básica del Matador MUST elegir entre sus jugadas con estas preferencias:
+- soltar las fichas de más puntos;
+- guardar las matadoras mientras tenga otra ficha que poner;
+- dejar en los extremos números que el jugador siguiente no puede cubrir, como un 0;
+- con una matadora, dejar abierto el número que le conviene a ella.
+
+MUST robar solo cuando no puede poner, y pasar cuando tampoco puede robar.
+
+#### Scenario: Guarda la matadora
+- **WHEN** la IA puede poner el 6-1 o el 2-4 y nada más las distingue
+- **THEN** pone el 2-4
+
+#### Scenario: Cierra con un blanco
+- **WHEN** la IA puede dejar en un extremo un 0 o un 3, y el rival siguiente no ha mostrado matadoras
+- **THEN** deja el 0
+
+#### Scenario: Matador contra el azar
+- **WHEN** la IA básica juega 200 partidas a 2 contra la IA aleatoria, con doble 6 y con doble 9
+- **THEN** gana claramente más de las que le corresponderían
+
+### Requirement: IA del Tren mexicano nivel básico
+La IA básica del Tren mexicano MUST elegir entre sus jugadas con estas preferencias:
+- soltar las fichas de más puntos;
+- poner un doble cuando tiene con qué cubrirlo;
+- poner en los trenes abiertos de los demás o en el mexicano antes que en el suyo, para guardarse las fichas que siguen su tren, salvo si su tren está abierto, que entonces lo cierra.
+
+MUST robar solo cuando no puede poner, y pasar cuando tampoco puede robar.
+
+#### Scenario: Suelta la pesada
+- **WHEN** la IA puede poner en su tren el 9-8 o el 9-1, y nada más las distingue
+- **THEN** pone el 9-8
+
+#### Scenario: Cierra su tren abierto
+- **WHEN** el tren de la IA está abierto y puede poner una ficha en él o en el mexicano
+- **THEN** pone en su tren
+
+#### Scenario: Tren mexicano contra el azar
+- **WHEN** la IA básica juega 200 partidas cortas a 2 contra la IA aleatoria
+- **THEN** gana claramente más de las que le corresponderían
+
+### Requirement: IA básica del Dominó en el Gana-pierde
+En el Gana-pierde, la IA básica del Dominó MUST preferir al revés que en la clásica: soltar las fichas de menos puntos y guardarse los dobles y las pesadas, quedarse sin respuesta para los extremos que deja (así pasa y guarda sus puntos) y no ahogar al jugador siguiente (que así tendría que poner). Si no puede poner, MUST robar o pasar como en la clásica.
+
+#### Scenario: Se guarda la pesada
+- **WHEN** en Gana-pierde la IA puede poner el doble cinco o el 0-1 en el mismo extremo y nada más las distingue
+- **THEN** pone el 0-1
+
+#### Scenario: Gana-pierde contra el azar
+- **WHEN** la IA básica juega 200 partidas de Gana-pierde a 3 contra dos IA aleatorias
+- **THEN** gana claramente más de las que le corresponderían
+
+#### Scenario: Las partidas de Gana-pierde terminan
+- **WHEN** las IA juegan partidas de Gana-pierde a 3 y a 4, con cada modo de robo
+- **THEN** todas las partidas terminan con solo jugadas legales
+
+### Requirement: IA de la Garrafina nivel básico
+La IA básica de la Garrafina MUST elegir entre sus jugadas con estas preferencias:
+- soltar las fichas de más puntos;
+- dejar en su brazo un extremo con el que le quedan fichas, para no tener que pasar;
+- poner en el brazo libre del vecino cuando no puede poner en el suyo, en lugar de pasar.
+
+Con el trueque, MUST cambiar sus fichas por el montón cuando no tiene ninguna ficha con el número del doble central y su brazo sigue vacío, y quedarse con las suyas en otro caso.
+
+#### Scenario: Suelta la pesada
+- **WHEN** la IA puede poner en su brazo el 6-5 o el 6-1, y nada más las distingue
+- **THEN** pone el 6-5
+
+#### Scenario: Cambia si no puede empezar su brazo
+- **WHEN** con el trueque, la IA puede cambiar, su brazo está vacío y no tiene ninguna ficha con el número del doble central
+- **THEN** cambia sus fichas por el montón
+
+#### Scenario: Garrafina contra el azar
+- **WHEN** la IA básica juega 200 partidas a 3 contra la IA aleatoria
+- **THEN** gana claramente más de las que le corresponderían
+
+### Requirement: IA del Póquer de dados nivel básico
+La IA básica del Póquer de dados MUST guardar los dados que forman su jugada (el grupo más grande y, con doble pareja, las dos parejas; con cuatro de una escalera, esos cuatro) y volver a tirar los demás. MUST plantarse en estos casos:
+- cuando no abre y su jugada ya gana a la mejor de la mesa;
+- cuando abre y tiene full o algo mejor.
+
+Si no abre y su jugada no gana a la mejor de la mesa, MUST seguir tirando mientras le queden tiradas.
+
+#### Scenario: Guarda el trío
+- **WHEN** la IA tiene K, K, K, 9 y J tras la primera tirada y no gana a la mesa
+- **THEN** guarda los tres reyes y tira los otros dos
+
+#### Scenario: Se planta si ya gana
+- **WHEN** la IA no abre y su jugada ya gana a la mejor de la mesa
+- **THEN** se planta
+
+#### Scenario: Póquer de dados contra el azar
+- **WHEN** la IA básica juega 200 partidas a 2 contra la IA aleatoria
+- **THEN** gana claramente más de la mitad
+
+### Requirement: IA del Dudo nivel básico
+La IA básica del Dudo MUST estimar cuántos dados hay de cada número sumando los suyos (con los ases, cuando son comodín) y la media de los ocultos: un tercio de ellos con comodín y un sexto para los ases o en la ronda palafico. MUST dudar cuando la apuesta pasa de esa estimación y, si no, MUST hacer la apuesta legal más baja del número del que más espera. Al abrir, MUST apostar su mejor número con una cantidad que no pase de la estimación. No calza nunca.
+
+#### Scenario: Duda de una apuesta exagerada
+- **WHEN** a 4 jugadores con 20 dados la apuesta es doce cincos y la IA no tiene ni cincos ni ases
+- **THEN** duda
+
+#### Scenario: Sube con su mejor número
+- **WHEN** la IA tiene tres seises y un as, y la apuesta es cuatro doses en 20 dados
+- **THEN** apuesta cuatro seises
+
+#### Scenario: Dudo contra el azar
+- **WHEN** la IA básica juega 200 partidas a 2 contra la IA aleatoria
+- **THEN** gana claramente más de la mitad
+
+### Requirement: IA del Farkle nivel básico
+La IA básica del Farkle MUST apartar todos los dados que puntúan, con la combinación que más vale. MUST plantarse cuando sus puntos del turno llegan a lo que pide según los dados que le quedan (300 con 1 o 2, 500 con 3, 1.000 con 4 y 2.000 con 5), o cuando llega a la meta, siempre que pueda plantarse por la entrada. Con los seis dados de nuevo, MUST seguir tirando salvo que llegue a la meta.
+
+#### Scenario: Aparta todo lo que puntúa
+- **WHEN** la IA saca 1, 5, 2, 2, 2 y 6
+- **THEN** aparta el 1, el 5 y los tres doses
+
+#### Scenario: Se planta con pocos dados
+- **WHEN** la IA, ya entrada, lleva 350 puntos en el turno y le quedarían 2 dados
+- **THEN** se planta
+
+#### Scenario: Farkle contra el azar
+- **WHEN** la IA básica juega 200 partidas a 2 contra la IA aleatoria
+- **THEN** gana claramente más de la mitad
+
+### Requirement: IA del Cerdo nivel básico
+La IA básica del Cerdo MUST seguir tirando hasta llevar 20 puntos en el turno (15 con dos dados) y entonces plantarse. MUST plantarse antes si con los puntos del turno llega a la meta. En la última ronda, MUST seguir tirando hasta pasar al que va primero, y plantarse en cuanto le pase.
+
+#### Scenario: Se planta con 20
+- **WHEN** la IA lleva 21 puntos en el turno con un dado
+- **THEN** se planta
+
+#### Scenario: Llega a la meta
+- **WHEN** la IA tiene 95 puntos a 100 y lleva 6 en el turno
+- **THEN** se planta
+
+#### Scenario: Persigue en la última ronda
+- **WHEN** en la última ronda el primero tiene 103 y la IA tiene 80 y lleva 20 en el turno
+- **THEN** sigue tirando
+
+#### Scenario: Cerdo contra el azar
+- **WHEN** la IA básica juega 200 partidas a 2 contra la IA aleatoria
+- **THEN** gana claramente más de la mitad

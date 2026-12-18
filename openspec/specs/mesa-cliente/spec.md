@@ -3573,25 +3573,49 @@ La pantalla de fin MUST mostrar el marcador final de rondas y quién gana.
 El menú MUST incluir el Dominó en la familia «Tablero». Antes de empezar, sus opciones MUST permitir elegir:
 - el nivel de la IA;
 - el modo asistido;
-- los jugadores (4 en parejas, o 2, 3 o 4 cada uno por su cuenta);
-- los puntos de la partida (50, 100 o 200).
+- las fichas: doble 6 (por defecto) o doble 9;
+- los jugadores: 4 en parejas, o de 2 a 4 cada uno por su cuenta, y con doble 9 también 5 o 6. Si se vuelve al doble 6 con 5 o 6 elegidos, MUST quedar 4 en parejas;
+- la puntuación: clásica (por defecto), Siempre cinco, Treses y cincos o Bergen;
+- el modo de robo (robar hasta poder, robar una o sin robar), que solo se muestra cuando con esas fichas, esos jugadores y esa puntuación hay pozo. Al elegir Bergen, el robo MUST pasar a «robar una», y al elegir otra puntuación, a «robar hasta poder»; después se puede cambiar;
+- la capicúa (desactivada por defecto), que solo se muestra con la puntuación clásica;
+- los puntos de la partida que corresponden a la puntuación. Al cambiar de puntuación, MUST quedar los de por defecto de esa puntuación.
 
-Como el resto de juegos con IA, MUST poder jugarse en red.
+El buscador MUST encontrar el Dominó también por «cubano», «capicúa», «Siempre cinco», «Muggins», «Treses y cincos» y «Bergen». Como el resto de juegos con IA, MUST poder jugarse en red, con las mismas opciones.
 
 #### Scenario: Empezar una partida de Dominó
 - **WHEN** el jugador elige el Dominó y empieza con las opciones por defecto
 - **THEN** se abre su mesa con sus 7 fichas, los tres rivales con 7 fichas cada uno y la línea vacía
 
+#### Scenario: Dominó cubano de 6
+- **WHEN** el jugador elige doble 9 y 6 jugadores y empieza
+- **THEN** se abre la mesa con sus 9 fichas, cinco rivales con 9 fichas cada uno y 1 ficha en el pozo
+
+#### Scenario: El robo solo con pozo
+- **WHEN** el jugador elige 4 en parejas con doble 6
+- **THEN** las opciones no muestran el modo de robo, y lo muestran al elegir doble 9 o Siempre cinco
+
+#### Scenario: Elegir Bergen
+- **WHEN** el jugador elige la puntuación Bergen
+- **THEN** los puntos de la partida pasan a 15, el robo a «robar una» y la capicúa deja de mostrarse
+
 ### Requirement: Mesa del Dominó
 La mesa del Dominó MUST mostrar:
-- la línea de fichas, que se dobla en filas cuando no cabe en una, con los dobles atravesados;
+- la línea de fichas, que se dobla en filas cuando no cabe en una, con los dobles atravesados, y con las fichas de 7, 8 y 9 puntos con sus puntos;
 - las fichas del jugador, con las que puede poner marcadas cuando le toca;
-- cuántas fichas tiene cada rival y, si hay pozo, cuántas quedan;
-- a quién le toca, lo último que hizo cada rival y el marcador.
+- cuántas fichas tiene cada rival, hasta cinco rivales, y, si hay pozo, cuántas quedan;
+- a quién le toca, lo último que hizo cada rival y el marcador;
+- con Siempre cinco, Treses y cincos o Bergen, los puntos que hace cada jugada, junto a quien la hizo, y el marcador al momento.
 
-Tocar una ficha jugable MUST ponerla; si casa con los dos extremos y son distintos, la mesa MUST marcar los dos extremos para que el jugador elija. Un botón MUST robar del pozo o pasar cuando es la única jugada.
+Tocar una ficha jugable MUST ponerla; si casa con los dos extremos y son distintos, la mesa MUST marcar los dos extremos para que el jugador elija. Un botón MUST robar del pozo o pasar cuando es la única jugada. Con «robar una», si la ficha robada casa, la mesa MUST marcarla como la única que se puede poner.
 
-Al terminar cada mano, un resumen MUST mostrar quién gana, si fue dominó o cierre, los puntos, las fichas que le quedaban a cada uno y el marcador. La pantalla de fin MUST mostrar los puntos de cada bando.
+Al terminar cada mano, un resumen MUST mostrar:
+- quién gana y si fue dominó o cierre;
+- los puntos del final, con el aviso «capicúa» cuando valió doble;
+- con Siempre cinco, Treses y cincos o Bergen, los puntos que hizo cada bando durante la mano;
+- las fichas que le quedaban a cada uno;
+- el marcador.
+
+La pantalla de fin MUST mostrar los puntos de cada bando.
 
 #### Scenario: Poner una ficha
 - **WHEN** le toca al jugador y toca una ficha marcada que solo casa por un lado
@@ -3605,25 +3629,47 @@ Al terminar cada mano, un resumen MUST mostrar quién gana, si fue dominó o cie
 - **WHEN** termina una mano
 - **THEN** sale el resumen con el ganador, el motivo, los puntos y las fichas que le quedaban a cada uno
 
+#### Scenario: Resumen con capicúa
+- **WHEN** termina con capicúa una mano con la opción activada
+- **THEN** el resumen avisa de la capicúa y muestra los puntos dobles
+
+#### Scenario: Puntos de una jugada
+- **WHEN** en Siempre cinco el jugador pone una ficha que deja los extremos en 10
+- **THEN** la mesa muestra «+10» junto a él y su marcador sube 10 al momento
+
+#### Scenario: Resumen con los puntos de la mano
+- **WHEN** termina una mano de Siempre cinco en la que cada bando hizo puntos
+- **THEN** el resumen muestra los puntos de cada bando durante la mano y los del final
+
 ### Requirement: Generala en la suite
-El menú MUST incluir la Generala en la familia «Dados». Antes de empezar, sus opciones MUST permitir elegir:
+El menú MUST incluir la Generala en la familia «Dados», y el buscador MUST encontrarla también por «Yacht». Antes de empezar, sus opciones MUST permitir elegir:
 - el nivel de la IA;
 - el modo asistido;
 - los jugadores (de 2 a 4);
-- si la generala servida gana la partida.
+- las reglas: Generala (por defecto) o Yacht;
+- con las reglas de la Generala, si la generala servida gana la partida; con las del Yacht esta opción no se muestra.
 
-Como el resto de juegos con IA, MUST poder jugarse en red.
+Como el resto de juegos con IA, MUST poder jugarse en red, también con el Yacht.
 
 #### Scenario: Empezar una partida de Generala
 - **WHEN** el jugador elige la Generala y empieza con las opciones por defecto
 - **THEN** se abre su mesa con los cinco dados sin tirar, el botón de tirar y la hoja vacía de los dos jugadores
 
+#### Scenario: Elegir el Yacht
+- **WHEN** el jugador elige las reglas del Yacht en las opciones de la Generala
+- **THEN** deja de verse la opción de la generala servida y, al empezar, la hoja tiene las 12 casillas del Yacht
+
+#### Scenario: Buscar el Yacht
+- **WHEN** el jugador escribe «yacht» en el buscador
+- **THEN** aparece la Generala
+
 ### Requirement: Mesa de la Generala
 La mesa de la Generala MUST mostrar:
 - los cinco dados, con los guardados marcados;
 - el botón de tirar, con las tiradas que quedan en el turno;
-- la hoja de puntos de todos los jugadores, con las once casillas y el total;
-- a quién le toca y lo último que apuntó cada rival.
+- la hoja de puntos de todos los jugadores, con las casillas de sus reglas (once con la Generala, doce con el Yacht) y el total;
+- a quién le toca y lo último que apuntó cada rival;
+- con el Yacht, su nombre junto al de la partida.
 
 Cuando le toca, el jugador MUST poder tocar un dado tirado para guardarlo o soltarlo, tirar los demás y, tras cualquier tirada, apuntar en una casilla libre de su columna. Cada casilla libre MUST mostrar los puntos que daría con los dados de ahora, también cuando son 0, que es tachar.
 
@@ -3636,6 +3682,10 @@ La pantalla de fin MUST mostrar los puntos de cada jugador y quién gana, o que 
 #### Scenario: Apuntar
 - **WHEN** el jugador toca la casilla «Full» de su columna y los dados forman un full
 - **THEN** se apuntan 30 puntos (35 si fue en la primera tirada) y le toca al siguiente
+
+#### Scenario: Apuntar en el Yacht
+- **WHEN** con el Yacht los dados son 3, 3, 3, 5 y 5 y el jugador toca la casilla «Full» de su columna
+- **THEN** la casilla mostraba 19 y se apuntan 19 puntos
 
 ### Requirement: Reversi en la suite
 El menú MUST incluir el Reversi en la familia «Tablero». Antes de empezar, sus opciones MUST permitir elegir el nivel de la IA, el modo asistido y quién lleva las negras (el jugador, la IA o al azar; en red, el asiento 1, el 2 o al azar). Como el resto de juegos con IA, MUST poder jugarse en red.
@@ -4191,3 +4241,289 @@ Las opciones de la Brisca MUST incluir «Al revés» y «A ciegas», desactivada
 #### Scenario: A 360 px
 - **WHEN** se juega la Brisca a ciegas en una pantalla de 360 × 640
 - **THEN** la mesa entra sin scroll horizontal
+
+### Requirement: Matador en la suite
+El menú MUST incluir el Matador en la familia «Tablero». Antes de empezar, sus opciones MUST permitir elegir el nivel de la IA, el modo asistido, las fichas (doble 6 o doble 9), los jugadores (de 2 a 4, o hasta 6 con doble 9) y los puntos de la partida (50, 100 o 200). Al cambiar de fichas, los puntos MUST pasar a los suyos por defecto. El buscador MUST encontrarlo también por «todo sietes». Como el resto de juegos con IA, MUST poder jugarse en red.
+
+#### Scenario: Empezar una partida de Matador
+- **WHEN** el jugador elige el Matador y empieza con las opciones por defecto
+- **THEN** se abre su mesa con sus 7 fichas, un rival con 7 y 14 fichas en el pozo
+
+#### Scenario: Matador con doble 9
+- **WHEN** el jugador elige doble 9 en las opciones del Matador
+- **THEN** puede elegir hasta 6 jugadores y los puntos pasan a 200
+
+### Requirement: Mesa del Matador
+La mesa del Matador MUST mostrar la línea como la del Dominó, con las matadoras atravesadas y los dobles en línea, las fichas del jugador con las que puede poner marcadas, cuántas fichas tiene cada rival y el pozo, a quién le toca, lo último que hizo cada rival y el marcador. Al terminar cada mano, MUST salir un resumen como el del Dominó.
+
+#### Scenario: Resumen de la mano del Matador
+- **WHEN** termina una mano de Matador
+- **THEN** sale el resumen con el ganador, el motivo, los puntos y las fichas que le quedaban a cada uno
+
+### Requirement: Jugadas en la mesa del Matador
+Tocar una ficha jugable MUST ponerla. Si hay varias formas de ponerla, la mesa MUST ofrecer cada una: junto a qué extremo y, con una matadora, qué número queda abierto. Un botón MUST robar mientras se pueda, y otro pasar cuando es la única jugada.
+
+#### Scenario: Poner una matadora
+- **WHEN** le toca al jugador y toca el 5-2 con los extremos en 3 y 6
+- **THEN** la mesa le ofrece ponerlo junto al 3 o junto al 6 dejando abierto el 5 o el 2, y al elegir una, la ficha queda atravesada con ese número como extremo
+
+#### Scenario: Robar pudiendo poner
+- **WHEN** le toca al jugador, tiene ficha que poner y quedan más de dos fichas en el pozo
+- **THEN** ve marcadas sus fichas y también el botón de robar
+
+### Requirement: Tren mexicano en la suite
+El menú MUST incluir el Tren mexicano en la familia «Tablero». Antes de empezar, sus opciones MUST permitir elegir:
+- el nivel de la IA y el modo asistido;
+- los jugadores, de 2 a 8;
+- la partida: completa, de 13 manos, o corta, de 7.
+
+El buscador MUST encontrarlo también por «Mexican Train». Como el resto de juegos con IA, MUST poder jugarse en red.
+
+#### Scenario: Empezar una partida de Tren mexicano
+- **WHEN** el jugador elige el Tren mexicano y empieza con las opciones por defecto
+- **THEN** se abre su mesa con el 12-12 en la estación, sus 15 fichas y tres rivales con 15 cada uno
+
+### Requirement: Mesa del Tren mexicano
+La mesa MUST mostrar:
+- la estación;
+- un tren por jugador y el mexicano, cada uno con sus últimas fichas, cuántas tiene, su extremo y si está abierto;
+- el doble por cubrir, si lo hay;
+- las fichas del jugador, con las que puede poner marcadas;
+- cuántas fichas tiene cada rival, el pozo, a quién le toca, lo último que hizo cada rival y el marcador.
+
+Debe caber en 360 × 640, también con 8 jugadores. Al terminar cada mano MUST salir un resumen con los puntos de cada uno y el marcador.
+
+#### Scenario: Resumen de la mano del Tren mexicano
+- **WHEN** termina una mano de Tren mexicano
+- **THEN** sale el resumen con quién la terminó, las fichas que le quedaban a cada uno, sus puntos y el marcador
+
+#### Scenario: Ocho jugadores en el móvil
+- **WHEN** se juega a 8 en una pantalla de 360 × 640
+- **THEN** se ven los nueve trenes y la mano sin desplazarse a lo ancho
+
+### Requirement: Jugadas en la mesa del Tren mexicano
+Tocar una ficha jugable MUST ponerla. Si puede ponerse en varios trenes, la mesa MUST ofrecer cada uno: «Tu tren», «Tren mexicano» o el tren de cada rival abierto. Un botón MUST robar cuando no se puede poner, y otro pasar cuando es la única jugada.
+
+#### Scenario: Elegir el tren
+- **WHEN** le toca al jugador y toca una ficha que casa en su tren y en el mexicano
+- **THEN** la mesa le ofrece los dos trenes, y al elegir uno la ficha aparece al final de ese tren
+
+#### Scenario: Cubrir un doble
+- **WHEN** hay un doble por cubrir y le toca al jugador
+- **THEN** solo están marcadas las fichas que lo cubren, y el aviso dice qué doble hay que cubrir
+
+### Requirement: Opciones del Gana-pierde
+La elección «Puntuación» de las opciones del Dominó MUST incluir «Gana-pierde». Con él elegido:
+- las fichas MUST quedar en doble 6, sin ofrecer el doble 9;
+- los jugadores MUST ofrecerse solo de 3 o 4, cada uno por su cuenta; si estaban 2 o 4 en parejas, MUST quedar 4 cada uno por su cuenta;
+- la capicúa no se muestra;
+- los puntos de la partida MUST ser 50, 100 o 200, con 100 al elegirlo;
+- el modo de robo MUST mostrarse con 3 jugadores, que tienen pozo.
+
+#### Scenario: Elegir Gana-pierde
+- **WHEN** en las opciones del Dominó, con 4 en parejas, el jugador elige la puntuación Gana-pierde
+- **THEN** quedan 4 jugadores cada uno por su cuenta, no se ofrecen 2 jugadores, ni parejas, ni doble 9, ni capicúa, y los puntos pasan a 100
+
+### Requirement: Mesa, guía y búsqueda del Gana-pierde
+En la mesa, el resumen de cada mano MUST decir quién gana con el peor juego, o que nadie suma si hubo empate, con las fichas que le quedaban a cada uno. El modo asistido MUST dar su consejo para el Gana-pierde. El buscador MUST encontrar el Dominó también por «Gana-pierde» y «Dominó a perder». La guía del Dominó MUST explicar el Gana-pierde con un ejemplo comprobado con el motor.
+
+#### Scenario: Resumen del Gana-pierde
+- **WHEN** termina una mano de Gana-pierde con un dominó
+- **THEN** el resumen dice que gana quien se queda con más puntos, no quien dominó, y muestra lo que suma
+
+### Requirement: Garrafina en la suite
+El menú MUST incluir la Garrafina en la familia «Tablero». Antes de empezar, sus opciones MUST permitir elegir:
+- el nivel de la IA y el modo asistido;
+- los jugadores, 3 o 4;
+- el trueque, solo con 3 jugadores;
+- los puntos de la partida: 50, 100 o 200.
+
+El buscador MUST encontrarla también por «Dominó en cruz». Como el resto de juegos con IA, MUST poder jugarse en red.
+
+#### Scenario: Empezar una partida de Garrafina
+- **WHEN** el jugador elige la Garrafina y empieza con las opciones por defecto
+- **THEN** se abre su mesa con 4 jugadores, sus 7 fichas y tres rivales con 7 cada uno
+
+#### Scenario: El trueque solo a 3
+- **WHEN** el jugador elige 4 jugadores en las opciones de la Garrafina
+- **THEN** la opción del trueque no aparece
+
+### Requirement: Mesa de la Garrafina
+La mesa MUST mostrar:
+- el doble central;
+- un brazo por jugador, cada uno con sus últimas fichas, su extremo y si está libre;
+- las fichas del jugador, con las que puede poner marcadas;
+- cuántas fichas tiene cada rival, el montón, a quién le toca, lo último que hizo cada rival y el marcador.
+
+Debe caber en 360 × 640. Al terminar cada mano MUST salir un resumen con quién la ganó y cómo, las fichas que le quedaban a cada uno, los puntos y el marcador.
+
+#### Scenario: Resumen de la mano de la Garrafina
+- **WHEN** termina una mano de Garrafina
+- **THEN** sale el resumen con quién la ganó, si fue por dominó o con la cruz cerrada, las fichas que le quedaban a cada uno, los puntos y el marcador
+
+### Requirement: Jugadas en la mesa de la Garrafina
+Tocar una ficha jugable MUST ponerla. Si puede ponerse en su brazo y en el del vecino, la mesa MUST ofrecer los dos: «Tu brazo» y el brazo del vecino. Un botón MUST pasar cuando se puede. Cuando se puede cambiar, la mesa MUST ofrecer «Cambiar por el montón» y, tras la salida, «Quedarme».
+
+#### Scenario: Elegir el brazo
+- **WHEN** le toca al jugador y toca una ficha que casa en su brazo y en el brazo libre del vecino
+- **THEN** la mesa le ofrece los dos brazos, y al elegir uno la ficha aparece al final de ese brazo
+
+#### Scenario: Pasar con el brazo del vecino
+- **WHEN** el jugador no puede poner en su brazo y solo puede poner en el brazo libre del vecino
+- **THEN** la mesa marca esa ficha y ofrece también el botón de pasar
+
+### Requirement: Póquer de dados en la suite
+El menú MUST incluir el Póquer de dados en la familia «Dados». Antes de empezar, sus opciones MUST permitir elegir:
+- el nivel de la IA y el modo asistido;
+- los jugadores, de 2 a 6;
+- las rondas de la partida: 2, 3 o 5;
+- los ases comodín.
+
+El buscador MUST encontrarlo también por «Dados de póquer» y «Poker dice». Como el resto de juegos con IA, MUST poder jugarse en red.
+
+#### Scenario: Empezar una partida de Póquer de dados
+- **WHEN** el jugador elige el Póquer de dados y empieza con las opciones por defecto
+- **THEN** se abre su mesa con 3 jugadores, a 3 rondas, y le toca tirar
+
+### Requirement: Mesa del Póquer de dados
+La mesa MUST mostrar:
+- los cinco dados con sus figuras (9, 10, J, Q, K y A), con los guardados marcados;
+- las tiradas que quedan y quién abrió la ronda;
+- la jugada de cada uno en la ronda, con la mejor marcada;
+- las rondas ganadas de cada uno, a quién le toca y lo que hace cada rival.
+
+Debe caber en 360 × 640.
+
+#### Scenario: La mesa en el móvil
+- **WHEN** se juega a 6 en una pantalla de 360 × 640
+- **THEN** los dados, los botones y la jugada de los seis caben sin desplazar la página a lo ancho
+
+### Requirement: Resumen de la ronda y desempates en la mesa
+Al terminar cada ronda MUST salir un resumen con la jugada de cada uno y quién la ganó, sin dejar jugar la siguiente hasta cerrarlo. Durante un desempate, la mesa MUST decir quiénes lo juegan.
+
+#### Scenario: Resumen de la ronda
+- **WHEN** termina una ronda de Póquer de dados
+- **THEN** sale el resumen con la jugada de cada uno, quién ganó la ronda y las rondas ganadas
+
+### Requirement: Jugadas en la mesa del Póquer de dados
+Tocar un dado tras una tirada MUST guardarlo o soltarlo. Un botón MUST tirar los dados no guardados, y otro MUST plantarse; tras la primera tirada de quien no abre, la mesa MUST decir cuántas tiradas le quedan. La jugada que forman los dados MUST verse tras cada tirada.
+
+#### Scenario: Guardar y tirar
+- **WHEN** el jugador toca dos dados y pulsa «Tirar»
+- **THEN** esos dos conservan su figura y los otros tres cambian de tirada
+
+#### Scenario: Plantarse
+- **WHEN** el jugador pulsa «Plantarse»
+- **THEN** su jugada queda en la lista de la ronda y le toca al siguiente
+
+### Requirement: Dudo en la suite
+El menú MUST incluir el Dudo en la familia «Dados». Antes de empezar, sus opciones MUST permitir elegir:
+- el nivel de la IA y el modo asistido;
+- los jugadores, de 2 a 6;
+- calzar.
+
+El buscador MUST encontrarlo también por «Dados mentirosos» y «Liar's dice». Como el resto de juegos con IA, MUST poder jugarse en red.
+
+#### Scenario: Empezar una partida de Dudo
+- **WHEN** el jugador elige el Dudo y empieza con las opciones por defecto
+- **THEN** se abre su mesa con 4 jugadores, cinco dados cada uno, y le toca abrir
+
+### Requirement: Mesa del Dudo
+La mesa MUST mostrar:
+- los dados propios;
+- el cubilete de cada rival con cuántos dados le quedan, y los eliminados marcados;
+- la apuesta en curso, quién la hizo y las anteriores de la ronda;
+- el total de dados en la mesa;
+- el aviso de la ronda palafico;
+- a quién le toca y lo que hace cada rival.
+
+Debe caber en 360 × 640.
+
+#### Scenario: La mesa en el móvil
+- **WHEN** se juega a 6 en una pantalla de 360 × 640
+- **THEN** los dados propios, los cubiletes, la apuesta y los botones caben sin desplazar la página a lo ancho
+
+### Requirement: Jugadas en la mesa del Dudo
+La mesa MUST tener un selector de cantidad y número que empieza en la apuesta legal más baja que no es a ases (o a ases, si no hay otra) y solo deja elegir apuestas legales, un botón para apostar, otro para dudar y, con la opción, otro para calzar, cada uno activo solo cuando es legal.
+
+#### Scenario: Apostar
+- **WHEN** el jugador elige cinco seises y pulsa «Apostar»
+- **THEN** su apuesta pasa a ser la apuesta en curso y le toca al siguiente
+
+#### Scenario: Solo apuestas legales
+- **WHEN** la apuesta en curso es cuatro cincos
+- **THEN** el selector no deja apostar cuatro treses
+
+### Requirement: Resumen de la ronda del Dudo
+Al terminar cada ronda MUST salir un resumen con los dados de todos descubiertos, los que cuentan para la apuesta marcados, la apuesta, cuántos había, quién dudó o calzó y quién perdió o ganó un dado, sin dejar jugar la siguiente hasta cerrarlo.
+
+#### Scenario: Resumen tras dudar
+- **WHEN** el jugador duda y termina la ronda
+- **THEN** sale el resumen con los dados de todos, cuántos había del número y quién pierde el dado
+
+### Requirement: Farkle en la suite
+El menú MUST incluir el Farkle en la familia «Dados». Antes de empezar, sus opciones MUST permitir elegir:
+- el nivel de la IA y el modo asistido;
+- los jugadores, de 2 a 6;
+- la meta: 5.000 o 10.000;
+- quedarse con los puntos del farkle del anterior.
+
+El buscador MUST encontrarlo también por «Diez mil» y «Zilch». Como el resto de juegos con IA, MUST poder jugarse en red.
+
+#### Scenario: Empezar una partida de Farkle
+- **WHEN** el jugador elige el Farkle y empieza con las opciones por defecto
+- **THEN** se abre su mesa con 3 jugadores, a 10.000, y le toca tirar
+
+### Requirement: Mesa del Farkle
+La mesa MUST mostrar:
+- los seis dados de la tirada, con los elegidos para apartar marcados, y los apartados en el turno;
+- los puntos del turno y lo que vale lo elegido;
+- el marcador de cada uno, quién aún no ha entrado y sus farkles seguidos;
+- a quién le toca y lo que hace cada rival, con los avisos de farkle, de la penalización y de los puntos que se pueden quedar.
+
+Debe caber en 360 × 640.
+
+#### Scenario: La mesa en el móvil
+- **WHEN** se juega a 6 en una pantalla de 360 × 640
+- **THEN** los dados, los botones y el marcador de los seis caben sin desplazar la página a lo ancho
+
+### Requirement: Jugadas en la mesa del Farkle
+Tocar un dado tras una tirada MUST elegirlo o soltarlo para apartar. Un botón MUST apartar lo elegido y tirar los demás, diciendo cuántos dados tirará, y otro MUST apartarlo y plantarse con los puntos que se apuntarían; cada uno MUST estar activo solo si lo elegido es legal.
+
+#### Scenario: Apartar y tirar
+- **WHEN** el jugador elige un 1 y pulsa «Tirar 5 dados»
+- **THEN** el 1 pasa a los apartados, el turno suma 100 y se tiran los otros cinco
+
+#### Scenario: Elección que no puntúa
+- **WHEN** el jugador elige un dado que no puntúa
+- **THEN** los botones de tirar y plantarse están desactivados
+
+### Requirement: Cerdo en la suite
+El menú MUST incluir el Cerdo en la familia «Dados». Antes de empezar, sus opciones MUST permitir elegir:
+- el nivel de la IA y el modo asistido;
+- los jugadores, de 2 a 6;
+- la meta: 50 o 100;
+- jugar con dos dados.
+
+El buscador MUST encontrarlo también por «Pig» y «Chancho». Como el resto de juegos con IA, MUST poder jugarse en red.
+
+#### Scenario: Empezar una partida de Cerdo
+- **WHEN** el jugador elige el Cerdo y empieza con las opciones por defecto
+- **THEN** se abre su mesa con 2 jugadores, un dado, a 100, y le toca tirar
+
+### Requirement: Mesa del Cerdo
+La mesa MUST mostrar:
+- el dado o los dados de la última tirada;
+- los puntos del turno y lo que tendría el jugador si se planta;
+- el marcador de cada uno, quién ha llegado a la meta y a quién le toca;
+- lo que hace cada rival, con los avisos del 1, de los dos unos y de la última ronda.
+
+Un botón MUST tirar y otro plantarse, activo solo después de la primera tirada del turno. Debe caber en 360 × 640.
+
+#### Scenario: Tirar y plantarse
+- **WHEN** el jugador pulsa «Tirar», saca un 5 y pulsa «Plantarse»
+- **THEN** su marcador sube 5 y le toca al siguiente
+
+#### Scenario: La mesa en el móvil
+- **WHEN** se juega a 6 con dos dados en una pantalla de 360 × 640
+- **THEN** los dados, los botones y el marcador de los seis caben sin desplazar la página a lo ancho

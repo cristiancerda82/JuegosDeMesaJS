@@ -6,7 +6,7 @@ TBD - created by archiving change niveles-ia. Update Purpose after archive.
 ## Requirements
 
 ### Requirement: Tres niveles en cada juego contra la máquina
-Cada juego con IA (Brisca, Tute, Guiñote, Escoba, Chinchón, Siete y media, Cinquillo, Pocha, Mus, Corazones, Burro, Pinacle, Butifarra, Truc, Julepe, Remigio, Tute subastado, Cuatrola, Mentiroso, Ocho loco, Picas, Blackjack, Gin Rummy, Rummy 500, Texas Hold'em, Culo, Canasta, Whist, Sevens, Casino, Durak, Euchre, Big Two, Cribbage, Belote, Schnapsen, Skat, Oh Hell, Spite and Malice, Bridge, Pesca, Kings in the Corner, Bezique, Doppelkopf, Tarot, Sueca, Piquet, Jass, Klaverjas, Barbu, Five Hundred, Scopa, Tressette, Schafkopf, Truco, Préférence, Cuarenta, Pishti, Écarté, Sixty-six, Tysiącha, Sheepshead, Rentz, Bourré, Tresillo, Conquián, Treinta y uno, Twenty-Nine, Briscola Chiamata, Hand and Foot, Polignac, Póker de cinco cartas, Casita robada, Burro de bazas, Manilla, Tute gana-pierde, Cuarenta y tres, Cuatro seises, Cirulla, Rams, Escalera a cuarenta, Boston, Crapette, 4 en raya, Dominó, Generala, Reversi, Molino, Damas, Backgammon, Ajedrez, Continental, Tamalou, Eleusis, Giley, Tomate, Póker chino y Omaha) MUST ofrecer una IA para cada nivel (el Sixty-six, como variante del Schnapsen, usa las del Schnapsen): `facil`, `normal` y `dificil`. La IA `normal` MUST ser la IA básica del juego. Todos los niveles MUST cumplir las garantías generales de la IA:
+Cada juego con IA (Brisca, Tute, Guiñote, Escoba, Chinchón, Siete y media, Cinquillo, Pocha, Mus, Corazones, Burro, Pinacle, Butifarra, Truc, Julepe, Remigio, Tute subastado, Cuatrola, Mentiroso, Ocho loco, Picas, Blackjack, Gin Rummy, Rummy 500, Texas Hold'em, Culo, Canasta, Whist, Sevens, Casino, Durak, Euchre, Big Two, Cribbage, Belote, Schnapsen, Skat, Oh Hell, Spite and Malice, Bridge, Pesca, Kings in the Corner, Bezique, Doppelkopf, Tarot, Sueca, Piquet, Jass, Klaverjas, Barbu, Five Hundred, Scopa, Tressette, Schafkopf, Truco, Préférence, Cuarenta, Pishti, Écarté, Sixty-six, Tysiącha, Sheepshead, Rentz, Bourré, Tresillo, Conquián, Treinta y uno, Twenty-Nine, Briscola Chiamata, Hand and Foot, Polignac, Póker de cinco cartas, Casita robada, Burro de bazas, Manilla, Tute gana-pierde, Cuarenta y tres, Cuatro seises, Cirulla, Rams, Escalera a cuarenta, Boston, Crapette, 4 en raya, Dominó, Generala, Reversi, Molino, Damas, Backgammon, Ajedrez, Continental, Tamalou, Eleusis, Giley, Tomate, Póker chino, Omaha, Matador, Tren mexicano, Garrafina, Póquer de dados, Dudo, Farkle y Cerdo) MUST ofrecer una IA para cada nivel (el Sixty-six, como variante del Schnapsen, usa las del Schnapsen): `facil`, `normal` y `dificil`. La IA `normal` MUST ser la IA básica del juego. Todos los niveles MUST cumplir las garantías generales de la IA:
 - deciden solo con la vista de su asiento;
 - eligen siempre una acción legal;
 - son reproducibles con su semilla;
@@ -571,21 +571,35 @@ En cada juego de tablero, la IA difícil MUST ganar claramente más partidas que
 - **THEN** responde en menos de 500 ms
 
 ### Requirement: Reconstrucción del Dominó
-El Dominó MUST tener su reconstrucción para la IA difícil: a partir de la vista de un asiento y de un azar, las fichas que ese asiento no ve (las manos ajenas y el pozo) MUST repartirse al azar respetando cuántas fichas tiene cada uno y cuántas quedan en el pozo. Siempre que sea posible, a ningún jugador le MUST tocar una ficha con un número que se sabe que no tiene: cuando alguien pasa, la vista apunta los dos números de los extremos que no pudo cubrir. La vista del asiento en el estado reconstruido MUST ser idéntica a la de partida.
+El Dominó MUST tener su reconstrucción para la IA difícil. A partir de la vista de un asiento y de un azar, las fichas que ese asiento no ve (las manos ajenas y el pozo) MUST repartirse al azar, sacadas del juego de fichas de la partida (doble 6 o doble 9). El reparto MUST respetar cuántas fichas tiene cada uno y cuántas quedan en el pozo.
+
+Siempre que sea posible, a ningún jugador le MUST tocar una ficha con un número que se sabe que no tiene. Cuando alguien pasa, la vista apunta los dos números de los extremos que no pudo cubrir.
+
+La vista del asiento en el estado reconstruido MUST ser idéntica a la de partida, también la ficha robada que tiene que poner y los puntos de la mano en curso.
+
+Con Siempre cinco, Treses y cincos o Bergen, la IA difícil MUST valorar cada simulación por lo que gana su bando en el marcador frente al rival que más gana, contando los puntos hechos durante la mano y los del final. Con la puntuación clásica, la valoración MUST ser la de antes.
 
 #### Scenario: Respeta lo que se sabe
 - **WHEN** un rival ha pasado con los extremos en 3 y 5, y se reconstruye la mano desde la vista de otro jugador
 - **THEN** en el estado reconstruido ese rival no tiene ninguna ficha con un 3 ni con un 5
 
 #### Scenario: La reconstrucción da la misma vista
-- **WHEN** se reconstruye el estado desde la vista de cualquier asiento en mitad de una mano
+- **WHEN** se reconstruye el estado desde la vista de cualquier asiento en mitad de una mano, con doble 6 o doble 9, con cualquier modo de robo y con cualquier puntuación
 - **THEN** la vista de ese asiento en el estado reconstruido es igual a la de partida y se puede seguir jugando hasta el final
 
+#### Scenario: Difícil en Siempre cinco
+- **WHEN** la IA difícil juega a 2 en Siempre cinco contra la normal, alternando quién empieza
+- **THEN** gana más partidas de las que pierde
+
 ### Requirement: Nivel difícil de la Generala
-En la Generala no hay nada oculto salvo los dados que aún no se han tirado. Su IA difícil MUST probar cada opción razonable del turno (cada casilla en la que puede apuntar y cada forma de guardar dados que tenga sentido) simulando el resto del turno con dados al azar sacados de su propio azar, y MUST quedarse con la que mejor sale de media: los puntos que consigue en el turno frente a lo que suele valer la casilla que gasta. MUST ganar claramente más partidas a la normal de las que pierde.
+En la Generala no hay nada oculto salvo los dados que aún no se han tirado. Su IA difícil MUST probar cada opción razonable del turno (cada casilla en la que puede apuntar y cada forma de guardar dados que tenga sentido) simulando el resto del turno con dados al azar sacados de su propio azar, y MUST quedarse con la que mejor sale de media: los puntos que consigue en el turno frente a lo que suele valer la casilla que gasta con las reglas de la partida. MUST ganar claramente más partidas a la normal de las que pierde, con las reglas de la Generala y con las del Yacht.
 
 #### Scenario: Difícil contra normal
 - **WHEN** la IA difícil juega 200 partidas a 2 contra la normal, alternando quién empieza
+- **THEN** gana más partidas de las que pierde
+
+#### Scenario: Difícil contra normal en el Yacht
+- **WHEN** la IA difícil juega 200 partidas de Yacht a 2 contra la normal, alternando quién empieza
 - **THEN** gana más partidas de las que pierde
 
 #### Scenario: Reproducible
@@ -607,3 +621,107 @@ La IA difícil MUST ganar claramente más partidas que la normal cuando se enfre
 #### Scenario: Tiempo de la difícil
 - **WHEN** la IA difícil decide desde cualquier posición de una partida, también con dobles
 - **THEN** responde en menos de 500 ms
+
+### Requirement: Reconstrucción del Matador
+El Matador MUST tener su reconstrucción para la IA difícil: las fichas que un asiento no ve MUST repartirse al azar entre las manos ajenas y el pozo, respetando cuántas tiene cada uno. Siempre que sea posible, a quien pasó no le MUST tocar una ficha que ponga en los extremos de entonces ni una matadora. La vista del asiento en el estado reconstruido MUST ser idéntica a la de partida.
+
+#### Scenario: Respeta los pases
+- **WHEN** un rival pasó con los extremos en 3 y 5, con doble 6, y se reconstruye desde otro asiento
+- **THEN** ese rival no tiene ningún 4 ni ningún 2, ni matadoras
+
+#### Scenario: La reconstrucción del Matador da la misma vista
+- **WHEN** se reconstruye el estado desde la vista de cualquier asiento en mitad de una mano, con doble 6 y con doble 9
+- **THEN** la vista de ese asiento es igual a la de partida y se puede seguir jugando hasta el final
+
+#### Scenario: La difícil gana a la normal
+- **WHEN** la IA difícil juega 200 partidas de Matador a 2 contra la normal
+- **THEN** gana más de las que le corresponderían
+
+### Requirement: Reconstrucción del Tren mexicano
+El Tren mexicano MUST tener su reconstrucción para la IA difícil: las fichas que un asiento no ve MUST repartirse al azar entre las manos ajenas y el pozo, respetando cuántas tiene cada uno. Siempre que sea posible, a quien pasó no le MUST tocar una ficha con los números de los extremos donde podía poner entonces. La vista del asiento en el estado reconstruido MUST ser idéntica a la de partida.
+
+#### Scenario: Respeta los pases
+- **WHEN** un rival pasó cuando solo podía poner en extremos con el 4 y el 9, y se reconstruye desde otro asiento
+- **THEN** ese rival no tiene ningún 4 ni ningún 9
+
+#### Scenario: La reconstrucción del Tren mexicano da la misma vista
+- **WHEN** se reconstruye el estado desde la vista de cualquier asiento en mitad de una mano, con 2 y con 6 jugadores
+- **THEN** la vista de ese asiento es igual a la de partida y se puede seguir jugando hasta el final
+
+#### Scenario: La difícil gana a la normal
+- **WHEN** la IA difícil juega 200 partidas cortas de Tren mexicano a 2 contra la normal
+- **THEN** gana más de las que le corresponderían
+
+### Requirement: IA difícil del Dominó en el Gana-pierde
+En el Gana-pierde, la IA difícil del Dominó MUST valorar cada simulación al revés que en la clásica:
+- con la mano terminada, por los puntos que gana o pierde frente al ganador de la mano;
+- sin terminar la mano, por cuántos puntos más que los demás le quedan en la mano.
+
+La reconstrucción MUST ser la misma que en la clásica.
+
+#### Scenario: Difícil en Gana-pierde
+- **WHEN** la IA difícil juega a 3 en Gana-pierde contra dos IA normales, rotando los asientos
+- **THEN** gana más partidas de las que le corresponderían
+
+### Requirement: Reconstrucción de la Garrafina
+La Garrafina MUST tener su reconstrucción para la IA difícil: las fichas que un asiento no ve MUST repartirse al azar entre las manos ajenas y el montón, respetando cuántas tiene cada uno. Si el asiento cambió sus fichas, el montón MUST ser el que conoce. Siempre que sea posible, a quien pasó no le MUST tocar una ficha con el número que tenía el extremo de su brazo entonces. La vista del asiento en el estado reconstruido MUST ser idéntica a la de partida.
+
+#### Scenario: Respeta los pases
+- **WHEN** un rival pasó con el extremo de su brazo en 4, y se reconstruye desde otro asiento
+- **THEN** ese rival no tiene ningún 4
+
+#### Scenario: La reconstrucción de la Garrafina da la misma vista
+- **WHEN** se reconstruye el estado desde la vista de cualquier asiento en mitad de una mano, a 3 con el trueque y a 4
+- **THEN** la vista de ese asiento es igual a la de partida y se puede seguir jugando hasta el final
+
+#### Scenario: La difícil gana a la normal
+- **WHEN** la IA difícil juega 200 partidas de Garrafina a 3 contra la normal
+- **THEN** gana más de las que le corresponderían
+
+### Requirement: Nivel difícil del Póquer de dados
+En el Póquer de dados no hay nada oculto salvo los dados que aún no se han tirado. Su IA difícil MUST probar cada opción razonable del turno (plantarse y cada forma de guardar dados que tenga sentido) simulando el resto de la ronda con dados al azar sacados de su propio azar, y MUST quedarse con la que más veces gana la ronda. MUST ganar claramente más partidas a la normal de las que pierde.
+
+#### Scenario: La difícil gana a la normal
+- **WHEN** la IA difícil juega 200 partidas de Póquer de dados a 2 contra la normal
+- **THEN** gana más de las que pierde
+
+#### Scenario: Se planta si ya gana seguro
+- **WHEN** a la difícil le toca la última en la ronda y su jugada ya gana a las de todos los demás
+- **THEN** se planta
+
+### Requirement: Nivel difícil del Dudo
+La IA difícil del Dudo MUST calcular la probabilidad de cada apuesta con sus dados y los ocultos, contando con que quien apuesta a un número suele tener alguno. MUST dudar cuando la apuesta en curso es más probablemente falsa que la mejor subida, calzar (con la opción) cuando es probable acertar y, si no, subir con la apuesta más probable. Como en el Mentiroso, no simula. MUST ganar claramente más partidas a la normal de las que pierde.
+
+#### Scenario: La difícil gana a la normal
+- **WHEN** la IA difícil juega 200 partidas de Dudo a 2 contra la normal
+- **THEN** gana más de las que pierde
+
+#### Scenario: Duda de lo imposible
+- **WHEN** la apuesta en curso pide más dados del número de los que puede haber, contando los suyos y todos los ocultos
+- **THEN** duda
+
+### Requirement: Nivel difícil del Farkle
+En el Farkle no hay nada oculto salvo los dados que aún no se han tirado. Su IA difícil MUST probar las opciones razonables de cada tirada (qué dados aparta y si sigue o se planta) simulando el resto del turno con dados al azar sacados de su propio azar, y MUST quedarse con la que más puntos le da de media. MUST ganar claramente más partidas a la normal de las que pierde.
+
+#### Scenario: La difícil gana a la normal
+- **WHEN** la IA difícil juega 200 partidas de Farkle a 2 contra la normal
+- **THEN** gana más de las que pierde
+
+#### Scenario: Se planta si gana la partida
+- **WHEN** con los puntos del turno la difícil llega a la meta
+- **THEN** se planta
+
+### Requirement: Nivel difícil del Cerdo
+En el Cerdo no hay nada oculto salvo los dados que aún no se han tirado. Su IA difícil MUST seguir la estrategia «mantener el ritmo y cerrar la carrera»: MUST plantarse si llega a la meta; MUST seguir tirando hasta la meta si algún rival está cerca de ella; y si no, MUST plantarse con un umbral que sube cuanto más por detrás va del mejor rival. En la última ronda MUST jugar como la básica. MUST ganar más partidas a la normal de las que pierde.
+
+#### Scenario: La difícil gana a la normal
+- **WHEN** la IA difícil juega 1.000 partidas de Cerdo a 2 contra la normal, cambiando quién empieza
+- **THEN** gana más de las que pierde
+
+#### Scenario: Cierra la carrera
+- **WHEN** a 100 un rival tiene 80 y la difícil, con 50, lleva 25 en el turno
+- **THEN** sigue tirando
+
+#### Scenario: Se planta si llega a la meta
+- **WHEN** con los puntos del turno la difícil llega a la meta
+- **THEN** se planta
