@@ -13,6 +13,14 @@ export const TABLERO = {
         'El mate del pastor: la dama y el alfil atacan f7, que solo defiende el rey, y la dama lo captura con jaque mate.',
       titulo: 'El mate del pastor',
     },
+    enroques960: {
+      descripcion:
+        'En el 960 el rey y la torre acaban donde en el clásico, salgan de donde salgan. Estos enroques se han jugado con el motor.',
+      titulo: 'Enroques del 960',
+      antes: (enroque: string, rey: string, torre: string) =>
+        `${enroque} con el rey en ${rey} y la torre en ${torre}`,
+      despues: (rey: string, torre: string) => `Rey en ${rey}, torre en ${torre}`,
+    },
   },
   backgammon: {
     valor: {

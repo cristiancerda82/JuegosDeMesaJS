@@ -1422,6 +1422,14 @@ export const PARTE11 = {
       ],
     },
     {
+      titulo: 'Chess960',
+      texto: [
+        'In the options you can choose the 960 variant: the back pieces are placed at random in each game, with the bishops on squares of different colours and the king between the two rooks, and Black mirrors White. There are 960 possible positions and the table shows the number of yours; the classic one is 518. Everything else is played the same.',
+        'Castling leaves the king and the rook where they end up in classic chess: kingside, the king on g1 and the rook on f1; queenside, the king on c1 and the rook on d1 (g8, f8, c8 and d8 for Black). The squares they cross must be empty, and the king cannot be in check or pass through an attacked square. To castle, tap the king and then the square where it ends up, or the rook; if the king is already on that square, tap the rook. If the square is also a normal king move, the table asks you what you want to do.',
+      ],
+      ejemplo: 'enroques960',
+    },
+    {
       titulo: 'Check and checkmate',
       texto: [
         'An attacked king is in check, and you can never leave your king in check: you must get out by moving the king, blocking the attack or capturing the attacking piece. If there is no way, it is checkmate and the game ends.',

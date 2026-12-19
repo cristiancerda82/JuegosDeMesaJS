@@ -70,6 +70,7 @@ import {
   FICHAS_PUNTOS,
   JUGADAS_GENERALA,
   JUGADAS_YACHT,
+  enroques960,
   partidaPastor,
   TABLERO,
 } from './tablero';
@@ -192,6 +193,22 @@ test('Ajedrez: los valores son los de la IA y el pastor acaba en mate', () => {
     ['4.', 'Dxf7#'],
   ]);
   expect(partidaPastor().fin).toEqual({ motivo: 'mate', ganador: 0 });
+});
+
+test('Ajedrez 960: los enroques del ejemplo, jugados con el motor', () => {
+  const nombre = (i: number) => `${String.fromCharCode(97 + (i & 7))}${(i >> 3) + 1}`;
+  expect(
+    enroques960().map((r) => [r.notacion, ...r.antes.map(nombre), ...r.despues.map(nombre)]),
+  ).toEqual([
+    ['O-O-O', 'b1', 'a1', 'c1', 'd1'],
+    ['O-O', 'g1', 'h1', 'g1', 'f1'],
+    ['O-O', 'f1', 'h1', 'g1', 'f1'],
+  ]);
+  const ejemplo = tablero.ejemplo('ajedrez', 'enroques960', 'tabla');
+  expect(ejemplo.filas[0]).toEqual([
+    T.ayuda.ejemplos.ajedrez.enroques960.antes('O-O-O', 'b1', 'a1'),
+    T.ayuda.ejemplos.ajedrez.enroques960.despues('c1', 'd1'),
+  ]);
 });
 
 test('las posiciones de los ejemplos son de partida: sin líneas y con la ficha en su sitio', () => {

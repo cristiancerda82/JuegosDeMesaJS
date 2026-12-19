@@ -581,6 +581,11 @@ export const ES = {
       'Antes de tirar se puede doblar el valor de la partida; el rival acepta o la da por perdida.',
     reloj: 'Reloj',
     relojN: (m: number) => (m === 0 ? 'Sin reloj' : `${m} minutos`),
+    varianteAjedrez: 'Variante',
+    varianteAjedrezN: { clasico: 'Clásico', '960': '960 (posición al azar)' } as Record<
+      string,
+      string
+    >,
     reglas: 'Reglas',
     reglasContinental: 'Continental (7 manos)',
     reglasCarioca: 'Carioca (8 rondas de 12 cartas)',
@@ -2925,6 +2930,10 @@ export const ES = {
     tuTurno: 'Tu turno: toca una pieza y después su destino',
     destino: 'Elige el destino',
     promocion: 'Elige la pieza del peón que corona',
+    variante960: (n: number) => `Ajedrez 960 · n.º ${n}`,
+    dudaEnroque: '¿Enrocas o mueves el rey sin enrocar?',
+    enrocar: 'Enrocar',
+    moverRey: 'Mover el rey',
     turnoDe: (quien: string) => `Turno de ${quien}`,
     juega: (quien: string, jugada: string) => `${quien} juega ${jugada}`,
     jaque: '¡Jaque!',

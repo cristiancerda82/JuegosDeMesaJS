@@ -1422,6 +1422,14 @@ export const PARTE11 = {
       ],
     },
     {
+      titulo: 'O Xadrez 960',
+      texto: [
+        'Nas opções você pode escolher a variante 960: as peças de trás são colocadas ao acaso em cada partida, com os bispos em casas de cores diferentes e o rei entre as duas torres, e as pretas ficam espelhadas. Há 960 posições possíveis e a mesa mostra o número da sua; a clássica é a 518. Todo o resto se joga igual.',
+        'O roque deixa o rei e a torre onde ficam no clássico: no pequeno, o rei em g1 e a torre em f1; no grande, o rei em c1 e a torre em d1 (g8, f8, c8 e d8 com as pretas). As casas por onde passam têm de estar livres, e o rei não pode estar em xeque nem passar por uma casa atacada. Para rocar, toque no rei e depois na casa onde ele fica ou na torre; se o rei já está nessa casa, toque na torre. Se a casa também servir para um lance normal do rei, a mesa pergunta o que você quer fazer.',
+      ],
+      ejemplo: 'enroques960',
+    },
+    {
       titulo: 'Xeque e xeque-mate',
       texto: [
         'Um rei atacado está em xeque, e nunca pode deixar o seu rei em xeque: é preciso sair movendo o rei, tapando o ataque ou capturando a peça que ataca. Se não houver forma, é xeque-mate e a partida termina.',

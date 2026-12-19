@@ -496,6 +496,11 @@ export const INTERFAZ = {
       'Antes de lançar pode dobrar o valor da partida; o adversário aceita ou dá-a por perdida.',
     reloj: 'Relógio',
     relojN: (m: number) => (m === 0 ? 'Sem relógio' : `${m} minutos`),
+    varianteAjedrez: 'Variante',
+    varianteAjedrezN: { clasico: 'Clássico', '960': '960 (posição aleatória)' } as Record<
+      string,
+      string
+    >,
     reglas: 'Regras',
     reglasContinental: 'Continental (7 mãos)',
     reglasCarioca: 'Carioca (8 rodadas de 12 cartas)',

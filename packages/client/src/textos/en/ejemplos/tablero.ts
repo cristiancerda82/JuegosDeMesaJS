@@ -13,6 +13,14 @@ export const TABLERO = {
         'Scholar’s mate: the queen and the bishop attack f7, defended only by the king, and the queen captures it with checkmate.',
       titulo: 'Scholar’s mate',
     },
+    enroques960: {
+      descripcion:
+        'In Chess960 the king and the rook end up where they do in classic chess, wherever they start. These castles were played with the game engine.',
+      titulo: 'Castling in Chess960',
+      antes: (enroque: string, rey: string, torre: string) =>
+        `${enroque} with the king on ${rey} and the rook on ${torre}`,
+      despues: (rey: string, torre: string) => `King on ${rey}, rook on ${torre}`,
+    },
   },
   backgammon: {
     valor: {

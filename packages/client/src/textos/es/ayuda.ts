@@ -5681,6 +5681,14 @@ export const AYUDA = {
       ],
     },
     {
+      titulo: 'El Ajedrez 960',
+      texto: [
+        'En las opciones puedes elegir la variante 960: las piezas de atrás se colocan al azar en cada partida, con los alfiles en casillas de distinto color y el rey entre las dos torres, y las negras quedan en espejo. Hay 960 posiciones posibles y la mesa te dice el número de la tuya; la clásica es la 518. Todo lo demás se juega igual.',
+        'El enroque deja el rey y la torre donde en el clásico: en el corto, el rey en g1 y la torre en f1; en el largo, el rey en c1 y la torre en d1 (g8, f8, c8 y d8 con las negras). Las casillas por las que pasan tienen que estar libres y el rey no puede estar en jaque ni pasar por una casilla atacada. Para enrocar, toca el rey y después la casilla donde acaba o la torre; si el rey ya está en esa casilla, toca la torre. Si la casilla vale también para una jugada normal del rey, la mesa te pregunta qué quieres hacer.',
+      ],
+      ejemplo: 'enroques960',
+    },
+    {
       titulo: 'Jaque y jaque mate',
       texto: [
         'Un rey atacado está en jaque, y nunca puedes dejar tu rey en jaque: hay que salir moviendo el rey, tapando el ataque o capturando la pieza que ataca. Si no hay forma, es jaque mate y la partida termina.',

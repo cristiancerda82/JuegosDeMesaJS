@@ -18,14 +18,20 @@ async function empezar(page: Page, query = 'rapido', opciones?: (p: Page) => Pro
 }
 
 /** Deja guardada una partida con esas jugadas (alternando blancas y negras) y la retoma. */
-async function retomar(page: Page, lista: string[], reloj = 0, relojes?: number[]) {
+async function retomar(
+  page: Page,
+  lista: string[],
+  reloj = 0,
+  relojes?: number[],
+  partida: { variante?: '960'; semilla?: string } = {},
+) {
   await page.goto('./?rapido');
   await page.evaluate((g) => localStorage.setItem('juegos-de-mesa/partida', JSON.stringify(g)), {
     version: 1,
     motor: VERSION_MOTOR,
     juego: 'ajedrez',
-    config: { blancas: 0, reloj },
-    semilla: 'e2e-ajedrez',
+    config: { blancas: 0, reloj, ...(partida.variante ? { variante: partida.variante } : {}) },
+    semilla: partida.semilla ?? 'e2e-ajedrez',
     jugadas: lista.map((j, i) => ({
       asiento: i % 2,
       accion: { tipo: 'mover', desde: c(j.slice(0, 2)), hasta: c(j.slice(2, 4)) },
@@ -249,4 +255,90 @@ test('Ajedrez en red con reloj: lo mide el servidor y pasa al otro al mover', as
     await expect(corre(p)).toHaveText(/^4:5\d$/, { timeout: 5000 });
     await expect(p.getByTestId(blancas!)).toHaveText(/^4:5\d$/);
   }
+});
+
+// Ajedrez 960 (change ajedrez-960).
+
+/** Semilla del 960 con la posición 209: B N Q B R K N R, el rey en f1 entre g1 y la torre de h1. */
+const SEMILLA_960 = 'e2e-960-22';
+
+test('elegir el 960: la mesa dice su número y las piezas de esa posición', async ({ page }) => {
+  await empezar(page, 'rapido', (p) => elegir(p.getByTestId('ajedrez-variante-960')));
+  await expect(page.getByTestId('ajedrez-960')).toHaveText(/^Ajedrez 960 · n\.º \d+$/);
+  // Las piezas de atrás de las blancas, en la primera fila, y los peones en la segunda.
+  for (const col of 'abcdefgh') {
+    await expect(page.getByTestId(`ficha-${c(`${col}1`)}`)).toBeVisible();
+    await expect(page.getByTestId(`ficha-${c(`${col}2`)}`)).toBeVisible();
+  }
+  await page.screenshot({ path: `test-results/ajedrez-960-${page.viewportSize()!.width}.png` });
+});
+
+test('en el 960, enrocar tocando el rey y su casilla final, con la pregunta', async ({ page }) => {
+  await retomar(page, ['g1h3', 'g8h6'], 0, undefined, { variante: '960', semilla: SEMILLA_960 });
+  await expect(page.getByTestId('ajedrez-960')).toHaveText('Ajedrez 960 · n.º 209');
+  await casilla(page, 'f1').click();
+  await casilla(page, 'g1').click();
+  await expect(page.getByTestId('duda-enroque')).toBeVisible();
+  await expect(page.getByTestId('turno')).toHaveText('¿Enrocas o mueves el rey sin enrocar?');
+  await page.getByTestId('duda-enrocar').click();
+  await expect(jugadas(page)).toContainText('O-O');
+  await expect(page.getByTestId(`ficha-${c('g1')}`)).toBeVisible();
+  await expect(page.getByTestId(`ficha-${c('f1')}`)).toBeVisible();
+  await expect(page.getByTestId(`ficha-${c('h1')}`)).toHaveCount(0);
+});
+
+test('en el 960, la pregunta deja también mover el rey sin enrocar', async ({ page }) => {
+  await retomar(page, ['g1h3', 'g8h6'], 0, undefined, { variante: '960', semilla: SEMILLA_960 });
+  await casilla(page, 'f1').click();
+  await casilla(page, 'g1').click();
+  await page.getByTestId('duda-mover-rey').click();
+  await expect(jugadas(page)).toContainText('Rg1');
+  await expect(page.getByTestId(`ficha-${c('h1')}`)).toBeVisible();
+});
+
+test('en el 960, tocar la torre enroca sin preguntar', async ({ page }) => {
+  await retomar(page, ['g1h3', 'g8h6'], 0, undefined, { variante: '960', semilla: SEMILLA_960 });
+  await casilla(page, 'f1').click();
+  await casilla(page, 'h1').click();
+  await expect(page.getByTestId('duda-enroque')).toHaveCount(0);
+  await expect(jugadas(page)).toContainText('O-O');
+});
+
+test('el buscador encuentra el Ajedrez por «960»', async ({ page }) => {
+  await page.goto('./?rapido');
+  await page.getByTestId('buscar').fill('960');
+  await expect(page.getByTestId('juego-ajedrez')).toBeVisible();
+});
+
+test('la guía explica el 960 con sus enroques', async ({ page }) => {
+  await page.goto('./?rapido');
+  await abrirJuego(page, 'ajedrez');
+  await page.getByTestId('ver-ayuda').click();
+  const guia = page.getByTestId('como-se-juega');
+  await expect(guia).toContainText('El Ajedrez 960');
+  await expect(guia.getByTestId('ejemplo-enroques960')).toContainText('O-O-O con el rey en b1');
+});
+
+test('Ajedrez 960 en red: los dos ven la misma posición y el mismo número', async ({ browser }) => {
+  const ana = await jugador(browser, 'Ana');
+  const luis = await jugador(browser, 'Luis');
+  await ana.getByTestId('crear-sala').click();
+  await elegirJuegoDeSala(ana, 'ajedrez');
+  await elegir(ana.getByTestId('ajedrez-variante-960'));
+  await ana.getByTestId('empezar').click();
+  const codigo = (await ana.getByTestId('codigo-sala').textContent())!;
+  await luis.getByTestId('codigo').fill(codigo.toLowerCase());
+  await luis.getByTestId('unirse').click();
+  await expect(luis.getByTestId('sala-espera')).toBeVisible();
+  await empezarRed(ana);
+  for (const p of [ana, luis]) await expect(p.getByTestId('ajedrez-960')).toBeVisible();
+  const numero = await ana.getByTestId('ajedrez-960').innerText();
+  await expect(luis.getByTestId('ajedrez-960')).toHaveText(numero);
+  const fila = async (p: Page) =>
+    Promise.all(
+      [...'abcdefgh'].map((col) =>
+        p.getByTestId(`tablero-ajedrez-${c(`${col}1`)}`).getAttribute('aria-label'),
+      ),
+    );
+  expect(await fila(luis)).toEqual(await fila(ana));
 });

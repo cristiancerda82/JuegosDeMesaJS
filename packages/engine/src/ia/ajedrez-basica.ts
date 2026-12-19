@@ -4,7 +4,9 @@ import {
   CABALLO,
   DAMA,
   desdeMovimiento,
+  COLUMNA_REY_CLASICA,
   enroquesTras,
+  TORRES_CLASICAS,
   hastaMovimiento,
   LETRAS_AJEDREZ,
   legalesAjedrez,
@@ -207,6 +209,11 @@ class Tablero {
   alPaso: number;
   sinAvance: number;
   hash: number;
+  /** Columnas de las torres del enroque largo y corto, y la del rey (las del clásico o las del 960). */
+  readonly torres: readonly [number, number];
+  readonly columnaRey: number;
+  /** En el 960 el enroque es el rey que va a la casilla de su torre. */
+  readonly c960: boolean;
   readonly reyes = new Int8Array(2);
   /** Huellas de la partida y de la búsqueda, con el índice de la última irreversible. */
   readonly historia = new Uint32Array(1024);
@@ -224,6 +231,8 @@ class Tablero {
   readonly dSinAvance = new Int16Array(MAX_PLY);
   readonly dHash = new Uint32Array(MAX_PLY);
   readonly dIrreversible = new Int16Array(MAX_PLY);
+  /** 0 si la jugada no fue un enroque; 1 el corto y 2 el largo. */
+  readonly dEnroque = new Int8Array(MAX_PLY);
 
   constructor(p: PosicionAjedrez, historia: readonly number[]) {
     this.b = p.b.slice();
@@ -231,6 +240,9 @@ class Tablero {
     this.enroques = p.enroques;
     this.alPaso = p.alPaso;
     this.sinAvance = p.sinAvance;
+    this.torres = p.torres ?? TORRES_CLASICAS;
+    this.columnaRey = p.columnaRey ?? COLUMNA_REY_CLASICA;
+    this.c960 = p.c960 ?? false;
     for (let i = 0; i < 64; i++) {
       if (this.b[i] === REY) this.reyes[0] = i;
       if (this.b[i] === -REY) this.reyes[1] = i;
@@ -295,6 +307,14 @@ class Tablero {
 
   enJaque(): boolean {
     return this.atacada(this.reyes[this.color]!, this.color === 0 ? 1 : 0);
+  }
+
+  /** Libres las columnas de `de` a `a` en la fila `base`, salvo las del rey y la torre que enrocan. */
+  caminoLibre(base: number, de: number, a: number, columnaTorre: number): boolean {
+    for (let col = Math.min(de, a); col <= Math.max(de, a); col++) {
+      if (col !== this.columnaRey && col !== columnaTorre && this.b[base + col] !== 0) return false;
+    }
+    return true;
   }
 
   /** Genera en `jugadas[ply]` las jugadas posibles (sin mirar el jaque); devuelve cuántas. */
@@ -374,31 +394,29 @@ class Tablero {
         }
         if (soloRuidosas) continue;
         const base = color === 0 ? 0 : 56;
-        if (i !== base + 4) continue;
-        const corto = color === 0 ? 1 : 4;
-        const largo = color === 0 ? 2 : 8;
-        if (
-          this.enroques & corto &&
-          b[base + 7] === s * TORRE &&
-          b[base + 5] === 0 &&
-          b[base + 6] === 0 &&
-          !this.atacada(base + 4, rival) &&
-          !this.atacada(base + 5, rival) &&
-          !this.atacada(base + 6, rival)
-        ) {
-          anadir(i, base + 6, 0);
-        }
-        if (
-          this.enroques & largo &&
-          b[base] === s * TORRE &&
-          b[base + 1] === 0 &&
-          b[base + 2] === 0 &&
-          b[base + 3] === 0 &&
-          !this.atacada(base + 4, rival) &&
-          !this.atacada(base + 3, rival) &&
-          !this.atacada(base + 2, rival)
-        ) {
-          anadir(i, base + 2, 0);
+        if (i !== base + this.columnaRey) continue;
+        for (const lado of [1, 0] as const) {
+          const derecho = (lado === 1 ? 1 : 2) << (color === 0 ? 0 : 2);
+          const columnaTorre = this.torres[lado];
+          if (!(this.enroques & derecho) || b[base + columnaTorre] !== s * TORRE) continue;
+          const destinoRey = lado === 1 ? 6 : 2;
+          const destinoTorre = lado === 1 ? 5 : 3;
+          if (
+            !this.caminoLibre(base, this.columnaRey, destinoRey, columnaTorre) ||
+            !this.caminoLibre(base, columnaTorre, destinoTorre, columnaTorre)
+          )
+            continue;
+          let segura = true;
+          const desdeC = Math.min(this.columnaRey, destinoRey);
+          const hastaC = Math.max(this.columnaRey, destinoRey);
+          for (let col = desdeC; col <= hastaC && segura; col++) {
+            if (this.atacada(base + col, rival)) segura = false;
+          }
+          if (!segura) continue;
+          // Se añade aparte: con el 960 la casilla de llegada es la de la torre propia.
+          lista[n] = i | ((this.c960 ? base + columnaTorre : base + destinoRey) << 6);
+          prio[n] = 0;
+          n++;
         }
         continue;
       }
@@ -453,6 +471,38 @@ class Tablero {
     this.dHash[ply] = this.hash;
     this.dIrreversible[ply] = this.irreversible;
     let h = this.hash;
+    const enroque =
+      tipo === REY && (b[hasta] === s * TORRE || (!this.c960 && Math.abs(hasta - desde) === 2))
+        ? (this.c960 ? (hasta & 7) > (desde & 7) : hasta > desde)
+          ? 1
+          : 2
+        : 0;
+    this.dEnroque[ply] = enroque;
+    if (enroque !== 0) {
+      // El rey y la torre se quitan antes de colocarlos, porque en el 960 pueden cruzarse.
+      const base = desde & 56;
+      const deTorre = base + this.torres[enroque === 1 ? 1 : 0];
+      const aRey = base + (enroque === 1 ? 6 : 2);
+      const aTorre = base + (enroque === 1 ? 5 : 3);
+      const torre = s * TORRE;
+      h ^= z.piezas[pieza + 6]![desde]! ^ z.piezas[torre + 6]![deTorre]!;
+      b[desde] = 0;
+      b[deTorre] = 0;
+      b[aRey] = pieza;
+      b[aTorre] = torre;
+      h ^= z.piezas[pieza + 6]![aRey]! ^ z.piezas[torre + 6]![aTorre]!;
+      this.reyes[s > 0 ? 0 : 1] = aRey;
+      this.dCapturada[ply] = 0;
+      h ^= z.enroques[this.enroques]! ^ z.alPaso[this.alPaso + 1]!;
+      this.enroques = enroquesTras(this.enroques, desde, this.torres, this.columnaRey);
+      this.alPaso = -1;
+      h ^= z.enroques[this.enroques]! ^ z.alPaso[this.alPaso + 1]! ^ z.color;
+      this.hash = h >>> 0;
+      this.color = this.color === 0 ? 1 : 0;
+      this.sinAvance++;
+      this.historia[this.nHistoria++] = this.hash;
+      return;
+    }
     let casillaCaptura = hasta;
     if (tipo === PEON && hasta === this.alPaso) casillaCaptura = hasta - 8 * s;
     const capturada = b[casillaCaptura]!;
@@ -466,18 +516,14 @@ class Tablero {
     h ^= z.piezas[pieza + 6]![desde]! ^ z.piezas[final + 6]![hasta]!;
     b[hasta] = final;
     b[desde] = 0;
-    if (tipo === REY) {
-      this.reyes[s > 0 ? 0 : 1] = hasta;
-      if (Math.abs(hasta - desde) === 2) {
-        const [de, a] = hasta > desde ? [desde + 3, desde + 1] : [desde - 4, desde - 1];
-        const torre = b[de]!;
-        h ^= z.piezas[torre + 6]![de]! ^ z.piezas[torre + 6]![a]!;
-        b[a] = torre;
-        b[de] = 0;
-      }
-    }
+    if (tipo === REY) this.reyes[s > 0 ? 0 : 1] = hasta;
     h ^= z.enroques[this.enroques]! ^ z.alPaso[this.alPaso + 1]!;
-    this.enroques = enroquesTras(enroquesTras(this.enroques, desde), hasta);
+    this.enroques = enroquesTras(
+      enroquesTras(this.enroques, desde, this.torres, this.columnaRey),
+      hasta,
+      this.torres,
+      this.columnaRey,
+    );
     this.alPaso = tipo === PEON && Math.abs(hasta - desde) === 16 ? (desde + hasta) / 2 : -1;
     h ^= z.enroques[this.enroques]! ^ z.alPaso[this.alPaso + 1]! ^ z.color;
     this.hash = h >>> 0;
@@ -495,18 +541,21 @@ class Tablero {
     this.nHistoria--;
     this.color = this.color === 0 ? 1 : 0;
     const s = this.color === 0 ? 1 : -1;
-    const pieza = promocion ? s * PEON : b[hasta]!;
-    b[desde] = pieza;
-    b[hasta] = 0;
-    const capturada = this.dCapturada[ply]!;
-    if (capturada !== 0) b[this.dCasillaCaptura[ply]!] = capturada;
-    if (pieza * s === REY) {
+    const enroque = this.dEnroque[ply]!;
+    if (enroque !== 0) {
+      const base = desde & 56;
+      b[base + (enroque === 1 ? 6 : 2)] = 0;
+      b[base + (enroque === 1 ? 5 : 3)] = 0;
+      b[desde] = s * REY;
+      b[base + this.torres[enroque === 1 ? 1 : 0]] = s * TORRE;
       this.reyes[this.color] = desde;
-      if (Math.abs(hasta - desde) === 2) {
-        const [de, a] = hasta > desde ? [desde + 3, desde + 1] : [desde - 4, desde - 1];
-        b[de] = b[a]!;
-        b[a] = 0;
-      }
+    } else {
+      const pieza = promocion ? s * PEON : b[hasta]!;
+      b[desde] = pieza;
+      b[hasta] = 0;
+      const capturada = this.dCapturada[ply]!;
+      if (capturada !== 0) b[this.dCasillaCaptura[ply]!] = capturada;
+      if (pieza * s === REY) this.reyes[this.color] = desde;
     }
     this.enroques = this.dEnroques[ply]!;
     this.alPaso = this.dAlPaso[ply]!;
@@ -598,6 +647,34 @@ function huellaDeClave(clave: string): number {
     Number(enroques),
     Number(alPaso),
   );
+}
+
+/**
+ * Las jugadas legales que ve la búsqueda desde `p`, tras hacer y deshacer cada una; para comprobar
+ * en los tests que coinciden con las del motor y que el tablero vuelve a quedar igual.
+ */
+export function legalesBusquedaAjedrez(p: PosicionAjedrez): {
+  jugadas: Movimiento[];
+  restaurado: boolean;
+} {
+  const t = new Tablero(p, [huellaCompleta(p.b, p.color, p.enroques, p.alPaso)]);
+  const antes = { b: t.b.join(','), hash: t.hash, enroques: t.enroques, reyes: t.reyes.join(',') };
+  const n = t.generar(0, false);
+  const jugadas: Movimiento[] = [];
+  for (let k = 0; k < n; k++) {
+    const m = t.jugadas[0]![k]!;
+    t.hacer(m, 0);
+    // Tras hacer, mueve el rival: la jugada es legal si el rey del que movió no queda atacado.
+    const color = t.color === 0 ? 1 : 0;
+    if (!t.atacada(t.reyes[color]!, t.color)) jugadas.push(m);
+    t.deshacer(m, 0);
+  }
+  const restaurado =
+    t.b.join(',') === antes.b &&
+    t.hash === antes.hash &&
+    t.enroques === antes.enroques &&
+    t.reyes.join(',') === antes.reyes;
+  return { jugadas, restaurado };
 }
 
 /**

@@ -2,6 +2,9 @@ import {
   ajedrez,
   CONFIG_AJEDREZ_POR_DEFECTO,
   notacionAjedrez,
+  posicionFen,
+  REY,
+  TORRE,
   VALOR_PIEZA,
   type EstadoAjedrez,
   casillaReversi,
@@ -330,6 +333,47 @@ export function partidaPastor(): EstadoAjedrez {
   );
 }
 
+/** Los enroques del ejemplo del 960: posición (FEN), columnas de las torres y del rey, y la jugada. */
+export const ENROQUES_960 = [
+  ['6k1/8/8/8/8/8/8/RK5R w KQ - 0 1', [0, 7], 1, 'b1a1'],
+  ['6k1/8/8/8/8/8/8/1R4KR w KQ - 0 1', [1, 7], 6, 'g1h1'],
+  ['6k1/8/8/8/8/8/8/R4K1R w KQ - 0 1', [0, 7], 5, 'f1h1'],
+] as const;
+
+const nombreCasilla = (i: number) => `${String.fromCharCode(97 + (i & 7))}${(i >> 3) + 1}`;
+
+/** Cada enroque del ejemplo jugado con el motor: la notación, de dónde salen y dónde acaban. */
+export function enroques960(): {
+  notacion: string;
+  antes: [number, number];
+  despues: [number, number];
+}[] {
+  return ENROQUES_960.map(([fen, torres, columnaRey, jugada]) => {
+    const r = ajedrez.crear({ ...CONFIG_AJEDREZ_POR_DEFECTO, variante: '960' }, 'enroques');
+    if (!r.ok) throw new Error(r.error);
+    const e: EstadoAjedrez = {
+      ...r.valor,
+      ...posicionFen(fen),
+      torres: [...torres],
+      columnaRey,
+      inicio: 0,
+      posiciones: [],
+    };
+    const casilla = (n: string) => (Number(n[1]) - 1) * 8 + n.charCodeAt(0) - 97;
+    const desde = casilla(jugada.slice(0, 2));
+    const hasta = casilla(jugada.slice(2, 4));
+    const tras = ajedrez.transicion(e, e.turno, { tipo: 'mover', desde, hasta });
+    return {
+      notacion: tras.jugadas.at(-1)!.notacion,
+      antes: [desde, hasta],
+      despues: [
+        tras.tablero.indexOf(REY),
+        tras.tablero.findIndex((p, i) => p === TORRE && e.tablero[i] !== TORRE),
+      ],
+    };
+  });
+}
+
 /** Las filas del ejemplo: «1.» y «e4 e5», con las letras del idioma. */
 function filasPastor(): [string, string][] {
   const notas = partidaPastor().jugadas.map((j) => notacionAjedrez(j.notacion, T.ajedrez.letras));
@@ -356,6 +400,19 @@ export const TABLERO: Partial<Record<IdJuego, EjemplosJuego>> = {
       descripcion: E.ajedrez.pastor.descripcion,
       titulo: E.ajedrez.pastor.titulo,
       filas: filasPastor(),
+    },
+    enroques960: {
+      tipo: 'tabla',
+      descripcion: E.ajedrez.enroques960.descripcion,
+      titulo: E.ajedrez.enroques960.titulo,
+      filas: enroques960().map((r): [string, string] => [
+        E.ajedrez.enroques960.antes(
+          r.notacion,
+          nombreCasilla(r.antes[0]),
+          nombreCasilla(r.antes[1]),
+        ),
+        E.ajedrez.enroques960.despues(nombreCasilla(r.despues[0]), nombreCasilla(r.despues[1])),
+      ]),
     },
   },
   backgammon: {

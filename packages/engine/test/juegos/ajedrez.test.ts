@@ -1,3 +1,4 @@
+import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
   ajedrez,
@@ -7,6 +8,11 @@ import {
   notacionAjedrez,
   posicionDe,
   posicionFen,
+  posicion960,
+  atacada,
+  ALFIL,
+  REY,
+  TORRE,
   type AccionAjedrez,
   type ConfigAjedrez,
   type EstadoAjedrez,
@@ -60,7 +66,13 @@ function perft(p: PosicionAjedrez, profundidad: number): number {
 }
 
 describirContrato(ajedrez, {
-  configs: [CONFIG_AJEDREZ_POR_DEFECTO, { blancas: 1, reloj: 5 }, { blancas: 'azar', reloj: 0 }],
+  configs: [
+    CONFIG_AJEDREZ_POR_DEFECTO,
+    { blancas: 1, reloj: 5 },
+    { blancas: 'azar', reloj: 0 },
+    { blancas: 0, reloj: 0, variante: '960' },
+    { blancas: 'azar', reloj: 5, variante: '960' },
+  ],
   cartasOcultas: () => [],
   pasosMaximos: 300,
   evitar: (a) => a.tipo === 'rendirse' || a.tipo === 'ofrecerTablas' || a.tipo === 'sinTiempo',
@@ -295,5 +307,212 @@ describe('Vista del Ajedrez', () => {
     expect(v.jaque).toBe(true);
     expect(v.jugadas.at(-1)!.notacion).toBe('Dh5+');
     expect(ajedrez.vistaDe(e, null)).toEqual({ ...v, asiento: null });
+  });
+});
+
+/** Un estado 960 desde un FEN con las columnas de las torres y del rey de la partida. */
+function fen960(texto: string, torres: [number, number], columnaRey: number): EstadoAjedrez {
+  return { ...fen(texto, { variante: '960' }), torres, columnaRey, inicio: 0 };
+}
+
+describe('Variante 960', () => {
+  it('sin la opción, la posición clásica y sin número', () => {
+    const e = nueva();
+    expect(e.inicio ?? null).toBeNull();
+    expect(e.tablero).toEqual(nueva({ variante: 'clasico' }).tablero);
+    expect(e.tablero.slice(0, 8)).toEqual(posicion960(518));
+  });
+
+  it('la 518 es la clásica y las 960 son distintas y válidas', () => {
+    const vistas = new Set<string>();
+    for (let n = 0; n < 960; n++) {
+      const fila = posicion960(n);
+      vistas.add(fila.join(','));
+      const alfiles = fila.flatMap((p, col) => (p === ALFIL ? [col % 2] : []));
+      expect(alfiles.sort()).toEqual([0, 1]);
+      const torres = fila.flatMap((p, col) => (p === TORRE ? [col] : []));
+      const rey = fila.indexOf(REY);
+      expect(torres[0]! < rey && rey < torres[1]!).toBe(true);
+      expect([...fila].sort()).toEqual([2, 2, 3, 3, 4, 4, 5, 6]);
+    }
+    expect(vistas.size).toBe(960);
+  });
+
+  it('posición válida en espejo, con su número, y la misma semilla da la misma', () => {
+    fc.assert(
+      fc.property(fc.string(), (semilla) => {
+        const e = nueva({ variante: '960' }, semilla);
+        expect(e.inicio).toBeGreaterThanOrEqual(0);
+        expect(e.inicio).toBeLessThan(960);
+        const fila = posicion960(e.inicio!);
+        expect(e.tablero.slice(0, 8)).toEqual(fila);
+        expect(e.tablero.slice(56)).toEqual(fila.map((p) => -p));
+        expect(e.tablero.slice(8, 16).every((p) => p === 1)).toBe(true);
+        expect(e.torres).toEqual(fila.flatMap((p, col) => (p === TORRE ? [col] : [])));
+        expect(e.columnaRey).toBe(fila.indexOf(REY));
+        expect(nueva({ variante: '960' }, semilla).inicio).toBe(e.inicio);
+        expect(ajedrez.vistaDe(e, null).inicio).toBe(e.inicio);
+      }),
+      { numRuns: 50 },
+    );
+  });
+
+  it('semillas distintas dan posiciones distintas', () => {
+    const numeros = new Set(
+      Array.from({ length: 30 }, (_, i) => nueva({ variante: '960' }, `s${i}`).inicio),
+    );
+    expect(numeros.size).toBeGreaterThan(20);
+  });
+
+  it('sin la variante, la misma semilla da la misma partida que antes', () => {
+    const e = nueva({ blancas: 'azar' }, 'misma');
+    const r = ajedrez.crear({ ...CONFIG_AJEDREZ_POR_DEFECTO, blancas: 'azar' }, 'misma');
+    expect(r.ok && r.valor).toEqual(e);
+    expect(Object.keys(e)).not.toContain('inicio');
+  });
+
+  it('rechaza otra variante', () => {
+    const r = ajedrez.crear({ ...CONFIG_AJEDREZ_POR_DEFECTO, variante: 'x' as never }, 'v');
+    expect(r.ok).toBe(false);
+  });
+
+  it('recuento de jugadas (perft) de posiciones 960 conocidas', () => {
+    const casos = [
+      [
+        'bqnb1rkr/pp3ppp/3ppn2/2p5/5P2/P2P4/NPP1P1PP/BQ1BNRKR w KQkq - 2 9',
+        [5, 7],
+        6,
+        [21, 528, 12189],
+      ],
+      [
+        '2nnrbkr/p1qppppp/8/1ppb4/6PP/3PP3/PPP2P2/BQNNRBKR w KQkq - 1 9',
+        [4, 7],
+        6,
+        [21, 807, 18002],
+      ],
+    ] as const;
+    for (const [texto, torres, rey, esperados] of casos) {
+      const p = posicionDe(fen960(texto, [...torres], rey));
+      esperados.forEach((n, i) => expect(perft(p, i + 1), `${texto} ${i + 1}`).toBe(n));
+    }
+  });
+
+  it('enroque con el rey en su casilla: se queda en g1 y la torre va a f1', () => {
+    const e = fen960('6k1/8/8/8/8/8/8/1R4KR w KQ - 0 1', [1, 7], 6);
+    const tras = mover(e, 'g1h1');
+    expect(tras.tablero[c('g1')]).toBe(REY);
+    expect(tras.tablero[c('f1')]).toBe(TORRE);
+    expect(tras.tablero[c('h1')]).toBe(0);
+    expect(tras.jugadas[0]!.notacion).toBe('O-O');
+    expect(tras.capturadas[0]).toEqual([]);
+  });
+
+  it('enroque largo con el rey en b1: el rey a c1 y la torre a d1', () => {
+    const e = fen960('6k1/8/8/8/8/8/8/RK5R w KQ - 0 1', [0, 7], 1);
+    const tras = mover(e, 'b1a1');
+    expect(tras.tablero[c('c1')]).toBe(REY);
+    expect(tras.tablero[c('d1')]).toBe(TORRE);
+    expect(tras.tablero[c('a1')]).toBe(0);
+    expect(tras.tablero[c('b1')]).toBe(0);
+    expect(tras.jugadas[0]!.notacion).toBe('O-O-O');
+  });
+
+  it('sin enroque con una casilla del camino ocupada o atacada', () => {
+    const ocupada = fen960('6k1/8/8/8/8/8/8/R4KNR w KQ - 0 1', [0, 7], 5);
+    expect(destinos(ocupada, 'f1')).not.toContain(c('h1'));
+    const atacada = fen960('6k1/8/8/8/8/8/8/R4K1R b KQ - 0 1', [0, 7], 5);
+    const conTorre = {
+      ...atacada,
+      tablero: atacada.tablero.map((p, i) => (i === c('g8') ? -TORRE : i === c('a8') ? -REY : p)),
+    };
+    expect(destinos({ ...conTorre, turno: 0 }, 'f1')).not.toContain(c('h1'));
+    // Sin estorbos ni ataques, sí; y el rey en f1 puede también ir a g1 sin enrocar.
+    const libre = fen960('6k1/8/8/8/8/8/8/R4K1R w KQ - 0 1', [0, 7], 5);
+    expect(destinos(libre, 'f1')).toEqual(expect.arrayContaining([c('h1'), c('g1')]));
+  });
+
+  it('en partidas 960 al azar, los enroques dejan el rey en g o c y la torre en f o d', () => {
+    fc.assert(
+      fc.property(fc.string(), fc.array(fc.nat(), { maxLength: 60 }), (semilla, elecciones) => {
+        let e = nueva({ variante: '960' }, semilla);
+        for (const k of elecciones) {
+          if (e.fin) break;
+          const movs = ajedrez.accionesLegales(e, e.turno).filter((a) => a.tipo === 'mover');
+          const a = movs[k % movs.length]!;
+          const antes = e;
+          e = ajedrez.transicion(e, e.turno, a);
+          const notacion = e.jugadas.at(-1)!.notacion.replace(/[+#]$/, '');
+          if (notacion === 'O-O' || notacion === 'O-O-O') {
+            const base = a.desde & 56;
+            const corto = notacion === 'O-O';
+            const s = antes.tablero[a.desde]! > 0 ? 1 : -1;
+            expect(e.tablero[base + (corto ? 6 : 2)]).toBe(s * REY);
+            expect(e.tablero[base + (corto ? 5 : 3)]).toBe(s * TORRE);
+            expect(e.tablero.filter((p) => p !== 0)).toHaveLength(
+              antes.tablero.filter((p) => p !== 0).length,
+            );
+          }
+        }
+      }),
+      { numRuns: 60 },
+    );
+  });
+});
+
+/** El enroque de antes del 960, copiado para comprobar que el clásico no cambia. */
+function enroquesAntiguos(p: PosicionAjedrez): number[] {
+  const { b, color } = p;
+  const s = color === 0 ? 1 : -1;
+  const rival = color === 0 ? 1 : 0;
+  const base = color === 0 ? 0 : 56;
+  const corto = color === 0 ? 1 : 4;
+  const largo = color === 0 ? 2 : 8;
+  const lista: number[] = [];
+  if (b[base + 4] !== s * REY) return lista;
+  const ataca = (i: number) => atacada(b, i, rival);
+  if (
+    p.enroques & corto &&
+    b[base + 7] === s * TORRE &&
+    b[base + 5] === 0 &&
+    b[base + 6] === 0 &&
+    !ataca(base + 4) &&
+    !ataca(base + 5) &&
+    !ataca(base + 6)
+  )
+    lista.push(base + 4 + ((base + 6) << 6));
+  if (
+    p.enroques & largo &&
+    b[base] === s * TORRE &&
+    b[base + 1] === 0 &&
+    b[base + 2] === 0 &&
+    b[base + 3] === 0 &&
+    !ataca(base + 4) &&
+    !ataca(base + 3) &&
+    !ataca(base + 2)
+  )
+    lista.push(base + 4 + ((base + 2) << 6));
+  return lista;
+}
+
+describe('El clásico no cambia con el enroque generalizado', () => {
+  it('en partidas clásicas al azar, los enroques son los de antes', () => {
+    fc.assert(
+      fc.property(fc.string(), fc.array(fc.nat(), { maxLength: 80 }), (semilla, elecciones) => {
+        let e = nueva({}, semilla);
+        for (const k of elecciones) {
+          if (e.fin) break;
+          const p = posicionDe(e);
+          const legales = legalesAjedrez(p);
+          const enroques = legales.filter(
+            (m) => Math.abs(p.b[m & 63]!) === REY && Math.abs(((m >> 6) & 63) - (m & 63)) === 2,
+          );
+          const antiguos = enroquesAntiguos(p).filter((m) => legales.includes(m));
+          expect(enroques.sort()).toEqual(antiguos.sort());
+          const movs = ajedrez.accionesLegales(e, e.turno).filter((a) => a.tipo === 'mover');
+          e = ajedrez.transicion(e, e.turno, movs[k % movs.length]!);
+        }
+      }),
+      { numRuns: 60 },
+    );
   });
 });

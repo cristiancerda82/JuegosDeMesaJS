@@ -496,6 +496,11 @@ export const INTERFAZ = {
       'Before rolling you can double the stakes; your opponent accepts or gives up the game.',
     reloj: 'Clock',
     relojN: (m: number) => (m === 0 ? 'No clock' : `${m} minutes`),
+    varianteAjedrez: 'Variant',
+    varianteAjedrezN: { clasico: 'Classic', '960': '960 (random position)' } as Record<
+      string,
+      string
+    >,
     reglas: 'Rules',
     reglasContinental: 'Continental (7 hands)',
     reglasCarioca: 'Carioca (8 rounds of 12 cards)',

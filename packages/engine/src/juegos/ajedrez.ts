@@ -7,7 +7,12 @@ import { error, ok } from '../resultado';
 /** Minutos por jugador del reloj; 0 es sin reloj. */
 export const RELOJES_AJEDREZ = [0, 5, 10, 15] as const;
 
+/** La variante: el clásico o el 960, con la posición inicial al azar. */
+export type VarianteAjedrez = 'clasico' | '960';
+
 export interface ConfigAjedrez {
+  /** Sin la opción, el clásico (partidas y salas de antes). */
+  readonly variante?: VarianteAjedrez;
   /** Quién lleva las blancas, que empiezan. */
   readonly blancas: Asiento | 'azar';
   /**
@@ -18,6 +23,9 @@ export interface ConfigAjedrez {
 }
 
 export const CONFIG_AJEDREZ_POR_DEFECTO: ConfigAjedrez = { blancas: 0, reloj: 0 };
+
+export const varianteAjedrez = (config: ConfigAjedrez): VarianteAjedrez =>
+  config.variante ?? 'clasico';
 
 /**
  * El reloj del Ajedrez, para quien mida el tiempo (spec juego-ajedrez): los milisegundos de cada
@@ -98,6 +106,12 @@ export interface EstadoAjedrez {
   readonly turno: Asiento;
   /** Suma de los derechos de enroque que quedan. */
   readonly enroques: number;
+  /** En el 960, el número de la posición inicial (0–959); `null` en el clásico. */
+  readonly inicio?: number | null;
+  /** Las columnas de la torre del enroque largo y del corto (las mismas para los dos colores). */
+  readonly torres?: readonly [number, number];
+  /** La columna inicial de los reyes. */
+  readonly columnaRey?: number;
   /** La casilla donde se puede capturar al paso, o `null`. */
   readonly alPaso: number | null;
   /** Medias jugadas seguidas sin captura ni movimiento de peón. */
@@ -132,7 +146,16 @@ export interface PosicionAjedrez {
   /** −1 si no hay. */
   readonly alPaso: number;
   readonly sinAvance: number;
+  /** Columnas de las torres del enroque largo y corto; sin ellas, las del clásico. */
+  readonly torres?: readonly [number, number];
+  /** Columna inicial de los reyes; sin ella, la del clásico. */
+  readonly columnaRey?: number;
+  /** En el 960 el enroque se codifica como el rey que va a la casilla de su torre. */
+  readonly c960?: boolean;
 }
+
+export const TORRES_CLASICAS: readonly [number, number] = [0, 7];
+export const COLUMNA_REY_CLASICA = 4;
 
 /** Una jugada codificada: `desde | hasta << 6 | promoción << 12`. */
 export type Movimiento = number;
@@ -217,7 +240,6 @@ export const enJaque = (p: PosicionAjedrez) =>
 function pseudolegales(p: PosicionAjedrez): Movimiento[] {
   const { b, color } = p;
   const s = color === 0 ? 1 : -1;
-  const rival = color === 0 ? 1 : 0;
   const lista: Movimiento[] = [];
   const promociones = (desde: number, hasta: number) => {
     for (const pr of [DAMA, TORRE, ALFIL, CABALLO]) lista.push(codificar(desde, hasta, pr));
@@ -253,36 +275,7 @@ function pseudolegales(p: PosicionAjedrez): Movimiento[] {
         const h = (f + df) * 8 + c + dc;
         if (b[h]! * s <= 0) lista.push(codificar(i, h));
       }
-      if (pieza === REY) {
-        const base = color === 0 ? 0 : 56;
-        const corto = color === 0 ? ENROQUE_CORTO_BLANCAS : ENROQUE_CORTO_NEGRAS;
-        const largo = color === 0 ? ENROQUE_LARGO_BLANCAS : ENROQUE_LARGO_NEGRAS;
-        if (i === base + 4) {
-          if (
-            p.enroques & corto &&
-            b[base + 7] === s * TORRE &&
-            b[base + 5] === 0 &&
-            b[base + 6] === 0 &&
-            !atacada(b, base + 4, rival) &&
-            !atacada(b, base + 5, rival) &&
-            !atacada(b, base + 6, rival)
-          ) {
-            lista.push(codificar(i, base + 6));
-          }
-          if (
-            p.enroques & largo &&
-            b[base] === s * TORRE &&
-            b[base + 1] === 0 &&
-            b[base + 2] === 0 &&
-            b[base + 3] === 0 &&
-            !atacada(b, base + 4, rival) &&
-            !atacada(b, base + 3, rival) &&
-            !atacada(b, base + 2, rival)
-          ) {
-            lista.push(codificar(i, base + 2));
-          }
-        }
-      }
+      if (pieza === REY) lista.push(...enroquesPosibles(p, i));
       continue;
     }
     const lineas = pieza === TORRE ? RECTAS : pieza === ALFIL ? DIAGONALES : VECINAS;
@@ -303,24 +296,87 @@ function pseudolegales(p: PosicionAjedrez): Movimiento[] {
   return lista;
 }
 
-/** Quita los derechos de enroque de una casilla de rey o de torre que se toca. */
-export function enroquesTras(enroques: number, casilla: number): number {
-  switch (casilla) {
-    case 4:
-      return enroques & ~(ENROQUE_CORTO_BLANCAS | ENROQUE_LARGO_BLANCAS);
-    case 0:
-      return enroques & ~ENROQUE_LARGO_BLANCAS;
-    case 7:
-      return enroques & ~ENROQUE_CORTO_BLANCAS;
-    case 60:
-      return enroques & ~(ENROQUE_CORTO_NEGRAS | ENROQUE_LARGO_NEGRAS);
-    case 56:
-      return enroques & ~ENROQUE_LARGO_NEGRAS;
-    case 63:
-      return enroques & ~ENROQUE_CORTO_NEGRAS;
-    default:
-      return enroques;
+/**
+ * Los enroques del rey de la casilla `i`, sin mirar si dejan el rey en jaque al final (eso lo
+ * filtra `legalesAjedrez`). Vale para el clásico y el 960: el rey acaba en la columna g o c y la
+ * torre en la f o la d; las casillas que recorren los dos están libres salvo las suyas y el rey no
+ * pasa ni cae en una casilla atacada, ni está en jaque.
+ */
+export function enroquesPosibles(p: PosicionAjedrez, i: number): Movimiento[] {
+  const { b, color } = p;
+  const s = color === 0 ? 1 : -1;
+  const rival = color === 0 ? 1 : 0;
+  const base = color === 0 ? 0 : 56;
+  const columnaRey = p.columnaRey ?? COLUMNA_REY_CLASICA;
+  if (i !== base + columnaRey) return [];
+  const torres = p.torres ?? TORRES_CLASICAS;
+  const lista: Movimiento[] = [];
+  for (const lado of [1, 0] as const) {
+    const derecho =
+      color === 0
+        ? lado === 1
+          ? ENROQUE_CORTO_BLANCAS
+          : ENROQUE_LARGO_BLANCAS
+        : lado === 1
+          ? ENROQUE_CORTO_NEGRAS
+          : ENROQUE_LARGO_NEGRAS;
+    const columnaTorre = torres[lado];
+    if (!(p.enroques & derecho) || b[base + columnaTorre] !== s * TORRE) continue;
+    const destinoRey = lado === 1 ? 6 : 2;
+    const destinoTorre = lado === 1 ? 5 : 3;
+    let libre = true;
+    for (const [de, a] of [
+      [columnaRey, destinoRey],
+      [columnaTorre, destinoTorre],
+    ] as const) {
+      for (let c = Math.min(de, a); c <= Math.max(de, a) && libre; c++) {
+        if (c !== columnaRey && c !== columnaTorre && b[base + c] !== 0) libre = false;
+      }
+    }
+    if (!libre) continue;
+    let segura = true;
+    for (let c = Math.min(columnaRey, destinoRey); c <= Math.max(columnaRey, destinoRey); c++) {
+      if (atacada(b, base + c, rival)) {
+        segura = false;
+        break;
+      }
+    }
+    if (!segura) continue;
+    lista.push(codificar(i, p.c960 ? base + columnaTorre : base + destinoRey));
   }
+  return lista;
+}
+
+/** Si la jugada es un enroque: el rey va a su torre (960) o se mueve dos casillas (clásico). */
+export function esEnroque(p: PosicionAjedrez, m: Movimiento): boolean {
+  const desde = desdeMovimiento(m);
+  const hasta = hastaMovimiento(m);
+  const pieza = p.b[desde]!;
+  if (Math.abs(pieza) !== REY) return false;
+  const s = pieza > 0 ? 1 : -1;
+  if (p.b[hasta] === s * TORRE) return true;
+  return !p.c960 && Math.abs(hasta - desde) === 2;
+}
+
+/**
+ * Quita los derechos de enroque de una casilla de rey o de torre que se toca, con las columnas
+ * iniciales de la partida (las del clásico si no se dan).
+ */
+export function enroquesTras(
+  enroques: number,
+  casilla: number,
+  torres: readonly [number, number] = TORRES_CLASICAS,
+  columnaRey = COLUMNA_REY_CLASICA,
+): number {
+  const fila = casilla >> 3;
+  if (fila !== 0 && fila !== 7) return enroques;
+  const columna = casilla & 7;
+  const corto = fila === 0 ? ENROQUE_CORTO_BLANCAS : ENROQUE_CORTO_NEGRAS;
+  const largo = fila === 0 ? ENROQUE_LARGO_BLANCAS : ENROQUE_LARGO_NEGRAS;
+  if (columna === columnaRey) return enroques & ~(corto | largo);
+  if (columna === torres[0]) return enroques & ~largo;
+  if (columna === torres[1]) return enroques & ~corto;
+  return enroques;
 }
 
 /** La posición tras una jugada (sin comprobarla) y la pieza capturada (0 si ninguna). */
@@ -334,6 +390,35 @@ export function hacer(
   const promocion = promocionMovimiento(m);
   const pieza = b[desde]!;
   const s = pieza > 0 ? 1 : -1;
+  const sigue = (enroques: number) =>
+    enroquesTras(
+      enroquesTras(enroques, desde, p.torres, p.columnaRey),
+      hasta,
+      p.torres,
+      p.columnaRey,
+    );
+  if (esEnroque(p, m)) {
+    // El rey y la torre se quitan antes de colocarlos, porque en el 960 pueden cruzarse.
+    const base = desde & 56;
+    const torres = p.torres ?? TORRES_CLASICAS;
+    const corto = p.c960 ? (hasta & 7) > (desde & 7) : hasta > desde;
+    const torre = base + torres[corto ? 1 : 0];
+    b[desde] = 0;
+    b[torre] = 0;
+    b[base + (corto ? 6 : 2)] = pieza;
+    b[base + (corto ? 5 : 3)] = s * TORRE;
+    return {
+      posicion: {
+        ...p,
+        b,
+        color: p.color === 0 ? 1 : 0,
+        enroques: sigue(p.enroques),
+        alPaso: -1,
+        sinAvance: p.sinAvance + 1,
+      },
+      capturada: 0,
+    };
+  }
   let capturada = b[hasta]!;
   const peon = pieza * s === PEON;
   if (peon && hasta === p.alPaso) {
@@ -342,16 +427,12 @@ export function hacer(
   }
   b[hasta] = promocion ? s * promocion : pieza;
   b[desde] = 0;
-  if (pieza * s === REY && Math.abs(hasta - desde) === 2) {
-    const [de, a] = hasta > desde ? [desde + 3, desde + 1] : [desde - 4, desde - 1];
-    b[a] = b[de]!;
-    b[de] = 0;
-  }
   return {
     posicion: {
+      ...p,
       b,
       color: p.color === 0 ? 1 : 0,
-      enroques: enroquesTras(enroquesTras(p.enroques, desde), hasta),
+      enroques: sigue(p.enroques),
       alPaso: peon && Math.abs(hasta - desde) === 16 ? (desde + hasta) / 2 : -1,
       sinAvance: peon || capturada !== 0 ? 0 : p.sinAvance + 1,
     },
@@ -420,7 +501,10 @@ function notacionBase(p: PosicionAjedrez, m: Movimiento, legales: readonly Movim
   const hasta = hastaMovimiento(m);
   const tipo = Math.abs(p.b[desde]!);
   const casilla = (i: number) => `${String.fromCharCode(97 + (i & 7))}${(i >> 3) + 1}`;
-  if (tipo === REY && Math.abs(hasta - desde) === 2) return hasta > desde ? 'O-O' : 'O-O-O';
+  if (esEnroque(p, m)) {
+    const corto = p.c960 ? (hasta & 7) > (desde & 7) : hasta > desde;
+    return corto ? 'O-O' : 'O-O-O';
+  }
   const captura = p.b[hasta] !== 0 || (tipo === PEON && hasta === p.alPaso);
   if (tipo === PEON) {
     const pr = promocionMovimiento(m);
@@ -469,6 +553,45 @@ const POSICION_INICIAL = [
   -TORRE, -CABALLO, -ALFIL, -DAMA, -REY, -ALFIL, -CABALLO, -TORRE,
 ]; // prettier-ignore
 
+/** Las parejas de casillas de los caballos entre las cinco libres, para numerar el 960. */
+const CABALLOS_960 = [
+  [0, 1], [0, 2], [0, 3], [0, 4], [1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4],
+] as const; // prettier-ignore
+
+/**
+ * Las piezas de la primera fila de las blancas en la posición `n` del 960 (0–959), con la
+ * numeración habitual: la 518 es la clásica.
+ */
+export function posicion960(n: number): number[] {
+  if (!Number.isInteger(n) || n < 0 || n > 959)
+    throw new RangeError(`Posición 960 fuera de rango: ${n}`);
+  const fila = new Array<number>(8).fill(0);
+  fila[2 * (n % 4) + 1] = ALFIL;
+  fila[2 * (Math.floor(n / 4) % 4)] = ALFIL;
+  const libres = () => fila.flatMap((p, c) => (p === 0 ? [c] : []));
+  fila[libres()[Math.floor(n / 16) % 6]!] = DAMA;
+  const [c1, c2] = CABALLOS_960[Math.floor(n / 96)]!;
+  const quedan = libres();
+  fila[quedan[c1]!] = CABALLO;
+  fila[quedan[c2]!] = CABALLO;
+  const [t1, r, t2] = libres();
+  fila[t1!] = TORRE;
+  fila[r!] = REY;
+  fila[t2!] = TORRE;
+  return fila;
+}
+
+/** El tablero inicial de una fila de piezas de atrás, con las negras en espejo. */
+function tableroInicial(fila: readonly number[]): number[] {
+  return [
+    ...fila,
+    ...new Array<number>(8).fill(PEON),
+    ...new Array<number>(32).fill(0),
+    ...new Array<number>(8).fill(-PEON),
+    ...fila.map((p) => -p),
+  ];
+}
+
 const colorDe = (e: Pick<EstadoAjedrez, 'blancas'>, asiento: Asiento): 0 | 1 =>
   asiento === e.blancas ? 0 : 1;
 const asientoDe = (e: Pick<EstadoAjedrez, 'blancas'>, color: 0 | 1): Asiento =>
@@ -476,14 +599,22 @@ const asientoDe = (e: Pick<EstadoAjedrez, 'blancas'>, color: 0 | 1): Asiento =>
 
 /** La posición de generación de jugadas de un estado (o de una vista). */
 export function posicionDe(
-  e: Pick<EstadoAjedrez, 'tablero' | 'blancas' | 'turno' | 'enroques' | 'alPaso' | 'sinAvance'>,
+  e: Pick<EstadoAjedrez, 'tablero' | 'blancas' | 'turno' | 'enroques' | 'alPaso' | 'sinAvance'> &
+    Partial<Pick<EstadoAjedrez, 'inicio' | 'torres' | 'columnaRey'>>,
 ): PosicionAjedrez {
-  return {
+  const posicion: PosicionAjedrez = {
     b: Int8Array.from(e.tablero),
     color: colorDe(e, e.turno),
     enroques: e.enroques,
     alPaso: e.alPaso ?? -1,
     sinAvance: e.sinAvance,
+  };
+  if (e.inicio === null || e.inicio === undefined) return posicion;
+  return {
+    ...posicion,
+    torres: e.torres ?? TORRES_CLASICAS,
+    columnaRey: e.columnaRey ?? COLUMNA_REY_CLASICA,
+    c960: true,
   };
 }
 
@@ -563,15 +694,32 @@ export const ajedrez: Juego<ConfigAjedrez, EstadoAjedrez, AccionAjedrez, VistaAj
     }
     if (!RELOJES_AJEDREZ.includes(config.reloj))
       return error('El reloj es de 0, 5, 10 o 15 minutos');
+    if (config.variante !== undefined && config.variante !== 'clasico' && config.variante !== '960')
+      return error('La variante es la clásica o la 960');
     const g = new Generador(crearAzar(semilla));
     const blancas = config.blancas === 'azar' ? g.enteroHasta(2) : config.blancas;
+    // El número del 960 se sortea después de las blancas, para no cambiar el azar del clásico.
+    let variante = {};
+    let tablero = POSICION_INICIAL;
+    if (varianteAjedrez(config) === '960') {
+      const inicio = g.enteroHasta(960);
+      const fila = posicion960(inicio);
+      const columnas = fila.flatMap((p, c) => (p === TORRE ? [c] : []));
+      tablero = tableroInicial(fila);
+      variante = {
+        inicio,
+        torres: [columnas[0]!, columnas[1]!] as const,
+        columnaRey: fila.indexOf(REY),
+      };
+    }
     const base = {
-      tablero: POSICION_INICIAL,
+      tablero,
       blancas,
       turno: blancas,
       enroques: 15,
       alPaso: null,
       sinAvance: 0,
+      ...variante,
     };
     return ok({
       config,

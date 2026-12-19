@@ -3,6 +3,7 @@
     colorAsientoAjedrez,
     notacionAjedrez,
     REY,
+    TORRE,
     VALOR_PIEZA,
     type AccionAjedrez,
     type AccionMoverAjedrez,
@@ -45,27 +46,49 @@
   let elegida: number | null = $state(null);
   /** Promoción a la espera de elegir la pieza. */
   let promocion: { desde: number; hasta: number } | null = $state(null);
+  /** En el 960, una casilla que vale para enrocar y para mover el rey: a la espera de elegir. */
+  let dudaEnroque: { enroque: AccionMoverAjedrez; normal: AccionMoverAjedrez } | null = $state(null);
   let confirmarRendicion = $state(false);
   $effect(() => {
     if (!miTurno) {
       elegida = null;
       promocion = null;
+      dudaEnroque = null;
       confirmarRendicion = false;
     }
   });
   const piezas = $derived([...new Set(movimientos.map((a) => a.desde))]);
 
-  function accionDe(casilla: number): AccionMoverAjedrez | { tipo: 'elegir'; casilla: number } | null {
+  type Toque =
+    | AccionMoverAjedrez
+    | { tipo: 'elegir'; casilla: number }
+    | { tipo: 'dudaEnroque'; enroque: AccionMoverAjedrez; normal: AccionMoverAjedrez };
+
+  /** En el 960, el enroque (rey → su torre) es una jugada del rey a la casilla de una torre propia. */
+  const esEnroque960 = (a: AccionMoverAjedrez) =>
+    vista.inicio != null && Math.abs(vista.tablero[a.desde]!) === REY && vista.tablero[a.hasta] === Math.sign(vista.tablero[a.desde]!) * TORRE;
+  /** La casilla en la que acaba el rey con un enroque del 960: la g o la c de su fila. */
+  const finalEnroque = (a: AccionMoverAjedrez) => (a.desde & 56) + ((a.hasta & 7) > (a.desde & 7) ? 6 : 2);
+
+  function accionDe(casilla: number): Toque | null {
     if (elegida !== null) {
       const destino = movimientos.find((a) => a.desde === elegida && a.hasta === casilla);
+      // En el 960 el enroque se juega también tocando la casilla final del rey, si no está ya en ella.
+      const enroque = movimientos.find((a) => a.desde === elegida && esEnroque960(a) && finalEnroque(a) === casilla && casilla !== a.desde);
+      if (enroque) return destino ? { tipo: 'dudaEnroque', enroque, normal: destino } : enroque;
       if (destino) return destino;
     }
     return piezas.includes(casilla) ? { tipo: 'elegir', casilla } : null;
   }
 
-  function jugar(a: AccionMoverAjedrez | { tipo: 'elegir'; casilla: number }) {
+  function jugar(a: Toque) {
     if (a.tipo === 'elegir') {
       elegida = elegida === a.casilla ? null : a.casilla;
+      dudaEnroque = null;
+      return;
+    }
+    if (a.tipo === 'dudaEnroque') {
+      dudaEnroque = { enroque: a.enroque, normal: a.normal };
       return;
     }
     if (a.promocion !== undefined) {
@@ -74,6 +97,13 @@
     }
     elegida = null;
     sesion.jugar(a);
+  }
+
+  function resolverEnroque(enrocar: boolean) {
+    const d = dudaEnroque;
+    dudaEnroque = null;
+    elegida = null;
+    if (d) sesion.jugar(enrocar ? d.enroque : d.normal);
   }
 
   function promocionar(letra: LetraPromocion) {
@@ -168,6 +198,7 @@
     if (vista.turno !== yo) return vista.tablas === yo ? T.ajedrez.esperaTablas : T.ajedrez.turnoDe(nombre(vista.turno));
     if (vista.tablas !== null) return T.ajedrez.ofreceTablas(nombre(rival));
     if (promocion) return T.ajedrez.promocion;
+    if (dudaEnroque) return T.ajedrez.dudaEnroque;
     return elegida !== null ? T.ajedrez.destino : T.ajedrez.tuTurno;
   });
 
@@ -202,6 +233,9 @@
 {/snippet}
 
 <div class="ajedrez">
+  {#if vista.inicio != null}
+    <p class="variante" data-testid="ajedrez-960">{T.ajedrez.variante960(vista.inicio)}</p>
+  {/if}
   <header class="marcador">{@render jugador(rival)}</header>
 
   <div class="mesa">
@@ -230,6 +264,11 @@
           <PiezaAjedrez tipo={{ D: 5, T: 4, A: 3, C: 2 }[letra]} blanca={blanco(yo)} />
         </button>
       {/each}
+    </div>
+  {:else if dudaEnroque}
+    <div class="promocion duda" role="group" aria-label={T.ajedrez.dudaEnroque} data-testid="duda-enroque">
+      <button onclick={() => resolverEnroque(true)} data-testid="duda-enrocar">{T.ajedrez.enrocar}</button>
+      <button onclick={() => resolverEnroque(false)} data-testid="duda-mover-rey">{T.ajedrez.moverRey}</button>
     </div>
   {:else if aviso}
     <p class="aviso" role="status" data-testid="aviso">{aviso}</p>
@@ -382,6 +421,19 @@
     width: 52px;
     height: 52px;
     padding: 6px;
+  }
+
+  .duda button {
+    width: auto;
+    height: auto;
+    padding: 8px 14px;
+  }
+
+  .variante {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--texto-suave);
   }
 
   .jugadas {

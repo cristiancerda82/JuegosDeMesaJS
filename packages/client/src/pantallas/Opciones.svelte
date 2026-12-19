@@ -321,7 +321,7 @@
   let molinoConfig: Editable<ConfigMolino> = $state({ ...JUEGOS.molino.configPorDefecto });
   let damasConfig: Editable<ConfigDamas> = $state({ ...JUEGOS.damas.configPorDefecto });
   let backgammonConfig: Editable<ConfigBackgammon> = $state({ ...JUEGOS.backgammon.configPorDefecto });
-  let ajedrezConfig: Editable<ConfigAjedrez> = $state({ ...JUEGOS.ajedrez.configPorDefecto });
+  let ajedrezConfig: Editable<ConfigAjedrez> = $state({ variante: 'clasico', ...JUEGOS.ajedrez.configPorDefecto });
   let continentalConfig: Editable<ConfigContinental> = $state({ ...JUEGOS.continental.configPorDefecto });
   let tamalouConfig: Editable<ConfigTamalou> = $state({ ...JUEGOS.tamalou.configPorDefecto });
   let eleusisConfig: Editable<ConfigEleusis> = $state({ ...JUEGOS.eleusis.configPorDefecto });
@@ -948,6 +948,14 @@
         >
       </Eleccion>
     {:else if juego === 'ajedrez'}
+      <Eleccion titulo={T.opciones.varianteAjedrez} testid="ajedrez-variante">
+        {#each ['clasico', '960'] as const as v (v)}
+          <label
+            ><input type="radio" bind:group={ajedrezConfig.variante} value={v} data-testid="ajedrez-variante-{v}" />
+            {T.opciones.varianteAjedrezN[v]}</label
+          >
+        {/each}
+      </Eleccion>
       <Eleccion titulo={T.opciones.blancas} testid="ajedrez-blancas">
         {#each [0, 1, 'azar'] as const as e (e)}
           <label

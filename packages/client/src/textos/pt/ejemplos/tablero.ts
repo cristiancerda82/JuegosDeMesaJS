@@ -13,6 +13,14 @@ export const TABLERO = {
         'O mate do pastor: a dama e o bispo atacam f7, que só o rei defende, e a dama captura-o com xeque-mate.',
       titulo: 'O mate do pastor',
     },
+    enroques960: {
+      descripcion:
+        'No 960 o rei e a torre ficam onde ficam no clássico, saiam de onde saírem. Estes roques foram jogados com o motor do jogo.',
+      titulo: 'Roques do 960',
+      antes: (enroque: string, rey: string, torre: string) =>
+        `${enroque} com o rei em ${rey} e a torre em ${torre}`,
+      despues: (rey: string, torre: string) => `Rei em ${rey}, torre em ${torre}`,
+    },
   },
   backgammon: {
     valor: {
