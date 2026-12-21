@@ -56,6 +56,30 @@ export const TABLERO = {
       madre: 'Atrapar la madre del rival',
     },
   },
+  fevga: {
+    primera: {
+      descripcion:
+        'Al empezar sacas un 5 y un 3, con las 15 fichas en tu punto 24. Las jugadas se han comprobado con el motor.',
+      titulo: 'La primera ficha',
+      vale: 'Vale: una sola ficha juega los dos dados',
+      noVale: 'No vale: saldría una segunda ficha del 24',
+    },
+    barrera: {
+      descripcion:
+        'Tienes dos fichas en cada uno de tus puntos 18 a 22, una en el 24 y el resto en casa, y sacas un 1: 24/23 haría seis puntos seguidos en el camino del rival. Comprobado con el motor.',
+      titulo: 'La barrera de seis',
+      sinRival: 'Todas las fichas del rival detrás de la barrera',
+      conRival: 'Una ficha del rival delante, en tu punto 15',
+      vale: '24/23 vale',
+      noVale: '24/23 no vale',
+    },
+    valor: {
+      descripcion: 'Lo que vale cada partida según cómo se gana.',
+      titulo: 'Valor de la partida',
+      simple: 'Sacar todas, con el rival habiendo sacado alguna',
+      doble: 'Sacar todas sin que el rival haya sacado ninguna',
+    },
+  },
   damas: {
     mayoria: {
       descripcion:

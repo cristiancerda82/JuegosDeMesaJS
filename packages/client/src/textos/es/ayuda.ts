@@ -49,6 +49,7 @@ export const AYUDA = {
     damas: 'Cómo se juega a las Damas',
     backgammon: 'Cómo se juega al Backgammon',
     plakoto: 'Cómo se juega al Plakoto',
+    fevga: 'Cómo se juega al Fevga',
     ajedrez: 'Cómo se juega al Ajedrez',
     continental: 'Cómo se juega al Continental',
     tamalou: 'Cómo se juega al Tamalou',
@@ -5855,6 +5856,69 @@ export const AYUDA = {
       plegada: true,
       texto: [
         'El Plakoto es uno de los tres juegos del Tavli, la forma en que se juega a las tablas en Grecia, junto con el Portes, que es casi el Backgammon, y el Fevga. Su nombre viene de «plakono», aplastar. Juegos parecidos, en los que la ficha se atrapa en vez de comerse, se jugaban ya en el Imperio bizantino y en Turquía, donde se llama Mahbusa, y no se sabe bien cuál es el más antiguo.',
+      ],
+    },
+  ],
+  fevga: [
+    {
+      titulo: 'El objetivo',
+      texto: [
+        'Se juega entre dos en el tablero del Backgammon, con 15 fichas cada uno. Al empezar, cada jugador tiene sus 15 fichas en su punto 24, en esquinas opuestas del tablero, y los dos las mueven en el mismo sentido, uno detrás del otro, hasta su casa (los puntos 1 a 6). El punto 24 de cada uno es el 12 del otro. Gana quien saca antes todas sus fichas.',
+        'Para empezar, cada uno tira un dado: empieza quien saca más y juega como primera tirada esos dos dados. Después, en cada turno se tiran dos dados.',
+      ],
+    },
+    {
+      titulo: 'Mover',
+      texto: [
+        'Por cada dado se mueve una ficha tantos puntos como marca; puede ser la misma ficha dos veces. Con dobles, el número se juega cuatro veces. Hay que usar todos los dados que se pueda; si solo se puede usar uno, el mayor. Si no se puede mover nada, se pierde el turno.',
+        'Aquí no se come ni se atrapa: no se puede caer en un punto donde hay fichas del rival, aunque sea una sola. Una ficha basta para cerrar un punto.',
+      ],
+    },
+    {
+      titulo: 'La primera ficha',
+      texto: [
+        'Al principio solo puede salir una ficha de tu punto 24. Hasta que esa primera ficha llega al cuadrante donde empieza el rival (tus puntos 7 a 12) o más allá, no puedes mover otra del 24; tus demás fichas, si ya habían salido, sí.',
+      ],
+      ejemplo: 'primera',
+    },
+    {
+      titulo: 'Barreras',
+      texto: [
+        'No puedes tener seis puntos seguidos en el camino del rival si no le queda ninguna ficha delante de ellos: lo dejarías sin poder pasar. Con una ficha suya ya delante, la barrera sí vale. Esto se mira en cada movimiento.',
+      ],
+      ejemplo: 'barrera',
+    },
+    {
+      titulo: 'Sacar fichas',
+      texto: [
+        'Cuando tienes las 15 fichas en tu casa, puedes sacarlas: con un 4 sacas una ficha del punto 4. Con un dado mayor que tu punto más alto, sacas una de ese punto.',
+      ],
+    },
+    {
+      titulo: 'Valor de la partida y el match',
+      texto: [
+        'La partida vale 1 punto, o 2 si el rival no ha sacado ninguna ficha. No hay cubo de doblar. Se juegan partidas hasta que alguien llega a los puntos del match.',
+      ],
+      ejemplo: 'valor',
+    },
+    {
+      titulo: 'En la mesa',
+      texto: [
+        'Pulsa «Tirar» y después toca una ficha marcada y uno de sus destinos: cada movimiento usa un dado, y los dados usados se atenúan. «Deshacer» devuelve el último movimiento. Al usar todos los dados, el turno se juega solo.',
+      ],
+    },
+    {
+      titulo: 'Consejos',
+      texto: [
+        'Lleva pronto tu primera ficha hasta el cuadrante de salida del rival, para poder sacar las demás. Después, ocupa puntos seguidos delante de las fichas del rival: con una sola ficha ya lo frenas.',
+        'No te quedes atrás en la carrera: si el rival te cierra el camino, tus fichas se amontonan y pierdes tiradas.',
+      ],
+    },
+    {
+      titulo: 'Un poco de historia',
+      plegada: true,
+      texto: [
+        'El Fevga es uno de los tres juegos del Tavli, la forma en que se juega a las tablas en Grecia, junto con el Portes y el Plakoto; en una partida de Tavli se van alternando. Su nombre significa «huye» o «vete». Es de la familia de las tablas en las que los dos corren en el mismo sentido, como el Narde de Rusia y Oriente Medio o el Moultezim turco, con los que comparte la regla de la primera ficha y la de las barreras.',
       ],
     },
   ],

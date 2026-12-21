@@ -221,6 +221,7 @@
       partida.id !== 'damas' &&
       partida.id !== 'backgammon' &&
       partida.id !== 'plakoto' &&
+      partida.id !== 'fevga' &&
       partida.id !== 'ajedrez' &&
       partida.id !== 'continental' &&
       partida.id !== 'tamalou' &&
@@ -688,7 +689,7 @@
           <li>{i % 2 === 0 ? `${i / 2 + 1}. ` : ''}{notacionAjedrez(j.notacion, T.ajedrez.letras)}</li>
         {/each}
       </ol>
-    {:else if partida.id === 'backgammon' || partida.id === 'plakoto'}
+    {:else if partida.id === 'backgammon' || partida.id === 'plakoto' || partida.id === 'fevga'}
       {@const vista = partida.sesion.vista}
       <table data-testid="clasificacion-backgammon">
         <caption>{T.backgammon.clasificacion}</caption>

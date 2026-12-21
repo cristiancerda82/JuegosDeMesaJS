@@ -383,6 +383,7 @@ export const CATALOGO: Readonly<Record<IdJuego, EntradaCatalogo>> = {
   damas: entradaTablero('tablero', T.menu.damasDesc, 'damas'),
   backgammon: entradaTablero('tablero', T.menu.backgammonDesc, 'backgammon'),
   plakoto: entradaTablero('tablero', T.menu.plakotoDesc, 'plakoto'),
+  fevga: entradaTablero('tablero', T.menu.fevgaDesc, 'fevga'),
   ajedrez: entradaTablero('tablero', T.menu.ajedrezDesc, 'ajedrez'),
 
   // ── Dados ──
@@ -451,6 +452,7 @@ const OTROS_NOMBRES: Partial<Record<IdJuego, readonly string[]>> = {
   damas: ['Brasileñas', 'Brazilian', 'Brasileiras', 'Rusas', 'Russian', 'Russas', 'Shashki'],
   backgammon: ['Nackgammon'],
   plakoto: ['Tavli', 'Πλακωτό'],
+  fevga: ['Tavli', 'Φεύγα'],
   ajedrez: ['960', 'Aleatorio', 'Random', 'Aleatório'],
   dudo: ['Dados mentirosos', "Liar's dice", 'Dado mentiroso'],
   farkle: ['Diez mil', 'Zilch', 'Dez mil', '10.000'],

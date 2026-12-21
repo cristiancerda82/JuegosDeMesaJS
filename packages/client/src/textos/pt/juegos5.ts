@@ -880,6 +880,21 @@ export const JUEGOS5 = {
       return `${propio ? 'Ganha' : `${quien} ganha`} a partida: ${p}`;
     },
   },
+  fevga: {
+    tablero: 'Tabuleiro do Fevga',
+    punto: (p: number, n: number, de: 'tuyas' | 'rival' | null) => {
+      const pecas = n === 1 ? '1 peça' : `${n} peças`;
+      return `ponto ${p}: ${de === null ? 'vazio' : `${pecas} ${de === 'tuyas' ? 'suas' : 'do adversário'}`}`;
+    },
+    tuTurnoTirar: 'Sua vez: lance os dados',
+    ganaPartida: (quien: string, propio: boolean, tipo: string, puntos: number) => {
+      const p = puntos === 1 ? '1 ponto' : `${puntos} pontos`;
+      if (tipo === 'doble') {
+        return `${propio ? 'Ganha' : `${quien} ganha`} a dobrar: ${propio ? 'o adversário não tirou' : 'não tirou'} nenhuma peça (${p})`;
+      }
+      return `${propio ? 'Ganha' : `${quien} ganha`} a partida: ${p}`;
+    },
+  },
   ajedrez: {
     tablero: 'Tabuleiro de xadrez',
     letras: { R: 'R', D: 'D', T: 'T', A: 'B', C: 'C' },
@@ -1138,6 +1153,7 @@ export const JUEGOS5 = {
   | 'damas'
   | 'backgammon'
   | 'plakoto'
+  | 'fevga'
   | 'ajedrez'
   | 'continental'
   | 'tamalou'

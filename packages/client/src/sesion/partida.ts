@@ -235,6 +235,10 @@ import {
   type ConfigPlakoto,
   type EstadoPlakoto,
   type VistaPlakoto,
+  type AccionFevga,
+  type ConfigFevga,
+  type EstadoFevga,
+  type VistaFevga,
   type AccionAjedrez,
   type ConfigAjedrez,
   type EstadoAjedrez,
@@ -569,6 +573,7 @@ import {
   DEF_DAMAS,
   DEF_BACKGAMMON,
   DEF_PLAKOTO,
+  DEF_FEVGA,
   DEF_AJEDREZ,
   DEF_CONTINENTAL,
   DEF_TAMALOU,
@@ -831,6 +836,7 @@ export type SesionBackgammon = SesionMesa<
   VistaBackgammon
 >;
 export type SesionPlakoto = SesionMesa<ConfigPlakoto, EstadoPlakoto, AccionPlakoto, VistaPlakoto>;
+export type SesionFevga = SesionMesa<ConfigFevga, EstadoFevga, AccionFevga, VistaFevga>;
 export type SesionPoquerDados = SesionMesa<
   ConfigPoquerDados,
   EstadoPoquerDados,
@@ -1128,6 +1134,7 @@ export type Partida =
   | { readonly id: 'damas'; readonly sesion: SesionDamas }
   | { readonly id: 'backgammon'; readonly sesion: SesionBackgammon }
   | { readonly id: 'plakoto'; readonly sesion: SesionPlakoto }
+  | { readonly id: 'fevga'; readonly sesion: SesionFevga }
   | { readonly id: 'ajedrez'; readonly sesion: SesionAjedrez }
   | { readonly id: 'continental'; readonly sesion: SesionContinental }
   | { readonly id: 'tamalou'; readonly sesion: SesionTamalou }
@@ -1246,6 +1253,7 @@ export type ConfigJuego =
   | ConfigDamas
   | ConfigBackgammon
   | ConfigPlakoto
+  | ConfigFevga
   | ConfigAjedrez
   | ConfigContinental
   | ConfigTamalou
@@ -1476,6 +1484,8 @@ function conDef<R>(id: IdJuego, hacer: <C, E, A, V>(def: DefJuego<C, E, A, V>) =
       return hacer(DEF_BACKGAMMON);
     case 'plakoto':
       return hacer(DEF_PLAKOTO);
+    case 'fevga':
+      return hacer(DEF_FEVGA);
     case 'ajedrez':
       return hacer(DEF_AJEDREZ);
     case 'continental':

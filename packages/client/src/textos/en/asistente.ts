@@ -144,6 +144,7 @@ const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>>
     mover: 'move the highlighted checkers',
   },
   plakoto: { tirar: 'roll the dice', mover: 'move the highlighted checkers' },
+  fevga: { tirar: 'roll the dice', mover: 'move the highlighted checkers' },
   damas: { mover: 'play the highlighted piece' },
   molino: {
     poner: 'place on the highlighted point',
@@ -293,6 +294,7 @@ const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> 
     mover: 'it leaves you best placed against your opponent’s rolls',
   },
   plakoto: { mover: 'it leaves you best placed against your opponent’s rolls' },
+  fevga: { mover: 'it leaves you best placed against your opponent’s rolls' },
   damas: { mover: 'it leaves you best placed, looking several moves ahead' },
   molino: {
     poner: 'it leaves you best placed, looking several moves ahead',
@@ -656,6 +658,10 @@ const ACCIONES_RIVAL_JUEGO: Partial<
     tirar: ['rolls the dice'],
     mover: ['moves their checkers', 'they want to pin yours and avoid single checkers'],
   },
+  fevga: {
+    tirar: ['rolls the dice'],
+    mover: ['moves their checkers', 'they want to block your path and get ahead in the race'],
+  },
   damas: { mover: ['moves a piece', 'they are after a capture or a crown'] },
   molino: {
     poner: ['places a piece', 'they are after a mill or blocking one of yours'],
@@ -983,6 +989,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Backgammon: make points in a row in your home board, don’t leave single checkers within your opponent’s reach, and run when you are ahead in the race. Double with a clear advantage and accept if you still have one chance in four.',
   plakoto:
     'Plakoto: pin your opponent’s checkers near their starting point, don’t leave single checkers within their reach and don’t leave your mother alone on the 24-point while your opponent can get there.',
+  fevga:
+    'Fevga: get your first checker to your opponent’s starting quarter early, hold points in a row in front of their checkers to slow them down (not six unless one of theirs is ahead of it) and don’t fall behind in the race.',
   ajedrez:
     'Chess: take the centre, develop your minor pieces and castle early. Before moving, check what your opponent threatens and don’t leave pieces undefended.',
   continental:

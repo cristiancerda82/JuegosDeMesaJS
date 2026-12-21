@@ -900,6 +900,19 @@ export const JUEGOS5 = {
       return `${propio ? 'You win' : `${quien} wins`} the game: ${p}`;
     },
   },
+  fevga: {
+    tablero: 'Fevga board',
+    punto: (p: number, n: number, de: 'tuyas' | 'rival' | null) =>
+      `point ${p}: ${de === null ? 'empty' : `${plural(n, 'checker', 'checkers')} ${de === 'tuyas' ? 'of yours' : 'of your opponent’s'}`}`,
+    tuTurnoTirar: 'Your turn: roll the dice',
+    ganaPartida: (quien: string, propio: boolean, tipo: string, puntos: number) => {
+      const p = plural(puntos, 'point', 'points');
+      if (tipo === 'doble') {
+        return `${propio ? 'You win' : `${quien} wins`} double: ${propio ? 'your opponent hasn’t' : 'you haven’t'} borne off any checker (${p})`;
+      }
+      return `${propio ? 'You win' : `${quien} wins`} the game: ${p}`;
+    },
+  },
   ajedrez: {
     tablero: 'Chessboard',
     letras: { R: 'K', D: 'Q', T: 'R', A: 'B', C: 'N' },
@@ -1167,6 +1180,7 @@ export const JUEGOS5 = {
   | 'damas'
   | 'backgammon'
   | 'plakoto'
+  | 'fevga'
   | 'ajedrez'
   | 'continental'
   | 'tamalou'

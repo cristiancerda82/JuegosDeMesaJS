@@ -23,6 +23,7 @@ export type IdJuegoTablero =
   | 'damas'
   | 'backgammon'
   | 'plakoto'
+  | 'fevga'
   | 'ajedrez';
 
 /** Una miniatura: una rejilla con fichas, una línea de fichas de dominó o unos dados. */
@@ -194,6 +195,29 @@ function plakoto(): MiniaturaBackgammon {
   return { tipo: 'backgammon', puntos, dados: [5, 3], atrapadas };
 }
 
+function fevga(): MiniaturaBackgammon {
+  // Las blancas han sacado fichas de su 24 y las negras, de su 24, que es el 12 de las blancas.
+  const puntos = new Array<number>(25).fill(0);
+  for (const [p, n] of [
+    [24, 10],
+    [16, 1],
+    [9, 2],
+    [7, 2],
+  ] as const) {
+    puntos[p] = n;
+  }
+  // El punto p de las negras es el (p + 11) % 24 + 1 de las blancas.
+  for (const [p, n] of [
+    [24, 9],
+    [18, 2],
+    [14, 2],
+    [13, 2],
+  ] as const) {
+    puntos[((p + 11) % 24) + 1] = -n;
+  }
+  return { tipo: 'backgammon', puntos, dados: [4, 2] };
+}
+
 function ajedrez(): MiniaturaAjedrez {
   // Una apertura italiana: 1. e4 e5 2. Cf3 Cc6 3. Ac4 Ac5.
   const tablero = new Array<number>(64).fill(0);
@@ -253,6 +277,7 @@ export const MINIATURAS: Readonly<Record<IdJuegoTablero, Miniatura>> = {
   damas: damas(),
   backgammon: backgammon(),
   plakoto: plakoto(),
+  fevga: fevga(),
   ajedrez: ajedrez(),
   // Tres cincos: camino de la generala.
   generala: { tipo: 'dados', valores: [5, 5, 5] },

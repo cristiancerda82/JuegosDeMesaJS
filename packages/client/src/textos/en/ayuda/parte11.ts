@@ -1477,6 +1477,69 @@ export const PARTE11 = {
       ],
     },
   ],
+  fevga: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'Two players play on the Backgammon board, with 15 checkers each. At the start, each player has all 15 checkers on their 24-point, in opposite corners of the board, and both move them the same way round, one behind the other, towards their home board (points 1 to 6). Each player’s 24-point is the other’s 12-point. The first to bear off all their checkers wins.',
+        'To start, each player rolls one die: the higher number starts and plays those two dice as their first roll. After that, two dice are rolled each turn.',
+      ],
+    },
+    {
+      titulo: 'Moving',
+      texto: [
+        'For each die, a checker moves that many points; it can be the same checker twice. With doubles, the number is played four times. You must use as many dice as you can; if you can only use one, the higher. If you cannot move at all, you lose your turn.',
+        'There is no hitting and no pinning: you cannot land on a point with any of your opponent’s checkers, even a single one. One checker is enough to hold a point.',
+      ],
+    },
+    {
+      titulo: 'The first checker',
+      texto: [
+        'At first only one checker may leave your 24-point. Until that first checker reaches the quarter where your opponent starts (your points 7 to 12) or beyond, you cannot move another one off the 24; your other checkers that have already left can move.',
+      ],
+      ejemplo: 'primera',
+    },
+    {
+      titulo: 'Blocks',
+      texto: [
+        'You may not hold six points in a row on your opponent’s path if none of their checkers is ahead of them: they would have no way past. With one of their checkers already ahead, the block is allowed. This is checked on every move.',
+      ],
+      ejemplo: 'barrera',
+    },
+    {
+      titulo: 'Bearing off',
+      texto: [
+        'When all 15 of your checkers are in your home board, you can bear them off: with a 4 you take off a checker from the 4-point. With a die higher than your highest point, you take one off from that point.',
+      ],
+    },
+    {
+      titulo: 'Value of a game and the match',
+      texto: [
+        'A game is worth 1 point, or 2 if your opponent hasn’t borne off any checker. There is no doubling cube. Games are played until someone reaches the match points.',
+      ],
+      ejemplo: 'valor',
+    },
+    {
+      titulo: 'At the table',
+      texto: [
+        'Press “Roll”, then tap a highlighted checker and one of its destinations: each move uses one die, and used dice are dimmed. “Undo” takes back the last move. Once all the dice are used, the turn is played.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'Get your first checker to your opponent’s starting quarter early, so the rest can leave. Then hold points in a row in front of your opponent’s checkers: a single checker is already enough to slow them down.',
+        'Don’t fall behind in the race: if your opponent blocks your path, your checkers pile up and you waste rolls.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'Fevga is one of the three games of Tavli, the way backgammon is played in Greece, along with Portes and Plakoto; a game of Tavli alternates between them. Its name means “flee” or “go away”. It belongs to the family of backgammon games where both players run the same way round, like Narde from Russia and the Middle East or the Turkish Moultezim, with which it shares the first-checker rule and the rule on blocks.',
+      ],
+    },
+  ],
   ajedrez: [
     {
       titulo: 'The goal',

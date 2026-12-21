@@ -16,6 +16,14 @@ import {
   posicionInicialBackgammon,
   plakoto,
   puntosVictoriaPlakoto,
+  aplicarPasosFevga,
+  destinoFevga,
+  posicionInicialFevga,
+  puntosVictoriaFevga,
+  relativaFevga,
+  turnosFevga,
+  FUERA_RIVAL_FEVGA,
+  type PasoFevga,
   damas,
   type PiezaDamas,
   type EstadoPlakoto,
@@ -479,6 +487,42 @@ export function atraparPlakoto(): { notacion: string; atrapo: number[]; solto: n
   });
 }
 
+/** Los dos turnos del ejemplo de la primera ficha, con 5-3 al empezar: si el motor los deja. */
+export function primeraFevga(): { notacion: string; vale: boolean }[] {
+  const r = relativaFevga(posicionInicialFevga(), 0);
+  const legales = new Set(turnosFevga(r, [5, 3]).map((t) => t.posicion.join(',')));
+  const turnos: PasoFevga[][] = [
+    [
+      { desde: 24, hasta: 19 },
+      { desde: 19, hasta: 16 },
+    ],
+    [
+      { desde: 24, hasta: 19 },
+      { desde: 24, hasta: 21 },
+    ],
+  ];
+  return turnos.map((pasos) => ({
+    notacion: pasos.map((p) => `${p.desde}/${p.hasta}`).join(' '),
+    vale: legales.has(aplicarPasosFevga(r, pasos).join(',')),
+  }));
+}
+
+/**
+ * El ejemplo de la barrera: dos fichas en cada punto del 18 al 22, una en el 24 y cuatro en el 5;
+ * el rival, detrás, o con una ficha delante en el 15. Si el motor deja jugar 24/23 con un 1.
+ */
+export function barreraFevga(): { conRival: boolean; vale: boolean }[] {
+  return [false, true].map((conRival) => {
+    const r = new Int8Array(FUERA_RIVAL_FEVGA + 1);
+    for (let p = 18; p <= 22; p++) r[p] = 2;
+    r[24] = 1;
+    r[5] = 4;
+    r[10] = conRival ? -14 : -15;
+    if (conRival) r[15] = -1;
+    return { conRival, vale: destinoFevga(r, 24, 1) !== null };
+  });
+}
+
 /** Las filas del ejemplo: «1.» y «e4 e5», con las letras del idioma. */
 function filasPastor(): [string, string][] {
   const notas = partidaPastor().jugadas.map((j) => notacionAjedrez(j.notacion, T.ajedrez.letras));
@@ -557,6 +601,35 @@ export const TABLERO: Partial<Record<IdJuego, EjemplosJuego>> = {
         [E.plakoto.valor.simple, T.ayuda.puntos(puntosVictoriaPlakoto('simple'))],
         [E.plakoto.valor.doble, T.ayuda.puntos(puntosVictoriaPlakoto('doble'))],
         [E.plakoto.valor.madre, T.ayuda.puntos(puntosVictoriaPlakoto('madre'))],
+      ],
+    },
+  },
+  fevga: {
+    primera: {
+      tipo: 'tabla',
+      descripcion: E.fevga.primera.descripcion,
+      titulo: E.fevga.primera.titulo,
+      filas: primeraFevga().map((j): [string, string] => [
+        j.notacion,
+        j.vale ? E.fevga.primera.vale : E.fevga.primera.noVale,
+      ]),
+    },
+    barrera: {
+      tipo: 'tabla',
+      descripcion: E.fevga.barrera.descripcion,
+      titulo: E.fevga.barrera.titulo,
+      filas: barreraFevga().map((j): [string, string] => [
+        j.conRival ? E.fevga.barrera.conRival : E.fevga.barrera.sinRival,
+        j.vale ? E.fevga.barrera.vale : E.fevga.barrera.noVale,
+      ]),
+    },
+    valor: {
+      tipo: 'tabla',
+      descripcion: E.fevga.valor.descripcion,
+      titulo: E.fevga.valor.titulo,
+      filas: [
+        [E.fevga.valor.simple, T.ayuda.puntos(puntosVictoriaFevga('simple'))],
+        [E.fevga.valor.doble, T.ayuda.puntos(puntosVictoriaFevga('doble'))],
       ],
     },
   },

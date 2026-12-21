@@ -39,6 +39,7 @@ export const PARTE1 = {
     damas: 'Como jogar Damas',
     backgammon: 'Como jogar Gamão',
     plakoto: 'Como jogar Plakoto',
+    fevga: 'Como jogar Fevga',
     ajedrez: 'Como jogar Xadrez',
     continental: 'Como jogar Continental',
     tamalou: 'Como jogar Tamalou',

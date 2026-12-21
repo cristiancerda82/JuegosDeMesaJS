@@ -73,6 +73,7 @@
   import MesaDamas from '../mesas/MesaDamas.svelte';
   import MesaBackgammon from '../mesas/MesaBackgammon.svelte';
   import MesaPlakoto from '../mesas/MesaPlakoto.svelte';
+  import MesaFevga from '../mesas/MesaFevga.svelte';
   import MesaAjedrez from '../mesas/MesaAjedrez.svelte';
   import MesaContinental from '../mesas/MesaContinental.svelte';
   import MesaTamalou from '../mesas/MesaTamalou.svelte';
@@ -329,6 +330,8 @@
     <MesaBackgammon sesion={partida.sesion} />
   {:else if partida.id === 'plakoto'}
     <MesaPlakoto sesion={partida.sesion} />
+  {:else if partida.id === 'fevga'}
+    <MesaFevga sesion={partida.sesion} />
   {:else if partida.id === 'ajedrez'}
     <MesaAjedrez sesion={partida.sesion} />
   {:else if partida.id === 'continental'}

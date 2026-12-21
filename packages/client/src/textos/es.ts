@@ -218,6 +218,9 @@ export const ES = {
     plakoto: 'Plakoto',
     plakotoDesc:
       'El backgammon griego: aquí no se come, se atrapa. Deja las fichas del rival atrapadas bajo las tuyas y cuida tu madre, la última ficha de tu punto de salida.',
+    fevga: 'Fevga',
+    fevgaDesc:
+      'El tablas griego de la carrera: no se come ni se atrapa, una ficha sola ya cierra el punto. Cada jugador sale de una esquina y los dos corren en el mismo sentido, uno detrás del otro.',
     ajedrez: 'Ajedrez',
     ajedrezDesc:
       'El rey de los juegos de tablero: enroque, captura al paso y promoción, con reloj opcional, deshacer contra la IA y la partida anotada.',
@@ -3044,6 +3047,22 @@ export const ES = {
           ? `Atrapas la madre del rival y ganas la partida: ${p}`
           : `${quien} atrapa tu madre y gana la partida: ${p}`;
       }
+      if (tipo === 'doble') {
+        return `${propio ? 'Ganas' : `${quien} gana`} doble: ${propio ? 'el rival no ha' : 'no has'} sacado ninguna ficha (${p})`;
+      }
+      return `${propio ? 'Ganas' : `${quien} gana`} la partida: ${p}`;
+    },
+  },
+
+  fevga: {
+    tablero: 'Tablero del Fevga',
+    punto: (p: number, n: number, de: 'tuyas' | 'rival' | null) => {
+      const fichas = n === 1 ? '1 ficha' : `${n} fichas`;
+      return `punto ${p}: ${de === null ? 'vacío' : `${fichas} ${de === 'tuyas' ? 'tuyas' : 'del rival'}`}`;
+    },
+    tuTurnoTirar: 'Tu turno: tira los dados',
+    ganaPartida: (quien: string, propio: boolean, tipo: string, puntos: number) => {
+      const p = puntos === 1 ? '1 punto' : `${puntos} puntos`;
       if (tipo === 'doble') {
         return `${propio ? 'Ganas' : `${quien} gana`} doble: ${propio ? 'el rival no ha' : 'no has'} sacado ninguna ficha (${p})`;
       }

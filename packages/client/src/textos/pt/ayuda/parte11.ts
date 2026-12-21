@@ -1477,6 +1477,69 @@ export const PARTE11 = {
       ],
     },
   ],
+  fevga: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Joga-se a dois no tabuleiro do Gamão, com 15 peças cada um. No início, cada jogador tem as suas 15 peças no seu ponto 24, em cantos opostos do tabuleiro, e os dois movem-nas no mesmo sentido, um atrás do outro, até à sua casa (os pontos 1 a 6). O ponto 24 de cada um é o 12 do outro. Ganha quem tirar primeiro todas as suas peças.',
+        'Para começar, cada um lança um dado: começa quem tirar mais e joga esses dois dados como primeiro lance. Depois, em cada vez lançam-se dois dados.',
+      ],
+    },
+    {
+      titulo: 'Mover',
+      texto: [
+        'Por cada dado move-se uma peça tantos pontos quantos marca; pode ser a mesma peça duas vezes. Com duplos, o número joga-se quatro vezes. É preciso usar todos os dados que se puder; se só se puder usar um, o maior. Se não se puder mover nada, perde-se a vez.',
+        'Aqui não se come nem se prende: não se pode cair num ponto onde há peças do adversário, mesmo que seja só uma. Uma peça basta para fechar um ponto.',
+      ],
+    },
+    {
+      titulo: 'A primeira peça',
+      texto: [
+        'No início só pode sair uma peça do seu ponto 24. Até essa primeira peça chegar ao quadrante onde o adversário começa (os seus pontos 7 a 12) ou mais além, não pode mover outra do 24; as suas outras peças que já tinham saído podem.',
+      ],
+      ejemplo: 'primera',
+    },
+    {
+      titulo: 'Barreiras',
+      texto: [
+        'Não pode ter seis pontos seguidos no caminho do adversário se ele não tiver nenhuma peça à frente deles: deixá-lo-ia sem poder passar. Com uma peça dele já à frente, a barreira vale. Isto vê-se em cada movimento.',
+      ],
+      ejemplo: 'barrera',
+    },
+    {
+      titulo: 'Tirar peças',
+      texto: [
+        'Quando tem as 15 peças na sua casa, pode tirá-las: com um 4 tira uma peça do ponto 4. Com um dado maior do que o seu ponto mais alto, tira uma desse ponto.',
+      ],
+    },
+    {
+      titulo: 'Valor da partida e o match',
+      texto: [
+        'A partida vale 1 ponto, ou 2 se o adversário não tiver tirado nenhuma peça. Não há cubo de dobrar. Jogam-se partidas até alguém chegar aos pontos do match.',
+      ],
+      ejemplo: 'valor',
+    },
+    {
+      titulo: 'Na mesa',
+      texto: [
+        'Carregue em «Lançar» e depois toque numa peça marcada e num dos seus destinos: cada movimento usa um dado, e os dados usados ficam atenuados. «Desfazer» volta atrás no último movimento. Ao usar todos os dados, a vez joga-se sozinha.',
+      ],
+    },
+    {
+      titulo: 'Conselhos',
+      texto: [
+        'Leve cedo a sua primeira peça até ao quadrante de saída do adversário, para poder tirar as outras. Depois, ocupe pontos seguidos à frente das peças do adversário: com uma só peça já o trava.',
+        'Não fique para trás na corrida: se o adversário lhe fechar o caminho, as suas peças amontoam-se e perde lances.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'O Fevga é um dos três jogos do Tavli, a forma como se joga gamão na Grécia, junto com o Portes e o Plakoto; numa partida de Tavli vão-se alternando. O nome significa «foge» ou «vai-te». Pertence à família de jogos de gamão em que os dois correm no mesmo sentido, como o Narde da Rússia e do Médio Oriente ou o Moultezim turco, com os quais partilha a regra da primeira peça e a das barreiras.',
+      ],
+    },
+  ],
   ajedrez: [
     {
       titulo: 'O objetivo',

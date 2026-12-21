@@ -135,6 +135,9 @@ export const INTERFAZ = {
     plakoto: 'Plakoto',
     plakotoDesc:
       'The Greek backgammon: here you don’t hit, you pin. Trap your opponent’s checkers under yours and look after your mother, the last checker on your starting point.',
+    fevga: 'Fevga',
+    fevgaDesc:
+      'The Greek racing game: no hitting and no pinning, a single checker already holds a point. Each player starts from a corner and both race the same way round, one chasing the other.',
     ajedrez: 'Chess',
     ajedrezDesc:
       'The king of board games: castling, en passant and promotion, with an optional clock, undo against the AI and the game written down.',

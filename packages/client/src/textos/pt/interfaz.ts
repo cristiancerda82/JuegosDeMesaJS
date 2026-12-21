@@ -135,6 +135,9 @@ export const INTERFAZ = {
     plakoto: 'Plakoto',
     plakotoDesc:
       'O gamão grego: aqui não se come, prende-se. Deixe as peças do adversário presas debaixo das suas e cuide da sua mãe, a última peça do seu ponto de saída.',
+    fevga: 'Fevga',
+    fevgaDesc:
+      'O gamão grego da corrida: não se come nem se prende, uma peça sozinha já fecha o ponto. Cada jogador sai de um canto e os dois correm no mesmo sentido, um atrás do outro.',
     ajedrez: 'Xadrez',
     ajedrezDesc:
       'O rei dos jogos de tabuleiro: roque, captura en passant e promoção, com relógio opcional, desfazer contra a IA e a partida anotada.',

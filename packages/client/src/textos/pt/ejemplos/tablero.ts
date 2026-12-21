@@ -56,6 +56,30 @@ export const TABLERO = {
       madre: 'Prender a mãe do adversário',
     },
   },
+  fevga: {
+    primera: {
+      descripcion:
+        'No início tira um 5 e um 3, com as 15 peças no seu ponto 24. As jogadas foram verificadas com o motor.',
+      titulo: 'A primeira peça',
+      vale: 'Vale: uma só peça joga os dois dados',
+      noVale: 'Não vale: sairia uma segunda peça do 24',
+    },
+    barrera: {
+      descripcion:
+        'Tem duas peças em cada um dos seus pontos 18 a 22, uma no 24 e as restantes em casa, e tira um 1: 24/23 faria seis pontos seguidos no caminho do adversário. Verificado com o motor.',
+      titulo: 'A barreira de seis',
+      sinRival: 'Todas as peças do adversário atrás da barreira',
+      conRival: 'Uma peça do adversário à frente, no seu ponto 15',
+      vale: '24/23 vale',
+      noVale: '24/23 não vale',
+    },
+    valor: {
+      descripcion: 'O que vale cada partida conforme a forma de ganhar.',
+      titulo: 'Valor da partida',
+      simple: 'Tirar todas, tendo o adversário tirado alguma',
+      doble: 'Tirar todas sem o adversário ter tirado nenhuma',
+    },
+  },
   damas: {
     mayoria: {
       descripcion:

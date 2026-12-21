@@ -190,6 +190,7 @@ import { iaMolinoBasica, iaMolinoDificil } from './molino-basica';
 import { iaDamasBasica, iaDamasDificil } from './damas-basica';
 import { iaBackgammonBasica, iaBackgammonDificil } from './backgammon-basica';
 import { iaPlakotoBasica, iaPlakotoDificil } from './plakoto-basica';
+import { iaFevgaBasica, iaFevgaDificil } from './fevga-basica';
 import { iaAjedrezBasica, iaAjedrezDificil } from './ajedrez-basica';
 import { iaPokerCincoBasica, iaPokerCincoExperta } from './poker-cinco-basica';
 import { iaHoldemBasica, iaHoldemExperta } from './holdem-basica';
@@ -449,6 +450,11 @@ export const IAS = {
     facil: conErrores(iaPlakotoBasica, ERRORES_FACIL),
     normal: iaPlakotoBasica,
     dificil: iaPlakotoDificil,
+  },
+  fevga: {
+    facil: conErrores(iaFevgaBasica, ERRORES_FACIL),
+    normal: iaFevgaBasica,
+    dificil: iaFevgaDificil,
   },
   ajedrez: {
     facil: conErrores(iaAjedrezBasica, ERRORES_FACIL),

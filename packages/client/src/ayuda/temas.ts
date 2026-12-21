@@ -61,6 +61,10 @@ const TEMAS: Partial<Record<IdJuego, Readonly<Record<string, number>>>> = {
     accion: 1,
     jugada: 1,
   },
+  fevga: {
+    accion: 1,
+    jugada: 1,
+  },
   barbu: {
     apuesta: 1,
     'arriesga-poco': 1,

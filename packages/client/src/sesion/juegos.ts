@@ -279,6 +279,12 @@ import {
   type ConfigPlakoto,
   type EstadoPlakoto,
   type VistaPlakoto,
+  fevga,
+  CONFIG_FEVGA_POR_DEFECTO,
+  type AccionFevga,
+  type ConfigFevga,
+  type EstadoFevga,
+  type VistaFevga,
   ajedrez,
   CONFIG_AJEDREZ_POR_DEFECTO,
   RELOJ_AJEDREZ,
@@ -866,6 +872,7 @@ export type IdJuego =
   | 'damas'
   | 'backgammon'
   | 'plakoto'
+  | 'fevga'
   | 'ajedrez'
   | 'continental'
   | 'tamalou'
@@ -985,6 +992,7 @@ export const ID_JUEGOS: readonly IdJuego[] = [
   'damas',
   'backgammon',
   'plakoto',
+  'fevga',
   'ajedrez',
   'continental',
   'tamalou',
@@ -3139,6 +3147,24 @@ export const DEF_PLAKOTO: DefPlakoto = {
   },
 };
 
+export type DefFevga = DefJuego<ConfigFevga, EstadoFevga, AccionFevga, VistaFevga>;
+
+export const DEF_FEVGA: DefFevga = {
+  id: 'fevga',
+  nombre: T.menu.fevga,
+  juego: fevga,
+  configPorDefecto: CONFIG_FEVGA_POR_DEFECTO,
+  ia: IAS.fevga,
+  // Como el Backgammon: el fin de cada partida lo detiene la mesa.
+  pausaTras(antes, despues) {
+    if (despues.partidas.length > antes.partidas.length) return 0;
+    const jugada = despues.ultima;
+    if (jugada === null || jugada === antes.ultima) return 0;
+    if (jugada.asiento !== despues.asiento) return PAUSA_BACKGAMMON_MS;
+    return jugada.pasos.length === 0 ? PAUSA_BACKGAMMON_MS : 0;
+  },
+};
+
 export type DefAjedrez = DefJuego<ConfigAjedrez, EstadoAjedrez, AccionAjedrez, VistaAjedrez>;
 
 /** Tiempo para ver la jugada del rival. */
@@ -3407,6 +3433,7 @@ export const JUEGOS = {
   damas: DEF_DAMAS,
   backgammon: DEF_BACKGAMMON,
   plakoto: DEF_PLAKOTO,
+  fevga: DEF_FEVGA,
   ajedrez: DEF_AJEDREZ,
   continental: DEF_CONTINENTAL,
   tamalou: DEF_TAMALOU,

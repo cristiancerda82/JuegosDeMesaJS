@@ -2,6 +2,7 @@ import {
   VALOR_PIEZA,
   backgammon,
   plakoto,
+  fevga,
   CONFIG_BACKGAMMON_POR_DEFECTO,
   damas,
   molino,
@@ -641,6 +642,25 @@ test('Plakoto: atrapar y soltar como en el motor, y la madre vale 2', () => {
     { tipo: 'mover', pasos: [{ desde: 3, hasta: 1 }] },
   );
   expect(madre.partidas[0]).toMatchObject({ tipo: 'madre', puntos: 2 });
+});
+
+test('Fevga: la primera ficha y la barrera como en el motor', () => {
+  const E = T.ayuda.ejemplos.fevga;
+  expect(tablero.ejemplo('fevga', 'primera', 'tabla').filas).toEqual([
+    ['24/19 19/16', E.primera.vale],
+    ['24/19 24/21', E.primera.noVale],
+  ]);
+  expect(tablero.ejemplo('fevga', 'barrera', 'tabla').filas).toEqual([
+    [E.barrera.sinRival, E.barrera.noVale],
+    [E.barrera.conRival, E.barrera.vale],
+  ]);
+  // La segunda ficha también la rechaza la partida: con 5-3 al empezar solo hay un turno.
+  const r = fevga.crear({ puntos: 1 }, 'primera');
+  if (!r.ok) throw new Error(r.error);
+  const legales = fevga.accionesLegales({ ...r.valor, turno: 0, fase: 'mover', dados: [5, 3] }, 0);
+  expect(legales).toHaveLength(1);
+  const valor = tablero.ejemplo('fevga', 'valor', 'tabla');
+  expect(valor.filas.map((f) => f[1])).toEqual([1, 2].map((n) => T.ayuda.puntos(n)));
 });
 
 test('todos los ejemplos de tablero están comprobados', () => {

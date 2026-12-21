@@ -101,6 +101,7 @@
     ConfigDamas,
     ConfigBackgammon,
     ConfigPlakoto,
+    ConfigFevga,
     ConfigAjedrez,
     ConfigContinental,
     ConfigTamalou,
@@ -323,6 +324,7 @@
   let damasConfig: Editable<ConfigDamas> = $state({ ...JUEGOS.damas.configPorDefecto });
   let backgammonConfig: Editable<ConfigBackgammon> = $state({ salida: 'clasica', ...JUEGOS.backgammon.configPorDefecto });
   let plakotoConfig: Editable<ConfigPlakoto> = $state({ ...JUEGOS.plakoto.configPorDefecto });
+  let fevgaConfig: Editable<ConfigFevga> = $state({ ...JUEGOS.fevga.configPorDefecto });
   let ajedrezConfig: Editable<ConfigAjedrez> = $state({ variante: 'clasico', ...JUEGOS.ajedrez.configPorDefecto });
   let continentalConfig: Editable<ConfigContinental> = $state({ ...JUEGOS.continental.configPorDefecto });
   let tamalouConfig: Editable<ConfigTamalou> = $state({ ...JUEGOS.tamalou.configPorDefecto });
@@ -531,6 +533,7 @@
       damas: damasConfig,
       backgammon: backgammonConfig,
       plakoto: plakotoConfig,
+      fevga: fevgaConfig,
       ajedrez: ajedrezConfig,
       continental: continentalConfig,
       tamalou: tamalouConfig,
@@ -1007,6 +1010,15 @@
         {#each [1, 3, 5, 7] as const as p (p)}
           <label
             ><input type="radio" bind:group={plakotoConfig.puntos} value={p} data-testid="plakoto-puntos-{p}" />
+            {T.opciones.puntosMatchN(p)}</label
+          >
+        {/each}
+      </Eleccion>
+    {:else if juego === 'fevga'}
+      <Eleccion titulo={T.opciones.puntosMatch} testid="fevga-puntos">
+        {#each [1, 3, 5, 7] as const as p (p)}
+          <label
+            ><input type="radio" bind:group={fevgaConfig.puntos} value={p} data-testid="fevga-puntos-{p}" />
             {T.opciones.puntosMatchN(p)}</label
           >
         {/each}

@@ -57,6 +57,30 @@ export const TABLERO = {
       madre: 'Pinning your opponent’s mother',
     },
   },
+  fevga: {
+    primera: {
+      descripcion:
+        'At the start you roll a 5 and a 3, with all 15 checkers on your 24-point. These moves were checked with the engine.',
+      titulo: 'The first checker',
+      vale: 'Allowed: a single checker plays both dice',
+      noVale: 'Not allowed: a second checker would leave the 24',
+    },
+    barrera: {
+      descripcion:
+        'You have two checkers on each of your points 18 to 22, one on the 24 and the rest at home, and you roll a 1: 24/23 would make six points in a row on your opponent’s path. Checked with the engine.',
+      titulo: 'The six-point block',
+      sinRival: 'All your opponent’s checkers behind the block',
+      conRival: 'One of your opponent’s checkers ahead, on your 15-point',
+      vale: '24/23 is allowed',
+      noVale: '24/23 is not allowed',
+    },
+    valor: {
+      descripcion: 'What each game is worth depending on how it is won.',
+      titulo: 'Value of a game',
+      simple: 'Bearing off all, with your opponent having borne off some',
+      doble: 'Bearing off all before your opponent bears off any',
+    },
+  },
   damas: {
     mayoria: {
       descripcion:

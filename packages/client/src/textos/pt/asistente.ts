@@ -144,6 +144,7 @@ const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>>
     mover: 'mova as peças destacadas',
   },
   plakoto: { tirar: 'lance os dados', mover: 'mova as peças destacadas' },
+  fevga: { tirar: 'lance os dados', mover: 'mova as peças destacadas' },
   damas: { mover: 'jogue a peça destacada' },
   molino: {
     poner: 'coloque no ponto destacado',
@@ -293,6 +294,7 @@ const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> 
     mover: 'é a posição que melhor o deixa frente aos lances do adversário',
   },
   plakoto: { mover: 'é a posição que melhor o deixa frente aos lances do adversário' },
+  fevga: { mover: 'é a posição que melhor o deixa frente aos lances do adversário' },
   damas: { mover: 'é a que melhor o deixa olhando várias jogadas à frente' },
   molino: {
     poner: 'é a que melhor o deixa olhando várias jogadas à frente',
@@ -647,6 +649,10 @@ const ACCIONES_RIVAL_JUEGO: Partial<
     tirar: ['lança os dados'],
     mover: ['move as suas peças', 'procura prender as suas e não deixar peças sozinhas'],
   },
+  fevga: {
+    tirar: ['lança os dados'],
+    mover: ['move as suas peças', 'procura fechar-lhe o caminho e adiantar-se na corrida'],
+  },
   damas: { mover: ['move uma peça', 'procura capturar ou coroar'] },
   molino: {
     poner: ['coloca uma peça', 'procura um moinho ou fecha-lhe um'],
@@ -973,6 +979,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Gamão: faça pontos seguidos na sua casa, não deixe peças sozinhas ao alcance do adversário e corra quando for à frente na corrida. Dobre com vantagem clara e aceite se lhe restar uma em cada quatro.',
   plakoto:
     'Plakoto: prenda as peças do adversário perto do ponto de saída dele, não deixe peças sozinhas ao seu alcance e não deixe a sua mãe sozinha no ponto 24 enquanto o adversário lá puder chegar.',
+  fevga:
+    'Fevga: leve cedo a sua primeira peça até ao quadrante de saída do adversário, ocupe pontos seguidos à frente das peças dele para o travar (sem chegar a seis se ele não tiver nenhuma à frente) e não fique para trás na corrida.',
   ajedrez:
     'Xadrez: ocupe o centro, desenvolva as peças menores e faça o roque cedo. Antes de mover, veja o que o adversário ameaça e não deixe peças sem defesa.',
   continental:
