@@ -41,6 +41,22 @@ export const TABLERO = {
       nackgammon: 'Nackgammon',
     },
   },
+  plakoto: {
+    atrapar: {
+      descripcion:
+        'A checker of yours on the 10-point lands with a 3 on a single checker of your opponent’s on your 7-point, and later leaves with another 3. This was played with the engine.',
+      titulo: 'Pinning and releasing',
+      atrapa: 'It pins your opponent’s checker: the point is yours',
+      suelta: 'Your opponent’s checker is free again',
+    },
+    valor: {
+      descripcion: 'What each game is worth depending on how it is won.',
+      titulo: 'Value of a game',
+      simple: 'Bearing off all, with your opponent having borne off some',
+      doble: 'Bearing off all before your opponent bears off any',
+      madre: 'Pinning your opponent’s mother',
+    },
+  },
   damas: {
     mayoria: {
       descripcion:

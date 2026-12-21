@@ -1406,6 +1406,69 @@ export const PARTE11 = {
       ],
     },
   ],
+  plakoto: [
+    {
+      titulo: 'The goal',
+      texto: [
+        'Two players play on the Backgammon board, with 15 checkers each. At the start, each player has all 15 checkers on their 24-point, and moves them in the opposite direction to the other player towards their home board (points 1 to 6). The first to bear off all their checkers wins.',
+        'To start, each player rolls one die: the higher number starts and plays those two dice as their first roll. After that, two dice are rolled each turn.',
+      ],
+    },
+    {
+      titulo: 'Moving',
+      texto: [
+        'For each die you move a checker as many points as it shows; it can be the same checker twice. With doubles, the number is played four times. You must use as many dice as you can; if you can only use one, the higher. If you can’t move at all, you lose your turn.',
+        'You can’t land on a point with two or more of your opponent’s checkers, nor on one where your opponent has a checker pinning one of yours.',
+      ],
+    },
+    {
+      titulo: 'Pinning',
+      texto: [
+        'There is no hitting here. If you land on a point with a single checker of your opponent’s, you pin it: it stays under yours and can’t move, and the point is yours. You can add more of your checkers on top.',
+        'When your last checker leaves that point, your opponent’s checker is free again. A checker pinned far from home is a burden: it can’t move on and it stops its owner from bearing off.',
+      ],
+      ejemplo: 'atrapar',
+    },
+    {
+      titulo: 'The mother',
+      texto: [
+        'The mother is the last checker left alone on your 24-point, the one you start from. If your opponent pins it, you lose the game at once and it is worth 2 points. So it’s best not to leave it alone while your opponent’s checkers can still reach that point.',
+      ],
+    },
+    {
+      titulo: 'Bearing off',
+      texto: [
+        'When all 15 of your checkers are in your home board, pinned ones included, you can bear off the free ones: with a 4 you take a checker off the 4-point. With a die higher than your highest point, you take one off that point. A checker of yours pinned outside your home board stops you from bearing off.',
+      ],
+    },
+    {
+      titulo: 'Value of a game and the match',
+      texto: [
+        'A game is worth 1 point, or 2 if the loser hasn’t borne off any checker. Pinning your opponent’s mother is also worth 2. There is no doubling cube. Games are played until someone reaches the match points.',
+      ],
+      ejemplo: 'valor',
+    },
+    {
+      titulo: 'At the table',
+      texto: [
+        'Press “Roll”, then tap a marked checker and one of its destinations: each move uses a die, and the used dice fade. “Undo” takes back the last move. Once all the dice are used, the turn is played. Pinned checkers are drawn smaller, under the checker that pins them, and the mother carries a mark.',
+      ],
+    },
+    {
+      titulo: 'Tips',
+      texto: [
+        'Pinning one of your opponent’s checkers near their starting point is the best thing that can happen to you: it stays stuck for a long time. The other way round, don’t leave single checkers where your opponent can pin them.',
+        'Move your checkers off your 24-point early, but don’t leave the mother alone while your opponent can reach it.',
+      ],
+    },
+    {
+      titulo: 'A bit of history',
+      plegada: true,
+      texto: [
+        'Plakoto is one of the three games of Tavli, the way tables is played in Greece, together with Portes, which is almost Backgammon, and Fevga. Its name comes from “plakono”, to crush. Similar games, where a checker is pinned instead of hit, were already played in the Byzantine Empire and in Turkey, where it is called Mahbusa, and it isn’t clear which is the oldest.',
+      ],
+    },
+  ],
   ajedrez: [
     {
       titulo: 'The goal',

@@ -143,6 +143,7 @@ const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>>
     rechazar: 'recuse o dobro',
     mover: 'mova as peças destacadas',
   },
+  plakoto: { tirar: 'lance os dados', mover: 'mova as peças destacadas' },
   damas: { mover: 'jogue a peça destacada' },
   molino: {
     poner: 'coloque no ponto destacado',
@@ -291,6 +292,7 @@ const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> 
     rechazar: 'perderia mais jogando-a dobrada',
     mover: 'é a posição que melhor o deixa frente aos lances do adversário',
   },
+  plakoto: { mover: 'é a posição que melhor o deixa frente aos lances do adversário' },
   damas: { mover: 'é a que melhor o deixa olhando várias jogadas à frente' },
   molino: {
     poner: 'é a que melhor o deixa olhando várias jogadas à frente',
@@ -641,6 +643,10 @@ const ACCIONES_RIVAL_JUEGO: Partial<
     rechazar: ['recusa o dobro', 'vê-se perdido'],
     mover: ['move as suas peças', 'procura fazer pontos e não deixar peças sozinhas'],
   },
+  plakoto: {
+    tirar: ['lança os dados'],
+    mover: ['move as suas peças', 'procura prender as suas e não deixar peças sozinhas'],
+  },
   damas: { mover: ['move uma peça', 'procura capturar ou coroar'] },
   molino: {
     poner: ['coloca uma peça', 'procura um moinho ou fecha-lhe um'],
@@ -965,6 +971,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Damas: não deixe peças soltas, lembre-se de que capturar é obrigatório e que se escolhe a captura que leva mais peças; guarde os peões da sua última fila para o adversário não coroar.',
   backgammon:
     'Gamão: faça pontos seguidos na sua casa, não deixe peças sozinhas ao alcance do adversário e corra quando for à frente na corrida. Dobre com vantagem clara e aceite se lhe restar uma em cada quatro.',
+  plakoto:
+    'Plakoto: prenda as peças do adversário perto do ponto de saída dele, não deixe peças sozinhas ao seu alcance e não deixe a sua mãe sozinha no ponto 24 enquanto o adversário lá puder chegar.',
   ajedrez:
     'Xadrez: ocupe o centro, desenvolva as peças menores e faça o roque cedo. Antes de mover, veja o que o adversário ameaça e não deixe peças sem defesa.',
   continental:

@@ -60,6 +60,7 @@
         fuera={[0, 0]}
         colores={['blanca', 'negra']}
         dados={m.dados}
+        atrapadas={m.atrapadas ?? []}
         nombreDe={() => ''}
         soloVer
       />

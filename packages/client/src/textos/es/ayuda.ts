@@ -48,6 +48,7 @@ export const AYUDA = {
     molino: 'Cómo se juega al Molino',
     damas: 'Cómo se juega a las Damas',
     backgammon: 'Cómo se juega al Backgammon',
+    plakoto: 'Cómo se juega al Plakoto',
     ajedrez: 'Cómo se juega al Ajedrez',
     continental: 'Cómo se juega al Continental',
     tamalou: 'Cómo se juega al Tamalou',
@@ -5790,6 +5791,70 @@ export const AYUDA = {
       plegada: true,
       texto: [
         'Los juegos de carreras con dados son de los más antiguos que se conocen: hace casi 5.000 años ya se jugaban en Mesopotamia. Los romanos jugaban a la tabula, y en la Edad Media el juego de las tablas se describe en el libro de juegos de Alfonso X. El cubo de doblar se inventó en Nueva York en los años veinte del siglo XX, y con él llegaron los matches y los torneos.',
+      ],
+    },
+  ],
+
+  plakoto: [
+    {
+      titulo: 'El objetivo',
+      texto: [
+        'Se juega entre dos en el tablero del Backgammon, con 15 fichas cada uno. Al empezar, cada jugador tiene sus 15 fichas en su punto 24, y las mueve en sentido contrario al otro hasta su casa (los puntos 1 a 6). Gana quien saca antes todas sus fichas del tablero.',
+        'Para empezar, cada uno tira un dado: empieza quien saca más y juega como primera tirada esos dos dados. Después, en cada turno se tiran dos dados.',
+      ],
+    },
+    {
+      titulo: 'Mover',
+      texto: [
+        'Por cada dado se mueve una ficha tantos puntos como marca; puede ser la misma ficha dos veces. Con dobles, el número se juega cuatro veces. Hay que usar todos los dados que se pueda; si solo se puede usar uno, el mayor. Si no se puede mover nada, se pierde el turno.',
+        'No se puede caer en un punto con dos o más fichas del rival, ni en uno donde el rival tiene una ficha atrapando a otra tuya.',
+      ],
+    },
+    {
+      titulo: 'Atrapar',
+      texto: [
+        'Aquí no se come. Si caes en un punto con una sola ficha del rival, la atrapas: se queda debajo de la tuya y no puede moverse, y el punto es tuyo. Puedes poner más fichas tuyas encima.',
+        'Cuando la última ficha tuya se va de ese punto, la del rival queda libre. Una ficha atrapada lejos de su casa es un lastre: no puede avanzar y no deja sacar fichas a su dueño.',
+      ],
+      ejemplo: 'atrapar',
+    },
+    {
+      titulo: 'La madre',
+      texto: [
+        'La madre es la última ficha que te queda sola en tu punto 24, el de salida. Si el rival la atrapa, pierdes la partida en el acto y vale 2 puntos. Por eso no conviene dejarla sola mientras las fichas del rival puedan llegar a ese punto.',
+      ],
+    },
+    {
+      titulo: 'Sacar fichas',
+      texto: [
+        'Cuando tienes las 15 fichas en tu casa, también las atrapadas, puedes sacar las libres: con un 4 sacas una ficha del punto 4. Con un dado mayor que tu punto más alto, sacas una de ese punto. Una ficha tuya atrapada fuera de casa no te deja sacar.',
+      ],
+    },
+    {
+      titulo: 'Valor de la partida y el match',
+      texto: [
+        'La partida vale 1 punto, o 2 si el rival no ha sacado ninguna ficha. Atrapar la madre del rival también vale 2. No hay cubo de doblar. Se juegan partidas hasta que alguien llega a los puntos del match.',
+      ],
+      ejemplo: 'valor',
+    },
+    {
+      titulo: 'En la mesa',
+      texto: [
+        'Pulsa «Tirar» y después toca una ficha marcada y uno de sus destinos: cada movimiento usa un dado, y los dados usados se atenúan. «Deshacer» devuelve el último movimiento. Al usar todos los dados, el turno se juega solo. Las fichas atrapadas se ven más pequeñas, debajo de la que las atrapa, y la madre lleva una marca.',
+      ],
+    },
+    {
+      titulo: 'Consejos',
+      texto: [
+        'Atrapar una ficha del rival cerca de su punto de salida es lo mejor que puede pasarte: se queda sin avanzar mucho tiempo. Al revés, no dejes fichas solas donde el rival pueda atraparlas.',
+        'Saca pronto las fichas de tu punto 24, pero no dejes la madre sola cuando el rival pueda alcanzarla.',
+      ],
+    },
+    {
+      titulo: 'Un poco de historia',
+      plegada: true,
+      texto: [
+        'El Plakoto es uno de los tres juegos del Tavli, la forma en que se juega a las tablas en Grecia, junto con el Portes, que es casi el Backgammon, y el Fevga. Su nombre viene de «plakono», aplastar. Juegos parecidos, en los que la ficha se atrapa en vez de comerse, se jugaban ya en el Imperio bizantino y en Turquía, donde se llama Mahbusa, y no se sabe bien cuál es el más antiguo.',
       ],
     },
   ],

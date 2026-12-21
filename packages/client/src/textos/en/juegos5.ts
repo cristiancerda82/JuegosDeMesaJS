@@ -858,6 +858,39 @@ export const JUEGOS5 = {
     puntos: (n: number) => plural(n, 'point', 'points'),
     clasificacion: 'Match points',
   },
+  plakoto: {
+    tablero: 'Plakoto board',
+    punto: (
+      p: number,
+      n: number,
+      de: 'tuyas' | 'rival' | null,
+      atrapada: 'tuya' | 'rival' | null,
+      madre: boolean,
+    ) => {
+      let texto = `point ${p}: ${de === null ? 'empty' : `${plural(n, 'checker', 'checkers')} ${de === 'tuyas' ? 'of yours' : 'of your opponent’s'}`}`;
+      if (atrapada !== null)
+        texto += `, pinning one ${atrapada === 'tuya' ? 'of yours' : 'of your opponent’s'}`;
+      if (madre) texto += ' (the mother)';
+      return texto;
+    },
+    tuTurnoTirar: 'Your turn: roll the dice',
+    atrapa: (quien: string, propio: boolean, n: number) =>
+      `${propio ? 'You pin' : `${quien} pins`} ${plural(n, 'checker', 'checkers')}`,
+    suelta: (quien: string, propio: boolean, n: number) =>
+      `${propio ? 'You release' : `${quien} releases`} ${plural(n, 'checker', 'checkers')}`,
+    ganaPartida: (quien: string, propio: boolean, tipo: string, puntos: number) => {
+      const p = plural(puntos, 'point', 'points');
+      if (tipo === 'madre') {
+        return propio
+          ? `You pin your opponent’s mother and win the game: ${p}`
+          : `${quien} pins your mother and wins the game: ${p}`;
+      }
+      if (tipo === 'doble') {
+        return `${propio ? 'You win' : `${quien} wins`} double: ${propio ? 'your opponent hasn’t' : 'you haven’t'} borne off any checker (${p})`;
+      }
+      return `${propio ? 'You win' : `${quien} wins`} the game: ${p}`;
+    },
+  },
   ajedrez: {
     tablero: 'Chessboard',
     letras: { R: 'K', D: 'Q', T: 'R', A: 'B', C: 'N' },
@@ -1124,6 +1157,7 @@ export const JUEGOS5 = {
   | 'molino'
   | 'damas'
   | 'backgammon'
+  | 'plakoto'
   | 'ajedrez'
   | 'continental'
   | 'tamalou'

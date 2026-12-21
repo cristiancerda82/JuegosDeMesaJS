@@ -273,6 +273,12 @@ import {
   type ConfigBackgammon,
   type EstadoBackgammon,
   type VistaBackgammon,
+  plakoto,
+  CONFIG_PLAKOTO_POR_DEFECTO,
+  type AccionPlakoto,
+  type ConfigPlakoto,
+  type EstadoPlakoto,
+  type VistaPlakoto,
   ajedrez,
   CONFIG_AJEDREZ_POR_DEFECTO,
   RELOJ_AJEDREZ,
@@ -859,6 +865,7 @@ export type IdJuego =
   | 'molino'
   | 'damas'
   | 'backgammon'
+  | 'plakoto'
   | 'ajedrez'
   | 'continental'
   | 'tamalou'
@@ -977,6 +984,7 @@ export const ID_JUEGOS: readonly IdJuego[] = [
   'molino',
   'damas',
   'backgammon',
+  'plakoto',
   'ajedrez',
   'continental',
   'tamalou',
@@ -3113,6 +3121,24 @@ export const DEF_BACKGAMMON: DefBackgammon = {
   },
 };
 
+export type DefPlakoto = DefJuego<ConfigPlakoto, EstadoPlakoto, AccionPlakoto, VistaPlakoto>;
+
+export const DEF_PLAKOTO: DefPlakoto = {
+  id: 'plakoto',
+  nombre: T.menu.plakoto,
+  juego: plakoto,
+  configPorDefecto: CONFIG_PLAKOTO_POR_DEFECTO,
+  ia: IAS.plakoto,
+  // Como el Backgammon: el fin de cada partida lo detiene la mesa.
+  pausaTras(antes, despues) {
+    if (despues.partidas.length > antes.partidas.length) return 0;
+    const jugada = despues.ultima;
+    if (jugada === null || jugada === antes.ultima) return 0;
+    if (jugada.asiento !== despues.asiento) return PAUSA_BACKGAMMON_MS;
+    return jugada.pasos.length === 0 ? PAUSA_BACKGAMMON_MS : 0;
+  },
+};
+
 export type DefAjedrez = DefJuego<ConfigAjedrez, EstadoAjedrez, AccionAjedrez, VistaAjedrez>;
 
 /** Tiempo para ver la jugada del rival. */
@@ -3380,6 +3406,7 @@ export const JUEGOS = {
   molino: DEF_MOLINO,
   damas: DEF_DAMAS,
   backgammon: DEF_BACKGAMMON,
+  plakoto: DEF_PLAKOTO,
   ajedrez: DEF_AJEDREZ,
   continental: DEF_CONTINENTAL,
   tamalou: DEF_TAMALOU,

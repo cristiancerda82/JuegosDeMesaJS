@@ -143,6 +143,7 @@ const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>>
     rechazar: 'decline the double',
     mover: 'move the highlighted checkers',
   },
+  plakoto: { tirar: 'roll the dice', mover: 'move the highlighted checkers' },
   damas: { mover: 'play the highlighted piece' },
   molino: {
     poner: 'place on the highlighted point',
@@ -291,6 +292,7 @@ const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> 
     rechazar: 'you would lose more playing it doubled',
     mover: 'it leaves you best placed against your opponent’s rolls',
   },
+  plakoto: { mover: 'it leaves you best placed against your opponent’s rolls' },
   damas: { mover: 'it leaves you best placed, looking several moves ahead' },
   molino: {
     poner: 'it leaves you best placed, looking several moves ahead',
@@ -650,6 +652,10 @@ const ACCIONES_RIVAL_JUEGO: Partial<
     rechazar: ['declines the double', 'they think they are lost'],
     mover: ['moves their checkers', 'they want to make points and avoid single checkers'],
   },
+  plakoto: {
+    tirar: ['rolls the dice'],
+    mover: ['moves their checkers', 'they want to pin yours and avoid single checkers'],
+  },
   damas: { mover: ['moves a piece', 'they are after a capture or a crown'] },
   molino: {
     poner: ['places a piece', 'they are after a mill or blocking one of yours'],
@@ -975,6 +981,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Draughts: don’t leave loose pieces, remember that capturing is compulsory and you must take the biggest capture; keep the men on your back row so your opponent can’t crown.',
   backgammon:
     'Backgammon: make points in a row in your home board, don’t leave single checkers within your opponent’s reach, and run when you are ahead in the race. Double with a clear advantage and accept if you still have one chance in four.',
+  plakoto:
+    'Plakoto: pin your opponent’s checkers near their starting point, don’t leave single checkers within their reach and don’t leave your mother alone on the 24-point while your opponent can get there.',
   ajedrez:
     'Chess: take the centre, develop your minor pieces and castle early. Before moving, check what your opponent threatens and don’t leave pieces undefended.',
   continental:

@@ -14,6 +14,10 @@ import {
   puntosMano,
   puntosVictoria,
   posicionInicialBackgammon,
+  plakoto,
+  puntosVictoriaPlakoto,
+  type EstadoPlakoto,
+  type PasoPlakoto,
   puestasMatador,
   ponerEnTren,
   puestasTren,
@@ -392,6 +396,56 @@ export function filasSalidas(): [string, string][] {
   return filas;
 }
 
+/**
+ * El ejemplo de atrapar y soltar del Plakoto: el asiento 0 tiene una ficha en su 10 y el rival una
+ * sola en su 18 (el 7 del asiento 0). Con 3-1, 10/7 la atrapa; más tarde, con 3-2, 7/4 la suelta.
+ */
+export const ATRAPAR_PLAKOTO = [
+  {
+    dados: [3, 1],
+    pasos: [
+      { desde: 10, hasta: 7 },
+      { desde: 6, hasta: 5 },
+    ],
+  },
+  {
+    dados: [3, 2],
+    pasos: [
+      { desde: 7, hasta: 4 },
+      { desde: 6, hasta: 4 },
+    ],
+  },
+] as const satisfies readonly { dados: readonly number[]; pasos: readonly PasoPlakoto[] }[];
+
+/** Las dos jugadas del ejemplo hechas con el motor: lo que atrapó y soltó cada una. */
+export function atraparPlakoto(): { notacion: string; atrapo: number[]; solto: number[] }[] {
+  const r = plakoto.crear({ puntos: 1 }, 'atrapar');
+  if (!r.ok) throw new Error(r.error);
+  const puntos = new Array<number>(24).fill(0);
+  puntos[9] = 1;
+  puntos[5] = 14;
+  puntos[6] = -1;
+  puntos[23] = -14;
+  let e: EstadoPlakoto = {
+    ...r.valor,
+    puntos,
+    atrapadas: new Array<null>(24).fill(null),
+    fuera: [0, 0],
+  };
+  return ATRAPAR_PLAKOTO.map(({ dados, pasos }) => {
+    e = { ...e, turno: 0, fase: 'mover', dados };
+    e = plakoto.transicion(e, 0, { tipo: 'mover', pasos });
+    const u = e.ultima!;
+    return {
+      notacion: u.pasos
+        .map((p) => `${p.desde}/${p.hasta}${u.atrapo.includes(p.hasta) ? '*' : ''}`)
+        .join(' '),
+      atrapo: [...u.atrapo],
+      solto: [...u.solto],
+    };
+  });
+}
+
 /** Las filas del ejemplo: «1.» y «e4 e5», con las letras del idioma. */
 function filasPastor(): [string, string][] {
   const notas = partidaPastor().jugadas.map((j) => notacionAjedrez(j.notacion, T.ajedrez.letras));
@@ -450,6 +504,27 @@ export const TABLERO: Partial<Record<IdJuego, EjemplosJuego>> = {
       descripcion: E.backgammon.salidas.descripcion,
       titulo: E.backgammon.salidas.titulo,
       filas: filasSalidas(),
+    },
+  },
+  plakoto: {
+    atrapar: {
+      tipo: 'tabla',
+      descripcion: E.plakoto.atrapar.descripcion,
+      titulo: E.plakoto.atrapar.titulo,
+      filas: atraparPlakoto().map((j): [string, string] => [
+        j.notacion,
+        j.atrapo.length > 0 ? E.plakoto.atrapar.atrapa : E.plakoto.atrapar.suelta,
+      ]),
+    },
+    valor: {
+      tipo: 'tabla',
+      descripcion: E.plakoto.valor.descripcion,
+      titulo: E.plakoto.valor.titulo,
+      filas: [
+        [E.plakoto.valor.simple, T.ayuda.puntos(puntosVictoriaPlakoto('simple'))],
+        [E.plakoto.valor.doble, T.ayuda.puntos(puntosVictoriaPlakoto('doble'))],
+        [E.plakoto.valor.madre, T.ayuda.puntos(puntosVictoriaPlakoto('madre'))],
+      ],
     },
   },
   damas: {

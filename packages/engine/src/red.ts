@@ -98,6 +98,7 @@ import { CONFIG_REVERSI_POR_DEFECTO, reversi } from './juegos/reversi';
 import { CONFIG_MOLINO_POR_DEFECTO, molino } from './juegos/molino';
 import { CONFIG_DAMAS_POR_DEFECTO, damas } from './juegos/damas';
 import { CONFIG_BACKGAMMON_POR_DEFECTO, backgammon } from './juegos/backgammon';
+import { CONFIG_PLAKOTO_POR_DEFECTO, plakoto } from './juegos/plakoto';
 import { CONFIG_AJEDREZ_POR_DEFECTO, ajedrez, RELOJ_AJEDREZ } from './juegos/ajedrez';
 import { CONFIG_CONTINENTAL_POR_DEFECTO, continental } from './juegos/continental';
 import { CONFIG_TAMALOU_POR_DEFECTO, tamalou } from './juegos/tamalou';
@@ -214,6 +215,7 @@ export const IDS_JUEGOS_EN_RED = [
   'molino',
   'damas',
   'backgammon',
+  'plakoto',
   'ajedrez',
   'continental',
   'tamalou',
@@ -374,6 +376,7 @@ export const JUEGOS_EN_RED: Readonly<Record<IdJuegoRed, JuegoEnRed>> = {
   molino: entrada(molino, IAS.molino, CONFIG_MOLINO_POR_DEFECTO),
   damas: entrada(damas, IAS.damas, CONFIG_DAMAS_POR_DEFECTO),
   backgammon: entrada(backgammon, IAS.backgammon, CONFIG_BACKGAMMON_POR_DEFECTO),
+  plakoto: entrada(plakoto, IAS.plakoto, CONFIG_PLAKOTO_POR_DEFECTO),
   ajedrez: entrada(ajedrez, IAS.ajedrez, CONFIG_AJEDREZ_POR_DEFECTO, null, RELOJ_AJEDREZ),
   continental: entrada(continental, IAS.continental, CONFIG_CONTINENTAL_POR_DEFECTO),
   tamalou: entrada(tamalou, IAS.tamalou, CONFIG_TAMALOU_POR_DEFECTO),

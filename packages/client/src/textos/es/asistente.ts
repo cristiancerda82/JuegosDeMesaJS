@@ -143,6 +143,7 @@ const ACCIONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>>
     rechazar: 'rechaza el doble',
     mover: 'mueve las fichas resaltadas',
   },
+  plakoto: { tirar: 'tira los dados', mover: 'mueve las fichas resaltadas' },
   damas: { mover: 'juega la pieza resaltada' },
   molino: {
     poner: 'pon en el punto resaltado',
@@ -291,6 +292,7 @@ const RAZONES_JUEGO: Partial<Record<IdJuego, Readonly<Record<string, string>>>> 
     rechazar: 'perderías más jugándola doblada',
     mover: 'es la posición que mejor te deja frente a las tiradas del rival',
   },
+  plakoto: { mover: 'es la posición que mejor te deja frente a las tiradas del rival' },
   damas: { mover: 'es la que mejor te deja mirando varias jugadas por delante' },
   molino: {
     poner: 'es la que mejor te deja mirando varias jugadas por delante',
@@ -643,6 +645,10 @@ const ACCIONES_RIVAL_JUEGO: Partial<
     rechazar: ['rechaza el doble', 'se ve perdido'],
     mover: ['mueve sus fichas', 'busca hacer puntos y no dejar fichas solas'],
   },
+  plakoto: {
+    tirar: ['tira los dados'],
+    mover: ['mueve sus fichas', 'busca atrapar las tuyas y no dejar fichas solas'],
+  },
   damas: { mover: ['mueve una pieza', 'busca capturar o coronar'] },
   molino: {
     poner: ['pone una ficha', 'busca un molino o te cierra uno'],
@@ -967,6 +973,8 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
     'Damas: no dejes piezas sueltas, recuerda que capturar es obligatorio y que se elige la captura que más piezas se lleva; guarda los peones de tu última fila para que el rival no corone.',
   backgammon:
     'Backgammon: haz puntos seguidos en tu casa, no dejes fichas solas al alcance del rival y corre cuando vayas por delante en la carrera. Dobla con ventaja clara y acepta si te queda una de cada cuatro.',
+  plakoto:
+    'Plakoto: atrapa las fichas del rival cerca de su salida, no dejes fichas solas a su alcance y no dejes tu madre sola en el punto 24 mientras el rival pueda llegar.',
   ajedrez:
     'Ajedrez: ocupa el centro, saca las piezas menores y enroca pronto. Antes de mover, mira qué amenaza el rival y no dejes piezas sin defender.',
   continental:

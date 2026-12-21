@@ -837,6 +837,40 @@ export const JUEGOS5 = {
     puntos: (n: number) => (n === 1 ? '1 ponto' : `${n} pontos`),
     clasificacion: 'Pontos do match',
   },
+  plakoto: {
+    tablero: 'Tabuleiro do Plakoto',
+    punto: (
+      p: number,
+      n: number,
+      de: 'tuyas' | 'rival' | null,
+      atrapada: 'tuya' | 'rival' | null,
+      madre: boolean,
+    ) => {
+      const pecas = n === 1 ? '1 peça' : `${n} peças`;
+      let texto = `ponto ${p}: ${de === null ? 'vazio' : `${pecas} ${de === 'tuyas' ? 'suas' : 'do adversário'}`}`;
+      if (atrapada !== null)
+        texto += `, prendendo uma ${atrapada === 'tuya' ? 'sua' : 'do adversário'}`;
+      if (madre) texto += ' (a mãe)';
+      return texto;
+    },
+    tuTurnoTirar: 'Sua vez: lance os dados',
+    atrapa: (quien: string, propio: boolean, n: number) =>
+      `${propio ? 'Prende' : `${quien} prende`} ${n === 1 ? 'uma peça' : `${n} peças`}`,
+    suelta: (quien: string, propio: boolean, n: number) =>
+      `${propio ? 'Solta' : `${quien} solta`} ${n === 1 ? 'uma peça' : `${n} peças`}`,
+    ganaPartida: (quien: string, propio: boolean, tipo: string, puntos: number) => {
+      const p = puntos === 1 ? '1 ponto' : `${puntos} pontos`;
+      if (tipo === 'madre') {
+        return propio
+          ? `Prende a mãe do adversário e ganha a partida: ${p}`
+          : `${quien} prende a sua mãe e ganha a partida: ${p}`;
+      }
+      if (tipo === 'doble') {
+        return `${propio ? 'Ganha' : `${quien} ganha`} a dobrar: ${propio ? 'o adversário não tirou' : 'não tirou'} nenhuma peça (${p})`;
+      }
+      return `${propio ? 'Ganha' : `${quien} ganha`} a partida: ${p}`;
+    },
+  },
   ajedrez: {
     tablero: 'Tabuleiro de xadrez',
     letras: { R: 'R', D: 'D', T: 'T', A: 'B', C: 'C' },
@@ -1094,6 +1128,7 @@ export const JUEGOS5 = {
   | 'molino'
   | 'damas'
   | 'backgammon'
+  | 'plakoto'
   | 'ajedrez'
   | 'continental'
   | 'tamalou'

@@ -100,6 +100,7 @@
     ConfigMolino,
     ConfigDamas,
     ConfigBackgammon,
+    ConfigPlakoto,
     ConfigAjedrez,
     ConfigContinental,
     ConfigTamalou,
@@ -321,6 +322,7 @@
   let molinoConfig: Editable<ConfigMolino> = $state({ ...JUEGOS.molino.configPorDefecto });
   let damasConfig: Editable<ConfigDamas> = $state({ ...JUEGOS.damas.configPorDefecto });
   let backgammonConfig: Editable<ConfigBackgammon> = $state({ salida: 'clasica', ...JUEGOS.backgammon.configPorDefecto });
+  let plakotoConfig: Editable<ConfigPlakoto> = $state({ ...JUEGOS.plakoto.configPorDefecto });
   let ajedrezConfig: Editable<ConfigAjedrez> = $state({ variante: 'clasico', ...JUEGOS.ajedrez.configPorDefecto });
   let continentalConfig: Editable<ConfigContinental> = $state({ ...JUEGOS.continental.configPorDefecto });
   let tamalouConfig: Editable<ConfigTamalou> = $state({ ...JUEGOS.tamalou.configPorDefecto });
@@ -528,6 +530,7 @@
       molino: molinoConfig,
       damas: damasConfig,
       backgammon: backgammonConfig,
+      plakoto: plakotoConfig,
       ajedrez: ajedrezConfig,
       continental: continentalConfig,
       tamalou: tamalouConfig,
@@ -999,6 +1002,15 @@
       <Interruptor titulo={T.opciones.cubo} descripcion={T.opciones.cuboDesc}>
         <input type="checkbox" role="switch" bind:checked={backgammonConfig.cubo} data-testid="opcion-cubo" />
       </Interruptor>
+    {:else if juego === 'plakoto'}
+      <Eleccion titulo={T.opciones.puntosMatch} testid="plakoto-puntos">
+        {#each [1, 3, 5, 7] as const as p (p)}
+          <label
+            ><input type="radio" bind:group={plakotoConfig.puntos} value={p} data-testid="plakoto-puntos-{p}" />
+            {T.opciones.puntosMatchN(p)}</label
+          >
+        {/each}
+      </Eleccion>
     {:else if juego === 'damas'}
       <Eleccion titulo={T.opciones.variante} testid="damas-variante">
         <label

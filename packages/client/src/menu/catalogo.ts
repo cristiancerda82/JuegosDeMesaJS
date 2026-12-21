@@ -382,6 +382,7 @@ export const CATALOGO: Readonly<Record<IdJuego, EntradaCatalogo>> = {
   molino: entradaTablero('tablero', T.menu.molinoDesc, 'molino'),
   damas: entradaTablero('tablero', T.menu.damasDesc, 'damas'),
   backgammon: entradaTablero('tablero', T.menu.backgammonDesc, 'backgammon'),
+  plakoto: entradaTablero('tablero', T.menu.plakotoDesc, 'plakoto'),
   ajedrez: entradaTablero('tablero', T.menu.ajedrezDesc, 'ajedrez'),
 
   // ── Dados ──
@@ -448,6 +449,7 @@ const OTROS_NOMBRES: Partial<Record<IdJuego, readonly string[]>> = {
   poquerDados: ['Dados de póquer', 'Poker dice', 'Dados de pôquer'],
   generala: ['Yacht'],
   backgammon: ['Nackgammon'],
+  plakoto: ['Tavli', 'Πλακωτό'],
   ajedrez: ['960', 'Aleatorio', 'Random', 'Aleatório'],
   dudo: ['Dados mentirosos', "Liar's dice", 'Dado mentiroso'],
   farkle: ['Diez mil', 'Zilch', 'Dez mil', '10.000'],

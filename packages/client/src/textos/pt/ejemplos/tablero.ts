@@ -40,6 +40,22 @@ export const TABLERO = {
       nackgammon: 'Nackgammon',
     },
   },
+  plakoto: {
+    atrapar: {
+      descripcion:
+        'Uma peça sua do ponto 10 cai com um 3 sobre uma peça sozinha do adversário no seu ponto 7 e, mais tarde, sai com outro 3. Esta jogada foi jogada com o motor.',
+      titulo: 'Prender e soltar',
+      atrapa: 'Prende a peça do adversário: o ponto é seu',
+      suelta: 'A peça do adversário fica livre',
+    },
+    valor: {
+      descripcion: 'O que vale cada partida conforme se ganha.',
+      titulo: 'Valor da partida',
+      simple: 'Tirar todas, tendo o adversário tirado alguma',
+      doble: 'Tirar todas sem que o adversário tenha tirado nenhuma',
+      madre: 'Prender a mãe do adversário',
+    },
+  },
   damas: {
     mayoria: {
       descripcion:

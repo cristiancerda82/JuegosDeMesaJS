@@ -22,6 +22,7 @@ export type IdJuegoTablero =
   | 'molino'
   | 'damas'
   | 'backgammon'
+  | 'plakoto'
   | 'ajedrez';
 
 /** Una miniatura: una rejilla con fichas, una línea de fichas de dominó o unos dados. */
@@ -44,6 +45,8 @@ export interface MiniaturaBackgammon {
   /** Fichas por punto (índices 1 a 24) desde el lado de las blancas: positivas las blancas. */
   readonly puntos: readonly number[];
   readonly dados: readonly number[];
+  /** Fichas atrapadas por punto, como en la mesa del Plakoto: 1 blanca, −1 negra. */
+  readonly atrapadas?: readonly number[];
 }
 
 export interface MiniaturaMolino {
@@ -168,6 +171,29 @@ function backgammon(): MiniaturaBackgammon {
   return { tipo: 'backgammon', puntos, dados: [6, 5] };
 }
 
+function plakoto(): MiniaturaBackgammon {
+  // Las blancas han salido de su 24 y una atrapa a una negra en su punto 4.
+  const puntos = new Array<number>(25).fill(0);
+  const atrapadas = new Array<number>(25).fill(0);
+  for (const [p, n] of [
+    [24, 10],
+    [19, 2],
+    [13, 2],
+    [4, 1],
+  ] as const) {
+    puntos[p] = n;
+  }
+  for (const [p, n] of [
+    [24, 10],
+    [17, 2],
+    [11, 2],
+  ] as const) {
+    puntos[25 - p] = -n;
+  }
+  atrapadas[4] = -1;
+  return { tipo: 'backgammon', puntos, dados: [5, 3], atrapadas };
+}
+
 function ajedrez(): MiniaturaAjedrez {
   // Una apertura italiana: 1. e4 e5 2. Cf3 Cc6 3. Ac4 Ac5.
   const tablero = new Array<number>(64).fill(0);
@@ -226,6 +252,7 @@ export const MINIATURAS: Readonly<Record<IdJuegoTablero, Miniatura>> = {
   molino: molino(),
   damas: damas(),
   backgammon: backgammon(),
+  plakoto: plakoto(),
   ajedrez: ajedrez(),
   // Tres cincos: camino de la generala.
   generala: { tipo: 'dados', valores: [5, 5, 5] },

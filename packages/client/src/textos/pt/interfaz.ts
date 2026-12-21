@@ -132,6 +132,9 @@ export const INTERFAZ = {
     backgammon: 'Gamão',
     backgammonDesc:
       'O clássico de dados e peças: leve as suas 15 peças para casa e tire-as antes do adversário, com o cubo para dobrar a aposta.',
+    plakoto: 'Plakoto',
+    plakotoDesc:
+      'O gamão grego: aqui não se come, prende-se. Deixe as peças do adversário presas debaixo das suas e cuide da sua mãe, a última peça do seu ponto de saída.',
     ajedrez: 'Xadrez',
     ajedrezDesc:
       'O rei dos jogos de tabuleiro: roque, captura en passant e promoção, com relógio opcional, desfazer contra a IA e a partida anotada.',

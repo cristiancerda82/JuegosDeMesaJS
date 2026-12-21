@@ -1406,6 +1406,69 @@ export const PARTE11 = {
       ],
     },
   ],
+  plakoto: [
+    {
+      titulo: 'O objetivo',
+      texto: [
+        'Joga-se entre dois no tabuleiro do Gamão, com 15 peças cada um. No início, cada jogador tem as suas 15 peças no seu ponto 24 e move-as no sentido contrário ao outro até a sua casa (os pontos 1 a 6). Ganha quem tirar primeiro todas as suas peças do tabuleiro.',
+        'Para começar, cada um lança um dado: começa quem tirar mais e joga como primeiro lance esses dois dados. Depois, em cada vez lançam-se dois dados.',
+      ],
+    },
+    {
+      titulo: 'Mover',
+      texto: [
+        'Por cada dado move-se uma peça tantos pontos quantos marca; pode ser a mesma peça duas vezes. Com duplos, o número joga-se quatro vezes. É preciso usar todos os dados que se puder; se só se puder usar um, o maior. Se não puder mover nada, perde a vez.',
+        'Não se pode cair num ponto com duas ou mais peças do adversário, nem num ponto onde o adversário tem uma peça prendendo uma sua.',
+      ],
+    },
+    {
+      titulo: 'Prender',
+      texto: [
+        'Aqui não se come. Se cair num ponto com uma só peça do adversário, prende-a: fica debaixo da sua e não pode mover-se, e o ponto é seu. Pode pôr mais peças suas por cima.',
+        'Quando a sua última peça sai desse ponto, a do adversário fica livre. Uma peça presa longe da sua casa é um peso: não pode avançar e não deixa o seu dono tirar peças.',
+      ],
+      ejemplo: 'atrapar',
+    },
+    {
+      titulo: 'A mãe',
+      texto: [
+        'A mãe é a última peça que lhe resta sozinha no seu ponto 24, o de saída. Se o adversário a prender, perde a partida na hora e vale 2 pontos. Por isso, não convém deixá-la sozinha enquanto as peças do adversário puderem chegar a esse ponto.',
+      ],
+    },
+    {
+      titulo: 'Tirar peças',
+      texto: [
+        'Quando tiver as 15 peças na sua casa, também as presas, pode tirar as livres: com um 4 tira uma peça do ponto 4. Com um dado maior do que o seu ponto mais alto, tira uma desse ponto. Uma peça sua presa fora de casa não o deixa tirar.',
+      ],
+    },
+    {
+      titulo: 'Valor da partida e o match',
+      texto: [
+        'A partida vale 1 ponto, ou 2 se o adversário não tirou nenhuma peça. Prender a mãe do adversário também vale 2. Não há cubo de dobrar. Jogam-se partidas até que alguém chegue aos pontos do match.',
+      ],
+      ejemplo: 'valor',
+    },
+    {
+      titulo: 'Na mesa',
+      texto: [
+        'Toque em «Lançar» e depois numa peça marcada e num dos seus destinos: cada movimento usa um dado, e os dados usados ficam esbatidos. «Desfazer» desfaz o último movimento. Ao usar todos os dados, a vez joga-se sozinha. As peças presas veem-se mais pequenas, debaixo da que as prende, e a mãe leva uma marca.',
+      ],
+    },
+    {
+      titulo: 'Dicas',
+      texto: [
+        'Prender uma peça do adversário perto do seu ponto de saída é o melhor que lhe pode acontecer: fica muito tempo sem avançar. Ao contrário, não deixe peças sozinhas onde o adversário as possa prender.',
+        'Tire cedo as peças do seu ponto 24, mas não deixe a mãe sozinha quando o adversário a puder alcançar.',
+      ],
+    },
+    {
+      titulo: 'Um pouco de história',
+      plegada: true,
+      texto: [
+        'O Plakoto é um dos três jogos do Tavli, a forma como se joga às tábulas na Grécia, junto com o Portes, que é quase o Gamão, e o Fevga. O nome vem de «plakono», esmagar. Jogos parecidos, em que a peça se prende em vez de ser comida, já se jogavam no Império Bizantino e na Turquia, onde se chama Mahbusa, e não se sabe bem qual é o mais antigo.',
+      ],
+    },
+  ],
   ajedrez: [
     {
       titulo: 'O objetivo',

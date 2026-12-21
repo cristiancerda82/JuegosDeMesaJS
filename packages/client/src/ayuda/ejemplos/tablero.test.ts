@@ -1,6 +1,7 @@
 import {
   VALOR_PIEZA,
   backgammon,
+  plakoto,
   CONFIG_BACKGAMMON_POR_DEFECTO,
   damas,
   molino,
@@ -47,6 +48,7 @@ import { T } from '../../textos';
 import { posicionEjemplo } from '../posicion-tablero';
 import { verificador } from './comprobar';
 import {
+  atraparPlakoto,
   CIERRE_ELLOS,
   CIERRE_GARRAFINA,
   DESEMPATES_POQUER,
@@ -591,6 +593,35 @@ test('Cerdo: el turno con un 1 y la última ronda, como en el motor', () => {
   expect(finalCerdo().ganador).toBe(2);
   const final = tablero.ejemplo('cerdo', 'final', 'tabla');
   expect(final.filas.at(-1)![1]).toBe(T.ayuda.ejemplos.cerdo.final.jugador(3));
+});
+
+test('Plakoto: atrapar y soltar como en el motor, y la madre vale 2', () => {
+  const e = tablero.ejemplo('plakoto', 'atrapar', 'tabla');
+  const E = T.ayuda.ejemplos.plakoto.atrapar;
+  expect(e.filas).toEqual([
+    ['10/7* 6/5', E.atrapa],
+    ['7/4 6/4', E.suelta],
+  ]);
+  expect(atraparPlakoto().map((j) => [j.atrapo, j.solto])).toEqual([
+    [[7], []],
+    [[], [7]],
+  ]);
+  const valor = tablero.ejemplo('plakoto', 'valor', 'tabla');
+  expect(valor.filas.map((f) => f[1])).toEqual([1, 2, 2].map((n) => T.ayuda.puntos(n)));
+  // Atrapar la madre con el motor: la ficha del 3 cae en el 1, donde está sola la madre del rival.
+  const r = plakoto.crear({ puntos: 5 }, 'madre');
+  if (!r.ok) throw new Error(r.error);
+  const puntos = new Array<number>(24).fill(0);
+  puntos[2] = 1;
+  puntos[12] = 14;
+  puntos[0] = -1;
+  puntos[18] = -14;
+  const madre = plakoto.transicion(
+    { ...r.valor, puntos, turno: 0, fase: 'mover', dados: [2, 5] },
+    0,
+    { tipo: 'mover', pasos: [{ desde: 3, hasta: 1 }] },
+  );
+  expect(madre.partidas[0]).toMatchObject({ tipo: 'madre', puntos: 2 });
 });
 
 test('todos los ejemplos de tablero están comprobados', () => {

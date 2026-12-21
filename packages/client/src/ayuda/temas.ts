@@ -56,6 +56,11 @@ const TEMAS: Partial<Record<IdJuego, Readonly<Record<string, number>>>> = {
     accion: 1,
     jugada: 1,
   },
+  // Mover.
+  plakoto: {
+    accion: 1,
+    jugada: 1,
+  },
   barbu: {
     apuesta: 1,
     'arriesga-poco': 1,

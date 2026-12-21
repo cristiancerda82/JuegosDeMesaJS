@@ -215,6 +215,9 @@ export const ES = {
     backgammon: 'Backgammon',
     backgammonDesc:
       'El clásico de dados y fichas: lleva tus 15 fichas a casa y sácalas antes que el rival, con el cubo para doblar la apuesta.',
+    plakoto: 'Plakoto',
+    plakotoDesc:
+      'El backgammon griego: aquí no se come, se atrapa. Deja las fichas del rival atrapadas bajo las tuyas y cuida tu madre, la última ficha de tu punto de salida.',
     ajedrez: 'Ajedrez',
     ajedrezDesc:
       'El rey de los juegos de tablero: enroque, captura al paso y promoción, con reloj opcional, deshacer contra la IA y la partida anotada.',
@@ -3009,6 +3012,41 @@ export const ES = {
     pips: (n: number) => `${n} pips`,
     puntos: (n: number) => (n === 1 ? '1 punto' : `${n} puntos`),
     clasificacion: 'Puntos del match',
+  },
+
+  plakoto: {
+    tablero: 'Tablero del Plakoto',
+    punto: (
+      p: number,
+      n: number,
+      de: 'tuyas' | 'rival' | null,
+      atrapada: 'tuya' | 'rival' | null,
+      madre: boolean,
+    ) => {
+      const fichas = n === 1 ? '1 ficha' : `${n} fichas`;
+      let texto = `punto ${p}: ${de === null ? 'vacío' : `${fichas} ${de === 'tuyas' ? 'tuyas' : 'del rival'}`}`;
+      if (atrapada !== null)
+        texto += `, atrapando una ${atrapada === 'tuya' ? 'tuya' : 'del rival'}`;
+      if (madre) texto += ' (la madre)';
+      return texto;
+    },
+    tuTurnoTirar: 'Tu turno: tira los dados',
+    atrapa: (quien: string, propio: boolean, n: number) =>
+      `${propio ? 'Atrapas' : `${quien} atrapa`} ${n === 1 ? 'una ficha' : `${n} fichas`}`,
+    suelta: (quien: string, propio: boolean, n: number) =>
+      `${propio ? 'Sueltas' : `${quien} suelta`} ${n === 1 ? 'una ficha' : `${n} fichas`}`,
+    ganaPartida: (quien: string, propio: boolean, tipo: string, puntos: number) => {
+      const p = puntos === 1 ? '1 punto' : `${puntos} puntos`;
+      if (tipo === 'madre') {
+        return propio
+          ? `Atrapas la madre del rival y ganas la partida: ${p}`
+          : `${quien} atrapa tu madre y gana la partida: ${p}`;
+      }
+      if (tipo === 'doble') {
+        return `${propio ? 'Ganas' : `${quien} gana`} doble: ${propio ? 'el rival no ha' : 'no has'} sacado ninguna ficha (${p})`;
+      }
+      return `${propio ? 'Ganas' : `${quien} gana`} la partida: ${p}`;
+    },
   },
 
   damas: {

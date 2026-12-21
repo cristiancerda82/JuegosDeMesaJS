@@ -109,6 +109,7 @@ import { CONFIG_REVERSI_POR_DEFECTO, reversi } from '../../src/juegos/reversi';
 import { CONFIG_MOLINO_POR_DEFECTO, molino } from '../../src/juegos/molino';
 import { CONFIG_DAMAS_POR_DEFECTO, damas } from '../../src/juegos/damas';
 import { backgammon } from '../../src/juegos/backgammon';
+import { plakoto } from '../../src/juegos/plakoto';
 import { CONFIG_AJEDREZ_POR_DEFECTO, ajedrez } from '../../src/juegos/ajedrez';
 import { continental } from '../../src/juegos/continental';
 import {
@@ -377,6 +378,7 @@ export const JUEGOS_CON_NIVELES: readonly JuegoConNiveles[] = [
     IAS.backgammon,
     2,
   ),
+  entrada('Plakoto', plakoto, { puntos: 1 }, IAS.plakoto, 2),
   entrada('Ajedrez', ajedrez, CONFIG_AJEDREZ_POR_DEFECTO, IAS.ajedrez, 2),
   entrada(
     'Ajedrez 960',

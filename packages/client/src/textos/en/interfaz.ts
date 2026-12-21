@@ -132,6 +132,9 @@ export const INTERFAZ = {
     backgammon: 'Backgammon',
     backgammonDesc:
       'The classic of dice and checkers: bring your 15 checkers home and bear them off before your opponent, with the cube to double the stakes.',
+    plakoto: 'Plakoto',
+    plakotoDesc:
+      'The Greek backgammon: here you don’t hit, you pin. Trap your opponent’s checkers under yours and look after your mother, the last checker on your starting point.',
     ajedrez: 'Chess',
     ajedrezDesc:
       'The king of board games: castling, en passant and promotion, with an optional clock, undo against the AI and the game written down.',

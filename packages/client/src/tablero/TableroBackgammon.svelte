@@ -10,8 +10,8 @@
   interface Props {
     /** Fichas por punto, índices 1 a 24: positivas las propias y negativas las del rival. */
     puntos: readonly number[];
-    /** Fichas en la barra: las propias y las del rival. */
-    barra: readonly [number, number];
+    /** Fichas en la barra: las propias y las del rival (el Plakoto no tiene barra). */
+    barra?: readonly [number, number];
     /** Fichas fuera: las propias y las del rival. */
     fuera: readonly [number, number];
     /** Color de las fichas propias y de las del rival. */
@@ -19,6 +19,13 @@
     dados?: readonly number[];
     /** Los dados ya usados en el turno, por posición. */
     usados?: readonly boolean[];
+    /**
+     * Fichas atrapadas debajo de cada punto (índices 1 a 24), como en el Plakoto: 1 si es propia,
+     * −1 si es del rival, 0 si no hay.
+     */
+    atrapadas?: readonly number[];
+    /** Puntos donde está la madre de alguien (Plakoto): su ficha lleva una marca. */
+    madres?: readonly number[];
     /** El cubo: su valor y dónde está. */
     cubo?: { readonly valor: number; readonly lado: 'centro' | 'propio' | 'rival' } | null;
     /** Puntos con una ficha que se puede mover, y destinos de la ficha elegida. */
@@ -38,11 +45,13 @@
 
   let {
     puntos,
-    barra,
+    barra = [0, 0],
     fuera,
     colores,
     dados = [],
     usados = [],
+    atrapadas = [],
+    madres = [],
     cubo = null,
     elegibles = [],
     destinos = [],
@@ -68,15 +77,20 @@
   const destinosSet = $derived(new Set(destinos));
   const resaltadosSet = $derived(new Set(resaltados));
   const sugeridosSet = $derived(new Set(sugeridos));
+  const madresSet = $derived(new Set(madres));
   const jugable = (p: number) => elegiblesSet.has(p) || destinosSet.has(p);
 </script>
 
-{#snippet pila(n: number, color: string, arriba: boolean)}
+{#snippet pila(n: number, color: string, arriba: boolean, debajo: string | null = null, madre = false)}
+  {@const visibles = debajo === null ? VISIBLES : VISIBLES - 1}
   <span class="pila" class:arriba>
-    {#each Array.from({ length: Math.min(n, VISIBLES) }, (_, i) => i) as i (i)}
+    <!-- La ficha atrapada, al pie de la pila: debajo de la que la atrapa. -->
+    {#if debajo !== null}<span class="hueco atrapada"><Ficha color={debajo} /></span>{/if}
+    {#each Array.from({ length: Math.min(n, visibles) }, (_, i) => i) as i (i)}
       <span class="hueco">
         <Ficha {color} />
-        {#if i === VISIBLES - 1 && n > VISIBLES}<span class="cuenta">{n}</span>{/if}
+        {#if i === visibles - 1 && n > visibles}<span class="cuenta">{n}</span>{/if}
+        {#if madre && i === 0}<span class="marca-madre" aria-hidden="true"></span>{/if}
       </span>
     {/each}
   </span>
@@ -84,10 +98,12 @@
 
 {#snippet punto(p: number, fila: 'arriba' | 'abajo', i: number)}
   {@const n = puntos[p] ?? 0}
+  {@const a = atrapadas[p] ?? 0}
+  {@const debajo = a === 0 ? null : colores[a > 0 ? 0 : 1]}
   {@const clase = `punto ${fila} ${(i + (fila === 'arriba' ? 1 : 0)) % 2 === 0 ? 'oscuro' : 'claro'}`}
   {#if soloVer}
     <span class={clase} style:grid-column={columna(i)}>
-      {#if n !== 0}{@render pila(Math.abs(n), colores[n > 0 ? 0 : 1], fila === 'arriba')}{/if}
+      {#if n !== 0}{@render pila(Math.abs(n), colores[n > 0 ? 0 : 1], fila === 'arriba', debajo, madresSet.has(p))}{/if}
     </span>
   {:else}
     <button
@@ -102,9 +118,11 @@
       aria-disabled={!jugable(p)}
       data-testid="{testid}-punto-{p}"
       data-fichas={n}
+      data-atrapada={a === 0 ? undefined : a > 0 ? 'propia' : 'rival'}
+      data-madre={madresSet.has(p) ? '' : undefined}
       onclick={() => tocar(p)}
     >
-      {#if n !== 0}{@render pila(Math.abs(n), colores[n > 0 ? 0 : 1], fila === 'arriba')}{/if}
+      {#if n !== 0}{@render pila(Math.abs(n), colores[n > 0 ? 0 : 1], fila === 'arriba', debajo, madresSet.has(p))}{/if}
       <span class="numero" aria-hidden="true">{p}</span>
     </button>
   {/if}
@@ -281,6 +299,29 @@
     width: calc(var(--c) * 0.94);
     height: calc(var(--c) * 0.94);
     margin: calc(var(--c) * 0.03) 0;
+  }
+
+  /* La ficha atrapada: más pequeña y con borde, al pie de la pila. */
+  .hueco.atrapada {
+    width: calc(var(--c) * 0.7);
+    height: calc(var(--c) * 0.7);
+    margin: calc(var(--c) * 0.15) 0;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #c0392b;
+  }
+
+  /* La madre: un punto rojo en el centro de la ficha. */
+  .marca-madre {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(var(--c) * 0.26);
+    height: calc(var(--c) * 0.26);
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #c0392b;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
   }
 
   .cuenta {
