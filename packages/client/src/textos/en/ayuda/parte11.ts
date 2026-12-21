@@ -1379,6 +1379,13 @@ export const PARTE11 = {
       ejemplo: 'valor',
     },
     {
+      titulo: 'Nackgammon',
+      texto: [
+        'In the options you can choose the Nackgammon start: each player begins with 2 checkers on their 24-point, 2 on the 23, 4 on the 13, 3 on the 8 and 4 on the 6. With four checkers back instead of two, games are longer and there is more fighting over the back points. Everything else is played the same, and every game of the match begins with that start.',
+      ],
+      ejemplo: 'salidas',
+    },
+    {
       titulo: 'At the table',
       texto: [
         'Tap a marked checker and then one of its destinations: each move uses a die, and used dice are dimmed. “Undo” takes back the last move. Once all the dice are used, the turn is played. If you can’t double, the dice are rolled for you. Your opponent’s moves stay highlighted.',

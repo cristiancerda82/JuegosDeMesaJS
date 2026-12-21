@@ -577,6 +577,11 @@ export const ES = {
     puntosMatch: 'Puntos del match',
     puntosMatchN: (n: number) => (n === 1 ? '1 punto (partida suelta)' : `${n} puntos`),
     cubo: 'Cubo de doblar',
+    salidaBackgammon: 'Salida',
+    salidaBackgammonN: {
+      clasica: 'Clásica',
+      nackgammon: 'Nackgammon (cuatro fichas atrás)',
+    } as Record<string, string>,
     cuboDesc:
       'Antes de tirar se puede doblar el valor de la partida; el rival acepta o la da por perdida.',
     reloj: 'Reloj',
@@ -2964,6 +2969,7 @@ export const ES = {
 
   backgammon: {
     tablero: 'Tablero del Backgammon',
+    nackgammon: 'Nackgammon',
     punto: (p: number, n: number, de: 'tuyas' | 'rival' | null) =>
       `punto ${p}: ${de === null ? 'vacío' : `${n === 1 ? '1 ficha' : `${n} fichas`} ${de === 'tuyas' ? 'tuyas' : 'del rival'}`}`,
     barra: (n: number) => `tu barra: ${n === 1 ? '1 ficha' : `${n} fichas`}`,

@@ -130,4 +130,17 @@ describe('IA del Backgammon', () => {
     );
     expect(r.ganadas).toBeGreaterThan(85);
   });
+
+  it('Nackgammon: gana casi siempre a la aleatoria', () => {
+    const r = duelo(
+      backgammon,
+      { puntos: 1, cubo: false, salida: 'nackgammon' },
+      iaBackgammonBasica,
+      aleatorio<VistaBackgammon, AccionBackgammon>(),
+      200,
+      unoContraTodos(2),
+      'azar-nack',
+    );
+    expect(r.ganadas).toBeGreaterThan(170);
+  });
 });

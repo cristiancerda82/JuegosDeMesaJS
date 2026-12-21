@@ -1,8 +1,11 @@
+import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
   backgammon,
   CONFIG_BACKGAMMON_POR_DEFECTO,
   pipsBackgammon,
+  posicionInicialBackgammon,
+  SALIDAS_BACKGAMMON,
   type AccionBackgammon,
   type ConfigBackgammon,
   type EstadoBackgammon,
@@ -57,7 +60,12 @@ const jugar = (e: EstadoBackgammon, accion: AccionBackgammon) =>
   backgammon.transicion(e, e.turno, accion);
 
 describirContrato(backgammon, {
-  configs: [CONFIG_BACKGAMMON_POR_DEFECTO, { puntos: 1, cubo: false }, { puntos: 3, cubo: true }],
+  configs: [
+    CONFIG_BACKGAMMON_POR_DEFECTO,
+    { puntos: 1, cubo: false },
+    { puntos: 3, cubo: true },
+    { puntos: 3, cubo: true, salida: 'nackgammon' },
+  ],
   cartasOcultas: () => [],
   pasosMaximos: 300,
 });
@@ -277,5 +285,76 @@ describe('Vista del Backgammon', () => {
     expect(v.dados).toEqual([]);
     expect(v.turno).toBe(0);
     expect(backgammon.vistaDe(e, null)).toEqual({ ...v, asiento: null });
+  });
+});
+
+describe('Salida del Nackgammon', () => {
+  /** Las fichas del jugador 0 en su numeración (punto → fichas) y las del 1 en la suya. */
+  const fichas = (e: Pick<EstadoBackgammon, 'puntos'>) => {
+    const propias: Record<number, number> = {};
+    const rivales: Record<number, number> = {};
+    e.puntos.forEach((n, i) => {
+      if (n > 0) propias[i + 1] = n;
+      if (n < 0) rivales[24 - i] = -n;
+    });
+    return { propias, rivales };
+  };
+
+  it('sin la opción, la salida clásica y la misma partida que antes', () => {
+    const e = nueva({}, 'misma');
+    expect(fichas(e).propias).toEqual({ 24: 2, 13: 5, 8: 3, 6: 5 });
+    expect(nueva({ salida: 'clasica' }, 'misma')).toEqual({
+      ...e,
+      config: { ...e.config, salida: 'clasica' },
+    });
+  });
+
+  it('cada jugador con 2 en el 24, 2 en el 23, 4 en el 13, 3 en el 8 y 4 en el 6', () => {
+    const e = nueva({ salida: 'nackgammon' });
+    const { propias, rivales } = fichas(e);
+    expect(propias).toEqual({ 24: 2, 23: 2, 13: 4, 8: 3, 6: 4 });
+    expect(rivales).toEqual(propias);
+    expect(e.barra).toEqual([0, 0]);
+    expect(e.fuera).toEqual([0, 0]);
+    expect(backgammon.vistaDe(e, null).config.salida).toBe('nackgammon');
+  });
+
+  it('las dos salidas tienen 15 fichas por jugador y son simétricas', () => {
+    for (const salida of Object.keys(SALIDAS_BACKGAMMON) as (keyof typeof SALIDAS_BACKGAMMON)[]) {
+      const p = posicionInicialBackgammon(salida);
+      expect(p.puntos.filter((n) => n > 0).reduce((a, b) => a + b, 0)).toBe(15);
+      expect(p.puntos.map((_, i) => 0 - p.puntos[23 - i]! || 0)).toEqual(p.puntos);
+    }
+  });
+
+  it('la misma semilla da los mismos dados de salida con las dos salidas', () => {
+    expect(nueva({ salida: 'nackgammon' }, 's').salida).toEqual(nueva({}, 's').salida);
+  });
+
+  it('rechaza otra salida', () => {
+    const r = backgammon.crear({ ...CONFIG_BACKGAMMON_POR_DEFECTO, salida: 'x' as never }, 's');
+    expect(r.ok).toBe(false);
+  });
+
+  it('en un match de Nackgammon, cada partida empieza con su salida', () => {
+    fc.assert(
+      fc.property(fc.string(), (semilla) => {
+        let e = nueva({ salida: 'nackgammon', puntos: 7 }, semilla);
+        // Se dobla y se rechaza para pasar a la partida siguiente.
+        for (let k = 0; k < 3; k++) {
+          while (!backgammon.accionesLegales(e, e.turno).some((a) => a.tipo === 'doblar')) {
+            const a = backgammon.accionesLegales(e, e.turno)[0]!;
+            e = backgammon.transicion(e, e.turno, a);
+            if (backgammon.resultado(e)) return;
+          }
+          e = backgammon.transicion(e, e.turno, { tipo: 'doblar' });
+          e = backgammon.transicion(e, e.turno, { tipo: 'rechazar' });
+          if (backgammon.resultado(e)) return;
+          expect(e.partidas).toHaveLength(k + 1);
+          expect(fichas(e).propias).toEqual({ 24: 2, 23: 2, 13: 4, 8: 3, 6: 4 });
+        }
+      }),
+      { numRuns: 20 },
+    );
   });
 });

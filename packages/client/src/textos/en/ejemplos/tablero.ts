@@ -32,6 +32,14 @@ export const TABLERO = {
       backgammon: 'Backgammon, cube at 4',
       rechazo: 'Declining a double with the cube at 2',
     },
+    salidas: {
+      descripcion:
+        'Each player’s start, in their own numbering: how many checkers are on each point.',
+      titulo: 'The two starts',
+      punto: (p: number) => `Point ${p}`,
+      clasica: 'Classic',
+      nackgammon: 'Nackgammon',
+    },
   },
   damas: {
     mayoria: {

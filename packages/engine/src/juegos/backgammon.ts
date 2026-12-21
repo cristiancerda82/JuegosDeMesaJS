@@ -19,9 +19,17 @@ export interface ConfigBackgammon {
   readonly puntos: (typeof PUNTOS_BACKGAMMON)[number];
   /** Si se juega con el cubo de doblar. */
   readonly cubo: boolean;
+  /** La posición de salida; sin la opción, la clásica (partidas y salas de antes). */
+  readonly salida?: SalidaBackgammon;
 }
 
+/** Las posiciones de salida: la clásica y la del Nackgammon, con cuatro fichas atrás. */
+export type SalidaBackgammon = 'clasica' | 'nackgammon';
+
 export const CONFIG_BACKGAMMON_POR_DEFECTO: ConfigBackgammon = { puntos: 5, cubo: true };
+
+export const salidaBackgammon = (config: ConfigBackgammon): SalidaBackgammon =>
+  config.salida ?? 'clasica';
 
 /** Un movimiento de una ficha, en la numeración de quien mueve: 25 es la barra y 0, la salida. */
 export interface PasoBackgammon {
@@ -281,15 +289,33 @@ export function pipsBackgammon(p: PosicionBackgammon, asiento: Asiento): number 
 
 // ── Partida ──────────────────────────────────────────────────────────────────
 
-/** La posición inicial: 2 fichas en el 24, 5 en el 13, 3 en el 8 y 5 en el 6 de cada uno. */
-export function posicionInicialBackgammon(): PosicionBackgammon {
+/** Las fichas de cada jugador en cada punto de su numeración al empezar, según la salida. */
+export const SALIDAS_BACKGAMMON: Record<SalidaBackgammon, readonly (readonly [number, number])[]> =
+  {
+    clasica: [
+      [24, 2],
+      [13, 5],
+      [8, 3],
+      [6, 5],
+    ],
+    nackgammon: [
+      [24, 2],
+      [23, 2],
+      [13, 4],
+      [8, 3],
+      [6, 4],
+    ],
+  };
+
+/**
+ * La posición inicial de la salida: en la clásica, 2 fichas en el 24, 5 en el 13, 3 en el 8 y 5
+ * en el 6 de cada uno; en el Nackgammon, 2 en el 24, 2 en el 23, 4 en el 13, 3 en el 8 y 4 en el 6.
+ */
+export function posicionInicialBackgammon(
+  salida: SalidaBackgammon = 'clasica',
+): PosicionBackgammon {
   const puntos = new Array<number>(24).fill(0);
-  for (const [p, n] of [
-    [24, 2],
-    [13, 5],
-    [8, 3],
-    [6, 5],
-  ] as const) {
+  for (const [p, n] of SALIDAS_BACKGAMMON[salida]) {
     puntos[p - 1] = n;
     puntos[24 - p] = -n;
   }
@@ -327,7 +353,7 @@ function nuevaPartida(e: EstadoBackgammon): EstadoBackgammon {
   const empieza = salida[0]! > salida[1]! ? 0 : 1;
   const base: EstadoBackgammon = {
     ...e,
-    ...posicionInicialBackgammon(),
+    ...posicionInicialBackgammon(salidaBackgammon(e.config)),
     azar: g.estado(),
     salida,
     cubo: { valor: 1, duenio: null },
@@ -411,10 +437,12 @@ export const backgammon: Juego<
     if (!PUNTOS_BACKGAMMON.includes(config.puntos))
       return error('El match es a 1, 3, 5 o 7 puntos');
     if (typeof config.cubo !== 'boolean') return error('El cubo se activa o se desactiva');
+    if (config.salida !== undefined && !(config.salida in SALIDAS_BACKGAMMON))
+      return error('La salida es la clásica o la del Nackgammon');
     const vacio: EstadoBackgammon = {
       config,
       azar: crearAzar(semilla),
-      ...posicionInicialBackgammon(),
+      ...posicionInicialBackgammon(salidaBackgammon(config)),
       turno: 0,
       fase: 'tirar',
       dados: [],

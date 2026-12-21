@@ -816,6 +816,7 @@ export const JUEGOS5 = {
   },
   backgammon: {
     tablero: 'Backgammon board',
+    nackgammon: 'Nackgammon',
     punto: (p: number, n: number, de: 'tuyas' | 'rival' | null) =>
       `point ${p}: ${de === null ? 'empty' : `${plural(n, 'checker', 'checkers')} ${de === 'tuyas' ? 'of yours' : 'of your opponent’s'}`}`,
     barra: (n: number) => `your bar: ${plural(n, 'checker', 'checkers')}`,

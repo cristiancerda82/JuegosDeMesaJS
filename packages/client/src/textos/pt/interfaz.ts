@@ -492,6 +492,11 @@ export const INTERFAZ = {
     puntosMatch: 'Pontos do match',
     puntosMatchN: (n: number) => (n === 1 ? '1 ponto (partida avulsa)' : `${n} pontos`),
     cubo: 'Cubo de dobrar',
+    salidaBackgammon: 'Saída',
+    salidaBackgammonN: {
+      clasica: 'Clássica',
+      nackgammon: 'Nackgammon (quatro peças atrás)',
+    } as Record<string, string>,
     cuboDesc:
       'Antes de lançar pode dobrar o valor da partida; o adversário aceita ou dá-a por perdida.',
     reloj: 'Relógio',

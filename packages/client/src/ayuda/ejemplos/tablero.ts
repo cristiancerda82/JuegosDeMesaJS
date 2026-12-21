@@ -13,6 +13,7 @@ import {
   puntosGenerala,
   puntosMano,
   puntosVictoria,
+  posicionInicialBackgammon,
   puestasMatador,
   ponerEnTren,
   puestasTren,
@@ -374,6 +375,23 @@ export function enroques960(): {
   });
 }
 
+/** Las fichas de cada salida del Backgammon en cada punto con fichas, del 24 al 1. */
+export function filasSalidas(): [string, string][] {
+  const clasica = posicionInicialBackgammon('clasica').puntos;
+  const nack = posicionInicialBackgammon('nackgammon').puntos;
+  const filas: [string, string][] = [];
+  for (let p = 24; p >= 1; p--) {
+    const [c, n] = [clasica[p - 1]!, nack[p - 1]!];
+    if (c <= 0 && n <= 0) continue;
+    const e = E.backgammon.salidas;
+    filas.push([
+      e.punto(p),
+      `${e.clasica}: ${Math.max(c, 0)} · ${e.nackgammon}: ${Math.max(n, 0)}`,
+    ]);
+  }
+  return filas;
+}
+
 /** Las filas del ejemplo: «1.» y «e4 e5», con las letras del idioma. */
 function filasPastor(): [string, string][] {
   const notas = partidaPastor().jugadas.map((j) => notacionAjedrez(j.notacion, T.ajedrez.letras));
@@ -426,6 +444,12 @@ export const TABLERO: Partial<Record<IdJuego, EjemplosJuego>> = {
         [E.backgammon.valor.backgammon, T.ayuda.puntos(puntosVictoria('backgammon', 4))],
         [E.backgammon.valor.rechazo, T.ayuda.puntos(puntosVictoria('rechazo', 2))],
       ],
+    },
+    salidas: {
+      tipo: 'tabla',
+      descripcion: E.backgammon.salidas.descripcion,
+      titulo: E.backgammon.salidas.titulo,
+      filas: filasSalidas(),
     },
   },
   damas: {

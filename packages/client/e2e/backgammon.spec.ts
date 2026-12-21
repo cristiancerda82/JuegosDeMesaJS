@@ -214,3 +214,58 @@ test('Backgammon en red: el otro ve los movimientos del que empieza', async ({ b
   await expect(otro.getByTestId('aviso')).toContainText('mueve');
   await expect(otro.getByTestId('turno')).toContainText('Tu turno');
 });
+
+// Nackgammon (change nackgammon).
+
+test('elegir el Nackgammon: su nombre y cuatro fichas atrás', async ({ page }) => {
+  await empezar(page, 'rapido', (p) => elegir(p.getByTestId('backgammon-salida-nackgammon')));
+  await expect(page.getByTestId('salida-nackgammon')).toHaveText('Nackgammon');
+  // Las fichas propias, antes de mover: la IA mueve solo las suyas y al empezar no hay blancos.
+  for (const [p, n] of [
+    [24, 2],
+    [23, 2],
+    [13, 4],
+    [6, 4],
+  ] as const)
+    await expect(punto(page, p)).toHaveAttribute('data-fichas', String(n));
+  await page.screenshot({ path: `test-results/nackgammon-${page.viewportSize()!.width}.png` });
+});
+
+test('sin elegir nada, la salida clásica y sin el nombre del Nackgammon', async ({ page }) => {
+  await empezar(page);
+  await expect(page.getByTestId('salida-nackgammon')).toHaveCount(0);
+  await expect(punto(page, 13)).toHaveAttribute('data-fichas', '5');
+});
+
+test('el buscador encuentra el Backgammon por «nackgammon»', async ({ page }) => {
+  await page.goto('./?rapido');
+  await page.getByTestId('buscar').fill('nackgammon');
+  await expect(page.getByTestId('juego-backgammon')).toBeVisible();
+});
+
+test('la guía explica el Nackgammon con las dos salidas', async ({ page }) => {
+  await page.goto('./?rapido');
+  await abrirJuego(page, 'backgammon');
+  await page.getByTestId('ver-ayuda').click();
+  const guia = page.getByTestId('como-se-juega');
+  await expect(guia).toContainText('El Nackgammon');
+  await expect(guia.getByTestId('ejemplo-salidas')).toContainText('Clásica: 0 · Nackgammon: 2');
+});
+
+test('Nackgammon en red: los dos ven el nombre y la misma salida', async ({ browser }) => {
+  const ana = await jugador(browser, 'Ana');
+  const luis = await jugador(browser, 'Luis');
+  await ana.getByTestId('crear-sala').click();
+  await elegirJuegoDeSala(ana, 'backgammon');
+  await elegir(ana.getByTestId('backgammon-salida-nackgammon'));
+  await ana.getByTestId('empezar').click();
+  const codigo = (await ana.getByTestId('codigo-sala').textContent())!;
+  await luis.getByTestId('codigo').fill(codigo.toLowerCase());
+  await luis.getByTestId('unirse').click();
+  await expect(luis.getByTestId('sala-espera')).toBeVisible();
+  await empezarRed(ana);
+  for (const p of [ana, luis]) {
+    await expect(p.getByTestId('salida-nackgammon')).toBeVisible();
+    await expect(punto(p, 23)).toHaveAttribute('data-fichas', '2');
+  }
+});

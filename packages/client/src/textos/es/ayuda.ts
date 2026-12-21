@@ -5766,6 +5766,13 @@ export const AYUDA = {
       ejemplo: 'valor',
     },
     {
+      titulo: 'El Nackgammon',
+      texto: [
+        'En las opciones puedes elegir la salida del Nackgammon: cada uno empieza con 2 fichas en su punto 24, 2 en el 23, 4 en el 13, 3 en el 8 y 4 en el 6. Con cuatro fichas atrás en vez de dos, las partidas son más largas y hay más lucha por los puntos de atrás. Todo lo demás se juega igual, y cada partida del match empieza con esa salida.',
+      ],
+      ejemplo: 'salidas',
+    },
+    {
       titulo: 'En la mesa',
       texto: [
         'Toca una ficha marcada y después uno de sus destinos: cada movimiento usa un dado, y los dados usados se atenúan. «Deshacer» devuelve el último movimiento. Al usar todos los dados, el turno se juega solo. Si no puedes doblar, los dados se tiran solos. Los movimientos del rival se quedan resaltados.',

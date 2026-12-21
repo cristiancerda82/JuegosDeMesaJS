@@ -492,6 +492,11 @@ export const INTERFAZ = {
     puntosMatch: 'Match length',
     puntosMatchN: (n: number) => (n === 1 ? '1 point (single game)' : `${n} points`),
     cubo: 'Doubling cube',
+    salidaBackgammon: 'Start',
+    salidaBackgammonN: {
+      clasica: 'Classic',
+      nackgammon: 'Nackgammon (four checkers back)',
+    } as Record<string, string>,
     cuboDesc:
       'Before rolling you can double the stakes; your opponent accepts or gives up the game.',
     reloj: 'Clock',

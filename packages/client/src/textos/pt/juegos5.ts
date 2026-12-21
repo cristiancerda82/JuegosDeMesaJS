@@ -796,6 +796,7 @@ export const JUEGOS5 = {
   },
   backgammon: {
     tablero: 'Tabuleiro do Gamão',
+    nackgammon: 'Nackgammon',
     punto: (p: number, n: number, de: 'tuyas' | 'rival' | null) =>
       `ponto ${p}: ${de === null ? 'vazio' : `${n === 1 ? '1 peça' : `${n} peças`} ${de === 'tuyas' ? 'suas' : 'do adversário'}`}`,
     barra: (n: number) => `a sua barra: ${n === 1 ? '1 peça' : `${n} peças`}`,

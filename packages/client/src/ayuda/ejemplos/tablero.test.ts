@@ -71,6 +71,7 @@ import {
   JUGADAS_GENERALA,
   JUGADAS_YACHT,
   enroques960,
+  filasSalidas,
   partidaPastor,
   TABLERO,
 } from './tablero';
@@ -193,6 +194,22 @@ test('Ajedrez: los valores son los de la IA y el pastor acaba en mate', () => {
     ['4.', 'Dxf7#'],
   ]);
   expect(partidaPastor().fin).toEqual({ motivo: 'mate', ganador: 0 });
+});
+
+test('Backgammon: las dos salidas del ejemplo son las del motor', () => {
+  const e = T.ayuda.ejemplos.backgammon.salidas;
+  const fila = (p: number, c: number, n: number) => [
+    e.punto(p),
+    `${e.clasica}: ${c} · ${e.nackgammon}: ${n}`,
+  ];
+  expect(filasSalidas()).toEqual([
+    fila(24, 2, 2),
+    fila(23, 0, 2),
+    fila(13, 5, 4),
+    fila(8, 3, 3),
+    fila(6, 5, 4),
+  ]);
+  expect(tablero.ejemplo('backgammon', 'salidas', 'tabla').filas).toEqual(filasSalidas());
 });
 
 test('Ajedrez 960: los enroques del ejemplo, jugados con el motor', () => {

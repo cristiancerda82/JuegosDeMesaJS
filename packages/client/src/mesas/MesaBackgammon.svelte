@@ -289,6 +289,9 @@
     <span class="a-puntos" data-testid="a-puntos">
       {T.backgammon.aPuntos(vista.config.puntos)}{#if vista.crawford}{' · '}{T.backgammon.crawford}{/if}
     </span>
+    {#if vista.config.salida === 'nackgammon'}
+      <span class="a-puntos" data-testid="salida-nackgammon">{T.backgammon.nackgammon}</span>
+    {/if}
   </header>
 
   <div class="mesa">

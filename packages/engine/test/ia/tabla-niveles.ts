@@ -370,6 +370,13 @@ export const JUEGOS_CON_NIVELES: readonly JuegoConNiveles[] = [
   entrada('Damas', damas, CONFIG_DAMAS_POR_DEFECTO, IAS.damas, 2),
   // Partidas sueltas, para que la prueba de fuerza cuente partidas y no matches.
   entrada('Backgammon', backgammon, { puntos: 1, cubo: true }, IAS.backgammon, 2),
+  entrada(
+    'Nackgammon',
+    backgammon,
+    { puntos: 1, cubo: true, salida: 'nackgammon' },
+    IAS.backgammon,
+    2,
+  ),
   entrada('Ajedrez', ajedrez, CONFIG_AJEDREZ_POR_DEFECTO, IAS.ajedrez, 2),
   entrada(
     'Ajedrez 960',

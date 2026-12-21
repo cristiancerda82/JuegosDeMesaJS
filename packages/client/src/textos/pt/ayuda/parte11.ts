@@ -1379,6 +1379,13 @@ export const PARTE11 = {
       ejemplo: 'valor',
     },
     {
+      titulo: 'O Nackgammon',
+      texto: [
+        'Nas opções você pode escolher a saída do Nackgammon: cada um começa com 2 peças no seu ponto 24, 2 no 23, 4 no 13, 3 no 8 e 4 no 6. Com quatro peças atrás em vez de duas, as partidas são mais longas e há mais luta pelos pontos de trás. Todo o resto se joga igual, e cada partida do match começa com essa saída.',
+      ],
+      ejemplo: 'salidas',
+    },
+    {
       titulo: 'Na mesa',
       texto: [
         'Toque numa peça marcada e depois num dos seus destinos: cada movimento usa um dado, e os dados usados ficam esbatidos. «Desfazer» devolve o último movimento. Ao usar todos os dados, a vez joga-se sozinha. Se não puder dobrar, os dados lançam-se sozinhos. Os movimentos do adversário ficam destacados.',
