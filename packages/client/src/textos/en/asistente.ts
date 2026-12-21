@@ -978,7 +978,7 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
   molino:
     'Nine Men’s Morris: while placing, take the junctions and leave room to move; aim for two mills that share pieces and block the ones your opponent has half made.',
   damas:
-    'Draughts: don’t leave loose pieces, remember that capturing is compulsory and you must take the biggest capture; keep the men on your back row so your opponent can’t crown.',
+    'Draughts: don’t leave loose pieces, remember that capturing is compulsory and, except in Russian draughts, you must take the biggest capture; keep the men on your back row so your opponent can’t crown.',
   backgammon:
     'Backgammon: make points in a row in your home board, don’t leave single checkers within your opponent’s reach, and run when you are ahead in the race. Double with a clear advantage and accept if you still have one chance in four.',
   plakoto:

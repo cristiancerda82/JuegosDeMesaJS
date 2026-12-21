@@ -968,7 +968,7 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
   molino:
     'Trilha: ao colocar, ocupe os cruzamentos e deixe espaço para mover; procure dois moinhos que partilhem peças e tape os que o adversário tem meio feitos.',
   damas:
-    'Damas: não deixe peças soltas, lembre-se de que capturar é obrigatório e que se escolhe a captura que leva mais peças; guarde os peões da sua última fila para o adversário não coroar.',
+    'Damas: não deixe peças soltas, lembre-se de que capturar é obrigatório e que, menos nas russas, se escolhe a captura que leva mais peças; guarde os peões da sua última fila para o adversário não coroar.',
   backgammon:
     'Gamão: faça pontos seguidos na sua casa, não deixe peças sozinhas ao alcance do adversário e corra quando for à frente na corrida. Dobre com vantagem clara e aceite se lhe restar uma em cada quatro.',
   plakoto:

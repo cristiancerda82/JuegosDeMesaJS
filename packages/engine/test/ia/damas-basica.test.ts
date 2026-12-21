@@ -65,4 +65,34 @@ describe('IA de las Damas', () => {
     );
     expect(r.ganadas).toBeGreaterThan(85);
   });
+
+  it.each(['brasilena', 'rusa'] as const)(
+    'en las %s gana casi siempre a la aleatoria',
+    (variante) => {
+      const r = duelo(
+        damas,
+        { variante, blancas: 0 },
+        iaDamasBasica,
+        aleatorio<VistaDamas, AccionDamas>(),
+        200,
+        unoContraTodos(2),
+        `azar-dam-${variante}`,
+      );
+      expect(r.ganadas).toBeGreaterThan(170);
+    },
+  );
+
+  it('en las rusas la difícil decide rápido en toda una partida', () => {
+    const r = damas.crear({ variante: 'rusa', blancas: 0 }, 'rapida-rusa');
+    if (!r.ok) throw new Error(r.error);
+    let e = r.valor;
+    let max = 0;
+    for (let i = 0; i < 150 && damas.resultado(e) === null; i++) {
+      const inicio = Date.now();
+      const a = decide(e, iaDamasDificil);
+      max = Math.max(max, Date.now() - inicio);
+      e = damas.transicion(e, e.turno, a);
+    }
+    expect(max).toBeLessThan(500);
+  });
 });

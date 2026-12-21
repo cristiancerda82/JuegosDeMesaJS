@@ -793,6 +793,15 @@ export const JUEGOS5 = {
       `${quien} joga ${desde}–${hasta}${capturadas > 0 ? ` e captura ${capturadas === 1 ? '1 peça' : `${capturadas} peças`}` : ''}${corona ? ': coroa' : ''}`,
     piezas: (n: number) => (n === 1 ? '1 peça' : `${n} peças`),
     clasificacion: 'Peças',
+    variantes: {
+      internacional: 'Damas internacionais',
+      brasilena: 'Damas brasileiras',
+      rusa: 'Damas russas',
+    },
+    eligeRecorrido: 'Várias capturas terminam nessa casa: escolha por onde',
+    recorrido: (casillas: string, capturadas: number) =>
+      `${casillas} (${capturadas === 1 ? '1 peça' : `${capturadas} peças`})`,
+    cancelar: 'Cancelar',
   },
   backgammon: {
     tablero: 'Tabuleiro do Gamão',

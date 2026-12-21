@@ -970,7 +970,7 @@ const CONSEJOS_JUEGO: Readonly<Partial<Record<IdJuego, string>>> = {
   molino:
     'Molino: al poner, ocupa los cruces y deja sitio para mover; busca dos molinos que compartan fichas y tapa los que el rival tiene a medio hacer.',
   damas:
-    'Damas: no dejes piezas sueltas, recuerda que capturar es obligatorio y que se elige la captura que más piezas se lleva; guarda los peones de tu última fila para que el rival no corone.',
+    'Damas: no dejes piezas sueltas, recuerda que capturar es obligatorio y que, salvo en las rusas, se elige la captura que más piezas se lleva; guarda los peones de tu última fila para que el rival no corone.',
   backgammon:
     'Backgammon: haz puntos seguidos en tu casa, no dejes fichas solas al alcance del rival y corre cuando vayas por delante en la carrera. Dobla con ventaja clara y acepta si te queda una de cada cuatro.',
   plakoto:

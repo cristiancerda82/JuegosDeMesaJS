@@ -1,3 +1,4 @@
+import { VERSION_MOTOR } from '@juegos/engine';
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { abrirJuego, elegir, elegirJuegoDeSala, empezarRed } from './menu';
 
@@ -29,6 +30,9 @@ async function jugar(page: Page) {
   const destinos = page.locator('[data-testid="tablero-damas"] .casilla.jugable:not(:has(.pieza))');
   if ((await destinos.count()) === 0) await jugables(page).first().click();
   await destinos.first().click();
+  // Si varias capturas acaban en esa casilla, la mesa pregunta por dónde.
+  if (await page.getByTestId('recorridos').isVisible())
+    await page.getByTestId('recorrido-0').click();
   await expect(page.getByTestId('turno')).not.toHaveText(antes);
 }
 
@@ -148,4 +152,133 @@ test('Damas en red: cada uno ve sus piezas abajo y la jugada del otro', async ({
   await casilla(empieza, c('d4')).click();
   await expect(otro.getByTestId(`ficha-${c('d4')}`)).toBeVisible();
   await expect(otro.getByTestId('aviso')).toContainText('c3');
+});
+
+test('las rusas: el nombre y el tablero de 8 × 8 con 12 piezas', async ({ page }) => {
+  await empezar(page, 'rapido', (p) => elegir(p.getByTestId('damas-rusa')));
+  await expect(page.getByTestId('damas-nombre')).toHaveText('Damas rusas');
+  await expect(page.locator('[data-testid="tablero-damas"] .casilla')).toHaveCount(64);
+  await expect(page.getByTestId('piezas-0')).toHaveText('12');
+  await expect(page.getByTestId('piezas-1')).toHaveText('12');
+});
+
+test('las españolas no muestran nombre de variante', async ({ page }) => {
+  await empezar(page);
+  await expect(page.getByTestId('damas-nombre')).toHaveCount(0);
+});
+
+test('partida completa de damas brasileñas', async ({ page }) => {
+  test.setTimeout(900_000);
+  await empezar(page, 'rapido&semilla=damas-brasilenas', (p) =>
+    elegir(p.getByTestId('damas-brasilena')),
+  );
+  await expect(page.getByTestId('damas-nombre')).toHaveText('Damas brasileñas');
+  for (let i = 0; i < 300; i++) {
+    if ((await esperar(page)) === 'fin') break;
+    await jugar(page);
+  }
+  await expect(page.getByTestId('fin').getByTestId('clasificacion-damas')).toContainText('pieza');
+});
+
+/**
+ * 22 jugadas de damas rusas tras las que el peón blanco de h6 captura g7, corona en f8 y sigue como
+ * dama hasta a3 por dos caminos (por d6 o por c5), llevándose las mismas tres piezas.
+ */
+const HASTA_DOS_RECORRIDOS: number[][] = [
+  [18, 27],
+  [41, 34],
+  [27, 41, 34],
+  [48, 34, 41],
+  [20, 27],
+  [34, 20, 27],
+  [11, 29, 20],
+  [47, 38],
+  [29, 47, 38],
+  [43, 36],
+  [16, 25],
+  [50, 41],
+  [22, 29],
+  [36, 22, 29],
+  [13, 31, 22],
+  [41, 34],
+  [25, 43, 34],
+  [52, 34, 43],
+  [2, 11],
+  [34, 25],
+  [4, 13],
+  [61, 52],
+];
+
+test('las rusas: si dos capturas acaban en la misma casilla, la mesa pregunta por dónde', async ({
+  page,
+}) => {
+  await page.goto('./?rapido');
+  await page.evaluate((g) => localStorage.setItem('juegos-de-mesa/partida', JSON.stringify(g)), {
+    version: 1,
+    motor: VERSION_MOTOR,
+    juego: 'damas',
+    config: { variante: 'rusa', blancas: 0 },
+    semilla: 'e2e-recorrido',
+    jugadas: HASTA_DOS_RECORRIDOS.map(([desde, hasta, capturada], i) => ({
+      asiento: i % 2,
+      accion: {
+        tipo: 'mover',
+        camino: [desde, hasta],
+        capturadas: capturada === undefined ? [] : [capturada],
+      },
+    })),
+    tiempoMs: 0,
+    nivel: 'normal',
+  });
+  await page.reload();
+  await page.getByRole('button', { name: 'Continuar' }).click();
+  await expect(page.getByTestId('turno')).toContainText('Tienes que capturar');
+  await expect(page.getByTestId('piezas-1')).toHaveText('7');
+  // Solo puede capturar el peón de h6, que queda elegido: se toca la casilla final, a3.
+  await casilla(page, c('a3')).click();
+  const recorridos = page.getByTestId('recorridos');
+  await expect(recorridos).toBeVisible();
+  await expect(page.getByTestId('recorrido-0')).toHaveText('h6 → f8 → d6 → a3 (3 piezas)');
+  await expect(page.getByTestId('recorrido-1')).toHaveText('h6 → f8 → c5 → a3 (3 piezas)');
+  await page.getByTestId('recorrido-cancelar').click();
+  await expect(recorridos).toHaveCount(0);
+  await casilla(page, c('a3')).click();
+  await page.getByTestId('recorrido-1').click();
+  await expect(page.getByTestId(`ficha-${c('a3')}`).locator('.corona')).toHaveCount(1);
+  await expect(page.getByTestId('piezas-1')).toHaveText('4');
+});
+
+test('el buscador encuentra las Damas por «shashki» y «rusas»', async ({ page }) => {
+  await page.goto('./?rapido');
+  for (const texto of ['shashki', 'rusas', 'brasileñas']) {
+    await page.getByTestId('buscar').fill(texto);
+    await expect(page.getByTestId('juego-damas')).toBeVisible();
+  }
+});
+
+test('la guía explica las brasileñas y las rusas con su ejemplo', async ({ page }) => {
+  await page.goto('./?rapido');
+  await abrirJuego(page, 'damas');
+  await page.getByTestId('ver-ayuda').click();
+  const guia = page.getByTestId('como-se-juega');
+  await expect(guia).toContainText('Brasileñas y rusas');
+  await expect(guia.getByTestId('ejemplo-alPaso')).toContainText('c6 → e8 → h5');
+});
+
+test('damas rusas en red: los dos ven el nombre', async ({ browser }) => {
+  const ana = await jugador(browser, 'Ana');
+  const luis = await jugador(browser, 'Luis');
+  await ana.getByTestId('crear-sala').click();
+  await elegirJuegoDeSala(ana, 'damas');
+  await elegir(ana.getByTestId('damas-rusa'));
+  await ana.getByTestId('empezar').click();
+  const codigo = (await ana.getByTestId('codigo-sala').textContent())!;
+  await luis.getByTestId('codigo').fill(codigo.toLowerCase());
+  await luis.getByTestId('unirse').click();
+  await expect(luis.getByTestId('sala-espera')).toBeVisible();
+  await empezarRed(ana);
+  for (const p of [ana, luis]) {
+    await expect(p.getByTestId('damas-nombre')).toHaveText('Damas rusas');
+    await expect(p.locator('[data-testid="tablero-damas"] .casilla')).toHaveCount(64);
+  }
 });

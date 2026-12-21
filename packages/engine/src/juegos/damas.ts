@@ -4,7 +4,36 @@ import { error, ok } from '../resultado';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
 
-export type VarianteDamas = 'espanola' | 'internacional';
+export type VarianteDamas = 'espanola' | 'internacional' | 'brasilena' | 'rusa';
+export const VARIANTES_DAMAS: readonly VarianteDamas[] = [
+  'espanola',
+  'internacional',
+  'brasilena',
+  'rusa',
+];
+
+/** Qué captura se puede elegir: la de más piezas (y, a igualdad, más damas), la de más piezas o cualquiera. */
+export type MayoriaDamas = 'calidad' | 'cantidad' | 'libre';
+
+export interface ReglasDamas {
+  /** Casillas de cada lado del tablero. */
+  readonly lado: number;
+  /** Filas de peones de cada jugador al empezar. */
+  readonly filas: number;
+  /** Si el peón captura también hacia atrás. */
+  readonly peonAtras: boolean;
+  readonly mayoria: MayoriaDamas;
+  /** Si el peón que llega a la última fila en mitad de una captura corona y sigue como dama. */
+  readonly coronaAlPaso: boolean;
+}
+
+/** Las reglas de cada variante (spec juego-damas). */
+export const REGLAS_DAMAS: Readonly<Record<VarianteDamas, ReglasDamas>> = {
+  espanola: { lado: 8, filas: 3, peonAtras: false, mayoria: 'calidad', coronaAlPaso: false },
+  internacional: { lado: 10, filas: 4, peonAtras: true, mayoria: 'cantidad', coronaAlPaso: false },
+  brasilena: { lado: 8, filas: 3, peonAtras: true, mayoria: 'cantidad', coronaAlPaso: false },
+  rusa: { lado: 8, filas: 3, peonAtras: true, mayoria: 'libre', coronaAlPaso: true },
+};
 /** Jugadas seguidas sin capturas ni movimientos de peón tras las que la partida es tablas. */
 export const SIN_AVANCE_TABLAS = 50;
 
@@ -57,8 +86,8 @@ export interface VistaDamas extends Omit<EstadoDamas, 'azar' | 'turno'> {
 
 // ── Tablero ──────────────────────────────────────────────────────────────────
 
-export const ladoDamas = (v: VarianteDamas) => (v === 'espanola' ? 8 : 10);
-const filasIniciales = (v: VarianteDamas) => (v === 'espanola' ? 3 : 4);
+export const ladoDamas = (v: VarianteDamas) => REGLAS_DAMAS[v].lado;
+const filasIniciales = (v: VarianteDamas) => REGLAS_DAMAS[v].filas;
 export const oscuraDamas = (n: number, casilla: number) =>
   (Math.floor(casilla / n) + (casilla % n)) % 2 === 0;
 
@@ -85,8 +114,9 @@ const DIAGONALES = [
 const adelante = (asiento: Asiento, blancas: Asiento) => (asiento === blancas ? 1 : -1);
 
 /**
- * Todas las jugadas legales de `asiento` (spec juego-damas): si hay capturas, solo las de más
- * piezas (y, en las españolas, a igualdad, las de más damas); si no, los movimientos simples.
+ * Todas las jugadas legales de `asiento` (spec juego-damas): si hay capturas, solo las que permite
+ * la variante (las de más piezas, a igualdad las de más damas en las españolas, o cualquiera en las
+ * rusas); si no, los movimientos simples.
  */
 export function jugadasDamas(
   tablero: TableroDamas,
@@ -94,12 +124,35 @@ export function jugadasDamas(
   variante: VarianteDamas,
   blancas: Asiento,
 ): AccionDamas[] {
-  const n = ladoDamas(variante);
+  const reglas = REGLAS_DAMAS[variante];
+  const n = reglas.lado;
   const dentro = (f: number, c: number) => f >= 0 && f < n && c >= 0 && c < n;
   const capturas: AccionDamas[] = [];
   const simples: AccionDamas[] = [];
   const dir = adelante(asiento, blancas);
-  const peonAtras = variante === 'internacional';
+  const peonAtras = reglas.peonAtras;
+  const ultimaFila = dir === 1 ? n - 1 : 0;
+
+  /** La pieza rival que una dama en `desde` puede saltar en la diagonal (df, dc), si la hay. */
+  function presaDama(
+    desde: number,
+    df: number,
+    dc: number,
+    capturadas: readonly number[],
+    tab: readonly (PiezaDamas | null)[],
+  ): number | null {
+    let f = Math.floor(desde / n) + df;
+    let c = (desde % n) + dc;
+    while (dentro(f, c) && tab[f * n + c] === null) {
+      f += df;
+      c += dc;
+    }
+    if (!dentro(f, c) || !dentro(f + df, c + dc)) return null;
+    const salto = f * n + c;
+    const p = tab[salto];
+    if (!p || p.duenio === asiento || capturadas.includes(salto)) return null;
+    return tab[(f + df) * n + c + dc] === null ? salto : null;
+  }
 
   function saltos(
     desde: number,
@@ -114,25 +167,25 @@ export function jugadasDamas(
     for (const [df, dc] of DIAGONALES) {
       if (!dama && !peonAtras && df !== dir) continue;
       if (dama) {
-        // La dama avanza por casillas libres hasta una pieza rival, y cae en las libres de detrás.
-        let f = fila + df;
-        let c = col + dc;
-        while (dentro(f, c) && tab[f * n + c] === null) {
-          f += df;
-          c += dc;
-        }
-        if (!dentro(f, c)) continue;
-        const salto = f * n + c;
-        const p = tab[salto];
-        if (!p || p.duenio === asiento || capturadas.includes(salto)) continue;
-        let lf = f + df;
-        let lc = c + dc;
+        // La dama avanza por casillas libres hasta una pieza rival, y cae en las libres de detrás;
+        // si desde alguna de ellas puede seguir capturando, solo en esas.
+        const salto = presaDama(desde, df, dc, capturadas, tab);
+        if (salto === null) continue;
+        const nuevas = [...capturadas, salto];
+        const caidas: number[] = [];
+        let lf = Math.floor(salto / n) + df;
+        let lc = (salto % n) + dc;
         while (dentro(lf, lc) && tab[lf * n + lc] === null) {
-          const cae = lf * n + lc;
-          siguio = true;
-          saltos(cae, true, [...camino, cae], [...capturadas, salto], tab);
+          caidas.push(lf * n + lc);
           lf += df;
           lc += dc;
+        }
+        const siguen = caidas.filter((cae) =>
+          DIAGONALES.some(([f2, c2]) => presaDama(cae, f2, c2, nuevas, tab) !== null),
+        );
+        for (const cae of siguen.length > 0 ? siguen : caidas) {
+          siguio = true;
+          saltos(cae, true, [...camino, cae], nuevas, tab);
         }
       } else {
         const f = fila + df;
@@ -145,7 +198,9 @@ export function jugadasDamas(
         const cae = lf * n + lc;
         if (!p || p.duenio === asiento || capturadas.includes(salto) || tab[cae] !== null) continue;
         siguio = true;
-        saltos(cae, false, [...camino, cae], [...capturadas, salto], tab);
+        // En las rusas, el peón que llega a la última fila corona y sigue saltando como dama.
+        const corona = reglas.coronaAlPaso && lf === ultimaFila;
+        saltos(cae, corona, [...camino, cae], [...capturadas, salto], tab);
       }
     }
     if (!siguio && capturadas.length > 0) capturas.push({ tipo: 'mover', camino, capturadas });
@@ -174,9 +229,12 @@ export function jugadasDamas(
   });
 
   if (capturas.length === 0) return simples;
-  const max = Math.max(...capturas.map((a) => a.capturadas.length));
-  let mejores = capturas.filter((a) => a.capturadas.length === max);
-  if (variante === 'espanola') {
+  let mejores = capturas;
+  if (reglas.mayoria !== 'libre') {
+    const max = Math.max(...capturas.map((a) => a.capturadas.length));
+    mejores = capturas.filter((a) => a.capturadas.length === max);
+  }
+  if (reglas.mayoria === 'calidad') {
     const damas = (a: AccionDamas) => a.capturadas.filter((s) => tablero[s]!.dama).length;
     const maxDamas = Math.max(...mejores.map(damas));
     mejores = mejores.filter((a) => damas(a) === maxDamas);
@@ -198,7 +256,7 @@ export function aplicarDamas(
   variante: VarianteDamas,
   blancas: Asiento,
 ): { tablero: TableroDamas; corona: boolean } {
-  const n = ladoDamas(variante);
+  const { lado: n, coronaAlPaso } = REGLAS_DAMAS[variante];
   const t = [...tablero];
   const desde = accion.camino[0]!;
   const hasta = accion.camino.at(-1)!;
@@ -206,7 +264,9 @@ export function aplicarDamas(
   t[desde] = null;
   for (const s of accion.capturadas) t[s] = null;
   const ultimaFila = pieza.duenio === blancas ? n - 1 : 0;
-  const corona = !pieza.dama && Math.floor(hasta / n) === ultimaFila;
+  const enUltima = (casilla: number) => Math.floor(casilla / n) === ultimaFila;
+  const corona =
+    !pieza.dama && (coronaAlPaso ? accion.camino.slice(1).some(enUltima) : enUltima(hasta));
   t[hasta] = { duenio: pieza.duenio, dama: pieza.dama || corona };
   return { tablero: t, corona };
 }
@@ -229,8 +289,8 @@ export const damas: Juego<ConfigDamas, EstadoDamas, AccionDamas, VistaDamas> = {
   id: 'damas',
 
   crear(config, semilla) {
-    if (config.variante !== 'espanola' && config.variante !== 'internacional') {
-      return error('Las damas son españolas o internacionales');
+    if (!VARIANTES_DAMAS.includes(config.variante)) {
+      return error('Las damas son españolas, internacionales, brasileñas o rusas');
     }
     if (config.blancas !== 0 && config.blancas !== 1 && config.blancas !== 'azar') {
       return error('Las blancas las lleva el asiento 0, el 1 o uno al azar');

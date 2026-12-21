@@ -813,6 +813,15 @@ export const JUEGOS5 = {
       `${verbo(quien, 'play', 'plays')} ${desde}–${hasta}${capturadas > 0 ? `, capturing ${plural(capturadas, 'piece', 'pieces')}` : ''}${corona ? ' and crowns' : ''}`,
     piezas: (n: number) => plural(n, 'piece', 'pieces'),
     clasificacion: 'Pieces',
+    variantes: {
+      internacional: 'International draughts',
+      brasilena: 'Brazilian draughts',
+      rusa: 'Russian draughts',
+    },
+    eligeRecorrido: 'Several captures end on that square: choose the route',
+    recorrido: (casillas: string, capturadas: number) =>
+      `${casillas} (${plural(capturadas, 'piece', 'pieces')})`,
+    cancelar: 'Cancel',
   },
   backgammon: {
     tablero: 'Backgammon board',

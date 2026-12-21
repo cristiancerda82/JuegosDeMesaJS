@@ -29,7 +29,7 @@ interface Posicion {
 
 function buscador(variante: VarianteDamas, blancas: Asiento): Busqueda<Posicion, AccionDamas> {
   const n = ladoDamas(variante);
-  const dama = variante === 'espanola' ? 280 : 300;
+  const dama = n === 8 ? 280 : 300;
   const centro = (i: number) => {
     const f = Math.floor(i / n);
     const c = i % n;

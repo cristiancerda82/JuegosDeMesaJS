@@ -448,6 +448,7 @@ const OTROS_NOMBRES: Partial<Record<IdJuego, readonly string[]>> = {
   garrafina: ['Dominó en cruz', 'Cross dominoes', 'Dominó em cruz'],
   poquerDados: ['Dados de póquer', 'Poker dice', 'Dados de pôquer'],
   generala: ['Yacht'],
+  damas: ['Brasileñas', 'Brazilian', 'Brasileiras', 'Rusas', 'Russian', 'Russas', 'Shashki'],
   backgammon: ['Nackgammon'],
   plakoto: ['Tavli', 'Πλακωτό'],
   ajedrez: ['960', 'Aleatorio', 'Random', 'Aleatório'],

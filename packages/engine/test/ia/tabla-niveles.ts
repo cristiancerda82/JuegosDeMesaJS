@@ -369,6 +369,8 @@ export const JUEGOS_CON_NIVELES: readonly JuegoConNiveles[] = [
   entrada('Reversi', reversi, CONFIG_REVERSI_POR_DEFECTO, IAS.reversi, 2),
   entrada('Molino', molino, CONFIG_MOLINO_POR_DEFECTO, IAS.molino, 2),
   entrada('Damas', damas, CONFIG_DAMAS_POR_DEFECTO, IAS.damas, 2),
+  entrada('Damas brasileñas', damas, { variante: 'brasilena', blancas: 0 }, IAS.damas, 2),
+  entrada('Damas rusas', damas, { variante: 'rusa', blancas: 0 }, IAS.damas, 2),
   // Partidas sueltas, para que la prueba de fuerza cuente partidas y no matches.
   entrada('Backgammon', backgammon, { puntos: 1, cubo: true }, IAS.backgammon, 2),
   entrada(

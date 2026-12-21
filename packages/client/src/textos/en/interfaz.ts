@@ -128,7 +128,7 @@ export const INTERFAZ = {
       'Place and move your nine pieces to make three in a row: each mill lets you remove one of your opponent’s pieces.',
     damas: 'Draughts',
     damasDesc:
-      'Spanish or international: capture in chains, which is compulsory, and crown your men into flying kings.',
+      'Spanish, international, Brazilian or Russian: capture in chains, which is compulsory, and crown your men into flying kings.',
     backgammon: 'Backgammon',
     backgammonDesc:
       'The classic of dice and checkers: bring your 15 checkers home and bear them off before your opponent, with the cube to double the stakes.',
@@ -491,6 +491,8 @@ export const INTERFAZ = {
     variante: 'Variant',
     damasEspanolas: 'Spanish (8 × 8)',
     damasInternacionales: 'International (10 × 10)',
+    damasBrasilenas: 'Brazilian (8 × 8)',
+    damasRusas: 'Russian (8 × 8)',
     blancas: 'Who plays white',
     puntosMatch: 'Match length',
     puntosMatchN: (n: number) => (n === 1 ? '1 point (single game)' : `${n} points`),

@@ -67,6 +67,15 @@ export const TABLERO = {
       noVale: 'Not allowed',
       obligatoria: 'Compulsory',
     },
+    alPaso: {
+      descripcion:
+        'A white man on c6 and two black men on d7 and g6: white jumps d7 and reaches the last row on e8. What happens next depends on the variant. This move was played with the engine.',
+      titulo: 'Crowning in the middle of a capture',
+      brasilenas: 'Brazilian',
+      rusas: 'Russian',
+      jugada: (recorrido: string, capturadas: number, corona: boolean) =>
+        `${recorrido}: captures ${capturadas === 1 ? '1 piece' : `${capturadas} pieces`}${corona ? ' and ends up a king' : ''}`,
+    },
   },
   molino: {
     molino: {

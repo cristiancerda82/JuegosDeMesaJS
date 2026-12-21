@@ -211,7 +211,7 @@ export const ES = {
       'Pon y mueve tus nueve fichas para hacer tres en línea: cada molino te deja quitar una ficha al rival.',
     damas: 'Damas',
     damasDesc:
-      'Las españolas o las internacionales: captura en cadena, que es obligatorio, y corona tus peones en damas que vuelan.',
+      'Españolas, internacionales, brasileñas o rusas: captura en cadena, que es obligatorio, y corona tus peones en damas que vuelan.',
     backgammon: 'Backgammon',
     backgammonDesc:
       'El clásico de dados y fichas: lleva tus 15 fichas a casa y sácalas antes que el rival, con el cubo para doblar la apuesta.',
@@ -576,6 +576,8 @@ export const ES = {
     variante: 'Variante',
     damasEspanolas: 'Españolas (8 × 8)',
     damasInternacionales: 'Internacionales (10 × 10)',
+    damasBrasilenas: 'Brasileñas (8 × 8)',
+    damasRusas: 'Rusas (8 × 8)',
     blancas: 'Llevan las blancas',
     puntosMatch: 'Puntos del match',
     puntosMatchN: (n: number) => (n === 1 ? '1 punto (partida suelta)' : `${n} puntos`),
@@ -3063,6 +3065,15 @@ export const ES = {
       `${quien} juega ${desde}–${hasta}${capturadas > 0 ? ` y captura ${capturadas === 1 ? '1 pieza' : `${capturadas} piezas`}` : ''}${corona ? ': corona' : ''}`,
     piezas: (n: number) => (n === 1 ? '1 pieza' : `${n} piezas`),
     clasificacion: 'Piezas',
+    variantes: {
+      internacional: 'Damas internacionales',
+      brasilena: 'Damas brasileñas',
+      rusa: 'Damas rusas',
+    },
+    eligeRecorrido: 'Varias capturas acaban en esa casilla: elige por dónde',
+    recorrido: (casillas: string, capturadas: number) =>
+      `${casillas} (${capturadas === 1 ? '1 pieza' : `${capturadas} piezas`})`,
+    cancelar: 'Cancelar',
   },
 
   molino: {

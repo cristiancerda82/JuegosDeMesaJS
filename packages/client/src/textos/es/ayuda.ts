@@ -5863,7 +5863,7 @@ export const AYUDA = {
     {
       titulo: 'El objetivo',
       texto: [
-        'Se juega entre dos, uno con piezas blancas y otro con negras, solo en las casillas oscuras. En las españolas, el tablero es de 8 × 8 con 12 piezas cada uno; en las internacionales, de 10 × 10 con 20. Empiezan las blancas. Gana quien deja al rival sin piezas o sin jugadas.',
+        'Se juega entre dos, uno con piezas blancas y otro con negras, solo en las casillas oscuras. En las españolas, las brasileñas y las rusas, el tablero es de 8 × 8 con 12 piezas cada uno; en las internacionales, de 10 × 10 con 20. Empiezan las blancas. Gana quien deja al rival sin piezas o sin jugadas.',
       ],
     },
     {
@@ -5876,9 +5876,17 @@ export const AYUDA = {
       titulo: 'Capturar',
       texto: [
         'Se captura saltando una pieza rival en diagonal hasta la casilla libre de detrás. Capturar es obligatorio, y si tras un salto puedes saltar otra pieza, sigues en la misma jugada. Las piezas capturadas se quitan al terminar y no se puede saltar dos veces la misma.',
-        'Hay que elegir la captura que más piezas se lleva y, en las españolas, a igualdad, la que más damas se lleva. En las españolas los peones capturan solo hacia delante; en las internacionales, también hacia atrás. La dama captura a distancia y cae en cualquier casilla libre de detrás.',
+        'Hay que elegir la captura que más piezas se lleva y, en las españolas, a igualdad, la que más damas se lleva; en las rusas se puede elegir cualquiera. En las españolas los peones capturan solo hacia delante; en las demás, también hacia atrás. La dama captura a distancia y cae en cualquier casilla libre de detrás, pero si desde alguna puede seguir capturando, tiene que caer en una de esas.',
       ],
       ejemplo: 'mayoria',
+    },
+    {
+      titulo: 'Brasileñas y rusas',
+      texto: [
+        'Las brasileñas son las internacionales en el tablero de 8 × 8: el peón captura también hacia atrás, la dama vuela y hay que llevarse el máximo de piezas, sin contar si son damas.',
+        'Las rusas se juegan igual, con dos diferencias: se puede elegir cualquier captura, aunque se lleve menos piezas que otra, y un peón que llega a la última fila en mitad de una captura corona en el acto y sigue saltando como dama. En las demás variantes, ese peón sigue como peón y solo corona si termina allí.',
+      ],
+      ejemplo: 'alPaso',
     },
     {
       titulo: 'Coronar y fin',
@@ -5889,7 +5897,7 @@ export const AYUDA = {
     {
       titulo: 'En la mesa',
       texto: [
-        'Toca una pieza marcada y después su destino; en una captura larga, toca directamente la casilla donde termina. La última jugada del rival se queda resaltada. Las damas llevan corona.',
+        'Toca una pieza marcada y después su destino; en una captura larga, toca directamente la casilla donde termina; si varias capturas acaban en esa casilla, la mesa te pregunta por dónde. La última jugada del rival se queda resaltada. Las damas llevan corona.',
       ],
     },
     {
@@ -5903,7 +5911,7 @@ export const AYUDA = {
       titulo: 'Un poco de historia',
       plegada: true,
       texto: [
-        'Las Damas nacieron en la Edad Media, cuando se empezó a jugar al alquerque en un tablero de ajedrez; en España ya se describen a finales del siglo XV. La dama voladora y la captura obligatoria se extendieron después, y la variante internacional de 10 × 10 se popularizó en Francia y los Países Bajos y es la de los campeonatos del mundo.',
+        'Las Damas nacieron en la Edad Media, cuando se empezó a jugar al alquerque en un tablero de ajedrez; en España ya se describen a finales del siglo XV. La dama voladora y la captura obligatoria se extendieron después, y la variante internacional de 10 × 10 se popularizó en Francia y los Países Bajos y es la de los campeonatos del mundo. Las brasileñas llevan sus reglas al tablero de 8 × 8, y las rusas, o shashki, son las de Rusia y los países de su alrededor.',
       ],
     },
   ],

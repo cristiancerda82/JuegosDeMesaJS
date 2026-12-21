@@ -1021,6 +1021,14 @@
           ><input type="radio" bind:group={damasConfig.variante} value="internacional" data-testid="damas-internacional" />
           {T.opciones.damasInternacionales}</label
         >
+        <label
+          ><input type="radio" bind:group={damasConfig.variante} value="brasilena" data-testid="damas-brasilena" />
+          {T.opciones.damasBrasilenas}</label
+        >
+        <label
+          ><input type="radio" bind:group={damasConfig.variante} value="rusa" data-testid="damas-rusa" />
+          {T.opciones.damasRusas}</label
+        >
       </Eleccion>
       <Eleccion titulo={T.opciones.blancas} testid="damas-blancas">
         {#each [0, 1, 'azar'] as const as e (e)}

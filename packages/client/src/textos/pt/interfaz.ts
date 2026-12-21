@@ -128,7 +128,7 @@ export const INTERFAZ = {
       'Coloque e mova as suas nove peças para fazer três em linha: cada moinho deixa você tirar uma peça do adversário.',
     damas: 'Damas',
     damasDesc:
-      'As espanholas ou as internacionais: capture em cadeia, que é obrigatório, e coroe os seus peões em damas que voam.',
+      'Espanholas, internacionais, brasileiras ou russas: capture em cadeia, que é obrigatório, e coroe os seus peões em damas que voam.',
     backgammon: 'Gamão',
     backgammonDesc:
       'O clássico de dados e peças: leve as suas 15 peças para casa e tire-as antes do adversário, com o cubo para dobrar a aposta.',
@@ -491,6 +491,8 @@ export const INTERFAZ = {
     variante: 'Variante',
     damasEspanolas: 'Espanholas (8 × 8)',
     damasInternacionales: 'Internacionais (10 × 10)',
+    damasBrasilenas: 'Brasileiras (8 × 8)',
+    damasRusas: 'Russas (8 × 8)',
     blancas: 'Quem joga com as brancas',
     puntosMatch: 'Pontos do match',
     puntosMatchN: (n: number) => (n === 1 ? '1 ponto (partida avulsa)' : `${n} pontos`),

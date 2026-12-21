@@ -1299,7 +1299,7 @@ export const PARTE11 = {
     {
       titulo: 'The goal',
       texto: [
-        'Two players, one with white pieces and one with black, play only on the dark squares. In Spanish draughts the board is 8 × 8 with 12 pieces each; in international draughts it is 10 × 10 with 20. White moves first. You win by leaving your opponent with no pieces or no moves.',
+        'Two players, one with white pieces and one with black, play only on the dark squares. In Spanish, Brazilian and Russian draughts the board is 8 × 8 with 12 pieces each; in international draughts it is 10 × 10 with 20. White moves first. You win by leaving your opponent with no pieces or no moves.',
       ],
     },
     {
@@ -1312,9 +1312,17 @@ export const PARTE11 = {
       titulo: 'Capturing',
       texto: [
         'You capture by jumping over an opponent’s piece diagonally to the free square behind it. Capturing is compulsory, and if after a jump you can jump another piece, you carry on in the same move. Captured pieces are removed at the end and the same piece can’t be jumped twice.',
-        'You must take the capture that takes the most pieces and, in Spanish draughts, if equal, the one that takes the most kings. In Spanish draughts men capture only forward; in international draughts, backward too. A king captures from a distance and lands on any free square behind.',
+        'You must take the capture that takes the most pieces and, in Spanish draughts, if equal, the one that takes the most kings; in Russian draughts you may choose any capture. In Spanish draughts men capture only forward; in the other variants, backward too. A king captures from a distance and lands on any free square behind, but if it can keep capturing from some of them, it must land on one of those.',
       ],
       ejemplo: 'mayoria',
+    },
+    {
+      titulo: 'Brazilian and Russian',
+      texto: [
+        'Brazilian draughts is international draughts on the 8 × 8 board: men capture backward too, kings fly and you must take the most pieces, whether they are kings or not.',
+        'Russian draughts is played the same way, with two differences: you may choose any capture, even one that takes fewer pieces than another, and a man that reaches the last row in the middle of a capture is crowned at once and carries on jumping as a king. In the other variants, that man carries on as a man and is crowned only if it ends there.',
+      ],
+      ejemplo: 'alPaso',
     },
     {
       titulo: 'Crowning and the end',
@@ -1325,7 +1333,7 @@ export const PARTE11 = {
     {
       titulo: 'At the table',
       texto: [
-        'Tap a marked piece and then its destination; in a long capture, tap straight away the square where it ends. Your opponent’s last move stays highlighted. Kings wear a crown.',
+        'Tap a marked piece and then its destination; in a long capture, tap straight away the square where it ends; if several captures end on that square, the table asks you which route. Your opponent’s last move stays highlighted. Kings wear a crown.',
       ],
     },
     {
@@ -1339,7 +1347,7 @@ export const PARTE11 = {
       titulo: 'A bit of history',
       plegada: true,
       texto: [
-        'Draughts was born in the Middle Ages, when people began to play alquerque on a chessboard; in Spain it was already described in the late 15th century. Flying kings and compulsory capture spread later, and the 10 × 10 international variant became popular in France and the Netherlands and is the one played at world championships.',
+        'Draughts was born in the Middle Ages, when people began to play alquerque on a chessboard; in Spain it was already described in the late 15th century. Flying kings and compulsory capture spread later, and the 10 × 10 international variant became popular in France and the Netherlands and is the one played at world championships. Brazilian draughts takes its rules to the 8 × 8 board, and Russian draughts, or shashki, is the game of Russia and its neighbouring countries.',
       ],
     },
   ],

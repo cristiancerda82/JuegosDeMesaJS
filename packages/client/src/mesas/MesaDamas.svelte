@@ -32,37 +32,54 @@
   // ── Elegir la pieza y su destino ───────────────────────────────────────────
 
   let elegida: number | null = $state(null);
+  /** Las jugadas de la pieza elegida que acaban en la misma casilla, a la espera de elegir recorrido. */
+  let dudaRecorrido: AccionDamas[] | null = $state(null);
   $effect(() => {
-    if (!miTurno) elegida = null;
+    if (!miTurno) {
+      elegida = null;
+      dudaRecorrido = null;
+    }
   });
   /** Las piezas que pueden jugar: si solo hay una, queda elegida. */
   const piezas = $derived([...new Set(legales.map((a) => a.camino[0]!))]);
   const origen = $derived(elegida ?? (piezas.length === 1 ? piezas[0]! : null));
 
-  function accionDe(casilla: number): AccionDamas | null {
-    if (origen !== null) {
-      const destino = legales.find((a) => a.camino[0] === origen && a.camino.at(-1) === casilla);
-      if (destino) return destino;
-    }
-    return null;
+  type Toque =
+    | AccionDamas
+    | { tipo: 'elegir'; casilla: number }
+    | { tipo: 'recorridos'; opciones: AccionDamas[] };
+
+  /** La jugada de la pieza elegida que acaba en `casilla`, o las varias que acaban allí. */
+  function accionDe(casilla: number): Toque | null {
+    if (origen === null) return null;
+    const destinos = legales.filter((a) => a.camino[0] === origen && a.camino.at(-1) === casilla);
+    if (destinos.length > 1) return { tipo: 'recorridos', opciones: destinos };
+    return destinos[0] ?? null;
   }
 
   function tocar(accion: AccionDamas) {
     elegida = null;
+    dudaRecorrido = null;
     sesion.jugar(accion);
   }
 
   /** Las piezas que se pueden elegir son botones jugables aunque aún no tengan acción. */
-  const elegirAccion = (casilla: number) => {
+  const elegirAccion = (casilla: number): Toque | null => {
+    if (dudaRecorrido) return null;
     const accion = accionDe(casilla);
     if (accion) return accion;
     return piezas.includes(casilla) ? { tipo: 'elegir' as const, casilla } : null;
   };
 
-  function jugar(a: AccionDamas | { tipo: 'elegir'; casilla: number }) {
+  function jugar(a: Toque) {
     if (a.tipo === 'elegir') elegida = elegida === a.casilla ? null : a.casilla;
+    else if (a.tipo === 'recorridos') dudaRecorrido = a.opciones;
     else tocar(a);
   }
+
+  const nombreVariante = $derived(
+    vista.config.variante === 'espanola' ? null : T.damas.variantes[vista.config.variante],
+  );
 
   // ── Vista ──────────────────────────────────────────────────────────────────
 
@@ -82,6 +99,7 @@
   const turno = $derived.by(() => {
     if (sesion.fin !== null || vista.turno === null) return '';
     if (vista.turno !== yo) return T.damas.turnoDe(nombre(vista.turno));
+    if (dudaRecorrido) return T.damas.eligeRecorrido;
     if (origen !== null && elegida !== null) return T.damas.destino;
     return capturar ? T.damas.debesCapturar : T.damas.tuTurno;
   });
@@ -105,7 +123,10 @@
 {/snippet}
 
 <div class="damas" style:--columnas-damas={n}>
-  <header class="marcador">{@render jugador(rival)}</header>
+  <header class="marcador">
+    {#if nombreVariante}<span class="variante" data-testid="damas-nombre">{nombreVariante}</span>{/if}
+    {@render jugador(rival)}
+  </header>
 
   <div class="mesa">
     <Tablero
@@ -126,7 +147,16 @@
     />
   </div>
 
-  {#if aviso}<p class="aviso" role="status" data-testid="aviso">{aviso}</p>{/if}
+  {#if dudaRecorrido}
+    <div class="recorridos" role="group" aria-label={T.damas.eligeRecorrido} data-testid="recorridos">
+      {#each dudaRecorrido as a, i (a.camino.join('-'))}
+        <button onclick={() => tocar(a)} data-testid="recorrido-{i}">
+          {T.damas.recorrido(a.camino.map(coordenada).join(' → '), a.capturadas.length)}
+        </button>
+      {/each}
+      <button onclick={() => (dudaRecorrido = null)} data-testid="recorrido-cancelar">{T.damas.cancelar}</button>
+    </div>
+  {:else if aviso}<p class="aviso" role="status" data-testid="aviso">{aviso}</p>{/if}
 
   <footer class="propio">
     {@render jugador(yo)}
@@ -163,6 +193,21 @@
 
   .propio {
     margin-top: auto;
+  }
+
+  .variante {
+    flex-basis: 100%;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--texto-suave);
+  }
+
+  .recorridos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
   }
 
   .jugador {
@@ -236,7 +281,8 @@
       grid-area: marcador;
     }
 
-    .aviso {
+    .aviso,
+    .recorridos {
       grid-area: aviso;
     }
 

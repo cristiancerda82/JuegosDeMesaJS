@@ -16,6 +16,8 @@ import {
   posicionInicialBackgammon,
   plakoto,
   puntosVictoriaPlakoto,
+  damas,
+  type PiezaDamas,
   type EstadoPlakoto,
   type PasoPlakoto,
   puestasMatador,
@@ -417,6 +419,37 @@ export const ATRAPAR_PLAKOTO = [
   },
 ] as const satisfies readonly { dados: readonly number[]; pasos: readonly PasoPlakoto[] }[];
 
+/** El ejemplo de la coronación al paso de las Damas: un peón blanco en c6 y negros en d7 y g6. */
+export const CORONA_AL_PASO_DAMAS = { blancas: ['c6'], negras: ['d7', 'g6'] } as const;
+
+/** La jugada del ejemplo en las brasileñas y en las rusas, hecha con el motor. */
+export function coronaAlPasoDamas(): {
+  variante: 'brasilena' | 'rusa';
+  recorrido: string;
+  capturadas: number;
+  corona: boolean;
+}[] {
+  const c = (n: string) => (Number(n.slice(1)) - 1) * 8 + n.charCodeAt(0) - 97;
+  const nombre = (casilla: number) =>
+    `${String.fromCharCode(97 + (casilla % 8))}${Math.floor(casilla / 8) + 1}`;
+  const tablero = new Array<PiezaDamas | null>(64).fill(null);
+  for (const n of CORONA_AL_PASO_DAMAS.blancas) tablero[c(n)] = { duenio: 0, dama: false };
+  for (const n of CORONA_AL_PASO_DAMAS.negras) tablero[c(n)] = { duenio: 1, dama: false };
+  return (['brasilena', 'rusa'] as const).map((variante) => {
+    const r = damas.crear({ variante, blancas: 0 }, 'al-paso');
+    if (!r.ok) throw new Error(r.error);
+    const e = { ...r.valor, tablero, turno: 0 };
+    const [accion] = damas.accionesLegales(e, 0);
+    const tras = damas.transicion(e, 0, accion!);
+    return {
+      variante,
+      recorrido: accion!.camino.map(nombre).join(' → '),
+      capturadas: accion!.capturadas.length,
+      corona: tras.tablero[accion!.camino.at(-1)!]?.dama === true,
+    };
+  });
+}
+
 /** Las dos jugadas del ejemplo hechas con el motor: lo que atrapó y soltó cada una. */
 export function atraparPlakoto(): { notacion: string; atrapo: number[]; solto: number[] }[] {
   const r = plakoto.crear({ puntos: 1 }, 'atrapar');
@@ -536,6 +569,15 @@ export const TABLERO: Partial<Record<IdJuego, EjemplosJuego>> = {
         [E.damas.mayoria.uno, E.damas.mayoria.noVale],
         [E.damas.mayoria.dos, E.damas.mayoria.obligatoria],
       ],
+    },
+    alPaso: {
+      tipo: 'tabla',
+      descripcion: E.damas.alPaso.descripcion,
+      titulo: E.damas.alPaso.titulo,
+      filas: coronaAlPasoDamas().map((j): [string, string] => [
+        j.variante === 'rusa' ? E.damas.alPaso.rusas : E.damas.alPaso.brasilenas,
+        E.damas.alPaso.jugada(j.recorrido, j.capturadas, j.corona),
+      ]),
     },
   },
   molino: {

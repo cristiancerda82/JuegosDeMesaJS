@@ -49,6 +49,7 @@ import { posicionEjemplo } from '../posicion-tablero';
 import { verificador } from './comprobar';
 import {
   atraparPlakoto,
+  coronaAlPasoDamas,
   CIERRE_ELLOS,
   CIERRE_GARRAFINA,
   DESEMPATES_POQUER,
@@ -145,6 +146,24 @@ test('Damas: con una captura de una pieza y otra de dos, solo vale la de dos', (
   const legales = damas.accionesLegales({ ...inicial.valor, tablero: piezas, turno: 0 }, 0);
   expect(legales).toHaveLength(1);
   expect(legales[0]!.capturadas).toHaveLength(2);
+});
+
+test('Damas: el peón ruso corona en mitad de la captura y sigue; el brasileño no', () => {
+  const e = tablero.ejemplo('damas', 'alPaso', 'tabla');
+  expect(coronaAlPasoDamas()).toEqual([
+    { variante: 'brasilena', recorrido: 'c6 → e8', capturadas: 1, corona: true },
+    { variante: 'rusa', recorrido: 'c6 → e8 → h5', capturadas: 2, corona: true },
+  ]);
+  expect(e.filas).toEqual([
+    [
+      T.ayuda.ejemplos.damas.alPaso.brasilenas,
+      T.ayuda.ejemplos.damas.alPaso.jugada('c6 → e8', 1, true),
+    ],
+    [
+      T.ayuda.ejemplos.damas.alPaso.rusas,
+      T.ayuda.ejemplos.damas.alPaso.jugada('c6 → e8 → h5', 2, true),
+    ],
+  ]);
 });
 
 test('Backgammon: un gammon con el cubo en 2 vale 4 y rechazar un doble a 4 cuesta 2', () => {

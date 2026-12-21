@@ -66,6 +66,15 @@ export const TABLERO = {
       noVale: 'No vale',
       obligatoria: 'Obligatoria',
     },
+    alPaso: {
+      descripcion:
+        'Un peón blanco en c6 y dos negros en d7 y g6: el blanco salta d7 y llega a la última fila en e8. Lo que pasa después depende de la variante. Esta jugada se ha jugado con el motor.',
+      titulo: 'Coronar en mitad de la captura',
+      brasilenas: 'Brasileñas',
+      rusas: 'Rusas',
+      jugada: (recorrido: string, capturadas: number, corona: boolean) =>
+        `${recorrido}: se lleva ${capturadas === 1 ? '1 pieza' : `${capturadas} piezas`}${corona ? ' y acaba siendo dama' : ''}`,
+    },
   },
   molino: {
     molino: {
