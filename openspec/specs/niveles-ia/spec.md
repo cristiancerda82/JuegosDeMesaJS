@@ -6,7 +6,7 @@ TBD - created by archiving change niveles-ia. Update Purpose after archive.
 ## Requirements
 
 ### Requirement: Tres niveles en cada juego contra la máquina
-Cada juego con IA (Brisca, Tute, Guiñote, Escoba, Chinchón, Siete y media, Cinquillo, Pocha, Mus, Corazones, Burro, Pinacle, Butifarra, Truc, Julepe, Remigio, Tute subastado, Cuatrola, Mentiroso, Ocho loco, Picas, Blackjack, Gin Rummy, Rummy 500, Texas Hold'em, Culo, Canasta, Whist, Sevens, Casino, Durak, Euchre, Big Two, Cribbage, Belote, Schnapsen, Skat, Oh Hell, Spite and Malice, Bridge, Pesca, Kings in the Corner, Bezique, Doppelkopf, Tarot, Sueca, Piquet, Jass, Klaverjas, Barbu, Five Hundred, Scopa, Tressette, Schafkopf, Truco, Préférence, Cuarenta, Pishti, Écarté, Sixty-six, Tysiącha, Sheepshead, Rentz, Bourré, Tresillo, Conquián, Treinta y uno, Twenty-Nine, Briscola Chiamata, Hand and Foot, Polignac, Póker de cinco cartas, Casita robada, Burro de bazas, Manilla, Tute gana-pierde, Cuarenta y tres, Cuatro seises, Cirulla, Rams, Escalera a cuarenta, Boston, Crapette, 4 en raya, Dominó, Generala, Reversi, Molino, Damas, Backgammon, Ajedrez, Continental, Tamalou, Eleusis, Giley, Tomate, Póker chino, Omaha, Matador, Tren mexicano, Garrafina, Póquer de dados, Dudo, Farkle y Cerdo) MUST ofrecer una IA para cada nivel (el Sixty-six, como variante del Schnapsen, usa las del Schnapsen): `facil`, `normal` y `dificil`. La IA `normal` MUST ser la IA básica del juego. Todos los niveles MUST cumplir las garantías generales de la IA:
+Cada juego con IA (Brisca, Tute, Guiñote, Escoba, Chinchón, Siete y media, Cinquillo, Pocha, Mus, Corazones, Burro, Pinacle, Butifarra, Truc, Julepe, Remigio, Tute subastado, Cuatrola, Mentiroso, Ocho loco, Picas, Blackjack, Gin Rummy, Rummy 500, Texas Hold'em, Culo, Canasta, Whist, Sevens, Casino, Durak, Euchre, Big Two, Cribbage, Belote, Schnapsen, Skat, Oh Hell, Spite and Malice, Bridge, Pesca, Kings in the Corner, Bezique, Doppelkopf, Tarot, Sueca, Piquet, Jass, Klaverjas, Barbu, Five Hundred, Scopa, Tressette, Schafkopf, Truco, Préférence, Cuarenta, Pishti, Écarté, Sixty-six, Tysiącha, Sheepshead, Rentz, Bourré, Tresillo, Conquián, Treinta y uno, Twenty-Nine, Briscola Chiamata, Hand and Foot, Polignac, Póker de cinco cartas, Casita robada, Burro de bazas, Manilla, Tute gana-pierde, Cuarenta y tres, Cuatro seises, Cirulla, Rams, Escalera a cuarenta, Boston, Crapette, 4 en raya, Dominó, Generala, Reversi, Molino, Damas, Backgammon, Plakoto, Fevga, Ajedrez, Continental, Tamalou, Eleusis, Giley, Tomate, Póker chino, Omaha, Matador, Tren mexicano, Garrafina, Póquer de dados, Dudo, Farkle y Cerdo) MUST ofrecer una IA para cada nivel (el Sixty-six, como variante del Schnapsen, usa las del Schnapsen): `facil`, `normal` y `dificil`. La IA `normal` MUST ser la IA básica del juego. Todos los niveles MUST cumplir las garantías generales de la IA:
 - deciden solo con la vista de su asiento;
 - eligen siempre una acción legal;
 - son reproducibles con su semilla;
@@ -545,14 +545,14 @@ Con las señas, la reconstrucción de la IA difícil de la Brisca MUST repartir 
 - **THEN** en ninguna reconstrucción tiene cartas del palo de triunfo
 
 ### Requirement: Niveles por búsqueda en los juegos de tablero
-En los juegos de tablero con toda la información a la vista (el 4 en raya, el Reversi, el Molino, las Damas y el Ajedrez), los tres niveles MUST salir de una búsqueda de las jugadas posibles hasta cierta profundidad, en lugar de la simulación con cartas reconstruidas:
+En los juegos de tablero con toda la información a la vista (el 4 en raya, el Reversi, el Molino, las Damas y el Ajedrez, clásico y 960), los tres niveles MUST salir de una búsqueda de las jugadas posibles hasta cierta profundidad, en lugar de la simulación con cartas reconstruidas:
 - **Normal:** la IA básica del juego, que busca a poca profundidad.
 - **Difícil:** MUST buscar más hondo que la normal, sin pasar del tiempo de respuesta de 500 ms.
 - **Fácil:** decide como la normal salvo en el 30 % de sus decisiones, en las que juega al azar, como en el resto de juegos.
 
 Cuando una jugada gana en el acto, cualquier nivel salvo el fácil en sus errores MUST elegirla. Cuando el rival puede ganar en su próxima jugada y hay una jugada que lo impide, la normal y la difícil MUST impedirlo.
 
-En cada juego de tablero, la IA difícil MUST ganar claramente más partidas que la normal cuando se enfrentan.
+En cada juego de tablero, la IA difícil MUST ganar claramente más partidas que la normal cuando se enfrentan. En el Ajedrez MUST ganarlas también en el 960.
 
 #### Scenario: Gana cuando puede
 - **WHEN** la IA normal o la difícil tiene una jugada que gana la ronda
@@ -564,6 +564,10 @@ En cada juego de tablero, la IA difícil MUST ganar claramente más partidas que
 
 #### Scenario: Difícil contra normal
 - **WHEN** en cada juego de tablero la IA difícil juega 200 partidas contra la normal, alternando quién empieza
+- **THEN** gana más partidas de las que pierde
+
+#### Scenario: Difícil contra normal en el 960
+- **WHEN** la IA difícil juega 200 partidas 960 contra la normal, alternando quién empieza
 - **THEN** gana más partidas de las que pierde
 
 #### Scenario: Tiempo de la búsqueda
@@ -607,15 +611,19 @@ En la Generala no hay nada oculto salvo los dados que aún no se han tirado. Su 
 - **THEN** elige la misma acción
 
 ### Requirement: Niveles del Backgammon
-Los tres niveles del Backgammon MUST salir de valorar las posiciones a las que llevan sus dados, sin conocer los dados futuros:
+Los tres niveles del Backgammon MUST salir de valorar las posiciones a las que llevan sus dados, sin conocer los dados futuros, con la salida clásica y con la del Nackgammon:
 - **Normal:** la IA básica, que elige la mejor posición tras su propia jugada.
 - **Difícil:** MUST simular sus mejores jugadas candidatas unas cuantas jugadas por delante, empezando por cada una de las 36 tiradas posibles del rival y con los mismos dados para todas las candidatas, y elegir la que más partidas gana, sin pasar del tiempo de respuesta de 500 ms.
 - **Fácil:** decide como la normal salvo en el 30 % de sus decisiones, en las que juega al azar, como en el resto de juegos.
 
-La IA difícil MUST ganar claramente más partidas que la normal cuando se enfrentan.
+La IA difícil MUST ganar claramente más partidas que la normal cuando se enfrentan, también en el Nackgammon.
 
 #### Scenario: Difícil contra normal
 - **WHEN** la IA difícil juega 200 partidas sueltas contra la normal, alternando quién es cada asiento
+- **THEN** gana más partidas de las que pierde
+
+#### Scenario: Difícil contra normal en el Nackgammon
+- **WHEN** la IA difícil juega 200 partidas sueltas de Nackgammon contra la normal, alternando quién es cada asiento
 - **THEN** gana más partidas de las que pierde
 
 #### Scenario: Tiempo de la difícil
@@ -725,3 +733,35 @@ En el Cerdo no hay nada oculto salvo los dados que aún no se han tirado. Su IA 
 #### Scenario: Se planta si llega a la meta
 - **WHEN** con los puntos del turno la difícil llega a la meta
 - **THEN** se planta
+
+### Requirement: Niveles del Plakoto
+Los niveles del Plakoto MUST valorar las posiciones a las que llevan sus dados, sin conocer los futuros:
+- **Normal:** la IA básica.
+- **Difícil:** MUST simular sus mejores candidatas unas jugadas por delante desde las 36 tiradas del rival, con los mismos dados para todas, y elegir la que más puntos gana, en menos de 500 ms.
+- **Fácil:** como la normal salvo en el 30 % de sus decisiones, que juega al azar.
+
+La difícil MUST ganar claramente a la normal.
+
+#### Scenario: Difícil contra normal
+- **WHEN** la IA difícil juega 200 partidas sueltas contra la normal, alternando quién es cada asiento
+- **THEN** gana más partidas de las que pierde
+
+#### Scenario: Tiempo de la difícil
+- **WHEN** la IA difícil decide desde cualquier posición de una partida, también con dobles
+- **THEN** responde en menos de 500 ms
+
+### Requirement: Niveles del Fevga
+Los niveles del Fevga MUST valorar las posiciones a las que llevan sus dados, sin conocer los futuros:
+- **Normal:** la IA básica.
+- **Difícil:** MUST simular sus mejores candidatas unas jugadas por delante desde las 36 tiradas del rival, con los mismos dados para todas, y elegir la que más puntos gana, en menos de 500 ms.
+- **Fácil:** como la normal salvo en el 30 % de sus decisiones, que juega al azar.
+
+La difícil MUST ganar claramente a la normal.
+
+#### Scenario: Difícil contra normal
+- **WHEN** la IA difícil juega 200 partidas sueltas contra la normal, alternando quién es cada asiento
+- **THEN** gana más partidas de las que pierde
+
+#### Scenario: Tiempo de la difícil
+- **WHEN** la IA difícil decide desde cualquier posición de una partida, también con dobles
+- **THEN** responde en menos de 500 ms

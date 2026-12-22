@@ -2799,7 +2799,7 @@ La IA básica del Molino MUST elegir su jugada buscando unas pocas jugadas por d
 - **THEN** gana casi todas
 
 ### Requirement: IA de las Damas nivel básico
-La IA básica de las Damas MUST elegir su jugada buscando unas pocas jugadas por delante, con una valoración que cuenta el material (la dama vale bastante más que el peón), premia el avance de los peones hacia la coronación y el control del centro, y mantiene los peones de la última fila propia mientras puede. Entre las jugadas, MUST probar primero las capturas.
+La IA básica de las Damas MUST elegir su jugada buscando unas pocas jugadas por delante, con una valoración que cuenta el material (la dama vale bastante más que el peón), premia el avance de los peones hacia la coronación y el control del centro, y mantiene los peones de la última fila propia mientras puede. Entre las jugadas, MUST probar primero las capturas. MUST jugar las cuatro variantes (españolas, internacionales, brasileñas y rusas) con las reglas de cada una.
 
 #### Scenario: Corona cuando puede
 - **WHEN** la IA puede coronar un peón sin perderlo
@@ -2809,6 +2809,10 @@ La IA básica de las Damas MUST elegir su jugada buscando unas pocas jugadas por
 - **WHEN** la IA básica juega 200 partidas contra la IA aleatoria
 - **THEN** gana casi todas
 
+#### Scenario: Contra el azar en las brasileñas y las rusas
+- **WHEN** la IA básica juega 200 partidas de damas brasileñas, y otras 200 de rusas, contra la IA aleatoria
+- **THEN** gana casi todas en las dos variantes
+
 ### Requirement: IA del Backgammon nivel básico
 La IA básica del Backgammon MUST elegir, de todas las formas legales de jugar sus dados, la que deja la posición mejor valorada. La valoración MUST tener en cuenta:
 - la carrera (los puntos que le faltan a cada uno para sacar todas sus fichas);
@@ -2816,7 +2820,7 @@ La IA básica del Backgammon MUST elegir, de todas las formas legales de jugar s
 - los puntos hechos, sobre todo en su casa, y los bloqueos de puntos seguidos;
 - las fichas del rival en la barra.
 
-Con el cubo, MUST doblar cuando su estimación de ganar la partida es alta, aceptar cuando no es demasiado baja y rechazar en otro caso, teniendo en cuenta el marcador del match.
+Con el cubo, MUST doblar cuando su estimación de ganar la partida es alta, aceptar cuando no es demasiado baja y rechazar en otro caso, teniendo en cuenta el marcador del match. MUST jugar igual con la salida clásica y con la del Nackgammon.
 
 #### Scenario: Come cuando conviene
 - **WHEN** la IA puede comer una ficha rival y dejar sus fichas a salvo
@@ -2830,6 +2834,10 @@ Con el cubo, MUST doblar cuando su estimación de ganar la partida es alta, acep
 - **WHEN** la IA básica juega 200 partidas contra la IA aleatoria
 - **THEN** gana casi todas
 
+#### Scenario: Contra el azar en el Nackgammon
+- **WHEN** la IA básica juega 200 partidas de Nackgammon contra la IA aleatoria
+- **THEN** gana casi todas
+
 ### Requirement: IA del Ajedrez nivel básico
 La IA básica del Ajedrez MUST elegir su jugada con una búsqueda de unas pocas jugadas por delante, terminada con una búsqueda de las capturas hasta que la posición quede tranquila. Su valoración MUST tener en cuenta:
 - el material: peón 1, caballo y alfil 3, torre 5 y dama 9;
@@ -2837,7 +2845,7 @@ La IA básica del Ajedrez MUST elegir su jugada con una búsqueda de unas pocas 
 - la seguridad del rey;
 - la estructura de los peones.
 
-Entre las jugadas, MUST probar primero las capturas de piezas valiosas con piezas baratas. Cuando le ofrecen tablas, MUST aceptarlas solo si va claramente peor. Nunca ofrece tablas ni se rinde.
+Entre las jugadas, MUST probar primero las capturas de piezas valiosas con piezas baratas. Cuando le ofrecen tablas, MUST aceptarlas solo si va claramente peor. Nunca ofrece tablas ni se rinde. MUST jugar igual el clásico y el 960, con el enroque de cada variante en su búsqueda.
 
 #### Scenario: No deja piezas colgadas
 - **WHEN** la IA puede capturar una pieza que el rival no defiende
@@ -2854,6 +2862,14 @@ Entre las jugadas, MUST probar primero las capturas de piezas valiosas con pieza
 #### Scenario: Contra el azar
 - **WHEN** la IA básica juega 100 partidas contra la IA aleatoria
 - **THEN** no pierde ninguna y gana casi todas
+
+#### Scenario: Contra el azar en el 960
+- **WHEN** la IA básica juega 100 partidas 960 contra la IA aleatoria
+- **THEN** no pierde ninguna y gana casi todas
+
+#### Scenario: Jugadas del 960
+- **WHEN** la IA básica decide en una posición 960 en la que puede enrocar
+- **THEN** sus jugadas posibles son las mismas que las legales del motor, enroque incluido, y la que elige es una de ellas
 
 ### Requirement: IA del Continental nivel básico
 La IA básica del Continental MUST planear el contrato de la mano con sus cartas y decidir con ese plan:
@@ -3247,3 +3263,37 @@ La IA básica del Cerdo MUST seguir tirando hasta llevar 20 puntos en el turno (
 #### Scenario: Cerdo contra el azar
 - **WHEN** la IA básica juega 200 partidas a 2 contra la IA aleatoria
 - **THEN** gana claramente más de la mitad
+
+### Requirement: IA del Plakoto nivel básico
+La IA básica del Plakoto MUST elegir, de todas las formas legales de jugar sus dados, la que deja la posición mejor valorada. La valoración MUST tener en cuenta:
+- la carrera (los puntos que le faltan a cada uno para sacar todas sus fichas);
+- las fichas atrapadas de cada uno;
+- las fichas solas que el rival puede atrapar;
+- los puntos hechos y los bloqueos;
+- la madre de cada uno al alcance del rival.
+
+#### Scenario: Atrapa la madre
+- **WHEN** la IA puede atrapar la madre del rival con sus dados
+- **THEN** la atrapa y gana la partida
+
+#### Scenario: Atrapa cuando conviene
+- **WHEN** la IA puede atrapar una ficha rival lejos de la casa del rival dejando sus fichas a salvo
+- **THEN** la atrapa
+
+#### Scenario: Contra el azar
+- **WHEN** la IA básica juega 200 partidas contra la IA aleatoria
+- **THEN** gana casi todas
+
+### Requirement: IA del Fevga nivel básico
+La IA básica del Fevga MUST elegir, de todas las formas legales de jugar sus dados, la que deja la posición mejor valorada. La valoración MUST tener en cuenta:
+- la carrera (los puntos que le faltan a cada uno para sacar todas sus fichas);
+- los puntos propios que cierran el camino del rival, más cuanto más seguidos estén y más fichas del rival tengan detrás;
+- la libertad de sus fichas: los puntos del rival que tiene delante y las fichas que le quedan en el punto 24.
+
+#### Scenario: Cierra el camino del rival
+- **WHEN** la IA puede ocupar con sus dados un punto libre justo delante de las fichas del rival, o mover sin cerrar nada, con la misma carrera
+- **THEN** ocupa ese punto
+
+#### Scenario: Contra el azar
+- **WHEN** la IA básica juega 200 partidas contra la IA aleatoria
+- **THEN** gana casi todas

@@ -3746,23 +3746,32 @@ Un aviso MUST decir cuándo alguien hace molino. La pantalla de fin MUST mostrar
 El menú MUST incluir las Damas en la familia «Tablero». Antes de empezar, sus opciones MUST permitir elegir:
 - el nivel de la IA;
 - el modo asistido;
-- la variante (españolas o internacionales);
+- la variante (españolas, internacionales, brasileñas o rusas);
 - quién lleva las blancas (el jugador, la IA o al azar; en red, el asiento 1, el 2 o al azar).
 
-Como el resto de juegos con IA, MUST poder jugarse en red.
+Como el resto de juegos con IA, MUST poder jugarse en red. El buscador del menú MUST encontrar las Damas también por «brasileñas», «rusas» y «shashki».
 
 #### Scenario: Empezar una partida de Damas
 - **WHEN** el jugador elige las Damas con las opciones por defecto y empieza
 - **THEN** se abre su mesa con el tablero de 8 × 8, las 12 piezas de cada uno y, si lleva las blancas, sus piezas que pueden mover marcadas
+
+#### Scenario: Empezar una partida de damas rusas
+- **WHEN** el jugador elige las Damas, la variante rusa y empieza
+- **THEN** se abre su mesa con el tablero de 8 × 8, las 12 piezas de cada uno y el nombre «Damas rusas»
+
+#### Scenario: Buscar las damas rusas
+- **WHEN** el jugador escribe «shashki» en el buscador del menú
+- **THEN** aparecen las Damas
 
 ### Requirement: Mesa de las Damas
 La mesa de las Damas MUST mostrar:
 - el tablero de casillas claras y oscuras, desde el lado del jugador;
 - las piezas, con una corona en las damas;
 - las piezas que pueden jugar, solo cuando le toca;
-- el recuento de piezas de cada uno.
+- el recuento de piezas de cada uno;
+- el nombre de la variante cuando no son las españolas («Damas internacionales», «Damas brasileñas» o «Damas rusas»).
 
-El jugador MUST tocar una pieza suya que pueda jugar y después una de las casillas de destino marcadas; una jugada con varios saltos MUST hacerse con un toque en su casilla final. La última jugada MUST verse resaltada con su recorrido. Un aviso MUST decir cuándo hay que capturar y cuántas piezas se llevó el rival.
+El jugador MUST tocar una pieza suya que pueda jugar y después una de las casillas de destino marcadas; una jugada con varios saltos MUST hacerse con un toque en su casilla final. Si varias jugadas de esa pieza terminan en esa casilla con distinto recorrido, la mesa MUST preguntar cuál, con un botón por recorrido que diga sus casillas y cuántas piezas se lleva. La última jugada MUST verse resaltada con su recorrido. Un aviso MUST decir cuándo hay que capturar y cuántas piezas se llevó el rival.
 
 La pantalla de fin MUST mostrar las piezas de cada uno y quién gana, o las tablas.
 
@@ -3774,22 +3783,36 @@ La pantalla de fin MUST mostrar las piezas de cada uno y quién gana, o las tabl
 - **WHEN** el jugador tiene una captura de dos piezas, toca la pieza y después la casilla final
 - **THEN** la pieza salta las dos y las capturadas desaparecen
 
+#### Scenario: Dos recorridos a la misma casilla
+- **WHEN** el jugador toca una pieza y una casilla final a la que llegan dos capturas con distinto recorrido
+- **THEN** la mesa le pregunta por cuál de los dos recorridos, y al elegir uno se juega esa captura
+
 ### Requirement: Backgammon en la suite
-El menú MUST incluir el Backgammon en la familia «Tablero». Antes de empezar, sus opciones MUST permitir elegir:
+El menú MUST incluir el Backgammon en la familia «Tablero», y el buscador MUST encontrarlo también por «Nackgammon». Antes de empezar, sus opciones MUST permitir elegir:
 - el nivel de la IA;
 - el modo asistido;
+- la salida: Clásica (por defecto) o Nackgammon;
 - los puntos del match (1, 3, 5 o 7);
 - si se juega con el cubo de doblar.
 
-Como el resto de juegos con IA, MUST poder jugarse en red.
+Como el resto de juegos con IA, MUST poder jugarse en red, también el Nackgammon.
 
 #### Scenario: Empezar una partida de Backgammon
 - **WHEN** el jugador elige el Backgammon con las opciones por defecto y empieza
 - **THEN** se abre su mesa con las fichas en la posición inicial, el marcador del match a 5 y los dados de la salida
 
+#### Scenario: Empezar un Nackgammon
+- **WHEN** el jugador elige la salida Nackgammon y empieza
+- **THEN** la mesa muestra «Nackgammon» y tiene 2 fichas suyas en su punto 24 y 2 en el 23
+
+#### Scenario: Buscar el Nackgammon
+- **WHEN** el jugador escribe «nackgammon» en el buscador
+- **THEN** aparece el Backgammon
+
 ### Requirement: Mesa del Backgammon
 La mesa del Backgammon MUST mostrar:
 - el tablero con sus 24 puntos, desde el lado del jugador, la barra y las fichas sacadas de cada uno;
+- con la salida del Nackgammon, su nombre;
 - los dados tirados, marcando los ya usados en el turno;
 - el cubo con su valor y su dueño;
 - el marcador del match.
@@ -3810,14 +3833,19 @@ Al acabar cada partida del match, la mesa MUST enseñar quién la ganó, cuánto
 - **WHEN** le toca tirar al jugador con el cubo en el centro y pulsa «Doblar»
 - **THEN** el rival decide si acepta o rechaza
 
+#### Scenario: Nackgammon en red
+- **WHEN** el anfitrión crea una sala de Backgammon con la salida del Nackgammon y empieza la partida
+- **THEN** los dos jugadores ven «Nackgammon» y la misma posición inicial
+
 ### Requirement: Ajedrez en la suite
-El menú MUST incluir el Ajedrez en la familia «Tablero». Antes de empezar, sus opciones MUST permitir elegir:
+El menú MUST incluir el Ajedrez en la familia «Tablero», y el buscador MUST encontrarlo también por «960» y por «aleatorio». Antes de empezar, sus opciones MUST permitir elegir:
 - el nivel de la IA;
 - el modo asistido;
+- la variante: Clásico (por defecto) o 960;
 - quién lleva las blancas (el jugador, la IA o al azar; en red, el asiento 1, el 2 o al azar);
 - el reloj: sin reloj, 5, 10 o 15 minutos por jugador, contra la IA y en red.
 
-Como el resto de juegos con IA, MUST poder jugarse en red.
+Como el resto de juegos con IA, MUST poder jugarse en red, también el 960. Al pedir la revancha en el 960, MUST salir una posición nueva al azar.
 
 #### Scenario: Empezar una partida de Ajedrez
 - **WHEN** el jugador elige el Ajedrez con las opciones por defecto y empieza
@@ -3827,15 +3855,30 @@ Como el resto de juegos con IA, MUST poder jugarse en red.
 - **WHEN** el anfitrión elige el Ajedrez en red con 10 minutos y empieza la partida
 - **THEN** los dos jugadores ven los dos relojes con 10:00 y corre el del que lleva las blancas
 
+#### Scenario: Empezar un 960
+- **WHEN** el jugador elige la variante 960 y empieza
+- **THEN** la mesa muestra «Ajedrez 960» con el número de la posición y las piezas de atrás en la posición de ese número
+
+#### Scenario: Buscar el 960
+- **WHEN** el jugador escribe «960» en el buscador
+- **THEN** aparece el Ajedrez
+
+#### Scenario: 960 en red
+- **WHEN** el anfitrión crea una sala de Ajedrez 960 y empieza la partida
+- **THEN** los dos jugadores ven la misma posición inicial y el mismo número
+
 ### Requirement: Mesa del Ajedrez
 La mesa del Ajedrez MUST mostrar:
 - el tablero desde el lado del jugador, con las piezas dibujadas por la app;
+- en el 960, «Ajedrez 960» y el número de la posición inicial;
 - la última jugada y el rey en jaque, resaltados;
 - las piezas capturadas por cada uno y la diferencia de material;
 - la lista de jugadas en notación algebraica con las letras del idioma;
 - con reloj, el tiempo que le queda a cada uno, corriendo el del que mueve. En red, la mesa MUST mostrar el tiempo que envía el servidor, descontando el que pasa desde que llega cada mensaje, y MUST NOT mostrar reloj si el servidor no lo envía.
 
 Para mover, el jugador MUST tocar una pieza suya y después una de las casillas de destino marcadas. Al promocionar, MUST elegir la pieza.
+
+Para enrocar en el 960, el jugador MUST tocar el rey y después la casilla en la que acaba el rey (g o c de su primera fila) o la torre con la que enroca. Si el rey ya está en esa casilla, MUST tocar la torre. Si la casilla tocada vale a la vez para el enroque y para una jugada normal del rey, la mesa MUST preguntar cuál de las dos quiere.
 
 La mesa MUST ofrecer:
 - **Rendirse:** en su turno, pidiendo confirmación.
@@ -3863,6 +3906,14 @@ Cuando el rival ofrece tablas, el jugador MUST poder aceptarlas o rechazarlas. L
 #### Scenario: Sin tiempo en red
 - **WHEN** en una partida en red con reloj el rival no mueve y su tiempo llega a cero
 - **THEN** la pantalla de fin le dice al jugador que ha ganado por tiempo
+
+#### Scenario: Enrocar en el 960
+- **WHEN** en el 960 el jugador puede enrocar en corto, toca el rey y después g1
+- **THEN** el rey queda en g1, la torre en f1 y la lista apunta O-O
+
+#### Scenario: Enroque o jugada del rey
+- **WHEN** en el 960 el rey está en f1, puede enrocar en corto y también ir a g1 sin enrocar, y el jugador toca el rey y después g1
+- **THEN** la mesa le pregunta si enroca o mueve el rey, y juega lo que elige
 
 ### Requirement: Continental en la suite
 El menú MUST incluir el Continental en la familia «Combinaciones». Antes de empezar, sus opciones MUST permitir elegir:
@@ -4527,3 +4578,77 @@ Un botón MUST tirar y otro plantarse, activo solo después de la primera tirada
 #### Scenario: La mesa en el móvil
 - **WHEN** se juega a 6 con dos dados en una pantalla de 360 × 640
 - **THEN** los dados, los botones y el marcador de los seis caben sin desplazar la página a lo ancho
+
+### Requirement: Plakoto en la suite
+El menú MUST incluir el Plakoto en la familia «Tablero», y el buscador MUST encontrarlo también por «Tavli» y «Πλακωτό». Antes de empezar, sus opciones MUST permitir elegir:
+- el nivel de la IA;
+- el modo asistido;
+- los puntos del match (1, 3, 5 o 7).
+
+Como el resto de juegos con IA, MUST poder jugarse en red.
+
+#### Scenario: Empezar una partida de Plakoto
+- **WHEN** el jugador elige el Plakoto con las opciones por defecto y empieza
+- **THEN** se abre su mesa con las 15 fichas de cada uno en su punto 24, el marcador del match a 5 y los dados de la salida
+
+#### Scenario: Buscar por Tavli
+- **WHEN** el jugador escribe «Tavli» en el buscador del menú
+- **THEN** aparece el Plakoto
+
+### Requirement: Mesa del Plakoto
+La mesa del Plakoto MUST mostrar el tablero desde el lado del jugador con las fichas sacadas, las fichas atrapadas (debajo de la que las atrapa y distinguibles de las libres), la madre de cada uno mientras sigue sola en su punto 24, los dados con los ya usados marcados y el marcador del match.
+
+#### Scenario: Atrapar en la mesa
+- **WHEN** el jugador mueve una ficha a un punto con una sola ficha del rival
+- **THEN** la ficha del rival se ve atrapada debajo de la suya
+
+### Requirement: Turno en la mesa del Plakoto
+Cuando le toca, el jugador MUST tirar con un botón y mover tocando una ficha libre marcada y uno de sus destinos (un punto o la salida), un dado por movimiento, con «Deshacer» hasta completar el turno, que se envía al completar una forma legal. Si no puede mover, un aviso MUST decirlo. Los movimientos del rival MUST verse resaltados, con un aviso cuando atrapa o suelta una ficha.
+
+#### Scenario: Ficha atrapada sin jugadas
+- **WHEN** el jugador tiene una ficha atrapada y le toca mover
+- **THEN** esa ficha no se marca como ficha que puede moverse
+
+### Requirement: Fin de partida en la mesa del Plakoto
+Al acabar cada partida del match, la mesa MUST enseñar quién la ganó, cuántos puntos vale (simple, doble o la madre) y el marcador, hasta que el jugador pulse «Siguiente partida». La pantalla de fin MUST mostrar los puntos del match de cada uno y quién gana.
+
+#### Scenario: Partida ganada por la madre
+- **WHEN** el rival atrapa la madre del jugador
+- **THEN** la mesa enseña que el rival gana la partida por la madre y suma 2 puntos
+
+### Requirement: Fevga en la suite
+El menú MUST incluir el Fevga en la familia «Tablero», y el buscador MUST encontrarlo también por «Tavli» y «Φεύγα». Antes de empezar, sus opciones MUST permitir elegir:
+- el nivel de la IA;
+- el modo asistido;
+- los puntos del match (1, 3, 5 o 7).
+
+Como el resto de juegos con IA, MUST poder jugarse en red.
+
+#### Scenario: Empezar una partida de Fevga
+- **WHEN** el jugador elige el Fevga con las opciones por defecto y empieza
+- **THEN** se abre su mesa con sus 15 fichas en su punto 24, las del rival en su punto 12, el marcador del match a 5 y los dados de la salida
+
+#### Scenario: Buscar el Fevga
+- **WHEN** el jugador escribe «Fevga» en el buscador del menú
+- **THEN** aparece el Fevga
+
+### Requirement: Mesa del Fevga
+La mesa del Fevga MUST mostrar el tablero desde el lado del jugador con las fichas sacadas, los dados con los ya usados marcados y el marcador del match.
+
+#### Scenario: Las fichas del rival en la mesa
+- **WHEN** empieza una partida
+- **THEN** la mesa muestra las 15 fichas del rival en el punto 12 del jugador
+
+### Requirement: Turno en la mesa del Fevga
+Cuando le toca, el jugador MUST tirar con un botón y mover tocando una ficha marcada y uno de sus destinos (un punto o la salida), un dado por movimiento, con «Deshacer» hasta completar el turno, que se envía al completar una forma legal. Solo MUST marcarse las fichas y los destinos que permiten la regla de la primera ficha y la de las barreras. Si no puede mover, un aviso MUST decirlo. Los movimientos del rival MUST verse resaltados.
+
+#### Scenario: La primera ficha en la mesa
+- **WHEN** al jugador le toca mover y solo tiene una ficha fuera de su punto 24, sin llegar a su punto 12
+- **THEN** solo esa ficha se marca como ficha que puede moverse
+
+### Requirement: Fin de partida en la mesa del Fevga
+Al acabar cada partida del match, la mesa MUST enseñar quién la ganó, cuántos puntos vale (simple o doble) y el marcador, hasta que el jugador pulse «Siguiente partida». La pantalla de fin MUST mostrar los puntos del match de cada uno y quién gana.
+
+#### Scenario: Partida doble
+- **WHEN** el jugador saca su última ficha y el rival no ha sacado ninguna
+- **THEN** la mesa enseña que el jugador gana la partida doble y suma 2 puntos
