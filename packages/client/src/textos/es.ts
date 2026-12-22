@@ -90,6 +90,20 @@ const DENOMINACION_LARGA_BRIDGE: Record<string, string> = {
 export const ES = {
   app: { titulo: 'Juegos de mesa', subtitulo: 'Naipes para jugar en cualquier parte' },
 
+  /** Las páginas de reglas de la web (change web-seo). */
+  reglas: {
+    indiceTitulo: 'Reglas de todos los juegos',
+    indiceDescripcion:
+      'Cómo se juega a más de cien juegos de naipes, de tablero y de dados: las reglas completas, con ejemplos, y una partida contra la máquina en el navegador.',
+    jugarAhora: 'Jugar ahora',
+    descargarApp: 'Descárgala en Google Play',
+    verEnLaWeb: 'Ver las reglas en la web',
+    todasLasReglas: 'Todas las reglas',
+    otrosDeLaFamilia: 'Otros juegos de la familia',
+    idiomas: 'Idioma',
+    inicio: 'Inicio',
+  },
+
   pwa: {
     versionNueva: 'Hay una versión nueva',
     actualizar: 'Actualizar',

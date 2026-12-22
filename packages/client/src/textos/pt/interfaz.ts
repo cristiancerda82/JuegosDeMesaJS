@@ -8,6 +8,19 @@ const milesFarkle = (n: number, separador: string) =>
 export const INTERFAZ = {
   app: { titulo: 'Jogos de Cartas', subtitulo: 'Jogos de cartas para jogar em qualquer lugar' },
 
+  reglas: {
+    indiceTitulo: 'Regras de todos os jogos',
+    indiceDescripcion:
+      'Como se joga mais de cem jogos de cartas, de tabuleiro e de dados: as regras completas, com exemplos, e uma partida contra o computador no navegador.',
+    jugarAhora: 'Jogar agora',
+    descargarApp: 'Baixe no Google Play',
+    verEnLaWeb: 'Ver as regras na web',
+    todasLasReglas: 'Todas as regras',
+    otrosDeLaFamilia: 'Outros jogos da família',
+    idiomas: 'Idioma',
+    inicio: 'Início',
+  },
+
   pwa: {
     versionNueva: 'Há uma versão nova',
     actualizar: 'Atualizar',
@@ -746,4 +759,4 @@ export const INTERFAZ = {
     cartasN: (n: number) => (n === 1 ? '1 carta' : `${n} cartas`),
     descarte: 'Descarte',
   },
-} satisfies Pick<Textos, 'app' | 'pwa' | 'menu' | 'opciones' | 'partida'>;
+} satisfies Pick<Textos, 'app' | 'reglas' | 'pwa' | 'menu' | 'opciones' | 'partida'>;

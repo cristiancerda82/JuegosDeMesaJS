@@ -1,5 +1,6 @@
 import { LARGO_CODIGO, LETRAS_CODIGO, normalizarCodigo } from '@juegos/server/protocolo';
 import { esNativa } from '../plataforma';
+import { URL_PUBLICA } from '../sitio';
 import { servidorPorDefecto, servidorUsable } from './red.svelte';
 
 /**
@@ -8,10 +9,7 @@ import { servidorPorDefecto, servidorUsable } from './red.svelte';
  * usa el servidor por defecto, `&servidor=`. El mismo enlace abre la app si está instalada.
  */
 
-/** Dirección pública de la web, la que se comparte desde la app (que vive en https://localhost). */
-export const URL_PUBLICA: string =
-  (import.meta.env.VITE_URL_PUBLICA as string | undefined) ??
-  'https://cristiancerda82.github.io/JuegosDeMesaJS/';
+export { URL_PUBLICA };
 
 export interface Invitacion {
   readonly codigo: string;

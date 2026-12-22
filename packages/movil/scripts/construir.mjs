@@ -29,5 +29,6 @@ const ejecutar = (orden, env = {}) =>
 
 // En CI pnpm está en el PATH (pnpm/action-setup); en local se llega a él con corepack.
 const PNPM = process.env.CI ? 'pnpm' : 'corepack pnpm';
-ejecutar(`${PNPM} --filter @juegos/client build`, { VITE_SERVIDOR_RED: SERVIDOR });
+// Sin las páginas de reglas, que son solo de la web (change web-seo, design, decisión 8).
+ejecutar(`${PNPM} --filter @juegos/client build`, { VITE_SERVIDOR_RED: SERVIDOR, SIN_REGLAS: '1' });
 ejecutar('npx cap sync android');

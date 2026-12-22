@@ -32,6 +32,9 @@ jobs:
         env:
           # Servidor de salas público (wss://…), configurado como variable del repositorio.
           VITE_SERVIDOR_RED: ${{ vars.SERVIDOR_RED }}
+          # AdSense en las páginas de reglas (change web-seo): sin estas variables, no hay anuncios.
+          VITE_ADSENSE_CLIENTE: ${{ vars.ADSENSE_CLIENTE }}
+          VITE_ADSENSE_BLOQUE: ${{ vars.ADSENSE_BLOQUE }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: packages/client/dist

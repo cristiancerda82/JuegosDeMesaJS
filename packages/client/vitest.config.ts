@@ -6,6 +6,6 @@ export default defineConfig({
   plugins: [svelte()],
   test: {
     // Solo los tests unitarios: los de `e2e/` son de Playwright.
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'pwa/**/*.test.ts'],
   },
 });

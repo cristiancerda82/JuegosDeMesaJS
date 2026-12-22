@@ -49,7 +49,8 @@ export default defineConfig({
       command: `npx vite build && npx vite preview --port ${PUERTO} --strictPort`,
       port: PUERTO,
       reuseExistingServer: !process.env.CI,
-      timeout: 120_000,
+      // El build pinta también las páginas de reglas de los tres idiomas.
+      timeout: 240_000,
     },
     // El servidor de salas, para las partidas en red.
     {

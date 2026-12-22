@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import type { Plugin } from 'vite';
+import { RUTAS_FUERA_DE_LA_APP } from '../src/reglas/rutas';
 
 /**
  * Código del service worker. Precarga todo el build en una caché por versión, responde primero
@@ -31,9 +32,17 @@ self.addEventListener('activate', (evento) => {
   );
 });
 
+// La raíz de la aplicación: la carpeta de este archivo.
+const RAIZ = new URL('./', self.location.href).pathname;
+
 self.addEventListener('fetch', (evento) => {
   const peticion = evento.request;
-  if (peticion.method !== 'GET' || new URL(peticion.url).origin !== self.location.origin) return;
+  const url = new URL(peticion.url);
+  if (peticion.method !== 'GET' || url.origin !== self.location.origin) return;
+  // Solo la navegación a la aplicación se responde con ella. Las demás páginas (las de reglas,
+  // la política de privacidad) van al servidor (change web-seo, design, decisión 6).
+  const esLaApp = url.pathname === RAIZ || url.pathname === RAIZ + 'index.html';
+  if (peticion.mode === 'navigate' && !esLaApp) return;
   evento.respondWith(
     caches.open(CACHE).then(async (cache) => {
       if (peticion.mode === 'navigate') {
@@ -50,6 +59,16 @@ self.addEventListener('message', (evento) => {
   if (evento.data === 'activar') self.skipWaiting();
 });
 `;
+}
+
+/**
+ * ¿Es un archivo de la aplicación, de los que se precargan? Las páginas de reglas, el sitemap,
+ * `robots.txt` y `ads.txt` no lo son (spec app-instalable, «Las páginas de reglas pasan a la red»).
+ */
+export function esDeLaApp(nombre: string): boolean {
+  return !RUTAS_FUERA_DE_LA_APP.some((r) =>
+    r.endsWith('/') ? nombre.startsWith(r) : nombre === r,
+  );
 }
 
 function listar(dir: string): string[] {
@@ -89,10 +108,11 @@ export function serviceWorker(): Plugin {
         }
       }
       archivos.sort();
+      const precargados = archivos.filter(esDeLaApp);
       this.emitFile({
         type: 'asset',
         fileName: 'sw.js',
-        source: codigoServiceWorker(hash.digest('hex').slice(0, 12), archivos),
+        source: codigoServiceWorker(hash.digest('hex').slice(0, 12), precargados),
       });
     },
   };

@@ -1,9 +1,11 @@
 <script lang="ts">
   import Ejemplo from '../ayuda/Ejemplo.svelte';
-  import { EJEMPLOS } from '../ayuda/ejemplos';
+  import { seccionesGuia, type SeccionGuia } from '../ayuda/secciones';
   import { abrirCapa } from '../interfaz/capas';
-  import type { IdJuego } from '../sesion/juegos';
-  import { T } from '../textos';
+  import { JUEGOS, type IdJuego } from '../sesion/juegos';
+  import { rutaJuego } from '../reglas/rutas';
+  import { URL_PUBLICA } from '../sitio';
+  import { idiomaActivo, T } from '../textos';
 
   interface Props {
     /** Un juego, o 'red' para la ayuda de jugar en red. */
@@ -18,22 +20,15 @@
   // svelte-ignore state_referenced_locally
   let completa = $state(seccion === null);
 
-  interface Seccion {
-    readonly titulo: string;
-    readonly texto: readonly string[];
-    readonly ejemplo?: string;
-    readonly ejemplos?: readonly string[];
-    /** Se enseña plegada (como «Un poco de historia»), y se abre al tocar el título. */
-    readonly plegada?: true;
-  }
-
-  const todas = $derived(T.ayuda[juego] as readonly Seccion[]);
+  const todas = $derived(seccionesGuia(juego));
   const secciones = $derived(
-    completa || seccion === null ? todas : todas.slice(seccion, seccion + 1).map(({ plegada: _, ...s }): Seccion => s),
+    completa || seccion === null ? todas : todas.slice(seccion, seccion + 1).map(({ plegada: _, ...s }): SeccionGuia => s),
   );
-  const ejemplos = $derived(juego === 'red' ? {} : (EJEMPLOS[juego] ?? {}));
-  /** Las claves de los ejemplos de una sección, en orden. */
-  const claves = (s: Seccion) => s.ejemplos ?? (s.ejemplo ? [s.ejemplo] : []);
+
+  /** La página de reglas del juego en la web, en el idioma de la app (change web-seo). */
+  const enLaWeb = $derived(
+    juego === 'red' ? null : new URL(rutaJuego(idiomaActivo, JUEGOS[juego].nombre), URL_PUBLICA).toString(),
+  );
 
   let dialogo: HTMLDialogElement | undefined = $state();
   $effect(() => {
@@ -69,13 +64,18 @@
             <p>{parrafo}</p>
           {/each}
 
-          {#each claves(seccion) as clave (clave)}
-            {@const ejemplo = ejemplos[clave]}
-            {#if ejemplo}<Ejemplo {clave} {ejemplo} />{/if}
+          {#each seccion.resueltos as { clave, ejemplo } (clave)}
+            <Ejemplo {clave} {ejemplo} />
           {/each}
         </section>
       {/if}
     {/each}
+
+    {#if enLaWeb && completa}
+      <p class="en-la-web">
+        <a href={enLaWeb} target="_blank" rel="noopener" data-testid="reglas-en-la-web">{T.reglas.verEnLaWeb}</a>
+      </p>
+    {/if}
   </div>
 
   <form method="dialog" class="pie">
@@ -146,6 +146,14 @@
   p {
     margin: 6px 0;
     line-height: 1.45;
+  }
+
+  .en-la-web {
+    margin-top: 16px;
+  }
+
+  .en-la-web a {
+    color: var(--acento);
   }
 
   .pie {

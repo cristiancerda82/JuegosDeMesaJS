@@ -24,6 +24,7 @@
   } from './sesion/red.svelte';
   import { SesionRed } from './sesion/sesion-red.svelte';
   import { leerInvitacion, sinInvitacion, type Invitacion } from './sesion/invitacion';
+  import { juegoDeDireccion, sinJuego } from './sesion/juego-en-direccion';
   import { pwa } from './pwa/registro.svelte';
   import { preferencias } from './menu/preferencias.svelte';
   import { borrarGuardado, leerGuardado, type Guardado } from './sesion/guardado';
@@ -412,6 +413,16 @@
         return true;
     }
   }
+
+  // ── Abrir un juego desde la dirección (change web-seo) ─────────────────────────
+
+  // Antes que la invitación: si la dirección trae las dos, la invitación abre después y gana.
+  onMount(() => {
+    if (!new URL(location.href).searchParams.has('juego')) return;
+    const juego = juegoDeDireccion(location.href);
+    history.replaceState(history.state, '', sinJuego(location.href));
+    if (juego !== null) pantalla = { tipo: 'opciones', juego };
+  });
 
   // ── Enlaces de invitación ──────────────────────────────────────────────────────
 

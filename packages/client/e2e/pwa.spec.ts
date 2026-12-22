@@ -110,3 +110,12 @@ test('sin conexión, con la app instalada, se puede elegir un tema de naipes', a
   ).toBeVisible();
   await context.setOffline(false);
 });
+
+test('con el service worker activo, una página de reglas llega del servidor', async ({ page }) => {
+  await controlada(page);
+  await page.goto('./reglas/tute/');
+  await expect(page.locator('h1')).toHaveText('Cómo se juega al Tute');
+  await expect(page.getByTestId('jugar-ahora').first()).toBeVisible();
+  // No es el menú de la aplicación.
+  await expect(page.getByTestId('familia-tablero')).toHaveCount(0);
+});
