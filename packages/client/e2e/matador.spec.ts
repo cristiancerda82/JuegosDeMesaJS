@@ -105,9 +105,11 @@ test('el Matador está en la familia «Tablero» con su miniatura', async ({ pag
 });
 
 test('poner una ficha que suma 7 con el extremo', async ({ page }) => {
-  const guardada = partidaHasta(CONFIG_MATADOR_POR_DEFECTO, (e) =>
-    e.linea.length > 0 &&
-    e.manos[0]!.some((f) => !esMatadora(f, 6) && puestasDe(e, f).length === 1),
+  const guardada = partidaHasta(
+    CONFIG_MATADOR_POR_DEFECTO,
+    (e) =>
+      e.linea.length > 0 &&
+      e.manos[0]!.some((f) => !esMatadora(f, 6) && puestasDe(e, f).length === 1),
   );
   const e = guardada.estado;
   const ficha = e.manos[0]!.find((f) => !esMatadora(f, 6) && puestasDe(e, f).length === 1)!;
